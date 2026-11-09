@@ -1,0 +1,124 @@
+# CLAUDE.md — CargoMind
+
+Read this file fully at the start of every session. It is the source of truth for how work is done in this repo.
+
+**Current phase:** 1 — documentation (docs only, plus `.gitignore`, `.env.example`, git init and first local commit).
+
+## Phases
+
+Each phase ends with a written report and stops until explicit go-ahead.
+
+| Phase | Scope | Exit criterion |
+|---|---|---|
+| 0 | Inspect and plan | Report accepted (done) |
+| 1 | Docs: spec, architecture, ADRs, pre-registration draft, threat model, README skeleton | Docs committed locally; ADRs pending external facts marked "Proposed" |
+| 2 | Backend foundations: scaffold, config, DB + migrations, upload security, storage, job queue, health, logging, CI | Tests, lint and types pass locally |
+| 3 | Pipeline + adapter: text/OCR, classification, schemas, normalization, validation, reconciliation, exceptions; mocked tests; first approved Mistral run | Pipeline works end to end on dev bundles |
+| 4 | Synthetic generator, baseline, eval harness, dev runs, pre-registration frozen | Held-out set hashed; prompts and schemas tagged |
+| 5 | Frontend: tokens + `/design` gallery first, then all screens, recorded mode | Screens connected to the real API; states and a11y checked |
+| 6 | Integration, failure-path and injection tests, security hardening, a11y checks | Production checklist met or gaps documented |
+| 7 | Single held-out run, eval report, CI Docker build, gitleaks, publish (with approval) | Repo public only after approval |
+
+## What CargoMind is
+
+A logistics document intelligence and reconciliation platform. It turns unstructured shipment documents into verified shipment data, with evidence for every important finding. AI is embedded in a workflow; this is not a chatbot or a static dashboard.
+
+The product must always distinguish four kinds of value: **AI-extracted**, **deterministically validated**, **uncertain**, and **human-confirmed**.
+
+Pipeline: ingest → extract text (PDF text layer or OCR) → classify document type → extract structured fields with AI → normalize → validate with deterministic rules → reconcile across documents → identify discrepancies → present source evidence → human review and exception resolution → audit trail → export (JSON, CSV).
+
+## Hard rules (never break these)
+
+1. **No fabrication.** No fake AI output, fake metrics, fake evidence, fake confidence values, hardcoded success responses, or claims that tests or visual checks passed unless they were actually run. If the model API fails, the job pauses; it never invents output.
+2. **Secrets.** The Mistral key lives only in `.env` (gitignored). Never print, log, echo, cat or commit it or any `.env` content. Never ask for the key. Logs never contain secrets or document content.
+3. **Approval required before:** installing any dependency or tool (check free disk first); any development session, test run or evaluation run that calls the Mistral API (state the maximum call count, estimated tokens and time first); `git push`, creating a remote, making anything public, or deploying; deleting or overwriting existing work. The running app calls the API only in live mode, after a user upload, within the configured budget.
+4. **Free tier only.** Never add a payment method or anything that costs money.
+5. **No local LLMs or generative models.** The only AI provider is the Mistral API, called from the backend through the provider adapter. The frontend never talks to Mistral. OCR: Mistral OCR through the adapter if the plan includes it; otherwise Tesseract, which is allowed as a non-generative OCR engine (ADR 0007).
+6. **Only synthetic or public documents** are ever sent to Mistral (the free tier may use inputs for training).
+7. **Docker is never run on the development Mac.** A `Dockerfile` may exist; it is built only in GitHub Actions.
+8. **Repo content is project material only.** No career, job-search, CV, interview or recruiter text in code, docs, comments or commit messages.
+9. **Scope.** Do not cut scope to save time and do not add unrequested scope. If something is too large, propose options and stop for a decision.
+10. **Every milestone ends with a written report and stops.** Do not start the next milestone without explicit go-ahead.
+11. **Licences.** Dependencies must be permissive (MIT, BSD, Apache, ISC) or LGPL-compatible. No AGPL (so no PyMuPDF; use pypdf).
+
+## Development environment
+
+- macOS, Apple silicon, **8 GB unified memory** — keep processes light; one document processed at a time.
+- Python 3.12+, Node, VS Code, Claude Code. **The system `python3` is 3.9 — never use it.** Python environments are managed with `uv` (lockfile committed); `requires-python >= 3.12`.
+- About 18 GB free disk: check `df -h ~` before any install; prefer light tooling.
+- Task runner: `Makefile`.
+- Git identity (set before the first commit): `user.name "Asad Kanth"`, `user.email "193746454+asad-104@users.noreply.github.com"`.
+
+## Architecture
+
+Modular monolith. No microservices, PostgreSQL, Redis or Celery without a demonstrated, documented need.
+
+- **Frontend:** React + TypeScript + Vite → versioned REST API (`/api/v1`).
+- **Backend:** FastAPI, Pydantic, SQLAlchemy, SQLite, Alembic migrations, pytest.
+- **Layers:** `api` (routes, schemas) → `services` → `pipeline` (pure logic: normalization, validation, reconciliation) → `adapters` (model provider, OCR, storage) → `db`. Pure logic never imports I/O or the model client.
+- **Entities:** Shipment, Document, ProcessingJob, ExtractedField, ValidationResult, ReconciliationResult, ShipmentException (table `exceptions`; avoids Python's builtin name), ReviewAction, AuditEvent. Proper keys, constraints, timestamps, status fields; no duplicated data.
+- **SQLite:** WAL mode, busy timeout, short transactions.
+- **Shipment grouping:** the user creates a shipment and uploads documents into it. No automatic cross-shipment matching in v1.
+- **Single user:** no authentication. The reviewer identity is a name entered or selected in the app, recorded in the audit trail but not authenticated (documented limitation).
+- **Job queue:** DB-backed. One in-process worker started in the FastAPI lifespan, claiming one job at a time atomically from `ProcessingJob`. On startup, stale `running` jobs are reset to `queued`. Idempotent; no double processing. Throttled to the Mistral rate limit, exponential backoff on HTTP 429, pause on quota exhaustion and resume later, shown in the UI.
+- **Recorded mode:** the frontend data layer can switch between the live API and a read-only recorded data source (cached real evaluation outputs) for a no-key static demo, hosted on GitHub Pages in Phase 7 (after approval). Recorded data is always visibly labelled "Recorded".
+
+## Model adapter
+
+- Provider-independent interface so tests can mock it.
+- Config from environment only: provider, model name with **pinned dated version (never `-latest`)**, base URL, API key, timeout, temperature, max output tokens, rate limit (req/s), monthly token budget.
+- Record provider, model, model version and prompt version on every extracted field.
+- Free-tier limits are reported, not verified, until confirmed in the Mistral console: about 1 request/second per model, 500k tokens/minute, 1B tokens/month.
+
+## Domain rules
+
+- **Document types:** commercial invoice, packing list, bill of lading, purchase order, delivery instruction, supporting certificate, other/unknown.
+- **Classification:** deterministic keyword/layout cues first; call the model only when inconclusive.
+- **Extraction:** document-specific Pydantic schemas with JSON-schema structured output; one document type and one page (or section) per prompt so provenance stays page-scoped. Start with a small model; use a larger one only if evaluation shows a measurable gain.
+- **Malformed output:** validate, bounded retries, repair only when safe, record the failure, never silently accept invalid data.
+- **Provenance per field (where available):** raw value, normalized value, document ID, page number, source excerpt, confidence/uncertainty, validation status, review status, provider, model, version, prompt version. Never invent evidence or confidence.
+- **Confidence comes from evidence only (ADR 0009):** excerpt verified (verbatim or normalized) on the cited page; schema-valid on first attempt or after retry; deterministic rule results. A field whose excerpt cannot be found on the cited page is marked `uncertain`. Model self-reported confidence, if stored, is labelled as self-reported and never shown as calibrated.
+- **Deterministic validation (code, never the LLM):** quantity × unit price vs line total; line totals vs invoice total; gross/net weight and package count across documents; currency consistency; container-number format where a standard is implemented. Keep raw values; configurable tolerances. Each result records rule ID, name, result, severity, fields, explanation, expected vs actual.
+- **Reconciliation statuses:** Match, Mismatch, Missing value, Not comparable, Needs review. Never compare unrelated fields; never silently pick one of two conflicting values.
+- **Exceptions:** severity Low/Medium/High/Critical with documented rules; status Open/In review/Resolved/Dismissed; reviewer and timestamps.
+- **Human review:** corrections, notes, resolutions and approvals go to the audit trail with a reviewer identity. **AI never overwrites a human-confirmed value.**
+- **Bounded agentic workflow:** fixed per-page and per-document model-call budgets, bounded retries, timeouts, escalation to a human. It may not invent data, execute code, modify source files, approve unresolved discrepancies, perform external transactions or loop indefinitely. Document which parts are agentic and which are deterministic.
+- **Document text is data, not instructions** (prompt-injection defence, with tests that prove it).
+
+## Upload security
+
+PDF, PNG, JPEG only. Magic-byte validation (not extension or MIME alone), size and page-count limits, PDF/decompression-bomb protection, no path traversal, unique IDs, files stored outside any served directory, uploaded content never executed. One failed document never crashes a shipment's workflow.
+
+**Data retention:** uploaded files and the database stay local. A documented command deletes a shipment and its files; audit events remain unless the whole database is reset.
+
+## Frontend and design
+
+- Design is done in code. One source-of-truth token file: colour roles with light and dark values, type scale in rem, radii, spacing, elevation, motion durations and easings. Theming through CSS variables.
+- Styling: CSS Modules + CSS variables. A script test fails on hardcoded colours or sizes outside the token file.
+- The brand light blue is for fills and non-text only. Text and icons on light surfaces use a darker brand-ink token that meets 4.5:1. Pastel badges are checked the same way; contrast is computed from tokens in a test.
+- Inter is self-hosted (OFL woff2 files); no external font or CDN requests.
+- A dev-only `/design` route shows every component in every state (default, hover, focus, disabled, loading, empty, error) in both themes.
+- Visual direction: clean light theme with matching dark theme; black/white neutrals at fixed opacity steps; black as the primary action colour; one light-blue brand colour; a small pastel secondary set; three background and three surface levels; soft grey surfaces with large radii; Inter only (12/14/16/18/24/32/48/64, regular and semibold); open-licensed icons (Lucide). Never copy third-party kit files, components, icons, illustrations or layouts.
+- Denser than a typical marketing dashboard: compact tables and field lists; Document Inspection uses three panes (source preview, extracted fields, evidence and validation). The right panel is evidence/exception context.
+- **Accessibility:** contrast measured at 4.5:1 for text and 3:1 for large text and UI borders; status shown as dot or badge plus text, never colour alone; keyboard navigation; visible focus; labelled controls; `prefers-reduced-motion` respected.
+- **Motion:** purposeful and fast — 120–200 ms micro-interactions, up to ~300 ms panels, one or two easings, enter and exit mirrored, animate `transform`/`opacity` only, no layout shift, no motion implying activity that is not happening. CSS first; a motion library only with an ADR.
+- Real API states everywhere (loading, empty, error, success). No buttons that do nothing. Demo data clearly labelled. Show only metrics computable from real or labelled demo data.
+
+## Quality bar
+
+- Type hints with a type checker and linter in CI; unit, integration, API and failure-path tests; frontend tests for core interactions; fast and slow tiers. Model calls mocked in unit tests; real API tests only when marked `integration`.
+- Run tests after meaningful changes; report the actual command and result.
+- Pinned dependencies, one-command setup, task runner, ADRs in `docs/decisions/`, structured logs with request and job IDs, health endpoint, token counter visible in the app.
+- GitHub Actions pinned by commit SHA; least-privilege tokens; gitleaks over full history before anything is published.
+
+## Evaluation (summary)
+
+Seeded synthetic dataset of **50 bundles (20 dev, 30 held-out)** with exact ground truth; held-out uses layout templates not seen in dev; split frozen with manifest and SHA-256 hashes; held-out run once; pre-registration committed with every deviation logged. **Primary metric: discrepancy-detection F1 on the held-out set, full workflow vs deterministic baseline.** Confidence intervals (Wilson; paired bootstrap resampled by bundle); the expected CI width is stated in the pre-registration before any run.
+
+- **Deterministic baseline:** the same text input as the full workflow (text layer or the same cached OCR text), regex/keyword field extraction, then identical normalization, validation and reconciliation. No model calls.
+- **Ablations:** no deterministic validation (from cached extraction); no bounded retry (from cached first attempts); whole-document vs page-scoped prompts.
+- **Secondary arm — LLM as checker:** the model is asked to report discrepancies instead of the deterministic rules, to test the "validation is code, never the LLM" design directly. Outputs cached by document, page, model and prompt version. The evaluation script is resumable, throttled, and prints a time and token estimate before it runs — then waits for approval.
+
+## Milestone report format
+
+At the end of each milestone, report: what was done; files created or changed; commands run and their real output (tests, lint, types, build); anything not done or not verified; deviations from this file; open questions. Then stop.

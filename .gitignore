@@ -1,0 +1,49 @@
+# Secrets — never commit. Only the template is tracked.
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Node / frontend
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# Local data, uploads and databases
+data/
+uploads/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.db-wal
+*.db-shm
+
+# Evaluation cache (model outputs cached locally)
+eval/cache/
+.eval-cache/
+
+# Logs
+*.log
+logs/
+
+# OS / editor
+.DS_Store
