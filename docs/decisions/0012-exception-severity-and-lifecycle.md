@@ -2,6 +2,7 @@
 
 **Status:** Accepted
 **Revised:** 2026-11-09 (Phase 1 revisions, before implementation): cross-document rows keyed to reconciliation results; Needs review and human-conflict exceptions added; Incoterm removed; dismissal requires a reason.
+**Revised:** 2026-11-09 (last in-place edit, before Phase 2 implementation): Total quantity severity confirmed; `extraction_failed` row added. Further changes require a superseding ADR.
 
 ## Context
 Discrepancies need a documented severity and a reviewable lifecycle. No automated step may resolve them.
@@ -11,6 +12,7 @@ Discrepancies need a documented severity and a reviewable lifecycle. No automate
   - each failed ValidationResult
   - each ReconciliationResult with status Mismatch, Missing value or Needs review
   - each AI proposal that conflicts with a human-confirmed value (AC-40)
+  - each page that ends in `extraction_failed` (ADR 0014, AC-69)
 
   Duplicates are prevented by a unique constraint on the source.
 - **Severity table** (v1 defaults; each row has a test, spec AC-36). Cross-document rows are keyed to reconciliation results (ADR 0011); within-document rows are keyed to validation rules (ADR 0010).
@@ -26,8 +28,9 @@ Discrepancies need a documented severity and a reviewable lifecycle. No automate
   | Reconciliation | PO number / other reference Mismatch | High |
   | Reconciliation | Gross or net weight Mismatch, relative difference > 5% | High |
   | Reconciliation | Gross or net weight Mismatch, relative difference ≤ 5% (beyond tolerance) | Medium |
-  | Reconciliation | Total quantity Mismatch | High *(proposed in this revision; confirm)* |
+  | Reconciliation | Total quantity Mismatch | High |
   | Validation | `INV-LINE-001` fail | Medium |
+  | Extraction | Page ended in `extraction_failed` (ADR 0014) | Medium |
   | Reconciliation | Shipper / consignee Mismatch | Medium |
   | Reconciliation | Missing value for a field marked required for that document type | Medium |
   | Reconciliation | Origin / destination Mismatch | Medium |
@@ -49,4 +52,4 @@ Discrepancies need a documented severity and a reviewable lifecycle. No automate
 
 ## Consequences
 - Severity is reproducible and reviewable. Changing the table needs a new ADR and, after freeze, a deviation log entry.
-- Needs review and human-conflict exceptions block approval until closed (AC-41), but are not predictions for the evaluation metric.
+- Needs review, human-conflict and extraction-failure exceptions block approval until closed (AC-41), but are not predictions for the evaluation metric.

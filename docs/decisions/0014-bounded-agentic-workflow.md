@@ -1,6 +1,7 @@
 # ADR 0014 — Bounded agentic workflow
 
 **Status:** Accepted
+**Revised:** 2026-11-09 (last in-place edit, before Phase 2 implementation): `extraction_failed` pages create a Medium-severity ShipmentException. From now on, changes to accepted ADRs require a new superseding ADR.
 
 ## Context
 Model use must be bounded: fixed budgets, bounded retries, timeouts, escalation to a human. The model may not invent data, execute code, modify files, approve discrepancies, transact externally or loop indefinitely.
@@ -14,12 +15,13 @@ Model use must be bounded: fixed budgets, bounded retries, timeouts, escalation 
   - per-request timeout: `MODEL_TIMEOUT_SECONDS`
   - monthly token budget (ADR 0006)
 - A pure `pipeline.budget` policy decides "may call?" from counters. Services consult it before every call.
-- **Escalation:** budget exhausted, timeouts, or persistent invalid output mark the page `extraction_failed` and create a Needs review item. No value is guessed.
+- **Escalation:** if a budget is exhausted, a request times out, or output stays invalid, the page is marked `extraction_failed`. Each such page creates one ShipmentException with severity **Medium** (ADR 0012, spec AC-69), which blocks approval until closed. These exceptions are not predictions for the evaluation metric. No value is guessed.
 - **No capabilities beyond text-in / JSON-out:** no tools, no function calling, no file or network access, no status changes.
 
 ## Alternatives considered
 - **Free-running agent with tools:** unbounded cost and behaviour; violates the rules.
 - **No retries:** more failures from recoverable formatting errors; kept as ablation A−R.
+- **Failed pages flagged without an exception:** a failed page could pass approval unseen.
 
 ## Consequences
 - Worst-case calls per shipment are computable in advance, which feeds the evaluation estimate.

@@ -44,6 +44,7 @@ Pipeline: ingest → extract text (PDF text layer or OCR) → classify → extra
 | ShipmentException (table `exceptions`) | A discrepancy needing attention | `severity`: Low, Medium, High, Critical; `status`: Open, In review, Resolved, Dismissed |
 | ReviewAction | A human correction, note, resolution or approval | `action_type`; `reviewer` |
 | AuditEvent | Append-only log of every state change | `event_type`; `actor` (system / model / reviewer name) |
+| ModelCall | One model request: metadata and provider-reported usage only (ADR 0024) | `status`: succeeded, failed, rate_limited, timeout; `error_code` |
 
 All entities have a primary key, `created_at` and `updated_at` (AuditEvent: `created_at` only). Foreign keys are enforced, with one exception: AuditEvent stores entity IDs as plain columns **without cascading foreign keys**, so audit history survives shipment deletion (AC-43).
 
@@ -208,3 +209,5 @@ Each criterion must be verified by an automated test unless marked *(manual chec
   - On text-layer pages, the excerpt is highlighted in the pdf.js text layer.
   - On OCR pages, the excerpt is highlighted in a page-text view, unless the OCR output provides coordinates, in which case it is highlighted on the page image.
   - If the excerpt is not found, nothing is highlighted, and the field shows its `uncertain` state (AC-24).
+- **AC-69** Each page that ends in `extraction_failed` (budget exhausted, timeout or persistently invalid output) creates exactly one ShipmentException with severity Medium, linked to the document and page. Reprocessing does not duplicate it, and it blocks approval until closed (AC-41). It is not a prediction for the evaluation metric.
+- **AC-70** Every model request (success or failure) writes one ModelCall row (ADR 0024) with provider-reported token counts, latency, status and error code, and no prompt text or document content. `GET /usage` and per-document metrics are computed only from this table; with no rows they return zeros computed by the query, not constants.

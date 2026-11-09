@@ -2,7 +2,7 @@
 
 Read this file fully at the start of every session. It is the source of truth for how work is done in this repo.
 
-**Current phase:** 1 — documentation (docs only, plus `.gitignore`, `.env.example`, git init and first local commit).
+**Current phase:** 2 — backend foundations.
 
 ## Phases
 
@@ -40,6 +40,7 @@ Pipeline: ingest → extract text (PDF text layer or OCR) → classify document 
 9. **Scope.** Do not cut scope to save time and do not add unrequested scope. If something is too large, propose options and stop for a decision.
 10. **Every milestone ends with a written report and stops.** Do not start the next milestone without explicit go-ahead.
 11. **Licences.** Dependencies must be permissive (MIT, BSD, Apache, ISC) or LGPL-compatible. No AGPL (so no PyMuPDF; use pypdf).
+12. **ADRs.** Changing an accepted ADR requires a new superseding ADR.
 
 ## Development environment
 
@@ -56,7 +57,7 @@ Modular monolith. No microservices, PostgreSQL, Redis or Celery without a demons
 - **Frontend:** React + TypeScript + Vite → versioned REST API (`/api/v1`).
 - **Backend:** FastAPI, Pydantic, SQLAlchemy, SQLite, Alembic migrations, pytest.
 - **Layers:** `api` (routes, schemas) → `services` → `pipeline` (pure logic: normalization, validation, reconciliation) → `adapters` (model provider, OCR, storage) → `db`. Pure logic never imports I/O or the model client.
-- **Entities:** Shipment, Document, ProcessingJob, ExtractedField, ValidationResult, ReconciliationResult, ShipmentException (table `exceptions`; avoids Python's builtin name), ReviewAction, AuditEvent. Proper keys, constraints, timestamps, status fields; no duplicated data.
+- **Entities:** Shipment, Document, ProcessingJob, ExtractedField, ValidationResult, ReconciliationResult, ShipmentException (table `exceptions`; avoids Python's builtin name), ReviewAction, AuditEvent, ModelCall (ADR 0024). Proper keys, constraints, timestamps, status fields; no duplicated data.
 - **SQLite:** WAL mode, busy timeout, short transactions.
 - **Shipment grouping:** the user creates a shipment and uploads documents into it. No automatic cross-shipment matching in v1.
 - **Single user:** no authentication. The reviewer identity is a name entered or selected in the app, recorded in the audit trail but not authenticated (documented limitation).
@@ -78,7 +79,8 @@ Modular monolith. No microservices, PostgreSQL, Redis or Celery without a demons
 - **Malformed output:** validate, bounded retries, repair only when safe, record the failure, never silently accept invalid data.
 - **Provenance per field (where available):** raw value, normalized value, document ID, page number, source excerpt, confidence/uncertainty, validation status, review status, provider, model, version, prompt version. Never invent evidence or confidence.
 - **Confidence comes from evidence only (ADR 0009):** excerpt verified (verbatim or normalized) on the cited page; schema-valid on first attempt or after retry; deterministic rule results. A field whose excerpt cannot be found on the cited page is marked `uncertain`. Model self-reported confidence, if stored, is labelled as self-reported and never shown as calibrated.
-- **Deterministic validation (code, never the LLM):** quantity × unit price vs line total; line totals vs invoice total; gross/net weight and package count across documents; currency consistency; container-number format where a standard is implemented. Keep raw values; configurable tolerances. Each result records rule ID, name, result, severity, fields, explanation, expected vs actual.
+- **Deterministic validation (code, never the LLM)** owns only arithmetic, format and within-document rules: `INV-LINE-001` (quantity × unit price vs line total), `INV-TOT-001` (line totals vs invoice total), `DOC-WGT-001` (net weight ≤ gross weight, per document), `CNTR-FMT-001` (container-number ISO 6346 format and check digit). Keep raw values; configurable tolerances. Each result records rule ID, name, result, severity, fields, explanation, expected vs actual.
+- **Reconciliation owns all cross-document equality checks** (gross/net weight, package count, total quantity, currency, container numbers, PO and other references, shipper/consignee, origin/destination; ADR 0011). One owner per discrepancy, so no duplicate exceptions.
 - **Reconciliation statuses:** Match, Mismatch, Missing value, Not comparable, Needs review. Never compare unrelated fields; never silently pick one of two conflicting values.
 - **Exceptions:** severity Low/Medium/High/Critical with documented rules; status Open/In review/Resolved/Dismissed; reviewer and timestamps.
 - **Human review:** corrections, notes, resolutions and approvals go to the audit trail with a reviewer identity. **AI never overwrites a human-confirmed value.**
@@ -115,7 +117,7 @@ PDF, PNG, JPEG only. Magic-byte validation (not extension or MIME alone), size a
 
 Seeded synthetic dataset of **50 bundles (20 dev, 30 held-out)** with exact ground truth; held-out uses layout templates not seen in dev; split frozen with manifest and SHA-256 hashes; held-out run once; pre-registration committed with every deviation logged. **Primary metric: discrepancy-detection F1 on the held-out set, full workflow vs deterministic baseline.** Confidence intervals (Wilson; paired bootstrap resampled by bundle); the expected CI width is stated in the pre-registration before any run.
 
-- **Deterministic baseline:** the same text input as the full workflow (text layer or the same cached OCR text), regex/keyword field extraction, then identical normalization, validation and reconciliation. No model calls.
+- **Deterministic baseline:** the same text input as the full workflow (text layer or the same cached OCR text), regex/keyword field extraction, then identical normalization, validation and reconciliation. No extraction-model calls; shares cached OCR text.
 - **Ablations:** no deterministic validation (from cached extraction); no bounded retry (from cached first attempts); whole-document vs page-scoped prompts.
 - **Secondary arm — LLM as checker:** the model is asked to report discrepancies instead of the deterministic rules, to test the "validation is code, never the LLM" design directly. Outputs cached by document, page, model and prompt version. The evaluation script is resumable, throttled, and prints a time and token estimate before it runs — then waits for approval.
 
