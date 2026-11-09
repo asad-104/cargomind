@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import secrets
 from pathlib import Path
 from typing import Any
 
@@ -230,7 +231,11 @@ def test_path_traversal_names_never_reach_storage(
     assert STORED.fullmatch(new_files[0].name)
 
 
-@pytest.mark.parametrize("content", [make_pdf(1, encrypt_password="secret"), malformed_pdf()])
+@pytest.mark.parametrize(
+    "content",
+    [make_pdf(1, encrypt_password=secrets.token_hex(16)), malformed_pdf()],
+    ids=["encrypted", "malformed"],
+)
 def test_unreadable_pdf_marked_failed_others_continue(
     client: TestClient, content: bytes
 ) -> None:  # AC-08

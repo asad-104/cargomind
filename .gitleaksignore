@@ -1,0 +1,4 @@
+# False positive: fake test canary (a static literal) committed in eedef83, before canaries
+# were generated at runtime (fixed in d1ee3ea). It was never a real key. Verified that
+# gitleaks 8.30.1 skips '#' lines (no "Invalid .gitleaksignore entry" warning for them).
+eedef835ef749607c9510966191fdcc5881be7e9:backend/tests/test_canary.py:generic-api-key:21

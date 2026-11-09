@@ -8,7 +8,7 @@ BACKEND := backend
 RUN := $(UV) run --project $(BACKEND) --frozen
 export PYTHONPATH := $(CURDIR)/$(BACKEND)/src
 
-.PHONY: help setup dev test test-all lint format typecheck migrate reset-db backup-db check
+.PHONY: help setup dev test test-all lint format typecheck migrate reset-db backup-db secrets-scan check
 
 help:
 	@echo "setup      install the locked backend environment"
@@ -21,7 +21,8 @@ help:
 	@echo "migrate    alembic upgrade head"
 	@echo "reset-db   delete DB, uploads and temp files (requires CONFIRM=yes)"
 	@echo "backup-db  online SQLite backup to data/backups/"
-	@echo "check      lint + typecheck + test"
+	@echo "secrets-scan  gitleaks over full git history and the working tree"
+	@echo "check      lint + typecheck + test + secrets-scan"
 
 setup:
 	$(UV) sync --project $(BACKEND) --locked --python /opt/homebrew/bin/python3.12
@@ -57,4 +58,8 @@ reset-db:
 backup-db:
 	$(RUN) python -m cargomind.cli backup-db
 
-check: lint typecheck test
+secrets-scan:
+	gitleaks git . --no-banner --redact
+	gitleaks dir . --no-banner --redact
+
+check: lint typecheck test secrets-scan
