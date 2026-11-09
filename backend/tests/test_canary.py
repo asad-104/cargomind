@@ -5,6 +5,7 @@ from __future__ import annotations
 import io
 import json
 import logging
+import secrets
 from collections.abc import Iterator
 
 import pytest
@@ -18,7 +19,8 @@ from tests.helpers.files import make_pdf
 
 pytestmark = pytest.mark.api
 
-KEY_CANARY = "canary-api-key-9f8e7d6c5b4a"
+# Generated per run so no static key-like string exists in the repo.
+KEY_CANARY = "canary-" + secrets.token_hex(12)
 DOC_CANARY = "CANARYDOCUMENTTEXT4242"
 
 

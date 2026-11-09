@@ -6,6 +6,7 @@ import ast
 import io
 import json
 import logging
+import secrets
 from pathlib import Path
 
 import pytest
@@ -52,7 +53,7 @@ def test_latest_model_alias_rejected() -> None:
 def test_api_key_optional_and_hidden_in_repr(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("MISTRAL_API_KEY", raising=False)
     assert Settings(_env_file=None).mistral_api_key is None
-    canary = "canary-secret-value-123456"
+    canary = "canary-" + secrets.token_hex(12)
     settings = Settings(_env_file=None, mistral_api_key=canary)
     assert canary not in repr(settings)
     assert canary not in str(settings.model_dump())
@@ -86,7 +87,7 @@ def test_json_lines_carry_request_and_job_ids() -> None:  # AC-58
 
 
 def test_redaction_filter_removes_secret_everywhere() -> None:  # AC-61
-    secret = "sk-test-canary-0001"
+    secret = "canary-" + secrets.token_hex(12)
     buf, handler = _capture([secret])
     try:
         logger = logging.getLogger("cargomind.test")
