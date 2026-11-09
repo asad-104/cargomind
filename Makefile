@@ -8,7 +8,7 @@ BACKEND := backend
 RUN := $(UV) run --project $(BACKEND) --frozen
 export PYTHONPATH := $(CURDIR)/$(BACKEND)/src
 
-.PHONY: help setup dev test test-all lint format typecheck migrate reset-db backup-db secrets-scan check
+.PHONY: help setup dev test test-all lint format typecheck migrate reset-db backup-db secrets-scan check clean-clone-check
 
 help:
 	@echo "setup      install the locked backend environment"
@@ -23,6 +23,7 @@ help:
 	@echo "backup-db  online SQLite backup to data/backups/"
 	@echo "secrets-scan  gitleaks over full git history and the working tree"
 	@echo "check      lint + typecheck + test + secrets-scan"
+	@echo "clean-clone-check  fresh git clone of HEAD in /tmp/cargomind-clean-clone-check: setup + check, then delete it"
 
 setup:
 	$(UV) sync --project $(BACKEND) --locked --python /opt/homebrew/bin/python3.12
@@ -63,3 +64,12 @@ secrets-scan:
 	gitleaks dir . --no-banner --redact
 
 check: lint typecheck test secrets-scan
+
+# Proves the committed tree is complete: ignored or uncommitted files are absent in the clone.
+# Fixed literal path (approved); PYTHONPATH is cleared so nothing resolves to this working tree.
+clean-clone-check:
+	rm -rf /tmp/cargomind-clean-clone-check
+	git clone --quiet --no-hardlinks "$(CURDIR)" /tmp/cargomind-clean-clone-check
+	env -u PYTHONPATH $(MAKE) --no-print-directory -C /tmp/cargomind-clean-clone-check setup check \
+		|| { rm -rf /tmp/cargomind-clean-clone-check; exit 1; }
+	rm -rf /tmp/cargomind-clean-clone-check
