@@ -36,8 +36,8 @@ Single-user local app: browser → FastAPI on `127.0.0.1` → SQLite and local f
 
 | Boundary | S | T | R | I | D | E |
 |---|---|---|---|---|---|---|
-| TB1 | Reviewer name is unauthenticated (accepted limitation, ADR 0023) | Forged review requests from other local pages (CSRF); mitigated by a localhost bind, a strict CORS origin and a JSON-only content type | A reviewer denies an action; audit records the entered name only | API exposed on a LAN interface; mitigated by binding to `127.0.0.1` | Upload floods; mitigated by size limits and the single worker | — |
-| TB2 | Spoofed file type (AC-01, AC-02) | Path traversal in the filename (AC-07) | — | Embedded files or scripts extracted; mitigated because they are never extracted or executed (ADR 0016) | Decompression bombs, huge images, page floods (AC-03 to AC-06) | Parser bugs leading to code execution; mitigated by the pure-Python parser, limits, timeouts and pinned versions |
+| TB1 | Reviewer name is unauthenticated (accepted limitation, ADR 0023) | Forged review requests from other local pages (CSRF); mitigated by a localhost bind, an explicit CORS allowlist from config with no wildcard (AC-65) and a JSON-only content type | A reviewer denies an action; audit records the entered name only | API exposed on a LAN interface; mitigated by binding to `127.0.0.1`. Error responses leaking internals; mitigated by the single error shape without stack traces (AC-67) | Request and upload floods; mitigated by API rate limiting (AC-66), size limits and the single worker | — |
+| TB2 | Spoofed file type (AC-01, AC-02) | Path traversal in the filename (AC-07) | — | Embedded files or scripts extracted; mitigated because they are never extracted or executed (ADR 0016) | Decompression bombs, huge images, page floods (AC-03 to AC-06) | Parser bugs leading to code execution; mitigated by the pure-Python parser in a killable subprocess with a timeout and memory cap (ADR 0016, AC-06), limits and pinned versions |
 | TB3 | Fake system or assistant turns in the text (AC-51) | Injected instructions to alter values (AC-52) | — | Text instructing the model to repeat other content; the model only sees one page | Text inducing long outputs; capped by the max-token limit | The model gaining actions is prevented: no tools exist (AC-53) |
 | TB4 | Output posing as a human confirmation is prevented: review status is set only by the API (AC-40) | Invalid or fabricated values (AC-21, AC-24) | Unattributed AI values; mitigated by provider, model, version and prompt version recorded on each field (AC-19) | — | Malformed-output retry loops; mitigated by bounded retries (AC-21) | Output changing statuses or approvals is prevented (AC-38, AC-53) |
 | TB5 | API endpoint spoofing; mitigated by the HTTPS default and a configured base URL | — | Calls not attributable; mitigated by model-call records | Data sent to a provider that may train on inputs (see §7) | Rate limits and quota (AC-14 to AC-17) | — |
@@ -83,7 +83,8 @@ Manifest and hashes committed before the held-out run; pre-registration frozen a
 | Threat area | Criteria |
 |---|---|
 | File type spoofing, traversal, bombs | AC-01 to AC-08 |
-| Worker robustness, DoS | AC-12, AC-13, AC-14 to AC-17 |
+| Worker robustness, DoS | AC-06, AC-12, AC-13, AC-14 to AC-17, AC-66 |
+| Cross-origin requests, error leakage | AC-65, AC-67 |
 | Fabricated or invalid AI output | AC-18 to AC-22, AC-24 to AC-26 |
 | Prompt injection | AC-51 to AC-53 |
 | Overwriting human decisions | AC-38, AC-40, AC-41 |
@@ -95,6 +96,6 @@ Manifest and hashes committed before the held-out run; pre-registration frozen a
 
 ## 11. Open items
 
-- Choose the parse-timeout isolation mechanism (thread watchdog vs subprocess) in Phase 2.
-- CSRF specifics (CORS origin list, required custom header) in Phase 2.
+- Parse isolation is decided: a killable subprocess (ADR 0016). Verify the memory-cap mechanism on macOS in Phase 2, since `setrlimit` address-space limits are unreliable there.
+- CSRF specifics in Phase 2: the CORS allowlist is decided (AC-65); a required custom header is still open.
 - OCR provider threat details once ADR 0007 is accepted.

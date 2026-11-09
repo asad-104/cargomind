@@ -35,7 +35,7 @@ Pipeline: ingest → extract text (PDF text layer or OCR) → classify → extra
 
 | Entity | Purpose | Key status fields |
 |---|---|---|
-| Shipment | User-created container for related documents | `status`: open, processing, needs_review, reviewed |
+| Shipment | User-created container for related documents | `status`: open, processing, needs_review, approved |
 | Document | One uploaded file, stored by UUID | `status`: uploaded, rejected, queued, processing, processed, failed; `doc_type`; `classification_method` (rule / model) |
 | ProcessingJob | Queue entry for one document | `status`: queued, running, paused, succeeded, failed, cancelled; `attempts`; `pause_reason` |
 | ExtractedField | One field value with provenance | `validation_status`; `review_status`: unreviewed, confirmed, corrected; `uncertain` flag |
@@ -45,20 +45,20 @@ Pipeline: ingest → extract text (PDF text layer or OCR) → classify → extra
 | ReviewAction | A human correction, note, resolution or approval | `action_type`; `reviewer` |
 | AuditEvent | Append-only log of every state change | `event_type`; `actor` (system / model / reviewer name) |
 
-All entities have a primary key, `created_at` and `updated_at` (AuditEvent: `created_at` only). Foreign keys are enforced.
+All entities have a primary key, `created_at` and `updated_at` (AuditEvent: `created_at` only). Foreign keys are enforced, with one exception: AuditEvent stores entity IDs as plain columns **without cascading foreign keys**, so audit history survives shipment deletion (AC-43).
 
 ## 5. API surface (outline, `/api/v1`)
 
 | Area | Endpoints (outline) |
 |---|---|
 | Health | `GET /health` |
-| Shipments | `POST /shipments`, `GET /shipments`, `GET /shipments/{id}`, `DELETE /shipments/{id}` |
+| Shipments | `POST /shipments`, `GET /shipments`, `GET /shipments/{id}`, `PATCH /shipments/{id}`, `DELETE /shipments/{id}` |
 | Documents | `POST /shipments/{id}/documents` (multipart), `GET /documents/{id}`, `GET /documents/{id}/file`, `POST /documents/{id}/reprocess` |
-| Jobs | `GET /jobs?status=`, `GET /jobs/{id}`, `GET /queue` (worker state, pause reason, resume time) |
+| Jobs | `GET /jobs?status=`, `GET /jobs/{id}`, `POST /jobs/{id}/cancel` (queued jobs only), `GET /queue` (worker state, pause reason, resume time) |
 | Fields | `GET /documents/{id}/fields`, `GET /fields/{id}` |
 | Validation | `GET /shipments/{id}/validations` |
 | Reconciliation | `GET /shipments/{id}/reconciliation` |
-| Exceptions | `GET /shipments/{id}/exceptions`, `PATCH /exceptions/{id}` |
+| Exceptions | `GET /exceptions?status=&severity=` (all shipments), `GET /shipments/{id}/exceptions`, `PATCH /exceptions/{id}` |
 | Review | `POST /fields/{id}/review`, `POST /exceptions/{id}/review`, `POST /shipments/{id}/approve` |
 | Audit | `GET /shipments/{id}/audit` |
 | Export | `GET /shipments/{id}/export?format=json\|csv` |
@@ -68,7 +68,7 @@ Errors use one JSON shape: `{"error": {"code", "message", "request_id"}}`.
 
 ## 6. Acceptance criteria
 
-Each criterion must be verified by an automated test unless marked *(manual check)*. "Rejected" means the API returns the stated status code, writes no file to storage, and records an AuditEvent of type `upload_rejected`.
+Each criterion must be verified by an automated test unless marked *(manual check)*. Criteria are never renumbered: criteria changed in the Phase 1 revisions are marked *(revised)*, and new criteria are appended from AC-62 onward. "Rejected" means the API returns the stated status code, writes no file to storage, and records an AuditEvent of type `upload_rejected`.
 
 ### Upload validation
 
@@ -77,7 +77,12 @@ Each criterion must be verified by an automated test unless marked *(manual chec
 - **AC-03** An upload larger than the size limit *(default 20 MB)* is rejected with HTTP 413. Reading stops at the limit; the full body is never buffered.
 - **AC-04** A PDF with more pages than the page limit *(default 50)* is rejected with HTTP 422.
 - **AC-05** An image whose pixel count exceeds the limit *(default 50 megapixels)* is rejected with HTTP 422 before it is fully decoded.
-- **AC-06** A PDF whose decompressed streams exceed the decompression limit *(default 200 MB total)* or whose parsing exceeds the parse timeout *(default 30 s)* is marked `failed` with a recorded reason, and the worker carries on with the next job.
+- **AC-06** *(revised)* PDF parsing runs in a separate subprocess. A PDF is marked `failed` with a recorded reason if:
+  - its decompressed streams exceed the decompression limit *(default 200 MB total)*, or
+  - parsing exceeds the parse timeout *(default 30 s)*, or
+  - the parser's resident memory exceeds the memory cap *(default 512 MB)*.
+
+  In the timeout and memory cases the subprocess is killed. The worker carries on with the next job.
 - **AC-07** A filename containing `../`, `/`, `\`, NUL or control characters never affects the storage path. Stored files are named by a server-generated UUID inside the storage root, and the storage root is not under any statically served directory.
 - **AC-08** An encrypted or malformed PDF is marked `failed` with reason `unreadable_pdf`. Other documents in the same shipment keep processing.
 
@@ -100,7 +105,7 @@ Each criterion must be verified by an automated test unless marked *(manual chec
 ### Extraction provenance
 
 - **AC-19** Every ExtractedField row stores non-null `document_id`, `page_number`, `raw_value`, `provider`, `model`, `model_version` and `prompt_version`. `normalized_value` and `source_excerpt` are null only when no value or excerpt exists, and the row records why.
-- **AC-20** Each model extraction request contains text from exactly one page (or one section) of one document. A test inspects the requests sent to the fake adapter.
+- **AC-20** *(revised)* In the production pipeline, each model extraction request contains text from exactly one page (or one section) of one document. A test inspects the requests sent to the fake adapter. Whole-document prompting exists only as an evaluation setting (ablation A−P), reachable only through the evaluation runner; no app configuration enables it.
 - **AC-21** Model output that fails schema validation is retried at most `max_retries` *(default 2)* times. If it still fails, the page is recorded as `extraction_failed` with the validation errors, and no invalid field is stored.
 - **AC-22** Any automatic repair (e.g. stripping a markdown code fence) is limited to an allowlist of syntactic repairs, is recorded on the field, and never changes a value.
 - **AC-23** Classification uses deterministic cues first. The model is called only when the rule classifier returns `inconclusive`, and `classification_method` records which path was used.
@@ -113,7 +118,13 @@ Each criterion must be verified by an automated test unless marked *(manual chec
 
 ### Deterministic validation
 
-- **AC-27** These rules run in code with no model call: quantity × unit price vs line total; sum of line totals vs invoice total; gross weight, net weight and package count across documents; currency consistency; container number ISO 6346 check digit.
+- **AC-27** *(revised)* Validation runs in code with no model call and owns only arithmetic, format and within-document rules:
+  - `INV-LINE-001`: quantity × unit price vs line total
+  - `INV-TOT-001`: sum of line totals vs invoice total, absolute tolerance 0.01 × number of line items
+  - `DOC-WGT-001`: net weight ≤ gross weight, per document
+  - `CNTR-FMT-001`: container number ISO 6346 format and check digit
+
+  All cross-document equality checks belong to reconciliation (AC-32 to AC-34): gross and net weight, package count, currency, container numbers, PO and other references, shipper and consignee, origin and destination. A test asserts that no validation rule reads fields from more than one document.
 - **AC-28** Each ValidationResult stores `rule_id`, `rule_name`, `result`, `severity`, the field IDs involved, `explanation`, `expected` and `actual`.
 - **AC-29** Tolerances are read from configuration. A test shows the same input passing within tolerance and failing just outside it.
 - **AC-30** Validation reads normalized values and never modifies `raw_value`.
@@ -127,21 +138,30 @@ Each criterion must be verified by an automated test unless marked *(manual chec
 
 ### Exceptions
 
-- **AC-35** Every failed ValidationResult and every Mismatch or Missing value result creates exactly one ShipmentException linked to its source result. Reprocessing does not duplicate it.
+- **AC-35** *(revised)* Exactly one ShipmentException, linked to its source, is created for each of:
+  - every failed ValidationResult
+  - every ReconciliationResult with status Mismatch, Missing value or Needs review (Needs review exceptions have severity Low)
+  - every AI proposal that conflicts with a human-confirmed value (severity Low, AC-40)
+
+  Reprocessing does not duplicate them. One discrepancy never produces exceptions from both validation and reconciliation.
 - **AC-36** Severity follows the documented rule table (in ADR 0012). A test covers every row of the table.
-- **AC-37** Status changes follow Open → In review → Resolved or Dismissed; Resolved or Dismissed → Open is allowed only with a note. Each change records the reviewer and a timestamp.
+- **AC-37** *(revised)* Status changes follow Open → In review → Resolved or Dismissed; Resolved or Dismissed → Open is allowed only with a note. Setting Dismissed requires a non-empty reason; without one the API returns HTTP 422 and the status does not change. Each change records the reviewer and a timestamp.
 - **AC-38** No automated step sets an exception to Resolved or Dismissed.
 
 ### Human review
 
 - **AC-39** A reviewer can confirm or correct a field. A correction keeps the original raw value and AI value and stores the corrected value, reviewer name, timestamp and an optional note.
-- **AC-40** **AI never overwrites a human-confirmed value.** After a field is confirmed or corrected, reprocessing the document leaves that field's value and review status unchanged. A differing new AI value is recorded as a separate proposal and raises a Needs review item.
-- **AC-41** Review actions require a non-empty reviewer name. Without one, the API returns HTTP 422. Approving a shipment while any exception is Open or In review returns HTTP 409, and the shipment status does not change.
+- **AC-40** *(revised)* **AI never overwrites a human-confirmed value.** After a field is confirmed or corrected, reprocessing the document leaves that field's value and review status unchanged. A differing new AI value is recorded as a separate proposal and creates a ShipmentException with severity Low.
+- **AC-41** *(revised)* Review actions require a non-empty reviewer name. Without one, the API returns HTTP 422. Approving a shipment returns HTTP 409, and the shipment status does not change, while either:
+  - any of its exceptions is Open or In review (Resolved and Dismissed count as closed), or
+  - any of its documents is queued, processing, paused or failed.
+
+  A successful approval sets the shipment status to `approved`.
 
 ### Audit
 
 - **AC-42** Every upload, rejection, job state change, model call (metadata only), extraction, validation run, reconciliation run, exception change and review action writes an AuditEvent with actor, timestamp and the IDs involved.
-- **AC-43** AuditEvents are append-only. The API exposes no update or delete for them, and deleting a shipment keeps its audit events.
+- **AC-43** *(revised)* AuditEvents are append-only. The API exposes no update or delete for them. AuditEvent stores entity IDs without cascading foreign keys, and a test deletes a shipment and asserts that all of its audit events remain.
 - **AC-44** Audit events and logs contain no document text, no excerpts and no secrets (checked by a test that scans captured logs for a canary document string and the API key value).
 
 ### Export
@@ -175,3 +195,16 @@ Each criterion must be verified by an automated test unless marked *(manual chec
 - **AC-59** `GET /health` returns status, DB reachability, worker state (running / paused + reason) and the app version, without calling the model.
 - **AC-60** `GET /usage` returns tokens used this month, the monthly budget and the request count, computed from recorded model-call usage. The app shows a visible token counter.
 - **AC-61** The API key never appears in logs, error responses, the audit trail or exports (canary test, as in AC-44).
+
+### Additions (Phase 1 revisions)
+
+- **AC-62** `PATCH /shipments/{id}` updates only editable metadata (e.g. name, reference, notes). A body that includes `status` or any unknown field is rejected with HTTP 422. Each successful change writes an AuditEvent with the before and after values.
+- **AC-63** `POST /jobs/{id}/cancel` sets a `queued` job to `cancelled` and writes an AuditEvent. For a job in any other status it returns HTTP 409 and the job is unchanged.
+- **AC-64** `GET /exceptions?status=&severity=` returns exceptions across all shipments that match every given filter. An invalid filter value returns HTTP 422.
+- **AC-65** CORS uses an explicit allowlist of origins read from configuration. A wildcard (`*`) in the configuration makes startup fail. A request from an origin not on the list receives no `Access-Control-Allow-Origin` header.
+- **AC-66** The API rate-limits its own endpoints per client *(default 120 requests/min overall; 10 uploads/min)*. Requests over the limit receive HTTP 429 with a `Retry-After` header and the standard error shape.
+- **AC-67** Every error response on every endpoint uses the single error shape `{"error": {"code", "message", "request_id"}}`. That includes framework validation errors (422), unknown routes (404), wrong methods (405), rate limiting (429) and unhandled errors (500, with no stack trace or internals). A contract test iterates over every route in the OpenAPI schema.
+- **AC-68** Selecting an extracted field in Document Inspection highlights its source excerpt:
+  - On text-layer pages, the excerpt is highlighted in the pdf.js text layer.
+  - On OCR pages, the excerpt is highlighted in a page-text view, unless the OCR output provides coordinates, in which case it is highlighted on the page image.
+  - If the excerpt is not found, nothing is highlighted, and the field shows its `uncertain` state (AC-24).

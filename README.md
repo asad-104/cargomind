@@ -33,4 +33,4 @@ Not yet available. The planned shape (subject to change in Phase 2):
 
 ## Licence
 
-To be decided.
+MIT. See [LICENSE](LICENSE).

@@ -106,15 +106,15 @@ flowchart LR
 | Stage | Kind | Notes |
 |---|---|---|
 | Upload checks | Deterministic | ADR 0016 |
-| Text extraction | Deterministic (text layer) / adapter (OCR) | ADR 0007 (Proposed) |
+| Text extraction | Deterministic (text layer, parsed in a killable subprocess) / adapter (OCR) | ADR 0007 (Proposed), ADR 0016 |
 | Classification | Deterministic first, model fallback | ADR 0008 |
 | Field extraction | **Model** (bounded) | ADR 0008, 0014 |
 | Output validation and safe repair | Deterministic | ADR 0008 |
 | Normalization | Deterministic | units, number formats, dates, currency codes |
 | Excerpt verification and confidence | Deterministic | ADR 0009 |
-| Validation rules | Deterministic | ADR 0010 |
-| Reconciliation | Deterministic | ADR 0011 |
-| Exceptions and severity | Deterministic | ADR 0012 |
+| Validation rules (arithmetic, format, within-document only) | Deterministic | ADR 0010 |
+| Reconciliation (owns all cross-document checks) | Deterministic | ADR 0011 |
+| Exceptions and severity (incl. Low for Needs review and human-conflict proposals) | Deterministic | ADR 0012 |
 | Review, approval | Human | ADR 0013 |
 
 ## 5. Job lifecycle
@@ -130,7 +130,7 @@ stateDiagram-v2
   running --> queued: app restart (stale reset on startup)
   failed --> queued: user reprocess
   succeeded --> queued: user reprocess
-  queued --> cancelled: shipment deleted
+  queued --> cancelled: user cancel (POST /jobs/{id}/cancel) or shipment deleted
   paused --> cancelled: shipment deleted
   succeeded --> [*]
   failed --> [*]
