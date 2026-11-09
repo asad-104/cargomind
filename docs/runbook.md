@@ -1,0 +1,72 @@
+# CargoMind — Runbook (backend, Phase 2)
+
+All commands run from the repository root. Python comes only from `uv` using Homebrew `python3.12` (`UV_PYTHON_DOWNLOADS=never`); the system `python3` (3.9) is never used.
+
+## Setup and running
+
+| Task | Command | Notes |
+|---|---|---|
+| Install locked environment | `make setup` | `uv sync --locked` against `backend/uv.lock` |
+| Apply migrations | `make migrate` | `alembic upgrade head`; creates `data/cargomind.db` |
+| Run the API | `make dev` | Migrates first, then serves on `127.0.0.1:8000`. `CARGOMIND_RELOAD=1 make dev` enables auto-reload (spawns a second process). |
+| Fast tests | `make test` | Excludes `slow` and `integration` |
+| All tests except real-API ones | `make test-all` | `integration` tests (real Mistral calls) never run without approval |
+| Lint / format / types | `make lint`, `make format`, `make typecheck` | ruff, mypy (strict for `src/`) |
+| Everything CI runs | `make check` | lint + typecheck + fast tests |
+
+Configuration comes from the environment or `.env` (copy `.env.example`; never commit `.env`). Paths such as `DATA_DIR=data` and `DATABASE_URL=sqlite:///data/cargomind.db` are relative to the repository root, and `data/` is gitignored and not served by anything.
+
+Additional optional settings (defaults in `backend/src/cargomind/config.py`): `MAX_UPLOAD_BYTES` (20 MB), `MAX_PDF_PAGES` (50), `MAX_IMAGE_PIXELS` (50,000,000), `PDF_PARSE_TIMEOUT_SECONDS` (30), `PDF_PARSE_MEMORY_MB` (512), `PDF_DECOMPRESSION_LIMIT_BYTES` (200 MB), `WORKER_ENABLED` (true), `WORKER_POLL_SECONDS` (1), `LOG_LEVEL` (INFO). These defaults are design choices, not measurements.
+
+## Database backup
+
+```
+make backup-db
+```
+
+Uses SQLite's online backup API (`sqlite3.Connection.backup`), so it is consistent even while the app is running. Output: `data/backups/cargomind-<UTC timestamp>.db`. A custom path: `uv run --project backend python -m cargomind.cli backup-db --out <path>` (with `PYTHONPATH=backend/src`, which the Makefile sets).
+
+Restore: stop the app, then copy the backup over `data/cargomind.db` and delete any `data/cargomind.db-wal` and `data/cargomind.db-shm` files.
+
+## Database reset (destructive)
+
+```
+make reset-db CONFIRM=yes
+```
+
+Deletes the database (including WAL/SHM files), `data/uploads/` and `data/tmp/`, then re-runs migrations. Backups in `data/backups/` are kept. Without `CONFIRM=yes` the target refuses and exits with status 2. This is the only operation that removes audit events.
+
+## Deleting a shipment (data retention)
+
+```
+curl -X DELETE http://127.0.0.1:8000/api/v1/shipments/<shipment_id>
+```
+
+Deletes the shipment, its documents, jobs and stored files. Audit events are kept (spec AC-43). Returns HTTP 409 if one of its documents is being processed at that moment.
+
+## Checking the service
+
+```
+curl -s http://127.0.0.1:8000/api/v1/health
+curl -s http://127.0.0.1:8000/api/v1/queue
+curl -s http://127.0.0.1:8000/api/v1/usage
+```
+
+In Phase 2 no pipeline exists: every uploaded document's job is paused with `pause_reason: "pipeline_unavailable"`, shown by `/queue` and `/health`. No document is ever marked processed and no field is written.
+
+Logs are JSON lines on stderr with `request_id` (API) or `job_id` (worker). They never contain document text or secrets.
+
+## Known limitations (measured on the development Mac)
+
+- **PDF parser memory cap on macOS.** `setrlimit(RLIMIT_AS / RLIMIT_DATA / RLIMIT_RSS)` raises `ValueError` on this macOS version, so the OS cannot enforce the cap. The cap is enforced instead by:
+  - a watchdog thread in the parser subprocess, which exits when peak RSS exceeds the cap
+  - the parent, which polls the child's RSS with `/bin/ps` every 50 ms and kills it
+
+  Single observations on 2026-11-09 with a 256 MB cap:
+  - Gradual allocation was stopped by the child watchdog (peak ~228 MB).
+  - A single 1.5 GB allocation was killed by the parent watch at an observed RSS of ~311 MB.
+
+  The cap is therefore enforced with a detection delay and can be overshot by a fast allocation. Where `setrlimit` works (e.g. Linux CI), it is also applied. The tests in `backend/tests/test_sandbox_and_probe.py` (marker `slow`) check this behaviour.
+- **Failed documents cannot be removed individually.** A document that fails upload checks (e.g. `unreadable_pdf`) stays in its shipment. Removing it currently requires deleting the shipment. Spec AC-41 blocks approval while a document is failed, so a per-document delete or dismiss action is needed before Phase 5 (open question).
+- **Rate limits are in memory.** They are per process and reset on restart, which is acceptable for a single-user local app.
+- **Reviewer identity is not authenticated** (ADR 0023).
