@@ -1,12 +1,15 @@
+# Rule: directory patterns are anchored ("/…") to the real output location, so they can
+# never match a source package with the same name (e.g. src/cargomind/adapters/uploads/).
+# Unanchored patterns are limited to file globs and tool caches with dot/unique names.
+
 # Secrets — never commit. Only the template is tracked.
 .env
 .env.*
 !.env.example
 
-# Python
+# Python environments and caches
 .venv/
-venv/
-env/
+/venv/
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -15,35 +18,34 @@ __pycache__/
 .ruff_cache/
 .coverage
 .coverage.*
-htmlcov/
+/backend/htmlcov/
 
-# Node / frontend
+# Node / frontend build output
 node_modules/
-dist/
-build/
-.vite/
-coverage/
+/frontend/dist/
+/frontend/build/
+/frontend/coverage/
+/frontend/.vite/
 *.tsbuildinfo
 
-# Local data, uploads and databases
-data/
-uploads/
+# Local data (DATA_DIR default: data/ at the repo root, holding the database,
+# uploads/, tmp/ and backups/). Uploaded files live only under /data/.
+/data/
 *.db
 *.db-journal
+*.db-wal
+*.db-shm
 *.sqlite
 *.sqlite3
 *.sqlite-*
 *.sqlite3-*
-*.db-wal
-*.db-shm
 
 # Evaluation cache (model outputs cached locally)
-eval/cache/
-.eval-cache/
+/eval/cache/
 
 # Logs
 *.log
-logs/
+/logs/
 
 # OS / editor
 .DS_Store
