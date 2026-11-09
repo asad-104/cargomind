@@ -1,0 +1,71 @@
+[project]
+name = "cargomind"
+version = "0.1.0"
+description = "Logistics document intelligence and reconciliation platform (backend)"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+    "alembic>=1.20.1",
+    "fastapi>=0.162.2",
+    "pillow>=13.0.0",
+    "pydantic>=2.14.3",
+    "pydantic-settings>=2.16.2",
+    "pypdf>=7.0.0",
+    "python-multipart>=0.0.33",
+    "sqlalchemy>=2.1.8",
+    "uvicorn>=0.54.0",
+]
+
+[tool.uv]
+# The backend is run from source (src/ on the path); no build backend is needed.
+package = false
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.4",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF", "PT", "N", "BLE", "ASYNC"]
+ignore = ["RUF012"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S108", "S603", "S607"]
+"migrations/versions/**" = ["E501", "Q000"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["cargomind"]
+
+[tool.mypy]
+python_version = "3.12"
+mypy_path = "src"
+explicit_package_bases = true
+strict = true
+warn_unreachable = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["tests.*"]
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+disallow_untyped_calls = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-ra --strict-markers"
+markers = [
+    "unit: pure unit tests, no I/O beyond temp files",
+    "api: tests through the HTTP API (TestClient)",
+    "integration: real external services (Mistral); never run by default",
+    "slow: slower tests (subprocess limits, concurrency); excluded from the fast tier",
+]
+filterwarnings = ["error::DeprecationWarning:cargomind.*"]

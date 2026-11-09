@@ -1,0 +1,60 @@
+# CargoMind task runner. Run from the repository root.
+# Python comes only from uv (Homebrew python3.12); never the system python3.
+
+SHELL := /bin/bash
+export UV_PYTHON_DOWNLOADS := never
+UV := uv
+BACKEND := backend
+RUN := $(UV) run --project $(BACKEND) --frozen
+export PYTHONPATH := $(CURDIR)/$(BACKEND)/src
+
+.PHONY: help setup dev test test-all lint format typecheck migrate reset-db backup-db check
+
+help:
+	@echo "setup      install the locked backend environment"
+	@echo "dev        migrate, then run the API on 127.0.0.1:8000 (CARGOMIND_RELOAD=1 for reload)"
+	@echo "test       fast test tier (excludes slow and integration)"
+	@echo "test-all   all tests except integration (real-API tests need approval)"
+	@echo "lint       ruff lint + format check"
+	@echo "format     ruff format + autofix"
+	@echo "typecheck  mypy (strict for src/)"
+	@echo "migrate    alembic upgrade head"
+	@echo "reset-db   delete DB, uploads and temp files (requires CONFIRM=yes)"
+	@echo "backup-db  online SQLite backup to data/backups/"
+	@echo "check      lint + typecheck + test"
+
+setup:
+	$(UV) sync --project $(BACKEND) --locked --python /opt/homebrew/bin/python3.12
+
+dev: migrate
+	$(RUN) python -m cargomind
+
+test:
+	cd $(BACKEND) && $(UV) run --frozen pytest -m "not slow and not integration"
+
+test-all:
+	cd $(BACKEND) && $(UV) run --frozen pytest -m "not integration"
+
+lint:
+	cd $(BACKEND) && $(UV) run --frozen ruff check . && $(UV) run --frozen ruff format --check .
+
+format:
+	cd $(BACKEND) && $(UV) run --frozen ruff format . && $(UV) run --frozen ruff check --fix .
+
+typecheck:
+	cd $(BACKEND) && $(UV) run --frozen mypy src tests
+
+migrate:
+	$(RUN) alembic -c $(BACKEND)/alembic.ini upgrade head
+
+reset-db:
+	@if [ "$(CONFIRM)" != "yes" ]; then \
+		echo "This deletes the database, uploaded files and temp files (backups are kept)."; \
+		echo "Run: make reset-db CONFIRM=yes"; exit 2; fi
+	$(RUN) python -m cargomind.cli reset-db --yes
+	$(MAKE) migrate
+
+backup-db:
+	$(RUN) python -m cargomind.cli backup-db
+
+check: lint typecheck test
