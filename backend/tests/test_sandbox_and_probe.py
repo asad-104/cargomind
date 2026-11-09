@@ -1,0 +1,107 @@
+"""PDF probe outcomes and sandbox enforcement (spec AC-04, AC-06, AC-08; ADR 0016).
+
+The memory-cap tests record what is actually enforced on this machine: on macOS
+`setrlimit(RLIMIT_AS)` fails, so the cap relies on the child watchdog and the
+parent's RSS polling (see docs/runbook.md, "Known limitations").
+"""
+
+from __future__ import annotations
+
+import sys
+import time
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from cargomind.adapters.uploads.pdf_probe import probe_pdf
+from cargomind.adapters.uploads.sandbox import run_sandboxed
+from tests.helpers.files import make_flate_bomb_pdf, make_pdf, malformed_pdf
+
+TESTS_ROOT = str(Path(__file__).resolve().parents[1])
+TARGETS = "tests.helpers.sandbox_targets"
+
+
+def _probe(tmp_path: Path, content: bytes, max_pages: int = 5, limit: int = 2_000_000) -> Any:
+    path = tmp_path / "f.pdf"
+    path.write_bytes(content)
+    return probe_pdf(
+        {"path": str(path), "max_pages": max_pages, "decompression_limit_bytes": limit}
+    )
+
+
+@pytest.mark.unit
+class TestProbe:
+    def test_valid_pdf_counts_pages(self, tmp_path: Path) -> None:
+        assert _probe(tmp_path, make_pdf(3)) == {
+            "status": "ok",
+            "pages": 3,
+            "decompressed_bytes": pytest.approx(156, abs=60),
+        }
+
+    def test_page_limit(self, tmp_path: Path) -> None:  # AC-04
+        assert _probe(tmp_path, make_pdf(6), max_pages=5)["status"] == "too_many_pages"
+
+    def test_encrypted(self, tmp_path: Path) -> None:  # AC-08
+        assert _probe(tmp_path, make_pdf(1, encrypt_password="pw"))["status"] == "encrypted"
+
+    def test_malformed(self, tmp_path: Path) -> None:  # AC-08
+        assert _probe(tmp_path, malformed_pdf())["status"] == "malformed"
+
+    def test_decompression_limit(self, tmp_path: Path) -> None:  # AC-06
+        bomb = make_flate_bomb_pdf(5_000_000)
+        assert len(bomb) < 20_000
+        assert _probe(tmp_path, bomb, limit=2_000_000)["status"] == "decompression_limit"
+
+    def test_under_decompression_limit(self, tmp_path: Path) -> None:
+        assert _probe(tmp_path, make_flate_bomb_pdf(1_000_000))["status"] == "ok"
+
+
+@pytest.mark.slow
+class TestSandbox:
+    def test_ok_roundtrip_and_rlimit_report(self) -> None:
+        result = run_sandboxed(
+            f"{TARGETS}:echo",
+            {"value": 7},
+            timeout_seconds=10,
+            memory_mb=256,
+            extra_pythonpath=[TESTS_ROOT],
+        )
+        assert result.status == "ok" and result.result == {"echo": 7}
+        if sys.platform == "darwin":
+            # Documented limitation: macOS does not accept RLIMIT_AS here.
+            assert result.extra["rlimit_applied"] is False
+
+    def test_timeout_kills_child(self) -> None:  # AC-06
+        started = time.monotonic()
+        result = run_sandboxed(
+            f"{TARGETS}:sleep",
+            {"seconds": 30},
+            timeout_seconds=1,
+            memory_mb=256,
+            extra_pythonpath=[TESTS_ROOT],
+        )
+        assert result.status == "timeout" and result.killed_by == "timeout"
+        assert result.returncode is not None and result.returncode < 0
+        assert time.monotonic() - started < 5
+
+    def test_gradual_allocation_stopped_near_cap(self) -> None:  # AC-06 memory cap
+        result = run_sandboxed(
+            f"{TARGETS}:allocate",
+            {"chunks": 40, "chunk_mb": 25, "pause": 0.02},
+            timeout_seconds=30,
+            memory_mb=256,
+            extra_pythonpath=[TESTS_ROOT],
+        )
+        assert result.status == "memory_exceeded"
+        assert result.killed_by in {"child_watchdog", "parent_memory_watch"}
+
+    def test_single_large_allocation_killed(self) -> None:  # AC-06 memory cap
+        result = run_sandboxed(
+            f"{TARGETS}:allocate",
+            {"chunks": 1, "chunk_mb": 1500},
+            timeout_seconds=30,
+            memory_mb=256,
+            extra_pythonpath=[TESTS_ROOT],
+        )
+        assert result.status == "memory_exceeded"
