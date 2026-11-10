@@ -1,6 +1,6 @@
 # ADR 0012 — Exception severity rules and lifecycle
 
-**Status:** Accepted
+**Status:** Accepted; lifecycle superseded in part by ADR 0025 (exceptions whose source no longer holds)
 **Revised:** 2026-11-09 (Phase 1 revisions, before implementation): cross-document rows keyed to reconciliation results; Needs review and human-conflict exceptions added; Incoterm removed; dismissal requires a reason.
 **Revised:** 2026-11-09 (last in-place edit, before Phase 2 implementation): Total quantity severity confirmed; `extraction_failed` row added. Further changes require a superseding ADR.
 

@@ -41,12 +41,22 @@ Pipeline: ingest → extract text (PDF text layer or OCR) → classify → extra
 | ExtractedField | One field value with provenance | `validation_status`; `review_status`: unreviewed, confirmed, corrected; `uncertain` flag |
 | ValidationResult | Outcome of one deterministic rule | `result`: pass, fail, not_applicable; `severity` |
 | ReconciliationResult | Comparison of one field across two documents | `status`: Match, Mismatch, Missing value, Not comparable, Needs review |
-| ShipmentException (table `exceptions`) | A discrepancy needing attention | `severity`: Low, Medium, High, Critical; `status`: Open, In review, Resolved, Dismissed |
+| ShipmentException (table `exceptions`) | A discrepancy needing attention | `severity`: Low, Medium, High, Critical; `status`: Open, In review, Resolved, Dismissed; `source_changed` *(revised, ADR 0025)* |
 | ReviewAction | A human correction, note, resolution or approval | `action_type`; `reviewer` |
 | AuditEvent | Append-only log of every state change | `event_type`; `actor` (system / model / reviewer name) |
+| DocumentPage (table `document_pages`) | Text of one page as used by the pipeline: `document_id`, `page_number`, `text`, `source` (text_layer / ocr), `text_sha256`, `created_at`. Deleted with its document or shipment; never written to logs, audit events or exports | `source`: text_layer, ocr |
 | ModelCall | One model request: metadata and provider-reported usage only (ADR 0024) | `status`: succeeded, failed, rate_limited, timeout; `error_code` |
 
 All entities have a primary key, `created_at` and `updated_at` (AuditEvent: `created_at` only). Foreign keys are enforced, with one exception: AuditEvent stores entity IDs as plain columns **without cascading foreign keys**, so audit history survives shipment deletion (AC-43).
+
+### Value kinds (display and export)
+
+Every field value has exactly one kind, chosen by this precedence (first match wins):
+
+1. **human-confirmed**: review status is `confirmed` or `corrected`.
+2. **uncertain**: the field is marked uncertain (excerpt missing or not on the cited page, value not in the excerpt, ambiguous or unparseable normalization, conflicting values across pages).
+3. **validated**: the excerpt is verified, at least one validation rule or reconciliation result involves the field, and every one of them passed or matched.
+4. **AI-extracted**: everything else, including verified fields that no rule or reconciliation involves, and fields with a failed rule or a mismatch.
 
 ## 5. API surface (outline, `/api/v1`)
 
@@ -61,7 +71,8 @@ All entities have a primary key, `created_at` and `updated_at` (AuditEvent: `cre
 | Reconciliation | `GET /shipments/{id}/reconciliation` |
 | Exceptions | `GET /exceptions?status=&severity=` (all shipments), `GET /shipments/{id}/exceptions`, `PATCH /exceptions/{id}` |
 | Review | `POST /fields/{id}/review`, `POST /exceptions/{id}/review`, `POST /shipments/{id}/approve` |
-| Audit | `GET /shipments/{id}/audit` |
+| Reprocess | `POST /documents/{id}/reprocess` (`force_ocr` optional) |
+| Audit | `GET /shipments/{id}/audit?limit=&offset=` |
 | Export | `GET /shipments/{id}/export?format=json\|csv` |
 | Usage | `GET /usage` (tokens used this month, budget, requests) |
 
@@ -212,3 +223,6 @@ Each criterion must be verified by an automated test unless marked *(manual chec
 - **AC-69** Each page that ends in `extraction_failed` (budget exhausted, timeout or persistently invalid output) creates exactly one ShipmentException with severity Medium, linked to the document and page. Reprocessing does not duplicate it, and it blocks approval until closed (AC-41). It is not a prediction for the evaluation metric.
 - **AC-70** Every model request (success or failure) writes one ModelCall row (ADR 0024) with provider-reported token counts, latency, status and error code, and no prompt text or document content. `GET /usage` and per-document metrics are computed only from this table; with no rows they return zeros computed by the query, not constants.
 - **AC-71** `DELETE /documents/{id}` is allowed only for documents with status `failed` or `rejected`. It requires a non-empty reviewer name and reason (otherwise HTTP 422), deletes the stored file and the document's rows, and keeps all audit events, adding a `document_deleted` event with the reviewer and reason. For a document in any other status it returns HTTP 409 and nothing changes. *(Implemented in Phase 3b.)*
+- **AC-72** Page text used by the pipeline is stored in `document_pages`, one row per page, with `source` (`text_layer` or `ocr`) and the SHA-256 of the text. Rows are deleted with their document or shipment. A canary test shows page text never appears in logs, audit events or exports. Reprocessing reuses stored page text and makes no OCR call unless `force_ocr=true` is given.
+- **AC-73** When a finalization shows that an Open or In review exception's source condition no longer holds, the exception keeps its status, gets `source_changed=true` and `source_changed_at`, and one `exception_source_changed` audit event is written. If the condition returns, the flag is cleared with an `exception_source_restored` event. Closed exceptions are never modified. Approval stays blocked until all exceptions are closed (ADR 0025).
+- **AC-74** Every field in the API and the JSON/CSV export has exactly one `value_kind` from {`human_confirmed`, `uncertain`, `validated`, `ai_extracted`}, computed with the precedence in §4 "Value kinds". A test covers each kind and each precedence step.

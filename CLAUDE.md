@@ -60,7 +60,7 @@ Modular monolith. No microservices, PostgreSQL, Redis or Celery without a demons
 - **Frontend:** React + TypeScript + Vite → versioned REST API (`/api/v1`).
 - **Backend:** FastAPI, Pydantic, SQLAlchemy, SQLite, Alembic migrations, pytest.
 - **Layers:** `api` (routes, schemas) → `services` → `pipeline` (pure logic: normalization, validation, reconciliation) → `adapters` (model provider, OCR, storage) → `db`. Pure logic never imports I/O or the model client.
-- **Entities:** Shipment, Document, ProcessingJob, ExtractedField, ValidationResult, ReconciliationResult, ShipmentException (table `exceptions`; avoids Python's builtin name), ReviewAction, AuditEvent, ModelCall (ADR 0024). Proper keys, constraints, timestamps, status fields; no duplicated data.
+- **Entities:** Shipment, Document, ProcessingJob, ExtractedField, ValidationResult, ReconciliationResult, ShipmentException (table `exceptions`; avoids Python's builtin name), ReviewAction, AuditEvent, ModelCall (ADR 0024), DocumentPage (stored page text; spec AC-72). Proper keys, constraints, timestamps, status fields; no duplicated data.
 - **SQLite:** WAL mode, busy timeout, short transactions.
 - **Shipment grouping:** the user creates a shipment and uploads documents into it. No automatic cross-shipment matching in v1.
 - **Single user:** no authentication. The reviewer identity is a name entered or selected in the app, recorded in the audit trail but not authenticated (documented limitation).
