@@ -23,6 +23,7 @@ package = false
 
 [dependency-groups]
 dev = [
+    "jsonschema>=4.26.0",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
     "ruff>=0.17.4",
@@ -55,6 +56,11 @@ explicit_package_bases = true
 strict = true
 warn_unreachable = true
 plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+# Dev-only test dependency without bundled types; stubs are not installed.
+module = ["jsonschema", "jsonschema.*"]
+ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
 module = ["tests.*"]
