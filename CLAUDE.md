@@ -2,7 +2,7 @@
 
 Read this file fully at the start of every session. It is the source of truth for how work is done in this repo.
 
-**Current phase:** 3a — offline pipeline and adapter.
+**Current phase:** 3b — review, export, reprocess.
 
 ## Phases
 

@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   backend:
-    name: backend (lint, types, fast tests)
+    name: backend (lint, types, all tests)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -40,5 +40,6 @@ jobs:
       - name: Type check
         run: make typecheck UV_PYTHON_DOWNLOADS=automatic
 
-      - name: Fast tests
-        run: make test UV_PYTHON_DOWNLOADS=automatic
+      # Fast and slow tiers (slow includes the Linux-only RLIMIT_AS test); never integration.
+      - name: All tests (fast + slow)
+        run: make test-all UV_PYTHON_DOWNLOADS=automatic
