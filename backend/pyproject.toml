@@ -42,6 +42,8 @@ allowed-confusables = ["×"]
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101", "S105", "S106", "S108", "S603", "S607", "PT018"]
 "migrations/versions/**" = ["E501", "Q000"]
+# Reuses the `e2e` fixture by importing it; pytest injects it as a parameter.
+"tests/test_review_export.py" = ["F811"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["cargomind"]
