@@ -46,6 +46,16 @@ curl -X DELETE http://127.0.0.1:8000/api/v1/shipments/<shipment_id>
 
 Deletes the shipment, its documents, jobs and stored files. Audit events are kept (spec AC-43). Returns HTTP 409 if one of its documents is being processed at that moment.
 
+## Review, reprocess and export (Phase 3b)
+
+- Reprocess a document (reuses stored page text; add `"force_ocr": true` to repeat OCR):
+  `curl -X POST http://127.0.0.1:8000/api/v1/documents/<id>/reprocess -H 'Content-Type: application/json' -d '{"reviewer": "Name"}'`
+- Delete a failed document (only `failed`/`rejected`; reviewer and reason required):
+  `curl -X DELETE http://127.0.0.1:8000/api/v1/documents/<id> -H 'Content-Type: application/json' -d '{"reviewer": "Name", "reason": "unreadable scan"}'`
+- Export: `GET /api/v1/shipments/<id>/export?format=json|csv`. An export is never an approval: check `approval.approved` and the exception list.
+- The export JSON Schema lives in `docs/schemas/export-v1.schema.json` and is generated from the export models. After changing them, regenerate it with
+  `PYTHONPATH=backend/src uv run --project backend python -m cargomind.cli export-schema`. A test fails if the committed file is out of date.
+
 ## Checking the service
 
 ```
