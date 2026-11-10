@@ -16,6 +16,8 @@ All commands run from the repository root. Python comes only from `uv` using Hom
 
 Configuration comes from the environment or `.env` (copy `.env.example`; never commit `.env`). Paths such as `DATA_DIR=data` and `DATABASE_URL=sqlite:///data/cargomind.db` are relative to the repository root, and `data/` is gitignored and not served by anything.
 
+Model, budget and tolerance settings (defaults in `config.py`; design choices, not measurements): `MODEL_MAX_RATE_LIMIT_RETRIES` (5), `MODEL_BACKOFF_BASE_SECONDS` (1), `MODEL_BACKOFF_CAP_SECONDS` (60), `BUDGET_CLASSIFICATION_CALLS_PER_DOCUMENT` (1), `BUDGET_ATTEMPTS_PER_PAGE` (3), `BUDGET_HARD_CAP_PER_DOCUMENT` (40), `VALIDATION_LINE_TOLERANCE` (0.01), `VALIDATION_TOTAL_TOLERANCE_PER_LINE` (0.01), `RECONCILIATION_WEIGHT_RELATIVE_TOLERANCE` (0.005), `MIN_TEXT_LAYER_CHARS` (20).
+
 Additional optional settings (defaults in `backend/src/cargomind/config.py`): `MAX_UPLOAD_BYTES` (20 MB), `MAX_PDF_PAGES` (50), `MAX_IMAGE_PIXELS` (50,000,000), `PDF_PARSE_TIMEOUT_SECONDS` (30), `PDF_PARSE_MEMORY_MB` (512), `PDF_DECOMPRESSION_LIMIT_BYTES` (200 MB), `WORKER_ENABLED` (true), `WORKER_POLL_SECONDS` (1), `LOG_LEVEL` (INFO). These defaults are design choices, not measurements.
 
 ## Database backup
@@ -52,7 +54,17 @@ curl -s http://127.0.0.1:8000/api/v1/queue
 curl -s http://127.0.0.1:8000/api/v1/usage
 ```
 
-In Phase 2 no pipeline exists: every uploaded document's job is paused with `pause_reason: "pipeline_unavailable"`, shown by `/queue` and `/health`. No document is ever marked processed and no field is written.
+From Phase 3a the worker runs the pipeline. Pause reasons shown by `/queue` and `/health`:
+
+| `pause_reason` | Meaning | Resumes |
+|---|---|---|
+| `model_unconfigured` | `MISTRAL_API_KEY`, `MODEL_NAME` or `MODEL_VERSION` (and `OCR_MODEL_*` for pages without a text layer) not set | At the next app start once configured |
+| `rate_limited` | HTTP 429 persisted after `MODEL_MAX_RATE_LIMIT_RETRIES` | Automatically at `resume_at` |
+| `budget_exhausted` | The next call would exceed `MODEL_MONTHLY_TOKEN_BUDGET` | Next calendar month (UTC), or at app start if the budget was raised |
+| `provider_quota` | Provider reported quota exhaustion | At `Retry-After`, else next month |
+| `provider_auth` | Provider rejected the key (401/403) | Manual (fix the key, reprocess in 3b) |
+
+A paused job writes no placeholder fields. Pages already completed are kept and skipped on resume.
 
 Logs are JSON lines on stderr with `request_id` (API) or `job_id` (worker). They never contain document text or secrets.
 
