@@ -70,6 +70,12 @@ def test_rule_classifier_decides_clear_documents(text: str, expected: DocType) -
     assert result.matched_cues[expected.value]
 
 
+def test_invoice_reference_line_is_not_an_invoice_title() -> None:
+    text = "PACKING LIST\nInvoice No: INV-1\nGross weight 10 kg\nNet weight 9 kg\nPackages: 2"
+    assert classify([text]).doc_type == DocType.packing_list
+    assert classify(["INVOICE\nInvoice No: 1\nUnit price"]).doc_type == DocType.commercial_invoice
+
+
 @pytest.mark.parametrize(
     "text",
     ["Hello world, nothing here", "Gross weight 10 kg. Net weight 9 kg. Invoice number 4."],

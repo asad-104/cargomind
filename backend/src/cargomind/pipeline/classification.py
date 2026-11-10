@@ -46,7 +46,7 @@ def _cue(
 CUES: dict[DocType, list[Cue]] = {
     DocType.commercial_invoice: [
         _cue("title:commercial invoice", r"\bcommercial\s+invoice\b", title=True),
-        _cue("title:invoice", r"^\s*(tax\s+)?invoice\b", title=True, head_only=True),
+        _cue("title:invoice", r"^\s*(tax\s+)?invoice\s*$", title=True, head_only=True),
         _cue("invoice number", r"\binvoice\s*(no\.?|number|#)", 2),
         _cue("invoice date", r"\binvoice\s+date\b", 2),
         _cue("unit price", r"\bunit\s+price\b", 2),
