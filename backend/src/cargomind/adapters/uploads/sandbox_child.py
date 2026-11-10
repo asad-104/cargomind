@@ -47,8 +47,10 @@ def _start_watchdog(cap_bytes: int) -> None:
 def main() -> None:
     func_ref, memory_mb = sys.argv[1], int(sys.argv[2])
     cap_bytes = memory_mb * 1024 * 1024
-    rlimit_applied = _apply_rlimit(cap_bytes)
+    # Start the watchdog before lowering RLIMIT_AS: with a small cap the thread's stack
+    # allocation could otherwise fail and be misreported as a crash.
     _start_watchdog(cap_bytes)
+    rlimit_applied = _apply_rlimit(cap_bytes)
     try:
         payload = json.loads(sys.stdin.read())
         module_name, func_name = func_ref.split(":", 1)
@@ -56,9 +58,10 @@ def main() -> None:
             importlib.import_module(module_name), func_name
         )
         result = func(payload)
+        output = json.dumps({"result": result, "rlimit_applied": rlimit_applied})
     except MemoryError:
         os._exit(MEMORY_EXIT_CODE)
-    sys.stdout.write(json.dumps({"result": result, "rlimit_applied": rlimit_applied}))
+    sys.stdout.write(output)
     sys.stdout.flush()
 
 

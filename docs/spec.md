@@ -36,7 +36,7 @@ Pipeline: ingest → extract text (PDF text layer or OCR) → classify → extra
 | Entity | Purpose | Key status fields |
 |---|---|---|
 | Shipment | User-created container for related documents | `status`: open, processing, needs_review, approved |
-| Document | One uploaded file, stored by UUID | `status`: uploaded, rejected, queued, processing, processed, failed; `doc_type`; `classification_method` (rule / model) |
+| Document | One uploaded file, stored by UUID | `status` *(revised)*: uploaded, rejected, queued, processing, paused, processed, failed; `doc_type`; `classification_method` (rule / model) |
 | ProcessingJob | Queue entry for one document | `status`: queued, running, paused, succeeded, failed, cancelled; `attempts`; `pause_reason` |
 | ExtractedField | One field value with provenance | `validation_status`; `review_status`: unreviewed, confirmed, corrected; `uncertain` flag |
 | ValidationResult | Outcome of one deterministic rule | `result`: pass, fail, not_applicable; `severity` |
@@ -54,7 +54,7 @@ All entities have a primary key, `created_at` and `updated_at` (AuditEvent: `cre
 |---|---|
 | Health | `GET /health` |
 | Shipments | `POST /shipments`, `GET /shipments`, `GET /shipments/{id}`, `PATCH /shipments/{id}`, `DELETE /shipments/{id}` |
-| Documents | `POST /shipments/{id}/documents` (multipart), `GET /documents/{id}`, `GET /documents/{id}/file`, `POST /documents/{id}/reprocess` |
+| Documents | `POST /shipments/{id}/documents` (multipart), `GET /documents/{id}`, `GET /documents/{id}/file`, `POST /documents/{id}/reprocess`, `DELETE /documents/{id}` (failed/rejected only, AC-71) |
 | Jobs | `GET /jobs?status=`, `GET /jobs/{id}`, `POST /jobs/{id}/cancel` (queued jobs only), `GET /queue` (worker state, pause reason, resume time) |
 | Fields | `GET /documents/{id}/fields`, `GET /fields/{id}` |
 | Validation | `GET /shipments/{id}/validations` |
@@ -211,3 +211,4 @@ Each criterion must be verified by an automated test unless marked *(manual chec
   - If the excerpt is not found, nothing is highlighted, and the field shows its `uncertain` state (AC-24).
 - **AC-69** Each page that ends in `extraction_failed` (budget exhausted, timeout or persistently invalid output) creates exactly one ShipmentException with severity Medium, linked to the document and page. Reprocessing does not duplicate it, and it blocks approval until closed (AC-41). It is not a prediction for the evaluation metric.
 - **AC-70** Every model request (success or failure) writes one ModelCall row (ADR 0024) with provider-reported token counts, latency, status and error code, and no prompt text or document content. `GET /usage` and per-document metrics are computed only from this table; with no rows they return zeros computed by the query, not constants.
+- **AC-71** `DELETE /documents/{id}` is allowed only for documents with status `failed` or `rejected`. It requires a non-empty reviewer name and reason (otherwise HTTP 422), deletes the stored file and the document's rows, and keeps all audit events, adding a `document_deleted` event with the reviewer and reason. For a document in any other status it returns HTTP 409 and nothing changes. *(Implemented in Phase 3b.)*

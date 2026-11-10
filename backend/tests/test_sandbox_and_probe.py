@@ -105,3 +105,25 @@ class TestSandbox:
             extra_pythonpath=[TESTS_ROOT],
         )
         assert result.status == "memory_exceeded"
+
+
+@pytest.mark.slow
+@pytest.mark.skipif(
+    sys.platform != "linux",
+    reason="RLIMIT_AS cannot be lowered on macOS (setrlimit raises ValueError); the cap there "
+    "relies on the watchdog and parent RSS polling (docs/runbook.md, Known limitations)",
+)
+def test_rlimit_as_hard_limit_applied_on_linux() -> None:  # ADR 0016
+    memory_mb = 256
+    result = run_sandboxed(
+        f"{TARGETS}:report_rlimit",
+        {},
+        timeout_seconds=10,
+        memory_mb=memory_mb,
+        extra_pythonpath=[TESTS_ROOT],
+    )
+    assert result.status == "ok"
+    assert result.extra["rlimit_applied"] is True
+    assert result.result is not None
+    assert result.result["hard"] == memory_mb * 1024 * 1024
+    assert result.result["soft"] == memory_mb * 1024 * 1024

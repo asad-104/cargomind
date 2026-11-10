@@ -21,3 +21,10 @@ def sleep(payload: dict[str, Any]) -> dict[str, Any]:
 
 def echo(payload: dict[str, Any]) -> dict[str, Any]:
     return {"echo": payload["value"]}
+
+
+def report_rlimit(payload: dict[str, Any]) -> dict[str, Any]:
+    import resource
+
+    soft, hard = resource.getrlimit(resource.RLIMIT_AS)
+    return {"soft": soft, "hard": hard}

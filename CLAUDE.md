@@ -2,7 +2,7 @@
 
 Read this file fully at the start of every session. It is the source of truth for how work is done in this repo.
 
-**Current phase:** 2 — backend foundations.
+**Current phase:** 3a — offline pipeline and adapter.
 
 ## Phases
 
@@ -13,7 +13,9 @@ Each phase ends with a written report and stops until explicit go-ahead.
 | 0 | Inspect and plan | Report accepted (done) |
 | 1 | Docs: spec, architecture, ADRs, pre-registration draft, threat model, README skeleton | Docs committed locally; ADRs pending external facts marked "Proposed" |
 | 2 | Backend foundations: scaffold, config, DB + migrations, upload security, storage, job queue, health, logging, CI | Tests, lint and types pass locally |
-| 3 | Pipeline + adapter: text/OCR, classification, schemas, normalization, validation, reconciliation, exceptions; mocked tests; first approved Mistral run | Pipeline works end to end on dev bundles |
+| 3a | Offline pipeline + model adapter (mocked): text extraction, classification, schemas, normalization, validation, reconciliation, exceptions, budgets; FakeModelAdapter and httpx.MockTransport tests only | Pipeline works end to end on generated PDFs with the fake model; no live calls |
+| 3b | Review, export, reprocess and document-delete APIs | Review/export/reprocess/delete ACs tested |
+| 3c | First approved live Mistral run; model and OCR decision (ADR 0005, 0007) | Adapter shapes verified live; ADRs 0005/0007 decided |
 | 4 | Synthetic generator, baseline, eval harness, dev runs, pre-registration frozen | Held-out set hashed; prompts and schemas tagged |
 | 5 | Frontend: tokens + `/design` gallery first, then all screens, recorded mode | Screens connected to the real API; states and a11y checked |
 | 6 | Integration, failure-path and injection tests, security hardening, a11y checks | Production checklist met or gaps documented |
@@ -39,8 +41,9 @@ Pipeline: ingest → extract text (PDF text layer or OCR) → classify document 
 8. **Repo content is project material only.** No career, job-search, CV, interview or recruiter text in code, docs, comments or commit messages.
 9. **Scope.** Do not cut scope to save time and do not add unrequested scope. If something is too large, propose options and stop for a decision.
 10. **Every milestone ends with a written report and stops.** Do not start the next milestone without explicit go-ahead.
-11. **Licences.** Dependencies must be permissive (MIT, BSD, Apache, ISC) or LGPL-compatible. No AGPL (so no PyMuPDF; use pypdf).
+11. **Licences.** Dependencies must be permissive (MIT, BSD, Apache, ISC) or LGPL-compatible. MPL-2.0 is allowed for unmodified dependencies. No AGPL (so no PyMuPDF; use pypdf).
 12. **ADRs.** Changing an accepted ADR requires a new superseding ADR.
+13. **Commits.** `make check` must pass before every commit; never commit if it fails.
 
 ## Development environment
 
