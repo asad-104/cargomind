@@ -15,6 +15,7 @@ from cargomind.db.enums import ExceptionStatus, JobStatus, Severity
 from cargomind.db.models import Document, ModelCall, ProcessingJob, ShipmentException
 from cargomind.services.container import WorkerStatus
 from cargomind.services.errors import NotFoundError
+from cargomind.services.fields import exception_dict
 from cargomind.services.shipments import document_dict
 
 MEDIA_TYPES = {"pdf": "application/pdf", "png": "image/png", "jpeg": "image/jpeg"}
@@ -53,23 +54,7 @@ def list_exceptions(
         stmt = stmt.where(ShipmentException.status == status)
     if severity is not None:
         stmt = stmt.where(ShipmentException.severity == severity)
-    return [
-        {
-            "id": e.id,
-            "shipment_id": e.shipment_id,
-            "document_id": e.document_id,
-            "source_type": e.source_type.value,
-            "source_id": e.source_id,
-            "severity": e.severity.value,
-            "status": e.status.value,
-            "title": e.title,
-            "explanation": e.explanation,
-            "reviewer": e.reviewer,
-            "status_changed_at": e.status_changed_at,
-            "created_at": e.created_at,
-        }
-        for e in session.scalars(stmt.limit(limit).offset(offset))
-    ]
+    return [exception_dict(e) for e in session.scalars(stmt.limit(limit).offset(offset))]
 
 
 def _month_bounds(now: datetime) -> tuple[datetime, datetime]:

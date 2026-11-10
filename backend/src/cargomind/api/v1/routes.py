@@ -2,17 +2,17 @@
 
 from __future__ import annotations
 
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Query, Request
 from fastapi.concurrency import run_in_threadpool
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 
 from cargomind.api.deps import ContainerDep, SessionDep
 from cargomind.api.v1 import schemas
 from cargomind.api.v1.uploads import stream_upload
 from cargomind.db.enums import ExceptionStatus, JobStatus, Severity
-from cargomind.services import ingestion, jobs, reads, shipments
+from cargomind.services import export, fields, ingestion, jobs, reads, review, shipments
 from cargomind.services.errors import AppError
 
 router = APIRouter(prefix="/api/v1")
@@ -195,3 +195,138 @@ def list_exceptions(
 @router.get("/usage", response_model=schemas.UsageOut, tags=["usage"])
 def get_usage(session: SessionDep, container: ContainerDep) -> dict[str, Any]:
     return reads.usage(session, container.settings.model_monthly_token_budget)
+
+
+# --- Fields and review (AC-39, AC-40, AC-74) ---
+
+
+@router.get(
+    "/documents/{document_id}/fields", response_model=list[schemas.FieldOut], tags=["fields"]
+)
+def list_document_fields(document_id: str, session: SessionDep) -> list[dict[str, Any]]:
+    return fields.document_fields(session, document_id)
+
+
+@router.get("/fields/{field_id}", response_model=schemas.FieldOut, tags=["fields"])
+def get_field(field_id: str, session: SessionDep) -> dict[str, Any]:
+    return fields.get_field(session, field_id)
+
+
+@router.post("/fields/{field_id}/review", response_model=schemas.FieldOut, tags=["review"])
+def review_field(field_id: str, body: schemas.FieldReview, session: SessionDep) -> dict[str, Any]:
+    return review.review_field(session, field_id, body.reviewer, body.action, body.value, body.note)
+
+
+# --- Shipment results ---
+
+
+@router.get(
+    "/shipments/{shipment_id}/exceptions",
+    response_model=list[schemas.ExceptionOut],
+    tags=["exceptions"],
+)
+def list_shipment_exceptions(shipment_id: str, session: SessionDep) -> list[dict[str, Any]]:
+    return fields.shipment_exceptions(session, shipment_id)
+
+
+@router.get(
+    "/shipments/{shipment_id}/validations",
+    response_model=list[schemas.ValidationOut],
+    tags=["results"],
+)
+def list_validations(shipment_id: str, session: SessionDep) -> list[dict[str, Any]]:
+    return fields.shipment_validations(session, shipment_id)
+
+
+@router.get(
+    "/shipments/{shipment_id}/reconciliation",
+    response_model=list[schemas.ReconciliationOut],
+    tags=["results"],
+)
+def list_reconciliation(shipment_id: str, session: SessionDep) -> list[dict[str, Any]]:
+    return fields.shipment_reconciliation(session, shipment_id)
+
+
+# --- Exception lifecycle and approval (AC-37, AC-41) ---
+
+
+@router.post(
+    "/exceptions/{exception_id}/review", response_model=schemas.ExceptionOut, tags=["review"]
+)
+def review_exception(
+    exception_id: str, body: schemas.ExceptionReview, session: SessionDep
+) -> dict[str, Any]:
+    return review.review_exception(
+        session, exception_id, body.reviewer, body.status, body.note, body.reason
+    )
+
+
+@router.post(
+    "/shipments/{shipment_id}/approve", response_model=schemas.ShipmentOut, tags=["review"]
+)
+def approve_shipment(
+    shipment_id: str, body: schemas.ShipmentApprove, session: SessionDep
+) -> dict[str, Any]:
+    return review.approve_shipment(session, shipment_id, body.reviewer, body.note)
+
+
+# --- Reprocess and delete (AC-11, AC-71, AC-72) ---
+
+
+@router.post(
+    "/documents/{document_id}/reprocess",
+    response_model=schemas.JobOut,
+    status_code=202,
+    tags=["documents"],
+)
+def reprocess_document(
+    document_id: str, body: schemas.ReprocessRequest, session: SessionDep, container: ContainerDep
+) -> dict[str, Any]:
+    job = review.reprocess_document(session, document_id, body.reviewer, body.force_ocr)
+    container.notify_job_enqueued()
+    return job
+
+
+@router.delete(
+    "/documents/{document_id}", response_model=schemas.DocumentDeleted, tags=["documents"]
+)
+def delete_document(
+    document_id: str, body: schemas.DocumentDelete, session: SessionDep, container: ContainerDep
+) -> dict[str, Any]:
+    return review.delete_document(
+        session, container.storage, document_id, body.reviewer, body.reason
+    )
+
+
+# --- Audit and export (AC-42, AC-45 to AC-47) ---
+
+
+@router.get("/shipments/{shipment_id}/audit", response_model=schemas.AuditPage, tags=["audit"])
+def shipment_audit(
+    shipment_id: str, session: SessionDep, limit: Limit = 50, offset: Offset = 0
+) -> dict[str, Any]:
+    return review.list_audit(session, shipment_id, limit, offset)
+
+
+@router.get(
+    "/shipments/{shipment_id}/export",
+    tags=["export"],
+    response_class=Response,
+    responses={200: {"content": {"application/json": {}, "text/csv": {}}}},
+)
+def export_shipment(
+    shipment_id: str, session: SessionDep, format: Literal["json", "csv"] = "json"
+) -> Response:
+    if format == "csv":
+        body, media, ext = export.export_csv(session, shipment_id), "text/csv; charset=utf-8", "csv"
+    else:
+        body, media, ext = export.export_json(session, shipment_id), "application/json", "json"
+    return Response(
+        content=body,
+        media_type=media,
+        headers={
+            "Content-Disposition": f'attachment; filename="shipment-{shipment_id}.{ext}"',
+            "X-Content-Type-Options": "nosniff",
+            "Cache-Control": "no-store",
+        },
+    )

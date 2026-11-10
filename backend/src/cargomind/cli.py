@@ -60,10 +60,19 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     backup = sub.add_parser("backup-db", help="online backup of the SQLite database")
     backup.add_argument("--out", type=Path, default=None)
+    schema = sub.add_parser("export-schema", help="write the export JSON Schema")
+    schema.add_argument("--out", type=Path, default=Path("docs/schemas/export-v1.schema.json"))
     reset = sub.add_parser("reset-db", help="delete database, uploads and temp files")
     reset.add_argument("--yes", action="store_true", help="confirm deletion")
     args = parser.parse_args(argv)
 
+    if args.command == "export-schema":
+        from cargomind.services.export import schema_text
+
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(schema_text())
+        print(f"Export schema written to {args.out}")
+        return 0
     if args.command == "backup-db":
         print(f"Backup written to {backup_db(args.out)}")
         return 0

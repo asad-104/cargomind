@@ -1,0 +1,764 @@
+{
+  "$defs": {
+    "ExportApproval": {
+      "additionalProperties": false,
+      "properties": {
+        "approved": {
+          "title": "Approved",
+          "type": "boolean"
+        },
+        "open_exception_count": {
+          "title": "Open Exception Count",
+          "type": "integer"
+        },
+        "statement": {
+          "title": "Statement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "approved",
+        "open_exception_count",
+        "statement"
+      ],
+      "title": "ExportApproval",
+      "type": "object"
+    },
+    "ExportDocument": {
+      "additionalProperties": false,
+      "properties": {
+        "classification_method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Classification Method"
+        },
+        "detected_type": {
+          "title": "Detected Type",
+          "type": "string"
+        },
+        "doc_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Doc Type"
+        },
+        "failure_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Failure Reason"
+        },
+        "fields": {
+          "items": {
+            "$ref": "#/$defs/ExportField"
+          },
+          "title": "Fields",
+          "type": "array"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "original_filename": {
+          "title": "Original Filename",
+          "type": "string"
+        },
+        "page_count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Page Count"
+        },
+        "sha256": {
+          "title": "Sha256",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "original_filename",
+        "detected_type",
+        "doc_type",
+        "classification_method",
+        "status",
+        "failure_reason",
+        "page_count",
+        "sha256",
+        "fields"
+      ],
+      "title": "ExportDocument",
+      "type": "object"
+    },
+    "ExportException": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "dismiss_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Dismiss Reason"
+        },
+        "document_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Document Id"
+        },
+        "explanation": {
+          "title": "Explanation",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "resolution_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Resolution Note"
+        },
+        "reviewer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reviewer"
+        },
+        "severity": {
+          "title": "Severity",
+          "type": "string"
+        },
+        "source_changed": {
+          "title": "Source Changed",
+          "type": "boolean"
+        },
+        "source_changed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Changed At"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_type": {
+          "title": "Source Type",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "status_changed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Status Changed At"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "document_id",
+        "source_type",
+        "source_id",
+        "severity",
+        "status",
+        "title",
+        "explanation",
+        "reviewer",
+        "status_changed_at",
+        "resolution_note",
+        "dismiss_reason",
+        "source_changed",
+        "source_changed_at",
+        "created_at"
+      ],
+      "title": "ExportException",
+      "type": "object"
+    },
+    "ExportField": {
+      "additionalProperties": false,
+      "properties": {
+        "excerpt_match_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Excerpt Match Type"
+        },
+        "excerpt_verified": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Excerpt Verified"
+        },
+        "field_path": {
+          "title": "Field Path",
+          "type": "string"
+        },
+        "human_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Human Value"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "model_version": {
+          "title": "Model Version",
+          "type": "string"
+        },
+        "normalized_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Normalized Value"
+        },
+        "null_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Null Reason"
+        },
+        "page_number": {
+          "title": "Page Number",
+          "type": "integer"
+        },
+        "pipeline_version": {
+          "title": "Pipeline Version",
+          "type": "string"
+        },
+        "prompt_version": {
+          "title": "Prompt Version",
+          "type": "string"
+        },
+        "proposal_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Proposal Value"
+        },
+        "provider": {
+          "title": "Provider",
+          "type": "string"
+        },
+        "raw_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Raw Value"
+        },
+        "reconciliation": {
+          "items": {
+            "$ref": "#/$defs/ExportFieldRec"
+          },
+          "title": "Reconciliation",
+          "type": "array"
+        },
+        "review_status": {
+          "title": "Review Status",
+          "type": "string"
+        },
+        "reviewed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reviewed At"
+        },
+        "reviewed_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reviewed By"
+        },
+        "schema_attempt": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Schema Attempt"
+        },
+        "source_excerpt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Excerpt"
+        },
+        "uncertain": {
+          "title": "Uncertain",
+          "type": "boolean"
+        },
+        "uncertain_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Uncertain Reason"
+        },
+        "validation_status": {
+          "title": "Validation Status",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "value_in_excerpt": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value In Excerpt"
+        },
+        "value_kind": {
+          "enum": [
+            "human_confirmed",
+            "uncertain",
+            "validated",
+            "ai_extracted"
+          ],
+          "title": "Value Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "page_number",
+        "field_path",
+        "value",
+        "value_kind",
+        "raw_value",
+        "normalized_value",
+        "human_value",
+        "uncertain",
+        "uncertain_reason",
+        "null_reason",
+        "source_excerpt",
+        "excerpt_verified",
+        "excerpt_match_type",
+        "value_in_excerpt",
+        "schema_attempt",
+        "validation_status",
+        "review_status",
+        "reviewed_by",
+        "reviewed_at",
+        "provider",
+        "model",
+        "model_version",
+        "prompt_version",
+        "pipeline_version",
+        "reconciliation",
+        "proposal_value"
+      ],
+      "title": "ExportField",
+      "type": "object"
+    },
+    "ExportFieldRec": {
+      "additionalProperties": false,
+      "properties": {
+        "canonical_field": {
+          "title": "Canonical Field",
+          "type": "string"
+        },
+        "result_id": {
+          "title": "Result Id",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "result_id",
+        "canonical_field",
+        "status"
+      ],
+      "title": "ExportFieldRec",
+      "type": "object"
+    },
+    "ExportReconciliation": {
+      "additionalProperties": false,
+      "properties": {
+        "canonical_field": {
+          "title": "Canonical Field",
+          "type": "string"
+        },
+        "document_a_id": {
+          "title": "Document A Id",
+          "type": "string"
+        },
+        "document_b_id": {
+          "title": "Document B Id",
+          "type": "string"
+        },
+        "explanation": {
+          "title": "Explanation",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "value_a": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value A"
+        },
+        "value_b": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value B"
+        }
+      },
+      "required": [
+        "id",
+        "canonical_field",
+        "document_a_id",
+        "document_b_id",
+        "value_a",
+        "value_b",
+        "status",
+        "explanation"
+      ],
+      "title": "ExportReconciliation",
+      "type": "object"
+    },
+    "ExportShipment": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "reference": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reference"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "reference",
+        "status"
+      ],
+      "title": "ExportShipment",
+      "type": "object"
+    },
+    "ExportValidation": {
+      "additionalProperties": false,
+      "properties": {
+        "actual": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Actual"
+        },
+        "document_id": {
+          "title": "Document Id",
+          "type": "string"
+        },
+        "expected": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Expected"
+        },
+        "explanation": {
+          "title": "Explanation",
+          "type": "string"
+        },
+        "field_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Field Ids",
+          "type": "array"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "result": {
+          "title": "Result",
+          "type": "string"
+        },
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "rule_name": {
+          "title": "Rule Name",
+          "type": "string"
+        },
+        "severity": {
+          "title": "Severity",
+          "type": "string"
+        },
+        "subject_key": {
+          "title": "Subject Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "document_id",
+        "rule_id",
+        "rule_name",
+        "subject_key",
+        "result",
+        "severity",
+        "field_ids",
+        "explanation",
+        "expected",
+        "actual"
+      ],
+      "title": "ExportValidation",
+      "type": "object"
+    }
+  },
+  "$id": "https://cargomind.invalid/schemas/export-v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "approval": {
+      "$ref": "#/$defs/ExportApproval"
+    },
+    "documents": {
+      "items": {
+        "$ref": "#/$defs/ExportDocument"
+      },
+      "title": "Documents",
+      "type": "array"
+    },
+    "exceptions": {
+      "items": {
+        "$ref": "#/$defs/ExportException"
+      },
+      "title": "Exceptions",
+      "type": "array"
+    },
+    "export_schema_version": {
+      "const": "export-v1",
+      "title": "Export Schema Version",
+      "type": "string"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "reconciliation": {
+      "items": {
+        "$ref": "#/$defs/ExportReconciliation"
+      },
+      "title": "Reconciliation",
+      "type": "array"
+    },
+    "shipment": {
+      "$ref": "#/$defs/ExportShipment"
+    },
+    "validations": {
+      "items": {
+        "$ref": "#/$defs/ExportValidation"
+      },
+      "title": "Validations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "export_schema_version",
+    "generated_at",
+    "shipment",
+    "approval",
+    "documents",
+    "validations",
+    "reconciliation",
+    "exceptions"
+  ],
+  "title": "ShipmentExport",
+  "type": "object"
+}

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -119,6 +120,10 @@ class ExceptionOut(BaseModel):
     explanation: str
     reviewer: str | None
     status_changed_at: datetime | None
+    resolution_note: str | None = None
+    dismiss_reason: str | None = None
+    source_changed: bool = False
+    source_changed_at: datetime | None = None
     created_at: datetime
 
 
@@ -150,3 +155,137 @@ class HealthOut(BaseModel):
     version: str
     database: HealthDatabase
     worker: HealthWorker
+
+
+# --- Phase 3b: review, reprocess, delete, audit ---
+
+Reviewer = Field(min_length=1, max_length=100, description="Reviewer name (not authenticated)")
+
+
+class _ReviewerModel(StrictModel):
+    reviewer: str = Reviewer
+
+    @field_validator("reviewer")
+    @classmethod
+    def _reviewer_not_blank(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("must not be blank")
+        return value.strip()
+
+
+class FieldReview(_ReviewerModel):
+    action: Literal["confirm", "correct"]
+    value: str | None = Field(default=None, max_length=2000)
+    note: str | None = Field(default=None, max_length=5000)
+
+
+class ExceptionReview(_ReviewerModel):
+    status: Literal["open", "in_review", "resolved", "dismissed"]
+    note: str | None = Field(default=None, max_length=5000)
+    reason: str | None = Field(default=None, max_length=5000)
+
+
+class ShipmentApprove(_ReviewerModel):
+    note: str | None = Field(default=None, max_length=5000)
+
+
+class ReprocessRequest(_ReviewerModel):
+    force_ocr: bool = False
+
+
+class DocumentDelete(_ReviewerModel):
+    reason: str = Field(min_length=1, max_length=5000)
+
+    @field_validator("reason")
+    @classmethod
+    def _reason_not_blank(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("must not be blank")
+        return value.strip()
+
+
+class FieldRecOut(BaseModel):
+    result_id: str
+    canonical_field: str
+    status: str
+
+
+class FieldOut(BaseModel):
+    id: str
+    document_id: str
+    page_number: int
+    field_path: str
+    value: str | None
+    value_kind: Literal["human_confirmed", "uncertain", "validated", "ai_extracted"]
+    raw_value: str | None
+    normalized_value: str | None
+    human_value: str | None
+    uncertain: bool
+    uncertain_reason: str | None
+    null_reason: str | None
+    source_excerpt: str | None
+    excerpt_verified: bool | None
+    excerpt_match_type: str | None
+    value_in_excerpt: bool | None
+    schema_attempt: int | None
+    validation_status: str
+    review_status: str
+    reviewed_by: str | None
+    reviewed_at: datetime | None
+    provider: str
+    model: str
+    model_version: str
+    prompt_version: str
+    pipeline_version: str
+    reconciliation: list[FieldRecOut]
+    proposal_value: str | None
+
+
+class ValidationOut(BaseModel):
+    id: str
+    document_id: str
+    rule_id: str
+    rule_name: str
+    subject_key: str
+    result: str
+    severity: str
+    field_ids: list[str]
+    explanation: str
+    expected: str | None
+    actual: str | None
+
+
+class ReconciliationOut(BaseModel):
+    id: str
+    canonical_field: str
+    document_a_id: str
+    document_b_id: str
+    value_a: str | None
+    value_b: str | None
+    status: str
+    explanation: str
+
+
+class DocumentDeleted(BaseModel):
+    id: str
+    deleted: bool
+
+
+class AuditEventOut(BaseModel):
+    id: str
+    event_type: str
+    actor: str
+    shipment_id: str | None
+    document_id: str | None
+    job_id: str | None
+    entity_type: str | None
+    entity_id: str | None
+    details: dict[str, Any]
+    created_at: datetime
+
+
+class AuditPage(BaseModel):
+    items: list[AuditEventOut]
+    total: int
+    limit: int
+    offset: int
