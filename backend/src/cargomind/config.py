@@ -6,12 +6,16 @@ shown in repr.
 
 from __future__ import annotations
 
+import re
+from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
 from typing import Annotated, Literal
 
 from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
+
+_DATED = re.compile(r"\d{4}")
 
 
 class Settings(BaseSettings):
@@ -52,9 +56,11 @@ class Settings(BaseSettings):
     worker_enabled: bool = True
     worker_poll_seconds: float = Field(default=1.0, gt=0)
 
-    # --- Model provider (used from Phase 3; optional now) ---
+    # --- Model provider (ADR 0005). Unset model/key → jobs pause "model_unconfigured". ---
     model_provider: Literal["mistral"] = "mistral"
+    #: Family label recorded on every field, e.g. "mistral-small".
     model_name: str = ""
+    #: Pinned dated model ID sent to the API, e.g. "mistral-small-2506" (never "-latest").
     model_version: str = ""
     model_base_url: str = "https://api.mistral.ai"
     mistral_api_key: SecretStr | None = None
@@ -63,6 +69,25 @@ class Settings(BaseSettings):
     model_max_output_tokens: int = Field(default=2048, gt=0)
     model_rate_limit_rps: float = Field(default=1.0, gt=0)
     model_monthly_token_budget: int = Field(default=20_000_000, ge=0)
+    #: OCR model (ADR 0007, Proposed): label and pinned dated ID.
+    ocr_model_name: str = ""
+    ocr_model_version: str = ""
+
+    # --- Retry and backoff (ADR 0006) ---
+    model_max_rate_limit_retries: int = Field(default=5, ge=0)
+    model_backoff_base_seconds: float = Field(default=1.0, gt=0)
+    model_backoff_cap_seconds: float = Field(default=60.0, gt=0)
+
+    # --- Budgets (ADR 0014) ---
+    budget_classification_calls_per_document: int = Field(default=1, ge=0)
+    budget_attempts_per_page: int = Field(default=3, ge=1)
+    budget_hard_cap_per_document: int = Field(default=40, ge=1)
+
+    # --- Pipeline tolerances (ADR 0010, 0011) and text layer ---
+    validation_line_tolerance: Decimal = Decimal("0.01")
+    validation_total_tolerance_per_line: Decimal = Decimal("0.01")
+    reconciliation_weight_relative_tolerance: Decimal = Decimal("0.005")
+    min_text_layer_chars: int = Field(default=20, ge=0)
 
     @field_validator("cors_allowed_origins", mode="before")
     @classmethod
@@ -83,12 +108,31 @@ class Settings(BaseSettings):
                 raise ValueError(f"CORS origin must start with http:// or https://: {origin!r}")
         return value
 
-    @field_validator("model_name", "model_version")
+    @field_validator("model_name", "model_version", "ocr_model_name", "ocr_model_version")
     @classmethod
     def _no_latest_alias(cls, value: str) -> str:
-        if value.strip().lower().endswith("-latest") or value.strip().lower() == "latest":
+        if "latest" in value.strip().lower():
             raise ValueError("model name/version must be a pinned dated version, never '-latest'")
         return value.strip()
+
+    @field_validator("model_version", "ocr_model_version")
+    @classmethod
+    def _dated_version(cls, value: str) -> str:
+        if value and not _DATED.search(value):
+            raise ValueError(
+                "model version must be a pinned dated ID containing a 4-digit date part, "
+                "e.g. 'mistral-small-2506'"
+            )
+        return value
+
+    @property
+    def model_configured(self) -> bool:
+        key = self.mistral_api_key.get_secret_value() if self.mistral_api_key else ""
+        return bool(key and self.model_name and self.model_version)
+
+    @property
+    def ocr_configured(self) -> bool:
+        return self.model_configured and bool(self.ocr_model_name and self.ocr_model_version)
 
     @property
     def uploads_dir(self) -> Path:

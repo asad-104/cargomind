@@ -87,3 +87,25 @@ def multipart_body(
         b"--" + b + b"--\r\n"
     )
     return body, f"multipart/form-data; boundary={boundary}"
+
+
+def _escape_pdf_text(text: str) -> str:
+    return text.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+
+
+def make_text_pdf(pages: list[list[str]]) -> bytes:
+    """PDF with one text line per entry, top to bottom, per page (Helvetica, latin-1)."""
+    writer = PdfWriter()
+    for lines in pages:
+        page = writer.add_blank_page(width=612, height=792)
+        ops = ["BT", "/F1 10 Tf", "14 TL", "50 750 Td"]
+        for line in lines:
+            ops.append(f"({_escape_pdf_text(line)}) Tj T*")
+        ops.append("ET")
+        content = DecodedStreamObject()
+        content.set_data("\n".join(ops).encode("latin-1"))
+        page[NameObject("/Contents")] = writer._add_object(content)
+        page[NameObject("/Resources")] = _font_resources()
+    buf = io.BytesIO()
+    writer.write(buf)
+    return buf.getvalue()

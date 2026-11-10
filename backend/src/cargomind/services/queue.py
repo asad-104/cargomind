@@ -16,8 +16,7 @@ from cargomind.db.enums import DocumentStatus, JobStatus
 from cargomind.db.models import Document, ProcessingJob
 from cargomind.db.types import utcnow
 from cargomind.services import audit
-
-PIPELINE_VERSION = "p2-none"
+from cargomind.services.versions import PIPELINE_VERSION
 
 _DOC_STATUS_FOR_JOB = {
     JobStatus.queued: DocumentStatus.queued,
@@ -215,3 +214,26 @@ def count_running(session: Session) -> int:
         )
         or 0
     )
+
+
+def requeue_paused(session: Session, reason: str) -> list[str]:
+    """Re-queue jobs paused for `reason` (used at startup when the condition has cleared)."""
+    now = utcnow()
+    rows = session.execute(
+        update(ProcessingJob)
+        .where(ProcessingJob.status == JobStatus.paused, ProcessingJob.pause_reason == reason)
+        .values(status=JobStatus.queued, updated_at=now, not_before=None, pause_reason=None)
+        .returning(ProcessingJob.id, ProcessingJob.document_id)
+        .execution_options(synchronize_session=False)
+    ).all()
+    for job_id, document_id in rows:
+        _sync_document(session, document_id, JobStatus.queued)
+        audit.record(
+            session,
+            "job_resumed",
+            document_id=document_id,
+            job_id=job_id,
+            details={"cleared": reason},
+        )
+    session.commit()
+    return [job_id for job_id, _ in rows]

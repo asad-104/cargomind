@@ -10,6 +10,8 @@ from fastapi import FastAPI
 from sqlalchemy import inspect
 
 import cargomind
+from cargomind.adapters.model.base import ModelAdapter
+from cargomind.adapters.model.mistral import MistralAdapter
 from cargomind.adapters.storage.local import LocalStorage
 from cargomind.api.errors import install_error_handlers
 from cargomind.api.middleware import (
@@ -21,10 +23,13 @@ from cargomind.api.middleware import (
 from cargomind.api.v1.routes import router
 from cargomind.config import Settings, get_settings
 from cargomind.db.session import make_engine, make_session_factory
+from cargomind.db.types import utcnow
 from cargomind.logging_config import configure_logging, log_event
 from cargomind.services import queue
 from cargomind.services.container import Container, WorkerStatus
-from cargomind.worker.handlers import Handler, pipeline_unavailable_handler
+from cargomind.services.job_outcomes import Handler
+from cargomind.services.model_gateway import ModelGateway, tokens_used_this_month
+from cargomind.services.processing import MODEL_UNCONFIGURED, PipelineHandler
 from cargomind.worker.runner import Worker
 
 logger = logging.getLogger(__name__)
@@ -34,13 +39,31 @@ class DatabaseNotMigratedError(RuntimeError):
     pass
 
 
+def build_gateway(container: Container, adapter: ModelAdapter | None) -> ModelGateway | None:
+    """A gateway only when a model is usable: an injected adapter, or a configured provider."""
+    settings = container.settings
+    if adapter is None:
+        if not settings.model_configured or settings.mistral_api_key is None:
+            return None
+        adapter = MistralAdapter(
+            base_url=settings.model_base_url,
+            api_key=settings.mistral_api_key.get_secret_value(),
+            model_id=settings.model_version,
+            ocr_model_id=settings.ocr_model_version or None,
+            timeout_seconds=settings.model_timeout_seconds,
+        )
+    return ModelGateway(adapter, settings, container.session_factory)
+
+
 def create_app(
     settings: Settings | None = None,
     *,
     handler: Handler | None = None,
     limiter: SlidingWindowLimiter | None = None,
     configure_logs: bool = True,
+    model_adapter: ModelAdapter | None = None,
 ) -> FastAPI:
+    """Build the app. `model_adapter` (tests) overrides the configured provider."""
     settings = settings or get_settings()
     if configure_logs:
         configure_logging(settings.log_level, settings.secret_values())
@@ -53,7 +76,8 @@ def create_app(
         session_factory=make_session_factory(engine),
         storage=storage,
     )
-    job_handler = handler or pipeline_unavailable_handler
+    gateway = build_gateway(container, model_adapter)
+    job_handler = handler or PipelineHandler(container, lambda: gateway)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
@@ -62,7 +86,19 @@ def create_app(
         storage.ensure_dirs()
         with container.session() as session:
             reset = queue.reset_stale_running(session)
-        log_event(logger, "startup", version=cargomind.__version__, stale_jobs_reset=len(reset))
+            requeued: list[str] = []
+            if gateway is not None:
+                requeued += queue.requeue_paused(session, MODEL_UNCONFIGURED)
+                if tokens_used_this_month(session, utcnow()) < settings.model_monthly_token_budget:
+                    requeued += queue.requeue_paused(session, "budget_exhausted")
+        log_event(
+            logger,
+            "startup",
+            version=cargomind.__version__,
+            stale_jobs_reset=len(reset),
+            paused_jobs_requeued=len(requeued),
+            model_configured=gateway is not None,
+        )
         worker: Worker | None = None
         if settings.worker_enabled:
             worker = Worker(container.session_factory, job_handler, settings.worker_poll_seconds)

@@ -184,6 +184,7 @@ class ExtractedField(TimestampMixin, Base):
     value_in_excerpt: Mapped[bool | None] = mapped_column(Boolean)
     schema_attempt: Mapped[int | None] = mapped_column(Integer)
     uncertain: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    uncertain_reason: Mapped[str | None] = mapped_column(String(300))
     self_reported_confidence: Mapped[float | None] = mapped_column(Float)
     validation_status: Mapped[FieldValidationStatus] = mapped_column(
         enum_type(FieldValidationStatus, "field_validation_status"),

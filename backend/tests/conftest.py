@@ -17,6 +17,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
+from cargomind.adapters.model.base import ModelAdapter
 from cargomind.api.middleware import SlidingWindowLimiter
 from cargomind.config import Settings
 from cargomind.db.session import make_engine, make_session_factory
@@ -68,6 +69,9 @@ def make_settings(tmp_path: Path, template_db: Path) -> SettingsFactory:
             "pdf_parse_timeout_seconds": 20.0,
             "pdf_parse_memory_mb": 512,
             "pdf_decompression_limit_bytes": 2_000_000,
+            "model_rate_limit_rps": 10_000.0,
+            "model_backoff_base_seconds": 0.001,
+            "model_backoff_cap_seconds": 0.01,
         }
         values.update(overrides)
         return Settings(_env_file=None, **values)
@@ -94,9 +98,14 @@ def client_factory(make_settings: SettingsFactory) -> Iterator[ClientFactory]:
         limiter: SlidingWindowLimiter | None = None,
         raise_server_exceptions: bool = True,
         configure_app: Callable[[FastAPI], None] | None = None,
+        model_adapter: ModelAdapter | None = None,
     ) -> TestClient:
         app = create_app(
-            settings or make_settings(), handler=handler, limiter=limiter, configure_logs=False
+            settings or make_settings(),
+            handler=handler,
+            limiter=limiter,
+            configure_logs=False,
+            model_adapter=model_adapter,
         )
         if configure_app is not None:
             configure_app(app)

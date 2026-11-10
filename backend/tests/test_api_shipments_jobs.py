@@ -155,7 +155,7 @@ def test_cancel_running_job_conflict(client: TestClient, settings: Settings) -> 
 # --- Worker ---
 
 
-def test_default_handler_pauses_with_pipeline_unavailable(
+def test_unconfigured_model_pauses_with_model_unconfigured(
     client_factory: ClientFactory, make_settings: SettingsFactory, db_session: Session
 ) -> None:
     client = client_factory(make_settings(worker_enabled=True))
@@ -163,13 +163,13 @@ def test_default_handler_pauses_with_pipeline_unavailable(
     (doc_id,) = _upload_n(client, sid, 1)
     wait_for(lambda: _jobs(client)[0]["status"] == "paused")
     (job,) = _jobs(client)
-    assert job["pause_reason"] == "pipeline_unavailable" and job["resume_at"] is None
+    assert job["pause_reason"] == "model_unconfigured" and job["resume_at"] is None
     queue_view = client.get("/api/v1/queue").json()
     assert queue_view["worker"]["state"] == "running"
     assert queue_view["counts"]["paused"] == 1
-    assert queue_view["paused"][0]["pause_reason"] == "pipeline_unavailable"
+    assert queue_view["paused"][0]["pause_reason"] == "model_unconfigured"
     doc = client.get(f"/api/v1/documents/{doc_id}").json()
-    assert doc["status"] == "paused"  # never "processed" in Phase 2
+    assert doc["status"] == "paused"  # never "processed" without a model (AC-18)
     assert db_session.query(ExtractedField).count() == 0
 
 

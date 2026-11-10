@@ -1,44 +1,31 @@
-"""Job handler interface and the Phase 2 default handler.
+"""Job handler types (re-exported from services.job_outcomes) and the no-pipeline handler.
 
-The default handler runs no pipeline: it pauses the job with
-`pause_reason="pipeline_unavailable"` and never marks documents processed or
-writes any field. The real pipeline handler arrives in Phase 3.
+`pipeline_unavailable_handler` is kept for tests and diagnostics; the app uses the
+pipeline handler (services.processing.PipelineHandler) by default from Phase 3a.
 """
 
 from __future__ import annotations
 
-from collections.abc import Callable
-from dataclasses import dataclass
-from datetime import datetime
+from cargomind.services.job_outcomes import (
+    Failed,
+    Handler,
+    JobContext,
+    Outcome,
+    Paused,
+    Succeeded,
+)
+
+__all__ = [
+    "Failed",
+    "Handler",
+    "JobContext",
+    "Outcome",
+    "Paused",
+    "Succeeded",
+    "pipeline_unavailable_handler",
+]
 
 PIPELINE_UNAVAILABLE = "pipeline_unavailable"
-
-
-@dataclass(frozen=True)
-class JobContext:
-    job_id: str
-    document_id: str
-    attempt: int
-
-
-@dataclass(frozen=True)
-class Succeeded:
-    pass
-
-
-@dataclass(frozen=True)
-class Paused:
-    reason: str
-    resume_at: datetime | None = None
-
-
-@dataclass(frozen=True)
-class Failed:
-    error_code: str
-
-
-Outcome = Succeeded | Paused | Failed
-Handler = Callable[[JobContext], Outcome]
 
 
 def pipeline_unavailable_handler(_ctx: JobContext) -> Outcome:
