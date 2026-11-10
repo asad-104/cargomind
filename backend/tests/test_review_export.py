@@ -664,3 +664,122 @@ def test_full_review_flow(e2e: Any, db_session: Session) -> None:
         )
     ).all()
     assert open_left == []
+
+
+# --- AC-75: ambiguous corrections rejected ---
+
+
+@pytest.mark.parametrize(
+    ("path", "value", "hint"),
+    [
+        ("gross_weight", "1,000 kg", "kg, lb or t"),  # 1000 or 1.000?
+        ("gross_weight", "520", "kg, lb or t"),  # no unit
+        ("package_count", "1.000", "whole number"),  # ambiguous separator
+        ("total_quantity", "1,234 PCS", "unambiguous separators"),
+        ("container_numbers[0]", "CSQU-30", "CSQU3054383"),
+        ("po_number", "   ", None),  # blank: rejected by the value check
+    ],
+)
+def test_ambiguous_correction_rejected(
+    e2e: Any, db_session: Session, path: str, value: str, hint: str | None
+) -> None:
+    client, _ = e2e()
+    sid = create_shipment(client)
+    (pl,) = _upload_all(client, sid, [packing_pages()])
+    target = fields(client, pl)[path]
+    response = client.post(
+        f"/api/v1/fields/{target['id']}/review",
+        json={"reviewer": R, "action": "correct", "value": value},
+    )
+    assert_error_shape(response, 422)
+    if hint is not None:
+        assert response.json()["error"]["code"] == "ambiguous_value"
+        assert hint in response.json()["error"]["message"]
+    after = fields(client, pl)[path]
+    assert after["review_status"] == "unreviewed" and after["human_value"] is None
+    assert db_session.query(ReviewAction).count() == 0
+
+
+@pytest.mark.parametrize(
+    ("path", "value"),
+    [
+        ("gross_weight", "1,000.0 kg"),
+        ("gross_weight", "1000 kg"),
+        ("package_count", "12"),
+        ("container_numbers[0]", "CSQU3054383"),
+        ("total_quantity", "1,234.0 PCS"),
+    ],
+)
+def test_unambiguous_correction_accepted_and_comparable(e2e: Any, path: str, value: str) -> None:
+    client, _ = e2e()
+    sid = create_shipment(client)
+    (pl,) = _upload_all(client, sid, [packing_pages()])
+    target = fields(client, pl)[path]
+    response = client.post(
+        f"/api/v1/fields/{target['id']}/review",
+        json={"reviewer": R, "action": "correct", "value": value},
+    )
+    assert response.status_code == 200, response.text
+    assert response.json()["human_value"] == value
+
+
+def test_date_correction_requires_unambiguous_date(e2e: Any) -> None:
+    client, _ = e2e()
+    sid = create_shipment(client)
+    (ci,) = _upload_all(client, sid, [invoice_pages()])
+    date_field = fields(client, ci)["invoice_date"]
+    bad = client.post(
+        f"/api/v1/fields/{date_field['id']}/review",
+        json={"reviewer": R, "action": "correct", "value": "03/04/2026"},
+    )
+    assert_error_shape(bad, 422, "ambiguous_value")
+    assert "YYYY-MM-DD" in bad.json()["error"]["message"]
+    ok = client.post(
+        f"/api/v1/fields/{date_field['id']}/review",
+        json={"reviewer": R, "action": "correct", "value": "2026-04-03"},
+    )
+    assert ok.status_code == 200
+
+
+def test_corrected_weight_reconciles_instead_of_not_comparable(e2e: Any) -> None:
+    client, _, sid, (_, pl, _) = bundle(e2e)
+    gross = fields(client, pl)["gross_weight"]
+    client.post(
+        f"/api/v1/fields/{gross['id']}/review",
+        json={"reviewer": R, "action": "correct", "value": "520.0 kg"},
+    )
+    reprocess(client, pl)
+    statuses = {
+        r["status"]
+        for r in client.get(f"/api/v1/shipments/{sid}/reconciliation").json()
+        if r["canonical_field"] == "gross_weight"
+    }
+    assert statuses == {"match"}
+
+
+# --- AC-45: JSON export validated against the committed schema with jsonschema ---
+
+
+def _committed_schema() -> dict[str, Any]:
+    return dict(json.loads((REPO / "docs" / "schemas" / "export-v1.schema.json").read_text()))
+
+
+def test_json_export_validates_against_committed_schema_file(e2e: Any) -> None:
+    from jsonschema import Draft202012Validator
+
+    schema = _committed_schema()
+    Draft202012Validator.check_schema(schema)
+    validator = Draft202012Validator(schema)
+    client, _, sid, _ = bundle(e2e)
+    document = json.loads(client.get(f"/api/v1/shipments/{sid}/export").text)
+    errors = sorted(validator.iter_errors(document), key=lambda e: list(e.path))
+    assert errors == []
+
+    # The schema really constrains the document (independent of the pydantic models).
+    tampered = json.loads(json.dumps(document))
+    tampered["approval"]["approved"] = "yes"
+    tampered["unexpected"] = 1
+    tampered["documents"][0]["fields"][0]["value_kind"] = "trusted"
+    del tampered["exceptions"]
+    messages = [e.message for e in validator.iter_errors(tampered)]
+    assert len(messages) >= 4

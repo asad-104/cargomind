@@ -35,6 +35,8 @@ from cargomind.db.models import (
 )
 from cargomind.db.types import utcnow
 from cargomind.logging_config import log_event
+from cargomind.pipeline import normalization as nz
+from cargomind.pipeline.schemas import field_kind
 from cargomind.services import audit
 from cargomind.services.errors import ConflictError, NotFoundError, UnprocessableError
 from cargomind.services.fields import exception_dict, get_field
@@ -69,7 +71,30 @@ def _blank(value: str | None) -> bool:
     return value is None or not value.strip()
 
 
-# --- Fields (AC-39, AC-40) ---
+# --- Fields (AC-39, AC-40, AC-75) ---
+
+ACCEPTED_FORMATS = {
+    "money": "a number with unambiguous separators, e.g. 1234.56 or 1,234.56",
+    "quantity": "a number with unambiguous separators, optionally a unit, e.g. 1200 PCS",
+    "count": "a whole number, e.g. 12",
+    "weight": "a number with a unit kg, lb or t, e.g. 1250.5 kg",
+    "date": "an ISO date YYYY-MM-DD, e.g. 2026-04-03",
+    "currency": "an ISO 4217 code, e.g. EUR",
+    "container": "4 letters ending in U, J or Z and 7 digits, e.g. CSQU3054383",
+}
+
+
+def check_correction(field_path: str, value: str) -> None:
+    """Reject corrections that are ambiguous or unparseable without document conventions."""
+    kind = field_kind(field_path)
+    result = nz.normalize(kind, value, nz.DocContext())
+    if result.uncertain or result.canonical is None:
+        accepted = ACCEPTED_FORMATS.get(kind, "a non-empty value")
+        raise UnprocessableError(
+            f"Corrected value is ambiguous or not readable ({result.reason or 'unreadable'}). "
+            f"Use {accepted}.",
+            code="ambiguous_value",
+        )
 
 
 def review_field(
@@ -90,6 +115,8 @@ def review_field(
         )
     if action == "correct" and _blank(value):
         raise UnprocessableError("A correction needs a non-empty value", code="value_required")
+    if action == "correct":
+        check_correction(field.field_path, (value or "").strip())
     doc = session.get(Document, field.document_id)
     assert doc is not None  # noqa: S101
     before = field.human_value if field.human_value is not None else field.raw_value

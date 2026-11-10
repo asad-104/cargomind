@@ -69,7 +69,7 @@ Every field value has exactly one kind, chosen by this precedence (first match w
 | Fields | `GET /documents/{id}/fields`, `GET /fields/{id}` |
 | Validation | `GET /shipments/{id}/validations` |
 | Reconciliation | `GET /shipments/{id}/reconciliation` |
-| Exceptions | `GET /exceptions?status=&severity=` (all shipments), `GET /shipments/{id}/exceptions`, `PATCH /exceptions/{id}` |
+| Exceptions *(revised)* | `GET /exceptions?status=&severity=` (all shipments), `GET /shipments/{id}/exceptions`; status changes only through `POST /exceptions/{id}/review` (no `PATCH /exceptions/{id}`) |
 | Review | `POST /fields/{id}/review`, `POST /exceptions/{id}/review`, `POST /shipments/{id}/approve` |
 | Reprocess | `POST /documents/{id}/reprocess` (`force_ocr` optional) |
 | Audit | `GET /shipments/{id}/audit?limit=&offset=` |
@@ -226,3 +226,11 @@ Each criterion must be verified by an automated test unless marked *(manual chec
 - **AC-72** Page text used by the pipeline is stored in `document_pages`, one row per page, with `source` (`text_layer` or `ocr`) and the SHA-256 of the text. Rows are deleted with their document or shipment. A canary test shows page text never appears in logs, audit events or exports. Reprocessing reuses stored page text and makes no OCR call unless `force_ocr=true` is given.
 - **AC-73** When a finalization shows that an Open or In review exception's source condition no longer holds, the exception keeps its status, gets `source_changed=true` and `source_changed_at`, and one `exception_source_changed` audit event is written. If the condition returns, the flag is cleared with an `exception_source_restored` event. Closed exceptions are never modified. Approval stays blocked until all exceptions are closed (ADR 0025).
 - **AC-74** Every field in the API and the JSON/CSV export has exactly one `value_kind` from {`human_confirmed`, `uncertain`, `validated`, `ai_extracted`}, computed with the precedence in §4 "Value kinds". A test covers each kind and each precedence step.
+- **AC-75** A field correction whose value would be ambiguous or unparseable under normalization is rejected with HTTP 422 (`ambiguous_value`), and nothing is stored. Corrections are normalized without the document's number or date conventions, so they must be unambiguous on their own. The error message states the accepted format for the field kind:
+  - numbers: unambiguous separators, e.g. `1234.56` or `1,234.56`
+  - weights: number plus unit (`kg`, `lb` or `t`), e.g. `1250.5 kg`
+  - dates: ISO `YYYY-MM-DD`
+  - currency: an ISO 4217 code, e.g. `EUR`
+  - containers: four letters ending in U, J or Z followed by seven digits, e.g. `CSQU3054383`
+
+  An accepted correction is stored, and its normalized value can always be compared (it is never Not comparable because of its format).
