@@ -18,6 +18,8 @@ from __future__ import annotations
 import logging
 import secrets
 from collections.abc import Callable
+from datetime import datetime
+from pathlib import Path
 
 from sqlalchemy import func, select
 
@@ -28,8 +30,9 @@ from cargomind.db.enums import (
     DetectedFileType,
     DocumentType,
     ModelCallStatus,
+    PageTextSource,
 )
-from cargomind.db.models import Document, ModelCall
+from cargomind.db.models import Document, ModelCall, ProcessingJob
 from cargomind.logging_config import log_event
 from cargomind.pipeline import budget as budget_rules
 from cargomind.pipeline import exceptions as exc_rules
@@ -92,6 +95,7 @@ class PipelineHandler:
         self.container = container
         self.gateway_factory = gateway_factory
         self.nonce = nonce
+        self._since: datetime | None = None
         s = container.settings
         self.policy = budget_rules.BudgetPolicy(
             s.budget_classification_calls_per_document,
@@ -116,52 +120,49 @@ class PipelineHandler:
     # --- steps ---
 
     def _run(self, ctx: JobContext) -> Outcome:
-        settings = self.container.settings
         with self.container.session() as session:
             doc = session.get(Document, ctx.document_id)
-            if doc is None:
+            job = session.get(ProcessingJob, ctx.job_id)
+            if doc is None or job is None:
                 return Failed("document_missing")
             stored_name, detected = doc.stored_name, doc.detected_type
+            force_ocr = job.force_ocr
+            # A reprocess extracts every page again; only work from this run counts as done.
+            self._since = job.created_at if job.reprocess else None
+            stored = results.load_pages(session, ctx.document_id)
         path = self.container.storage.path_for(stored_name)
-
-        pages: list[str]
-        if detected == DetectedFileType.pdf:
-            outcome = run_sandboxed(
-                "cargomind.adapters.text.pdf_text:extract_pages",
-                {
-                    "path": str(path),
-                    "decompression_limit_bytes": settings.pdf_decompression_limit_bytes,
-                },
-                timeout_seconds=settings.pdf_parse_timeout_seconds,
-                memory_mb=settings.pdf_parse_memory_mb,
-            )
-            if outcome.status != "ok" or outcome.result is None:
-                return Failed(
-                    {"timeout": "parse_timeout", "memory_exceeded": "parse_memory_exceeded"}.get(
-                        outcome.status, "parse_crashed"
-                    )
-                )
-            status = str(outcome.result.get("status"))
-            if status != "ok":
-                return Failed(_TEXT_FAILURES.get(status, "unreadable_pdf"))
-            pages = [str(p) for p in outcome.result["pages"]]
-        else:
-            pages = [""]
-
         gateway = self.gateway_factory()
-        needs_ocr = [
-            i for i, t in enumerate(pages) if len(t.strip()) < settings.min_text_layer_chars
-        ]
-        if needs_ocr:
-            pages = self._ocr(
-                ctx,
-                gateway,
-                path.read_bytes(),
-                MEDIA_TYPES[detected],
-                pages,
-                needs_ocr,
-                all_pages=detected != DetectedFileType.pdf,
-            )
+
+        if stored is not None and not force_ocr:
+            pages = [text for text, _ in stored]  # reuse: no repeated OCR (AC-72)
+        else:
+            extracted = self._text_pages(path, detected)
+            if isinstance(extracted, Failed):
+                return extracted
+            pages = extracted
+            sources = [PageTextSource.text_layer] * len(pages)
+            needs_ocr = [
+                i
+                for i, t in enumerate(pages)
+                if len(t.strip()) < self.container.settings.min_text_layer_chars
+            ]
+            if needs_ocr:
+                pages = self._ocr(
+                    ctx,
+                    gateway,
+                    path.read_bytes(),
+                    MEDIA_TYPES[detected],
+                    pages,
+                    needs_ocr,
+                    all_pages=detected != DetectedFileType.pdf,
+                )
+                sources = [
+                    PageTextSource.ocr if i in needs_ocr or i >= len(sources) else sources[i]
+                    for i in range(len(pages))
+                ]
+            with self.container.session() as session:
+                results.save_pages(session, ctx.document_id, list(zip(pages, sources, strict=True)))
+                session.commit()
 
         doc_type, method = self._classify(ctx, gateway, pages)
         with self.container.session() as session:
@@ -207,6 +208,30 @@ class PipelineHandler:
             session.commit()
         log_event(logger, "document_finalized", document_id=ctx.document_id, **summary)
         return Succeeded()
+
+    def _text_pages(self, path: Path, detected: DetectedFileType) -> list[str] | Failed:
+        if detected != DetectedFileType.pdf:
+            return [""]
+        settings = self.container.settings
+        outcome = run_sandboxed(
+            "cargomind.adapters.text.pdf_text:extract_pages",
+            {
+                "path": str(path),
+                "decompression_limit_bytes": settings.pdf_decompression_limit_bytes,
+            },
+            timeout_seconds=settings.pdf_parse_timeout_seconds,
+            memory_mb=settings.pdf_parse_memory_mb,
+        )
+        if outcome.status != "ok" or outcome.result is None:
+            return Failed(
+                {"timeout": "parse_timeout", "memory_exceeded": "parse_memory_exceeded"}.get(
+                    outcome.status, "parse_crashed"
+                )
+            )
+        status = str(outcome.result.get("status"))
+        if status != "ok":
+            return Failed(_TEXT_FAILURES.get(status, "unreadable_pdf"))
+        return [str(p) for p in outcome.result["pages"]]
 
     def _document_calls(self, ctx: JobContext) -> int:
         with self.container.session() as session:
@@ -306,7 +331,7 @@ class PipelineHandler:
         text: str,
     ) -> None:
         with self.container.session() as session:
-            if results.page_done(session, ctx.document_id, page, PIPELINE_VERSION):
+            if results.page_done(session, ctx.document_id, page, PIPELINE_VERSION, self._since):
                 return
         settings = self.container.settings
         model_cls = PAGE_SCHEMAS[doc_type]

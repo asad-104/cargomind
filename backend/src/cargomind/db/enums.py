@@ -121,3 +121,8 @@ class ModelCallStatus(StrEnum):
     failed = "failed"
     rate_limited = "rate_limited"
     timeout = "timeout"
+
+
+class PageTextSource(StrEnum):
+    text_layer = "text_layer"
+    ocr = "ocr"

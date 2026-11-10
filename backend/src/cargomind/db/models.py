@@ -26,6 +26,7 @@ from sqlalchemy import (
     String,
     Text,
     UniqueConstraint,
+    false,
     text,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
@@ -41,6 +42,7 @@ from cargomind.db.enums import (
     FieldValidationStatus,
     JobStatus,
     ModelCallStatus,
+    PageTextSource,
     ReconciliationStatus,
     ReviewActionType,
     ReviewStatus,
@@ -128,6 +130,29 @@ class Document(TimestampMixin, Base):
     )
 
 
+class DocumentPage(Base):
+    """Page text as used by the pipeline (spec AC-72). Never logged, audited or exported."""
+
+    __tablename__ = "document_pages"
+
+    id: Mapped[str] = _id_column()
+    document_id: Mapped[str] = mapped_column(
+        ForeignKey("documents.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    page_number: Mapped[int] = mapped_column(Integer, nullable=False)
+    text: Mapped[str] = mapped_column(Text, nullable=False)
+    source: Mapped[PageTextSource] = mapped_column(
+        enum_type(PageTextSource, "page_text_source"), nullable=False
+    )
+    text_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, nullable=False)
+
+    __table_args__ = (
+        UniqueConstraint("document_id", "page_number"),
+        CheckConstraint("page_number >= 1", name="page_number_positive"),
+    )
+
+
 class ProcessingJob(TimestampMixin, Base):
     __tablename__ = "processing_jobs"
 
@@ -145,6 +170,14 @@ class ProcessingJob(TimestampMixin, Base):
     finished_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
     error_code: Mapped[str | None] = mapped_column(String(64))
     pipeline_version: Mapped[str] = mapped_column(String(32), nullable=False)
+    #: A user-requested reprocess: pages are extracted again even if already done.
+    reprocess: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default=false(), nullable=False
+    )
+    #: Repeat OCR instead of reusing stored page text (spec AC-72).
+    force_ocr: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default=false(), nullable=False
+    )
 
     __table_args__ = (
         CheckConstraint("attempts >= 0", name="attempts_non_negative"),
@@ -309,6 +342,11 @@ class ShipmentException(TimestampMixin, Base):
     status_changed_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
     resolution_note: Mapped[str | None] = mapped_column(Text)
     dismiss_reason: Mapped[str | None] = mapped_column(Text)
+    #: ADR 0025: the source condition no longer holds; stays open until a human closes it.
+    source_changed: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default=false(), nullable=False
+    )
+    source_changed_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
 
     __table_args__ = (
         # One exception per source (spec AC-35): no duplicates on reprocessing.

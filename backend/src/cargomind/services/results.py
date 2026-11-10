@@ -12,7 +12,9 @@
 
 from __future__ import annotations
 
+import hashlib
 from dataclasses import dataclass
+from datetime import datetime
 from typing import Any, cast
 
 from pydantic import BaseModel
@@ -27,6 +29,7 @@ from cargomind.db.enums import (
     ExceptionStatus,
     FieldKind,
     FieldValidationStatus,
+    PageTextSource,
     ReconciliationStatus,
     ReviewStatus,
     Severity,
@@ -35,6 +38,7 @@ from cargomind.db.enums import (
 )
 from cargomind.db.models import (
     Document,
+    DocumentPage,
     ExtractedField,
     ReconciliationResult,
     Shipment,
@@ -89,25 +93,59 @@ class Provenance:
     schema_attempt: int
 
 
-def page_done(session: Session, document_id: str, page: int, pipeline_version: str) -> bool:
-    """A page is done if it has extracted rows or a recorded extraction failure."""
-    has_rows = session.scalar(
-        select(ExtractedField.id)
-        .where(
-            ExtractedField.document_id == document_id,
-            ExtractedField.page_number == page,
-            ExtractedField.pipeline_version == pipeline_version,
-            ExtractedField.kind == FieldKind.extracted,
-        )
-        .limit(1)
+def page_done(
+    session: Session,
+    document_id: str,
+    page: int,
+    pipeline_version: str,
+    since: datetime | None = None,
+) -> bool:
+    """A page is done if it has extracted rows (written since `since`, for a reprocess) or,
+    outside a reprocess, a recorded extraction failure."""
+    stmt = select(ExtractedField.id).where(
+        ExtractedField.document_id == document_id,
+        ExtractedField.page_number == page,
+        ExtractedField.pipeline_version == pipeline_version,
+        ExtractedField.kind == FieldKind.extracted,
     )
+    if since is not None:
+        stmt = stmt.where(ExtractedField.updated_at >= since)
+    if session.scalar(stmt.limit(1)) is not None:
+        return True
+    if since is not None:
+        return False  # a reprocess retries previously failed pages
     failed = session.scalar(
         select(ShipmentException.id).where(
             ShipmentException.source_type == ExceptionSourceType.page_extraction_failure,
             ShipmentException.source_id == exc_rules.page_failure_key(document_id, page),
         )
     )
-    return has_rows is not None or failed is not None
+    return failed is not None
+
+
+def save_pages(session: Session, document_id: str, pages: list[tuple[str, PageTextSource]]) -> None:
+    """Store page text (spec AC-72); replaces earlier rows for the document."""
+    session.execute(delete(DocumentPage).where(DocumentPage.document_id == document_id))
+    for number, (text, source) in enumerate(pages, start=1):
+        session.add(
+            DocumentPage(
+                document_id=document_id,
+                page_number=number,
+                text=text,
+                source=source,
+                text_sha256=hashlib.sha256(text.encode("utf-8")).hexdigest(),
+            )
+        )
+    session.flush()
+
+
+def load_pages(session: Session, document_id: str) -> list[tuple[str, PageTextSource]] | None:
+    rows = session.scalars(
+        select(DocumentPage)
+        .where(DocumentPage.document_id == document_id)
+        .order_by(DocumentPage.page_number)
+    ).all()
+    return [(r.text, r.source) for r in rows] if rows else None
 
 
 def save_page_fields(
@@ -146,6 +184,7 @@ def save_page_fields(
             "model_version": prov.model_version,
             "prompt_version": prov.prompt_version,
             "pipeline_version": prov.pipeline_version,
+            "updated_at": utcnow(),
         }
         if existing is None:
             session.add(
@@ -400,7 +439,16 @@ def finalize_document(
 
     specs = exc_rules.from_validation(outcomes) + exc_rules.from_reconciliation(comparisons)
     created = create_exceptions(session, document.shipment_id, specs)
+    changed = refresh_source_flags(session, document.shipment_id, pipeline_version)
     shipment = session.get(Shipment, document.shipment_id)
+    if shipment is not None and shipment.status == ShipmentStatus.approved:
+        audit.record(
+            session,
+            "shipment_approval_invalidated",
+            shipment_id=shipment.id,
+            document_id=document.id,
+            details={"reason": "document finalized again"},
+        )
     if shipment is not None:
         open_count = session.scalar(
             select(ShipmentException.id)
@@ -416,4 +464,112 @@ def finalize_document(
         "validation_results": len(outcomes),
         "reconciliation_results": len(comparisons),
         "exceptions_created": created,
+        "exceptions_source_changed": changed,
     }
+
+
+_REC_EXCEPTION_STATUSES = (
+    ReconciliationStatus.mismatch,
+    ReconciliationStatus.missing_value,
+    ReconciliationStatus.needs_review,
+)
+
+
+def current_sources(
+    session: Session, shipment_id: str, pipeline_version: str
+) -> set[tuple[ExceptionSourceType, str]]:
+    """Exception sources whose condition holds now (same natural keys as creation)."""
+    current: set[tuple[ExceptionSourceType, str]] = set()
+    for v in session.scalars(
+        select(ValidationResult).where(
+            ValidationResult.shipment_id == shipment_id,
+            ValidationResult.pipeline_version == pipeline_version,
+            ValidationResult.result == ValidationOutcome.failed,
+        )
+    ):
+        key = f"{v.document_id}:{v.rule_id}:{v.subject_key}"[:100]
+        current.add((ExceptionSourceType.validation_result, key))
+    for r in session.scalars(
+        select(ReconciliationResult).where(
+            ReconciliationResult.shipment_id == shipment_id,
+            ReconciliationResult.pipeline_version == pipeline_version,
+            ReconciliationResult.status.in_(_REC_EXCEPTION_STATUSES),
+        )
+    ):
+        key = f"{r.document_a_id}:{r.document_b_id}:{r.canonical_field}"[:100]
+        current.add((ExceptionSourceType.reconciliation_result, key))
+    docs = session.scalars(select(Document).where(Document.shipment_id == shipment_id)).all()
+    for doc in docs:
+        if not doc.page_count:
+            continue
+        pages_with_rows = set(
+            session.scalars(
+                select(ExtractedField.page_number).where(
+                    ExtractedField.document_id == doc.id,
+                    ExtractedField.pipeline_version == pipeline_version,
+                    ExtractedField.kind == FieldKind.extracted,
+                )
+            ).all()
+        )
+        for page in range(1, doc.page_count + 1):
+            if page not in pages_with_rows:
+                current.add(
+                    (
+                        ExceptionSourceType.page_extraction_failure,
+                        exc_rules.page_failure_key(doc.id, page),
+                    )
+                )
+    targets = {
+        f.id: f
+        for f in session.scalars(
+            select(ExtractedField).where(
+                ExtractedField.document_id.in_([d.id for d in docs]),
+                ExtractedField.kind == FieldKind.extracted,
+                ExtractedField.review_status != ReviewStatus.unreviewed,
+            )
+        )
+    }
+    for proposal in session.scalars(
+        select(ExtractedField).where(
+            ExtractedField.proposal_for_id.in_(list(targets)),
+        )
+    ):
+        target = targets[proposal.proposal_for_id or ""]
+        human = target.human_value if target.human_value is not None else target.raw_value
+        if proposal.raw_value != human:
+            current.add((ExceptionSourceType.field_proposal, exc_rules.proposal_key(target.id)))
+    return current
+
+
+def refresh_source_flags(session: Session, shipment_id: str, pipeline_version: str) -> int:
+    """ADR 0025: flag open/in-review exceptions whose source no longer holds; never close them."""
+    current = current_sources(session, shipment_id, pipeline_version)
+    changes = 0
+    now = utcnow()
+    for exc in session.scalars(
+        select(ShipmentException).where(
+            ShipmentException.shipment_id == shipment_id,
+            ShipmentException.status.in_([ExceptionStatus.open, ExceptionStatus.in_review]),
+        )
+    ):
+        holds = (exc.source_type, exc.source_id) in current
+        if not holds and not exc.source_changed:
+            exc.source_changed, exc.source_changed_at = True, now
+            event = "exception_source_changed"
+        elif holds and exc.source_changed:
+            exc.source_changed, exc.source_changed_at = False, None
+            event = "exception_source_restored"
+        else:
+            continue
+        changes += 1
+        audit.record(
+            session,
+            event,
+            shipment_id=shipment_id,
+            document_id=exc.document_id,
+            entity_type="exception",
+            entity_id=exc.id,
+            details={"source_type": exc.source_type.value},
+        )
+    session.flush()
+    return changes
