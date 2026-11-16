@@ -31,6 +31,13 @@ jobs:
         with:
           python-version: "3.12"
 
+      # Tesseract runs as a separate process (CLAUDE.md rule 11); needed by OCR tests.
+      - name: Install Tesseract OCR
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng
+          tesseract --version
+
       - name: Install locked environment
         run: uv sync --project backend --locked
 

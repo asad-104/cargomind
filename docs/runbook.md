@@ -20,6 +20,10 @@ Model, budget and tolerance settings (defaults in `config.py`; design choices, n
 
 Additional optional settings (defaults in `backend/src/cargomind/config.py`): `MAX_UPLOAD_BYTES` (20 MB), `MAX_PDF_PAGES` (50), `MAX_IMAGE_PIXELS` (50,000,000), `PDF_PARSE_TIMEOUT_SECONDS` (30), `PDF_PARSE_MEMORY_MB` (512), `PDF_DECOMPRESSION_LIMIT_BYTES` (200 MB), `WORKER_ENABLED` (true), `WORKER_POLL_SECONDS` (1), `LOG_LEVEL` (INFO). These defaults are design choices, not measurements.
 
+## OCR (Tesseract)
+
+Pages without a text layer are rendered with pypdfium2 and read with Tesseract, which runs as a separate process (ADR 0026, CLAUDE.md rule 11). Install it with `brew install tesseract` (macOS) or `apt install tesseract-ocr` (CI, Debian/Ubuntu). Tests that need the real binary skip with a stated reason when it is missing. `PAGE_IMAGE_ROUTE=image` sends the page image to the model instead; excerpts are then verified only against Tesseract text, if any.
+
 ## Database backup
 
 ```
@@ -73,6 +77,11 @@ From Phase 3a the worker runs the pipeline. Pause reasons shown by `/queue` and 
 | `budget_exhausted` | The next call would exceed `MODEL_MONTHLY_TOKEN_BUDGET` | Next calendar month (UTC), or at app start if the budget was raised |
 | `provider_quota` | Provider reported quota exhaustion | At `Retry-After`, else next month |
 | `provider_auth` | Provider rejected the key (401/403) | Manual (fix the key, reprocess in 3b) |
+| `daily_quota_exhausted` | A model's daily request quota (RPD) is used up and no fallback is available (always the case in evaluation mode) | Automatically at the next midnight America/Los_Angeles |
+| `model_version_changed` | The API returned a model version different from `GEMINI_*_VERIFIED_VERSION` | At the next app start after a person updates the verified version |
+| `ocr_unavailable` | A page has no text layer, route `tesseract` is configured and the Tesseract binary is missing | At the next app start once Tesseract is installed |
+| `free_tier_verification_required` | Google requires the project to be verified for free-tier use | Manual: verify the project in AI Studio (never add billing), then reprocess |
+| `billing_required` | The provider asks for payment or billing (HTTP 402, or a billing precondition) | Never automatic: billing is never enabled (CLAUDE.md rule 4); report it |
 
 A paused job writes no placeholder fields. Pages already completed are kept and skipped on resume.
 
