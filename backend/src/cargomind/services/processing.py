@@ -25,6 +25,7 @@ Nothing is ever guessed or filled in (AC-18).
 from __future__ import annotations
 
 import base64
+import io
 import logging
 import secrets
 from collections.abc import Callable
@@ -32,6 +33,7 @@ from dataclasses import dataclass, replace
 from datetime import datetime
 from pathlib import Path
 
+from PIL import Image
 from sqlalchemy import func, select
 
 from cargomind.adapters.model.base import ChatRequest, ImagePart
@@ -136,7 +138,10 @@ class PipelineHandler:
         self.nonce = nonce
         s = container.settings
         self.ocr: OcrEngine = ocr_engine or TesseractOcr(
-            s.tesseract_command, s.tesseract_language, s.tesseract_timeout_seconds
+            s.tesseract_command,
+            s.tesseract_language,
+            s.tesseract_timeout_seconds,
+            s.tesseract_memory_mb,
         )
         self._since: datetime | None = None
         self._images: dict[int, ImagePart] = {}
@@ -270,7 +275,10 @@ class PipelineHandler:
         if index in self._images:
             return self._images[index]
         if doc.detected != DetectedFileType.pdf:
-            image = ImagePart(MEDIA_TYPES[doc.detected], doc.path.read_bytes())
+            data = doc.path.read_bytes()
+            with Image.open(io.BytesIO(data)) as probe:  # header only; size was checked at upload
+                width, height = probe.size
+            image = ImagePart(MEDIA_TYPES[doc.detected], data, width, height)
         else:
             settings = self.container.settings
             outcome = run_sandboxed(
@@ -287,7 +295,12 @@ class PipelineHandler:
             result = outcome.result or {}
             if outcome.status != "ok" or result.get("status") != "ok":
                 raise _Fail(f"render_failed:{outcome.status}:{result.get('status')}"[:64])
-            image = ImagePart("image/png", base64.b64decode(str(result["png_b64"])))
+            image = ImagePart(
+                "image/png",
+                base64.b64decode(str(result["png_b64"])),
+                int(result["width"]),
+                int(result["height"]),
+            )
         self._images[index] = image
         return image
 

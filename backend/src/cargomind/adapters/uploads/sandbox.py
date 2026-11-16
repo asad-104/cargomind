@@ -96,6 +96,73 @@ class _Drain:
         return b"".join(self._chunks)
 
 
+@dataclass(frozen=True)
+class LimitedRun:
+    status: Literal["ok", "timeout", "memory_exceeded", "output_too_large"]
+    returncode: int | None
+    stdout: bytes
+    peak_rss_bytes: int | None
+
+
+def run_limited(
+    argv: list[str],
+    stdin_data: bytes,
+    *,
+    timeout_seconds: float,
+    memory_mb: int,
+    env: dict[str, str],
+    max_output_bytes: int = MAX_OUTPUT_BYTES,
+) -> LimitedRun:
+    """Run any command with the parent-side limits used by the sandbox: wall-clock timeout,
+    RSS polled via /bin/ps every 50 ms with a kill above `memory_mb`, and capped output.
+    Pipes are drained concurrently. The memory cap is enforced only by polling, so a fast
+    allocation can overshoot it before the next poll (see docs/runbook.md)."""
+    cap_bytes = memory_mb * 1024 * 1024
+    proc = subprocess.Popen(  # noqa: S603 - fixed argv, no shell
+        argv,
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        env=env,
+        close_fds=True,
+    )
+    assert proc.stdin is not None  # noqa: S101 - narrowing
+    assert proc.stdout is not None  # noqa: S101 - narrowing
+    assert proc.stderr is not None  # noqa: S101 - narrowing
+    out = _Drain(proc.stdout, max_output_bytes)
+    err = _Drain(proc.stderr, MAX_STDERR_BYTES)
+    try:
+        proc.stdin.write(stdin_data)
+        proc.stdin.close()
+    except BrokenPipeError:
+        pass
+    deadline = time.monotonic() + timeout_seconds
+    peak = 0
+    killed: Literal["timeout", "memory_exceeded", "output_too_large"] | None = None
+    while proc.poll() is None:
+        if time.monotonic() >= deadline:
+            killed = "timeout"
+            break
+        if out.overflow:
+            killed = "output_too_large"
+            break
+        rss = _rss_bytes(proc.pid)
+        if rss is not None:
+            peak = max(peak, rss)
+            if rss > cap_bytes:
+                killed = "memory_exceeded"
+                break
+        time.sleep(_POLL_SECONDS)
+    if killed is not None:
+        proc.kill()
+        proc.wait()
+    out.join()
+    err.join()
+    return LimitedRun(
+        killed or "ok", proc.returncode, out.data() if not killed else b"", peak or None
+    )
+
+
 def run_sandboxed(
     func_ref: str,
     payload: dict[str, Any],

@@ -71,9 +71,11 @@ class Settings(BaseSettings):
     gemini_primary_verified_version: str = ""
     gemini_fallback_verified_version: str = ""
     gemini_second_arm_verified_version: str = ""
-    #: thinkingConfig: level MINIMAL by default; a budget, if set, is sent instead.
-    gemini_thinking_level: Literal["MINIMAL", "LOW", "MEDIUM", "HIGH", ""] = "MINIMAL"
-    gemini_thinking_budget: int | None = Field(default=None, ge=0)
+    #: thinkingConfig per model: "MINIMAL" | "LOW" | "MEDIUM" | "HIGH" | "budget:<n>" | "omit".
+    gemini_primary_thinking: str = "MINIMAL"
+    gemini_fallback_thinking: str = "MINIMAL"
+    #: Gemma support for thinkingConfig is not documented; omitted until verified live.
+    gemini_second_arm_thinking: str = "omit"
     #: Free-tier limits from the AI Studio console, 2026-11-13 (per model, per project).
     gemini_primary_rpm: int = Field(default=15, gt=0)
     gemini_primary_tpm: int = Field(default=250_000, gt=0)
@@ -102,6 +104,7 @@ class Settings(BaseSettings):
     tesseract_command: str = "tesseract"
     tesseract_language: str = "eng"
     tesseract_timeout_seconds: float = Field(default=60.0, gt=0)
+    tesseract_memory_mb: int = Field(default=512, gt=0)
 
     # --- Dormant Mistral adapter (unverified; ADR 0005 superseded) ---
     model_name: str = ""
@@ -180,6 +183,25 @@ class Settings(BaseSettings):
                 "other moving aliases are not allowed"
             )
         return value
+
+    @field_validator(
+        "gemini_primary_thinking", "gemini_fallback_thinking", "gemini_second_arm_thinking"
+    )
+    @classmethod
+    def _thinking_spec(cls, value: str) -> str:
+        value = value.strip()
+        if value.upper() in {"MINIMAL", "LOW", "MEDIUM", "HIGH"}:
+            return value.upper()
+        if value.lower() == "omit" or re.fullmatch(r"budget:\d+", value):
+            return value.lower()
+        raise ValueError('thinking must be MINIMAL, LOW, MEDIUM, HIGH, "budget:<n>" or "omit"')
+
+    def thinking_for(self, model_id: str) -> str:
+        if model_id and model_id == self.gemini_fallback_model:
+            return self.gemini_fallback_thinking
+        if model_id and model_id == self.gemini_second_arm_model:
+            return self.gemini_second_arm_thinking
+        return self.gemini_primary_thinking
 
     @property
     def model_configured(self) -> bool:

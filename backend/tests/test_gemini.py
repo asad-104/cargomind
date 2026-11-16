@@ -8,6 +8,7 @@ from __future__ import annotations
 import base64
 import json
 import random
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
@@ -139,7 +140,9 @@ def test_thinking_budget_and_inline_image() -> None:
         return httpx.Response(200, json=_ok())
 
     png = b"\x89PNG\r\n\x1a\nfake"
-    _adapter(handler, thinking_budget=0).chat_json(_request(images=(ImagePart("image/png", png),)))
+    _adapter(handler, thinking="budget:0").chat_json(
+        _request(images=(ImagePart("image/png", png),))
+    )
     gen, parts = seen["body"]["generationConfig"], seen["body"]["contents"][0]["parts"]
     assert gen["thinkingConfig"] == {"thinkingBudget": 0}
     assert parts[1] == {
@@ -725,3 +728,70 @@ def test_cache_hit_sends_nothing_and_uses_no_quota(gw: Any) -> None:  # AC-79
     assert not fresh.cache_hit and len(fake.calls) == 3
     with factory() as session:
         assert session.query(ResponseCache).count() == 2  # refreshed entry replaced
+
+
+# --- TPM reservation for page images (documented tile rule) ---
+
+
+@pytest.mark.parametrize(
+    ("width", "height", "tokens"),
+    [
+        (300, 300, 258),  # small: both sides <= 384 px
+        (384, 384, 258),
+        (960, 540, 1548),  # Google's own example: 6 tiles
+        (1240, 1754, 1548),  # A4 at 150 DPI: 6 tiles
+        (1654, 2339, 3096),  # A4 at 200 DPI: 12 tiles on the 768 px grid
+        (None, None, 3096),  # unknown size: conservative
+    ],
+)
+def test_image_token_estimate(width: int | None, height: int | None, tokens: int) -> None:
+    from cargomind.services.model_gateway import estimate_image_tokens
+
+    assert estimate_image_tokens(width, height) == tokens
+
+
+def test_request_estimate_includes_each_image() -> None:
+    from cargomind.services.model_gateway import estimate_input_tokens
+
+    text_only = estimate_input_tokens(_request())
+    with_image = estimate_input_tokens(_request(images=(ImagePart("image/png", b"x", 1240, 1754),)))
+    assert with_image - text_only == 1548
+
+
+# --- Thinking config per model ---
+
+
+def test_thinking_config_per_model() -> None:
+    from cargomind.adapters.model.gemini import thinking_config
+
+    assert thinking_config("MINIMAL") == {"thinkingLevel": "MINIMAL"}
+    assert thinking_config("budget:0") == {"thinkingBudget": 0}
+    assert thinking_config("omit") is None
+    specs = {PRIMARY: "MINIMAL", "gemma-4-31b-it": "omit", FALLBACK: "budget:0"}
+    seen: list[dict[str, Any]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(json.loads(request.content)["generationConfig"])
+        return httpx.Response(200, json=_ok())
+
+    adapter = _adapter(handler, thinking=lambda model: specs[model])
+    for model in specs:
+        adapter.chat_json(replace(_request(), model_id=model))
+    assert seen[0]["thinkingConfig"] == {"thinkingLevel": "MINIMAL"}
+    assert "thinkingConfig" not in seen[1]
+    assert seen[2]["thinkingConfig"] == {"thinkingBudget": 0}
+
+
+def test_thinking_settings_per_role_and_validation(make_settings: SettingsFactory) -> None:
+    settings = make_settings(
+        gemini_primary_model=PRIMARY,
+        gemini_fallback_model=FALLBACK,
+        gemini_second_arm_model="gemma-4-31b-it",
+        gemini_fallback_thinking="budget:0",
+    )
+    assert settings.thinking_for(PRIMARY) == "MINIMAL"
+    assert settings.thinking_for(FALLBACK) == "budget:0"
+    assert settings.thinking_for("gemma-4-31b-it") == "omit"
+    for bad in ("none", "budget:x", "ultra"):
+        with pytest.raises(ValidationError):
+            make_settings(gemini_primary_thinking=bad)

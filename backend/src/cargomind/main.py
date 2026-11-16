@@ -51,8 +51,7 @@ def build_adapter(settings: Settings) -> ModelAdapter | None:
             api_key=settings.gemini_api_key.get_secret_value(),
             model_id=settings.gemini_primary_model,
             timeout_seconds=settings.model_timeout_seconds,
-            thinking_level=settings.gemini_thinking_level,
-            thinking_budget=settings.gemini_thinking_budget,
+            thinking=settings.thinking_for,
         )
     if settings.ai_provider == "mistral" and settings.mistral_api_key is not None:
         return MistralAdapter(  # dormant, unverified (ADR 0005 superseded)

@@ -22,6 +22,7 @@ from __future__ import annotations
 import base64
 import json
 import re
+from collections.abc import Callable
 from typing import Any
 
 import httpx
@@ -61,6 +62,15 @@ BLOCKING_FINISH_REASONS = frozenset(
 )
 _MOVING = re.compile(r"(^|[-_.:/])(latest|preview|exp|experimental)($|[-_.:/0-9])", re.I)
 _DURATION = re.compile(r"^(\d+(?:\.\d+)?)s$")
+
+
+def thinking_config(spec: str) -> dict[str, Any] | None:
+    """'omit' → no thinkingConfig; 'budget:N' → thinkingBudget; otherwise thinkingLevel."""
+    if spec == "omit":
+        return None
+    if spec.startswith("budget:"):
+        return {"thinkingBudget": int(spec.split(":", 1)[1])}
+    return {"thinkingLevel": spec}
 
 
 def check_model_id(model_id: str) -> str:
@@ -153,13 +163,12 @@ class GeminiAdapter:
         api_key: str,
         model_id: str,
         timeout_seconds: float,
-        thinking_level: str = "MINIMAL",
-        thinking_budget: int | None = None,
+        thinking: Callable[[str], str] | str = "MINIMAL",
         transport: httpx.BaseTransport | None = None,
     ) -> None:
         self.model_id = check_model_id(model_id)
-        self.thinking_level = thinking_level
-        self.thinking_budget = thinking_budget
+        #: Per-model thinking spec: a function of the model ID, or one spec for all models.
+        self.thinking = thinking
         self._client = httpx.Client(
             base_url=base_url.rstrip("/"),
             headers={"x-goog-api-key": api_key, "Accept": "application/json"},
@@ -186,7 +195,8 @@ class GeminiAdapter:
             raise InvalidResponseError("response is not a JSON object")
         return data
 
-    def build_body(self, request: ChatRequest) -> dict[str, Any]:
+    def build_body(self, request: ChatRequest, model: str | None = None) -> dict[str, Any]:
+        model = model or self.model_id
         system = "\n\n".join(m["content"] for m in request.messages if m["role"] == "system")
         parts: list[dict[str, Any]] = [
             {"text": m["content"]} for m in request.messages if m["role"] == "user"
@@ -206,10 +216,10 @@ class GeminiAdapter:
             "responseMimeType": "application/json",
             "responseJsonSchema": to_gemini_schema(request.json_schema),
         }
-        if self.thinking_budget is not None:
-            generation["thinkingConfig"] = {"thinkingBudget": self.thinking_budget}
-        elif self.thinking_level:
-            generation["thinkingConfig"] = {"thinkingLevel": self.thinking_level}
+        spec = self.thinking(model) if callable(self.thinking) else self.thinking
+        config = thinking_config(spec)
+        if config is not None:
+            generation["thinkingConfig"] = config
         body: dict[str, Any] = {
             "contents": [{"role": "user", "parts": parts}],
             "generationConfig": generation,
@@ -221,7 +231,7 @@ class GeminiAdapter:
     def chat_json(self, request: ChatRequest) -> ChatResult:
         model = check_model_id(request.model_id or self.model_id)
         data = self._request(
-            "POST", f"/v1beta/models/{model}:generateContent", self.build_body(request)
+            "POST", f"/v1beta/models/{model}:generateContent", self.build_body(request, model)
         )
         feedback = data.get("promptFeedback")
         if isinstance(feedback, dict) and feedback.get("blockReason"):

@@ -98,6 +98,9 @@ Logs are JSON lines on stderr with `request_id` (API) or `job_id` (worker). They
   - A single 1.5 GB allocation was killed by the parent watch at an observed RSS of ~311 MB.
 
   The cap is therefore enforced with a detection delay and can be overshot by a fast allocation. Where `setrlimit` works (e.g. Linux CI), it is also applied. The tests in `backend/tests/test_sandbox_and_probe.py` (marker `slow`) check this behaviour.
+- **Tesseract memory cap.** Tesseract runs as a separate process under the same parent-side limits as the parse sandbox: a wall-clock timeout (`TESSERACT_TIMEOUT_SECONDS`) and an RSS cap (`TESSERACT_MEMORY_MB`, default 512) polled with `/bin/ps` every 50 ms.
+  - What remains: there is no OS-level limit on macOS (`setrlimit` is refused), and polling means a fast allocation can overshoot the cap before the kill.
+  - Unlike the Python parse sandbox, Tesseract has no in-process watchdog.
 - **Failed documents cannot be removed individually.** A document that fails upload checks (e.g. `unreadable_pdf`) stays in its shipment. Removing it currently requires deleting the shipment. Spec AC-41 blocks approval while a document is failed, so a per-document delete or dismiss action is needed before Phase 5 (open question).
 - **Rate limits are in memory.** They are per process and reset on restart, which is acceptable for a single-user local app.
 - **Reviewer identity is not authenticated** (ADR 0023).

@@ -17,6 +17,9 @@ class ImagePart:
 
     mime_type: str
     data: bytes
+    #: Pixel size, used for the TPM reservation (documented tile rule).
+    width: int | None = None
+    height: int | None = None
 
 
 @dataclass(frozen=True)

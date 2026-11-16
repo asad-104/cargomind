@@ -26,6 +26,7 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import math
 import random
 import time
 from collections.abc import Callable
@@ -130,12 +131,34 @@ def tokens_used_this_month(session: Session, now: datetime) -> int:
     return int(used or 0)
 
 
+IMAGE_TILE_TOKENS = 258
+SMALL_IMAGE_MAX_SIDE = 384
+TILE_SIDE = 768
+#: Used only when an image's pixel size is unknown (conservative: 12 tiles).
+UNKNOWN_IMAGE_TOKENS = 12 * IMAGE_TILE_TOKENS
+
+
+def estimate_image_tokens(width: int | None, height: int | None) -> int:
+    """Input tokens reserved for one image, from Google's documented rule (accessed 2026-11-16):
+    258 tokens if both sides are <= 384 px; otherwise 258 per tile. The docs describe tiles
+    of 768x768 px and give a crop-unit formula (crop = min(w, h) / 1.5; 960x540 → 6 tiles).
+    For large pages these differ, so the reservation takes the larger of the two counts.
+    Recorded usage always comes from the provider."""
+    if not width or not height:
+        return UNKNOWN_IMAGE_TOKENS
+    if width <= SMALL_IMAGE_MAX_SIDE and height <= SMALL_IMAGE_MAX_SIDE:
+        return IMAGE_TILE_TOKENS
+    crop = max(int(min(width, height) / 1.5), 1)
+    crop_tiles = math.ceil(width / crop) * math.ceil(height / crop)
+    grid_tiles = math.ceil(width / TILE_SIDE) * math.ceil(height / TILE_SIDE)
+    return IMAGE_TILE_TOKENS * max(crop_tiles, grid_tiles)
+
+
 def estimate_input_tokens(request: ChatRequest) -> int:
-    """Rough pre-call estimate (≈4 characters per token; 258 tokens per 768 px tile is
-    the documented image cost, approximated here as 1,548 tokens per page image) used only
-    for budget and TPM reservation. Recorded usage always comes from the provider."""
+    """Rough pre-call estimate used only for budget and TPM reservation: about 4 characters
+    per token for text, plus the tile rule per image. Recorded usage comes from the provider."""
     text = sum(len(m.get("content", "")) for m in request.messages) // 4 + 1
-    return text + 1548 * len(request.images)
+    return text + sum(estimate_image_tokens(i.width, i.height) for i in request.images)
 
 
 def cache_key(provider: str, model: str, verified_version: str, ctx: CallContext) -> str:

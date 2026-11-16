@@ -7,6 +7,7 @@ parent's RSS polling (see docs/runbook.md, "Known limitations").
 
 from __future__ import annotations
 
+import shutil
 import sys
 import time
 from pathlib import Path
@@ -141,3 +142,60 @@ def test_large_output_is_drained_not_deadlocked() -> None:
     )
     assert result.status == "ok"
     assert result.result is not None and len(result.result["blob"]) == 3_000_000
+
+
+# --- run_limited (used for Tesseract) ---
+
+HOG = [
+    sys.executable,
+    "-c",
+    "import time\nb=[]\nfor _ in range(60):\n    b.append(b'x'*25*1024*1024); time.sleep(0.02)",
+]
+ENV = {"PATH": "/usr/bin:/bin"}
+
+
+@pytest.mark.slow
+def test_run_limited_memory_cap_timeout_and_output() -> None:
+    from cargomind.adapters.uploads.sandbox import run_limited
+
+    hog = run_limited(HOG, b"", timeout_seconds=30, memory_mb=128, env=ENV)
+    assert hog.status == "memory_exceeded"
+    slow = run_limited(
+        [sys.executable, "-c", "import time; time.sleep(30)"],
+        b"",
+        timeout_seconds=1,
+        memory_mb=256,
+        env=ENV,
+    )
+    assert slow.status == "timeout"
+    big = run_limited(
+        [sys.executable, "-c", "import sys; sys.stdout.write('y'*3000000)"],
+        b"",
+        timeout_seconds=15,
+        memory_mb=256,
+        env=ENV,
+    )
+    assert big.status == "ok" and len(big.stdout) == 3_000_000
+    echo = run_limited(
+        [sys.executable, "-c", "import sys; sys.stdout.write(sys.stdin.read())"],
+        b"hello",
+        timeout_seconds=15,
+        memory_mb=256,
+        env=ENV,
+    )
+    assert (echo.status, echo.stdout, echo.returncode) == ("ok", b"hello", 0)
+
+
+@pytest.mark.slow
+@pytest.mark.skipif(
+    shutil.which("tesseract") is None,
+    reason="Tesseract binary not found (brew install tesseract / apt install tesseract-ocr)",
+)
+def test_tesseract_runs_under_memory_cap() -> None:
+    from cargomind.adapters.text.tesseract import OcrFailedError, TesseractOcr
+    from tests.helpers.files import make_text_image
+
+    image = make_text_image(["PACKING LIST", "Gross Weight: 520.0 kg"])
+    assert "PACKING LIST" in TesseractOcr(memory_mb=512).image_to_text(image)
+    with pytest.raises(OcrFailedError, match="memory_exceeded"):
+        TesseractOcr(memory_mb=1).image_to_text(image)  # far below its working set
