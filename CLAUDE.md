@@ -2,7 +2,7 @@
 
 Read this file fully at the start of every session. It is the source of truth for how work is done in this repo.
 
-**Current phase:** 3b — review, export, reprocess.
+**Current phase:** 3c — switch provider to Gemini and first approved live run.
 
 ## Phases
 
@@ -15,7 +15,7 @@ Each phase ends with a written report and stops until explicit go-ahead.
 | 2 | Backend foundations: scaffold, config, DB + migrations, upload security, storage, job queue, health, logging, CI | Tests, lint and types pass locally |
 | 3a | Offline pipeline + model adapter (mocked): text extraction, classification, schemas, normalization, validation, reconciliation, exceptions, budgets; FakeModelAdapter and httpx.MockTransport tests only | Pipeline works end to end on generated PDFs with the fake model; no live calls |
 | 3b | Review, export, reprocess and document-delete APIs | Review/export/reprocess/delete ACs tested |
-| 3c | First approved live Mistral run; model and OCR decision (ADR 0005, 0007) | Adapter shapes verified live; ADRs 0005/0007 decided |
+| 3c | Switch provider to Gemini (ADR 0026) and first approved live run | Gemini adapter and page routes tested offline; live feasibility test run after approval; adapter shapes verified live |
 | 4 | Synthetic generator, baseline, eval harness, dev runs, pre-registration frozen | Held-out set hashed; prompts and schemas tagged |
 | 5 | Frontend: tokens + `/design` gallery first, then all screens, recorded mode | Screens connected to the real API; states and a11y checked |
 | 6 | Integration, failure-path and injection tests, security hardening, a11y checks | Production checklist met or gaps documented |
@@ -32,16 +32,16 @@ Pipeline: ingest → extract text (PDF text layer or OCR) → classify document 
 ## Hard rules (never break these)
 
 1. **No fabrication.** No fake AI output, fake metrics, fake evidence, fake confidence values, hardcoded success responses, or claims that tests or visual checks passed unless they were actually run. If the model API fails, the job pauses; it never invents output.
-2. **Secrets.** The Mistral key lives only in `.env` (gitignored). Never print, log, echo, cat or commit it or any `.env` content. Never ask for the key. Logs never contain secrets or document content.
-3. **Approval required before:** installing any dependency or tool (check free disk first); any development session, test run or evaluation run that calls the Mistral API (state the maximum call count, estimated tokens and time first); `git push`, creating a remote, making anything public, or deploying; deleting or overwriting existing work. The running app calls the API only in live mode, after a user upload, within the configured budget.
+2. **Secrets.** The Gemini API key (`GEMINI_API_KEY`) lives only in `.env` (gitignored), as would any other provider key. Never print, log, echo, cat or commit it or any `.env` content. Never ask for the key. Logs never contain secrets or document content.
+3. **Approval required before:** installing any dependency or tool (check free disk first); any development session, test run or evaluation run that calls the Gemini API or any other model API (state the maximum call count, estimated tokens, which model's daily quota it uses and the time first); `git push`, creating a remote, making anything public, or deploying; deleting or overwriting existing work. The running app calls the API only in live mode, after a user upload, within the configured budget.
 4. **Free tier only.** Never add a payment method or anything that costs money.
-5. **No local LLMs or generative models.** The only AI provider is the Mistral API, called from the backend through the provider adapter. The frontend never talks to Mistral. OCR: Mistral OCR through the adapter if the plan includes it; otherwise Tesseract, which is allowed as a non-generative OCR engine (ADR 0007).
-6. **Only synthetic or public documents** are ever sent to Mistral (the free tier may use inputs for training).
+5. **No local LLMs or generative models.** The only AI provider is the Google Gemini API free tier (ADR 0026), called from the backend through the provider adapter. The frontend never talks to the model API. The Mistral adapter is kept only as a dormant, unverified option. OCR: Tesseract, allowed as a local non-generative OCR engine, run as a separate process.
+6. **Only synthetic or public documents** are ever sent to the model API (the Gemini free tier may use inputs to improve Google's products, and human reviewers may read them).
 7. **Docker is never run on the development Mac.** A `Dockerfile` may exist; it is built only in GitHub Actions.
 8. **Repo content is project material only.** No career, job-search, CV, interview or recruiter text in code, docs, comments or commit messages.
 9. **Scope.** Do not cut scope to save time and do not add unrequested scope. If something is too large, propose options and stop for a decision.
 10. **Every milestone ends with a written report and stops.** Do not start the next milestone without explicit go-ahead.
-11. **Licences.** Dependencies must be permissive (MIT, BSD, Apache, ISC) or LGPL-compatible. MPL-2.0 is allowed for unmodified dependencies. No AGPL (so no PyMuPDF; use pypdf). Check a package's licence and its transitive dependencies' licences BEFORE installing it, using the package index metadata; never install first and check after.
+11. **Licences.** Dependencies must be permissive (MIT, BSD, Apache, ISC) or LGPL-compatible. MPL-2.0 is allowed for unmodified dependencies. No AGPL (so no PyMuPDF; use pypdf). Check a package's licence and its transitive dependencies' licences BEFORE installing it, using the package index metadata; never install first and check after. External command-line tools invoked as separate processes (not linked, imported or redistributed by this project) may be GPL. Python and JavaScript dependencies stay permissive, LGPL-compatible or MPL-2.0. Never AGPL.
 12. **ADRs.** Changing an accepted ADR requires a new superseding ADR.
 13. **Commits.** `make check` must pass before every commit; never commit if it fails.
 
@@ -64,15 +64,17 @@ Modular monolith. No microservices, PostgreSQL, Redis or Celery without a demons
 - **SQLite:** WAL mode, busy timeout, short transactions.
 - **Shipment grouping:** the user creates a shipment and uploads documents into it. No automatic cross-shipment matching in v1.
 - **Single user:** no authentication. The reviewer identity is a name entered or selected in the app, recorded in the audit trail but not authenticated (documented limitation).
-- **Job queue:** DB-backed. One in-process worker started in the FastAPI lifespan, claiming one job at a time atomically from `ProcessingJob`. On startup, stale `running` jobs are reset to `queued`. Idempotent; no double processing. Throttled to the Mistral rate limit, exponential backoff on HTTP 429, pause on quota exhaustion and resume later, shown in the UI.
+- **Job queue:** DB-backed. One in-process worker started in the FastAPI lifespan, claiming one job at a time atomically from `ProcessingJob`. On startup, stale `running` jobs are reset to `queued`. Idempotent; no double processing. Throttled to the per-model provider limits (RPM, input TPM, RPD; ADR 0026), exponential backoff on HTTP 429 and 5xx, pause on daily-quota or budget exhaustion and resume after the reset, shown in the UI.
 - **Recorded mode:** the frontend data layer can switch between the live API and a read-only recorded data source (cached real evaluation outputs) for a no-key static demo, hosted on GitHub Pages in Phase 7 (after approval). Recorded data is always visibly labelled "Recorded".
 
 ## Model adapter
 
-- Provider-independent interface so tests can mock it.
-- Config from environment only: provider, model name with **pinned dated version (never `-latest`)**, base URL, API key, timeout, temperature, max output tokens, rate limit (req/s), monthly token budget.
-- Record provider, model, model version and prompt version on every extracted field.
-- Free-tier limits are reported, not verified, until confirmed in the Mistral console: about 1 request/second per model, 500k tokens/minute, 1B tokens/month.
+- Provider-independent interface so tests can mock it. Provider: Gemini API (`generateContent` over REST, ADR 0026); Mistral adapter dormant.
+- Config from environment only: provider, API key, primary / fallback / second-arm model IDs and their verified versions, base URL, timeout, temperature (0), max output tokens, thinking level, per-model RPM, TPM and RPD, monthly token budget.
+- **Model IDs:** Use the provider's stable model ID; never IDs containing latest, preview, exp or other moving aliases; use a dated version whenever the provider offers one. Record the API-returned model version on every call. If it differs from the version verified live (MODEL_VERIFIED_VERSION in config), pause with model_version_changed until a person updates the verified version. The evaluation runner refuses to mix model versions within a run.
+- Record provider, model ID, API-returned model version, prompt version and schema version on every extracted field and model call.
+- Free-tier limits (AI Studio console, 2026-11-13, per model, per project): Gemini 3.5 Flash Lite and 3.1 Flash Lite 15 RPM / 250K input TPM / 500 RPD; Gemma 4 31B 30 RPM / 16K TPM / 14,400 RPD. Daily quotas reset at midnight Pacific time (Google docs). Limits can change; they are configuration, not code.
+- The app may fall back from the primary to the fallback model when the primary's daily quota is exhausted; the evaluation runner never falls back.
 
 ## Domain rules
 

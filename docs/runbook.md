@@ -10,7 +10,7 @@ All commands run from the repository root. Python comes only from `uv` using Hom
 | Apply migrations | `make migrate` | `alembic upgrade head`; creates `data/cargomind.db` |
 | Run the API | `make dev` | Migrates first, then serves on `127.0.0.1:8000`. `CARGOMIND_RELOAD=1 make dev` enables auto-reload (spawns a second process). |
 | Fast tests | `make test` | Excludes `slow` and `integration` |
-| All tests except real-API ones | `make test-all` | `integration` tests (real Mistral calls) never run without approval |
+| All tests except real-API ones | `make test-all` | `integration` tests (real Gemini calls) never run without approval |
 | Lint / format / types | `make lint`, `make format`, `make typecheck` | ruff, mypy (strict for `src/`) |
 | Everything CI runs | `make check` | lint + typecheck + fast tests |
 
@@ -68,7 +68,7 @@ From Phase 3a the worker runs the pipeline. Pause reasons shown by `/queue` and 
 
 | `pause_reason` | Meaning | Resumes |
 |---|---|---|
-| `model_unconfigured` | `MISTRAL_API_KEY`, `MODEL_NAME` or `MODEL_VERSION` (and `OCR_MODEL_*` for pages without a text layer) not set | At the next app start once configured |
+| `model_unconfigured` | `GEMINI_API_KEY`, `GEMINI_PRIMARY_MODEL` or `GEMINI_PRIMARY_VERIFIED_VERSION` not set | At the next app start once configured |
 | `rate_limited` | HTTP 429 persisted after `MODEL_MAX_RATE_LIMIT_RETRIES` | Automatically at `resume_at` |
 | `budget_exhausted` | The next call would exceed `MODEL_MONTHLY_TOKEN_BUDGET` | Next calendar month (UTC), or at app start if the budget was raised |
 | `provider_quota` | Provider reported quota exhaustion | At `Retry-After`, else next month |

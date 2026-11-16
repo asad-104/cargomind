@@ -1,6 +1,6 @@
 # ADR 0005 — Model provider adapter and pinned Mistral model
 
-**Status:** Proposed (depends on Mistral console facts and the first live call, Phase 3c)
+**Status:** Superseded by ADR 0026 (2026-11-16; switch to the Gemini API free tier). Kept for history.
 **Updated:** 2026-11-11 (Phase 3a): implementation notes and public documentation consulted.
 
 ## Context

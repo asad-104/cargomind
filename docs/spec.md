@@ -14,7 +14,7 @@ Pipeline: ingest → extract text (PDF text layer or OCR) → classify → extra
 - The user creates a shipment and uploads PDF, PNG or JPEG documents into it.
 - Document types: commercial invoice, packing list, bill of lading, purchase order, delivery instruction, supporting certificate, other/unknown.
 - One in-process background worker processes one document at a time.
-- Mistral API as the only AI provider, called only from the backend through the provider adapter.
+- *(revised)* Google Gemini API free tier (ADR 0026) as the only AI provider, called only from the backend through the provider adapter. Pages without a text layer are read with local Tesseract OCR and/or sent to the model as page images (both page-scoped).
 - Human review of fields and exceptions, with a full audit trail.
 - JSON and CSV export per shipment.
 - Recorded mode: a read-only, no-key static demo built from cached real evaluation outputs.
@@ -24,7 +24,7 @@ Pipeline: ingest → extract text (PDF text layer or OCR) → classify → extra
 
 - Authentication, multi-user access control and multi-tenancy (the reviewer name is recorded but not authenticated).
 - Automatic cross-shipment matching or document-to-shipment assignment.
-- Local LLMs or generative models; any AI provider other than Mistral.
+- *(revised)* Local LLMs or generative models; any AI provider other than Gemini (the Mistral adapter is dormant and unverified). Paid tiers of any provider.
 - Real (non-synthetic, non-public) documents sent to the model.
 - File formats other than PDF, PNG and JPEG.
 - External transactions (customs filing, carrier booking, payments, email).
@@ -234,3 +234,17 @@ Each criterion must be verified by an automated test unless marked *(manual chec
   - containers: four letters ending in U, J or Z followed by seven digits, e.g. `CSQU3054383`
 
   An accepted correction is stored, and its normalized value can always be compared (it is never Not comparable because of its format).
+- **AC-76** Per-model limits (RPM, input-token TPM, RPD; ADR 0026) are enforced before every model request and are computed from `model_calls` rows, so they survive restarts. The Pacific-time day is used for RPD. Cache hits do not count. `GET /usage` shows, for today and each configured model: requests, input, output and thought tokens, cache hits, the limits and the next reset time.
+- **AC-77** When the primary model's daily quota is exhausted (RPD reached, or provider 429 `quota_exceeded`):
+  - the app uses the configured fallback model, and the model ID is recorded on every field and model call
+  - with no fallback, the job pauses with `daily_quota_exhausted` until the next midnight America/Los_Angeles
+  - in evaluation mode there is never a fallback; the run pauses instead
+- **AC-78** Every model call records the API-returned model version. If a verified version is configured for that model and the returned version differs (or is missing), the output is not used, the call is recorded with `model_version_changed`, and the job pauses with `model_version_changed` until a person updates the verified version.
+- **AC-79** Model outputs are cached locally by document SHA-256, page, provider, model ID, verified model version, prompt version, schema version and attempt. A cache hit sends no request, uses no quota and is recorded as a `cache_hit` model call. Cached content never appears in logs, audit events or exports beyond what the fields already expose.
+- **AC-80** Pages without a text layer are rendered one at a time (pypdfium2, in the sandbox) and handled by the configured route; each extraction request covers one page:
+  - (a) Tesseract text is stored in `document_pages` (source `ocr`) and sent through the text prompt
+  - (b) the page image is sent; excerpts are verified against Tesseract text when available, otherwise every value on that page is uncertain ("not independently verifiable")
+
+  A missing Tesseract binary, when it is needed, pauses the job with `ocr_unavailable`.
+- **AC-81** A safety block (`promptFeedback.blockReason`, or a safety-type `finishReason`) or a 400 invalid request fails that page with its reason, as an extraction-failure exception (AC-69), with no retry and no value. `FREE_TIER_VERIFICATION_REQUIRED`, payment-required and billing-related precondition errors pause the job with a visible reason. No paid tier is ever enabled.
+- **AC-82** Provider errors are mapped from either body format: Google's classic `{"error": {"code": <int>, "status": "...", "details": [...]}}` and the snake_case `{"error": {"code": "quota_exceeded", "message": ...}}`. 429 per-minute limits back off (honouring `Retry-After` or `RetryInfo`); 5xx and timeouts back off exponentially up to the cap, then count as a failed attempt. Response bodies are never logged or copied into error messages.

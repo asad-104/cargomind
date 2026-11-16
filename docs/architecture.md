@@ -4,7 +4,7 @@ Status: Draft (Phase 1). Describes the planned design; nothing here is implement
 
 ## 1. Shape
 
-A modular monolith: one FastAPI process that serves the versioned REST API and runs one in-process background worker, a SQLite database, local file storage, and a React + TypeScript + Vite frontend. The only external service is the Mistral API, called from the backend through the provider adapter (ADR 0002, 0003, 0005).
+A modular monolith: one FastAPI process that serves the versioned REST API and runs one in-process background worker, a SQLite database, local file storage, and a React + TypeScript + Vite frontend. The only external service is the Google Gemini API free tier, called from the backend through the provider adapter (ADR 0026); Tesseract runs locally as a separate process.
 
 ```mermaid
 flowchart LR
@@ -26,7 +26,7 @@ flowchart LR
     D --> DB
     A --> FS
   end
-  M[(Mistral API)]
+  M[(Gemini API, free tier)]
   DS -- live --> R
   DS -- recorded --> REC[static recorded JSON]
   A -- HTTPS, backend only --> M
@@ -69,7 +69,8 @@ backend/src/cargomind/
                      validation, safe repair), normalization, validation
                      (rule registry, tolerances), reconciliation, exceptions
                      (severity), provenance (excerpt verification), budget
-  adapters/          model (Protocol, mistral, fake), text (pdf_text, ocr),
+  adapters/          model (Protocol, gemini, mistral (dormant), fake), text (pdf_text,
+                     render, tesseract),
                      storage (local), uploads (magic bytes, limits)
   db/                models, session, repositories
 eval/                generator, datasets (manifest), baseline, runner,
@@ -170,7 +171,7 @@ flowchart LR
   JSON --> PAGES[GitHub Pages<br/>Phase 7, after approval]
   PAGES --> UI2[React app, DataSource = recorded]
   UI2 -. no requests .-> X1[/api/v1/]
-  UI2 -. no requests .-> X2[Mistral]
+  UI2 -. no requests .-> X2[Gemini API]
 ```
 
 - The frontend talks to one `DataSource` interface with two implementations: `live` (HTTP to `/api/v1`) and `recorded` (read-only static JSON).

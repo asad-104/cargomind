@@ -1,6 +1,6 @@
 # ADR 0007 — Text extraction and OCR strategy
 
-**Status:** Proposed (depends on Mistral console facts not yet provided)
+**Status:** Superseded by ADR 0026 (2026-11-16; switch to the Gemini API free tier). Kept for history.
 
 ## Context
 PDFs with a text layer can be read deterministically. Scanned PDFs and PNG/JPEG images need OCR. CLAUDE.md: use Mistral OCR through the adapter if the plan includes it; otherwise Tesseract, allowed as a non-generative OCR engine. No local LLMs or generative models.

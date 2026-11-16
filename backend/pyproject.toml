@@ -76,7 +76,7 @@ addopts = "-ra --strict-markers"
 markers = [
     "unit: pure unit tests, no I/O beyond temp files",
     "api: tests through the HTTP API (TestClient)",
-    "integration: real external services (Mistral); never run by default",
+    "integration: real external services (Gemini API); never run by default, never in CI",
     "slow: slower tests (subprocess limits, concurrency); excluded from the fast tier",
 ]
 filterwarnings = ["error::DeprecationWarning:cargomind.*"]

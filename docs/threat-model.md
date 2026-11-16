@@ -4,13 +4,13 @@ Status: Draft outline (Phase 1). It will be expanded with test references as con
 
 ## 1. System context
 
-Single-user local app: browser → FastAPI on `127.0.0.1` → SQLite and local file storage. The backend calls the Mistral API over HTTPS. A static recorded demo may be published to GitHub Pages in Phase 7 (after approval). There is no authentication in v1 (ADR 0023).
+Single-user local app: browser → FastAPI on `127.0.0.1` → SQLite and local file storage. The backend calls the Google Gemini API (free tier) over HTTPS; Tesseract OCR runs locally as a separate process. A static recorded demo may be published to GitHub Pages in Phase 7 (after approval). There is no authentication in v1 (ADR 0023).
 
 ## 2. Assets
 
 | ID | Asset | Why it matters |
 |---|---|---|
-| AS1 | `MISTRAL_API_KEY` | Account abuse, quota exhaustion |
+| AS1 | `GEMINI_API_KEY` (and the dormant `MISTRAL_API_KEY`) | Account abuse, quota exhaustion |
 | AS2 | Uploaded documents and extracted text | May contain commercial data; must not leak to logs or the repo |
 | AS3 | Extracted fields, validation and reconciliation results | Integrity of the core output |
 | AS4 | Human-confirmed values and review decisions | Final authority; must not be overwritten |
@@ -28,7 +28,7 @@ Single-user local app: browser → FastAPI on `127.0.0.1` → SQLite and local f
 | TB2 | Uploaded file bytes ↔ parsers (pypdf, Pillow, OCR) |
 | TB3 | Document text ↔ model prompt (untrusted text into the LLM) |
 | TB4 | Model output ↔ pipeline (untrusted output into the DB) |
-| TB5 | Backend ↔ Mistral API (network, third-party data use) |
+| TB5 | Backend ↔ Gemini API (network, third-party data use; free-tier inputs may be used to improve Google's products and read by human reviewers) |
 | TB6 | Repo ↔ public GitHub / CI / Pages (publication, dependencies) |
 | TB7 | Process ↔ logs, exports and recorded demo files (data egress) |
 
@@ -57,7 +57,7 @@ Controls: magic-byte detection, streaming size limit, page, pixel and decompress
 
 ## 7. Data leakage and free-tier training
 
-- The free tier may use inputs for training. Only synthetic or public documents are ever sent to Mistral (CLAUDE.md rule 6).
+- The free tier may use inputs for training. Only synthetic or public documents are ever sent to the model API (CLAUDE.md rule 6). `generateContent` is stateless; the Interactions API, which stores requests server-side by default, is not used (ADR 0026).
 - **Controls:**
   - The live-mode upload screen shows a notice that documents are sent to a third-party API and must be synthetic or public.
   - The README states the same.

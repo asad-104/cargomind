@@ -20,13 +20,13 @@ AI extraction is one step inside a deterministic workflow: values are validated 
 
 Not yet available. The planned shape (subject to change in Phase 2):
 
-- Requirements: macOS or Linux, Python 3.12+ managed with `uv`, Node (LTS), `make`.
-- `cp .env.example .env`, then fill in values locally. Never commit `.env`.
+- Requirements: macOS or Linux, Python 3.12+ managed with `uv`, Node (LTS), `make`, and Tesseract OCR (`brew install tesseract` on macOS, `apt install tesseract-ocr` on Debian/Ubuntu) for pages without a text layer.
+- `cp .env.example .env`, then fill in values locally (the Gemini API key comes from Google AI Studio, free tier only). Never commit `.env`.
 - `make setup`, then `make dev`, then `make test`.
 
 ## Data and privacy
 
-- Send **only synthetic or public documents** through the live model path. CargoMind uses the Mistral API, and the free tier may use inputs for training.
+- Send **only synthetic or public documents** through the live model path. CargoMind uses the Google Gemini API free tier, which may use inputs to improve Google's products (human reviewers may read them).
 - Uploaded files and the database stay on the local machine. Logs never contain document content or secrets.
 - v1 is single-user with no authentication. The reviewer name in the audit trail is not verified.
 - The recorded demo mode uses only cached outputs from synthetic evaluation documents and is labelled "Recorded".
