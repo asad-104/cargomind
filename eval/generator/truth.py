@@ -55,6 +55,11 @@ def _differs(name: str, a: Any, b: Any) -> bool:
     return bool(a != b)
 
 
+def _show(value: Any) -> str:
+    """Stable text (sets sorted, so output never depends on the hash seed)."""
+    return ", ".join(sorted(value)) if isinstance(value, frozenset) else str(value)
+
+
 def discrepancies(docs: list[DocValues]) -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = []
 
@@ -73,7 +78,7 @@ def discrepancies(docs: list[DocValues]) -> list[dict[str, Any]]:
             if (va is None) != (vb is None):
                 add("missing_value", name, [a.doc_id, b.doc_id], "present on one document only")
             elif _differs(name, va, vb):
-                add("mismatch", name, [a.doc_id, b.doc_id], f"{va!s} vs {vb!s}")
+                add("mismatch", name, [a.doc_id, b.doc_id], f"{_show(va)} vs {_show(vb)}")
 
     # Within-document (validation owns these).
     for d in docs:
