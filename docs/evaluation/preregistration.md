@@ -60,7 +60,7 @@
 
 | Arm | Description | Model calls |
 |---|---|---|
-| **A** Full workflow, primary model | Page-scoped AI extraction with bounded retry using the primary model (`gemini-3.5-flash-lite`, the version verified live and recorded at freeze), then normalization, deterministic validation and reconciliation. Pages without a text layer use the route frozen at freeze (route a: Tesseract text, or route b: page image) | Yes (primary only; the evaluation never falls back) |
+| **A** Full workflow, primary model | Page-scoped AI extraction with bounded retry using the primary model (`gemini-3.5-flash-lite`, the version verified live and recorded at freeze), then normalization, deterministic validation and reconciliation. Pages without a text layer use the route frozen at freeze (route b, page image, is the app default per ADR 0027; route a, Tesseract text, is the alternative) | Yes (primary only; the evaluation never falls back) |
 | **B** Deterministic baseline | Same text input as A (text layer, or the same cached Tesseract text), then regex/keyword field extraction, then the identical normalization, validation and reconciliation | None |
 
 **Primary comparison (unchanged): A vs B on held-out F1.**
@@ -69,7 +69,7 @@
 
 | Arm | Description | Model calls |
 |---|---|---|
-| **G** Full workflow, second model | As A, with Gemma 4 31B (`gemma-4-31b-it`) instead of the primary model. If Gemma cannot return schema-valid output for page images, G uses text routes only (text layer and Tesseract text), and that is reported | Yes (Gemma only) |
+| **G** Full workflow, second model | As A, with Gemma 4 31B (`gemma-4-31b-it`) instead of the primary model. Schema validity is reported as valid on first attempt and valid after an allowlisted repair, separately (ADR 0029; Gemma's feasibility image answer was valid only after `strip_trailing_code_fence`). If Gemma cannot return schema-valid output for page images, G uses text routes only (text layer and Tesseract text), and that is reported | Yes (Gemma only) |
 
 G is compared with A descriptively (paired bootstrap); it has no decision rule. No arm mixes models: the evaluation runner never falls back, and it refuses to mix model versions within a run.
 

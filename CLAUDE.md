@@ -2,7 +2,7 @@
 
 Read this file fully at the start of every session. It is the source of truth for how work is done in this repo.
 
-**Current phase:** 3c — switch provider to Gemini and first approved live run.
+**Current phase:** 3c — complete, pending go-ahead for Phase 4.
 
 ## Phases
 
@@ -71,7 +71,7 @@ Modular monolith. No microservices, PostgreSQL, Redis or Celery without a demons
 
 - Provider-independent interface so tests can mock it. Provider: Gemini API (`generateContent` over REST, ADR 0026); Mistral adapter dormant.
 - Config from environment only: provider, API key, primary / fallback / second-arm model IDs and their verified versions, base URL, timeout, temperature (0), max output tokens, thinking level, per-model RPM, TPM and RPD, monthly token budget.
-- **Model IDs:** Use the provider's stable model ID; never IDs containing latest, preview, exp or other moving aliases; use a dated version whenever the provider offers one. Record the API-returned model version on every call. If it differs from the version verified live (MODEL_VERIFIED_VERSION in config), pause with model_version_changed until a person updates the verified version. The evaluation runner refuses to mix model versions within a run.
+- **Model IDs:** Use the provider's stable model ID; never IDs containing latest, preview, exp or other moving aliases; use a dated version whenever the provider offers one. Record the API-returned model version on every call. If it differs from the version verified live (MODEL_VERIFIED_VERSION in config), pause with model_version_changed until a person updates the verified version. At app start and evaluation start, also compare each model's dated `version` from models.list with its stored `GEMINI_*_LISTED_VERSION` (ADR 0028): mismatch → model_version_changed, missing → model_version_unverified. This only detects changes Google exposes in models.list. The fallback stays disabled until both its verified and listed versions are set. The evaluation runner refuses to mix model versions within a run.
 - Record provider, model ID, API-returned model version, prompt version and schema version on every extracted field and model call.
 - Free-tier limits (AI Studio console, 2026-11-13, per model, per project): Gemini 3.5 Flash Lite and 3.1 Flash Lite 15 RPM / 250K input TPM / 500 RPD; Gemma 4 31B 30 RPM / 16K TPM / 14,400 RPD. Daily quotas reset at midnight Pacific time (Google docs). Limits can change; they are configuration, not code.
 - The app may fall back from the primary to the fallback model when the primary's daily quota is exhausted; the evaluation runner never falls back.
@@ -81,7 +81,8 @@ Modular monolith. No microservices, PostgreSQL, Redis or Celery without a demons
 - **Document types:** commercial invoice, packing list, bill of lading, purchase order, delivery instruction, supporting certificate, other/unknown.
 - **Classification:** deterministic keyword/layout cues first; call the model only when inconclusive.
 - **Extraction:** document-specific Pydantic schemas with JSON-schema structured output; one document type and one page (or section) per prompt so provenance stays page-scoped. Start with a small model; use a larger one only if evaluation shows a measurable gain.
-- **Malformed output:** validate, bounded retries, repair only when safe, record the failure, never silently accept invalid data.
+- **Pages without a text layer (ADR 0027):** the page image goes to the model by default (`PAGE_IMAGE_ROUTE=image`). Tesseract text is used only to verify excerpts, and a value Tesseract cannot confirm stays uncertain. The Tesseract-text route stays behind config (`PAGE_IMAGE_ROUTE=tesseract`). Reason: in the feasibility test, route (a) produced wrong values that passed excerpt verification (OCR errors copied faithfully), while route (b)'s disagreements were flagged uncertain. Silent errors are worse than extra review.
+- **Malformed output:** validate, bounded retries, repair only when safe (syntactic allowlist, ADR 0029; repairs recorded on the field), record the failure, never silently accept invalid data. Report "valid on first attempt" and "valid after allowed repair" separately.
 - **Provenance per field (where available):** raw value, normalized value, document ID, page number, source excerpt, confidence/uncertainty, validation status, review status, provider, model, version, prompt version. Never invent evidence or confidence.
 - **Confidence comes from evidence only (ADR 0009):** excerpt verified (verbatim or normalized) on the cited page; schema-valid on first attempt or after retry; deterministic rule results. A field whose excerpt cannot be found on the cited page is marked `uncertain`. Model self-reported confidence, if stored, is labelled as self-reported and never shown as calibrated.
 - **Deterministic validation (code, never the LLM)** owns only arithmetic, format and within-document rules: `INV-LINE-001` (quantity × unit price vs line total), `INV-TOT-001` (line totals vs invoice total), `DOC-WGT-001` (net weight ≤ gross weight, per document), `CNTR-FMT-001` (container-number ISO 6346 format and check digit). Keep raw values; configurable tolerances. Each result records rule ID, name, result, severity, fields, explanation, expected vs actual.

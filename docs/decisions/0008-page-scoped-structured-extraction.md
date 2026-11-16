@@ -1,6 +1,6 @@
 # ADR 0008 — Classification, page-scoped structured extraction and malformed output
 
-**Status:** Accepted
+**Status:** Accepted. Repair allowlist (Malformed output, item 3) superseded by ADR 0029.
 
 ## Context
 Provenance must be page-scoped. Model output can be malformed. Classification should avoid model calls when cues suffice.

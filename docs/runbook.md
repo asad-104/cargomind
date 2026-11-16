@@ -22,7 +22,7 @@ Additional optional settings (defaults in `backend/src/cargomind/config.py`): `M
 
 ## OCR (Tesseract)
 
-Pages without a text layer are rendered with pypdfium2 and read with Tesseract, which runs as a separate process (ADR 0026, CLAUDE.md rule 11). Install it with `brew install tesseract` (macOS) or `apt install tesseract-ocr` (CI, Debian/Ubuntu). Tests that need the real binary skip with a stated reason when it is missing. `PAGE_IMAGE_ROUTE=image` sends the page image to the model instead; excerpts are then verified only against Tesseract text, if any.
+Pages without a text layer are rendered with pypdfium2 and read with Tesseract, which runs as a separate process (ADR 0026, CLAUDE.md rule 11). Install it with `brew install tesseract` (macOS) or `apt install tesseract-ocr` (CI, Debian/Ubuntu). Tests that need the real binary skip with a stated reason when it is missing. By default (`PAGE_IMAGE_ROUTE=image`, ADR 0027) the page image goes to the model and Tesseract text is used only to verify excerpts; values Tesseract cannot confirm stay uncertain. `PAGE_IMAGE_ROUTE=tesseract` sends the OCR text to the model instead (route a).
 
 ## Database backup
 
@@ -78,7 +78,8 @@ From Phase 3a the worker runs the pipeline. Pause reasons shown by `/queue` and 
 | `provider_quota` | Provider reported quota exhaustion | At `Retry-After`, else next month |
 | `provider_auth` | Provider rejected the key (401/403) | Manual (fix the key, reprocess in 3b) |
 | `daily_quota_exhausted` | A model's daily request quota (RPD) is used up and no fallback is available (always the case in evaluation mode) | Automatically at the next midnight America/Los_Angeles |
-| `model_version_changed` | The API returned a model version different from `GEMINI_*_VERIFIED_VERSION` | At the next app start after a person updates the verified version |
+| `model_version_changed` | The API returned a model version different from `GEMINI_*_VERIFIED_VERSION`, or at app start `models.list` showed a `version` different from `GEMINI_*_LISTED_VERSION`, or the model is missing from the list (ADR 0028) | At the next app start after a person checks the change and updates the stored version |
+| `model_version_unverified` | At app start, no `GEMINI_*_LISTED_VERSION` is stored for a model the job needs, or `models.list` could not be read (ADR 0028) | At the next app start once the value is set and the list is readable |
 | `ocr_unavailable` | A page has no text layer, route `tesseract` is configured and the Tesseract binary is missing | At the next app start once Tesseract is installed |
 | `free_tier_verification_required` | Google requires the project to be verified for free-tier use | Manual: verify the project in AI Studio (never add billing), then reprocess |
 | `billing_required` | The provider asks for payment or billing (HTTP 402, or a billing precondition) | Never automatic: billing is never enabled (CLAUDE.md rule 4); report it |
@@ -104,3 +105,9 @@ Logs are JSON lines on stderr with `request_id` (API) or `job_id` (worker). They
 - **Failed documents cannot be removed individually.** A document that fails upload checks (e.g. `unreadable_pdf`) stays in its shipment. Removing it currently requires deleting the shipment. Spec AC-41 blocks approval while a document is failed, so a per-document delete or dismiss action is needed before Phase 5 (open question).
 - **Rate limits are in memory.** They are per process and reset on restart, which is acceptable for a single-user local app.
 - **Reviewer identity is not authenticated** (ADR 0023).
+
+## Model version checks (ADR 0028)
+
+- At app start the backend reads `GET /v1beta/models` once (no tokens) and compares each configured model's dated `version` with `GEMINI_*_LISTED_VERSION`. Every call also compares the returned `modelVersion` with `GEMINI_*_VERIFIED_VERSION`.
+- The fallback model is used only when both `GEMINI_FALLBACK_VERIFIED_VERSION` and `GEMINI_FALLBACK_LISTED_VERSION` are set. Otherwise a primary daily-quota exhaustion pauses until Pacific midnight.
+- **Limitation:** this only detects changes that Google exposes in `models.list`. A change behind the same listed `version` is not detectable (the per-call `modelVersion` echoes the model ID).
