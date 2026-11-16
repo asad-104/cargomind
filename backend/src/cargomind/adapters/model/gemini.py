@@ -45,7 +45,13 @@ from cargomind.adapters.model.base import (
 )
 from cargomind.adapters.model.schema_compat import to_gemini_schema
 
-SHAPES_VERIFIED = False  # set True only after the first approved live call (Phase 3c)
+#: Partially verified in the live feasibility test of 2026-11-16 (docs/evaluation/
+#: feasibility-2026-11-16.md): endpoint, header, systemInstruction, responseJsonSchema,
+#: thinkingLevel, inlineData, usage counts, modelVersion (echoes the model ID) and the
+#: classic error body (400/500/503) are verified. thinkingBudget 0 is rejected by
+#: gemini-3.5-flash-lite. Still unverified: 429 bodies, Retry-After/RetryInfo, safety
+#: finish reasons, verification/billing errors.
+SHAPES_VERIFIED = False
 
 #: finishReason values meaning the response was blocked rather than completed.
 BLOCKING_FINISH_REASONS = frozenset(

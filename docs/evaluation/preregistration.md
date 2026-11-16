@@ -1,6 +1,8 @@
 # CargoMind Evaluation — Pre-registration
 
 > **DRAFT. Not frozen.** This document will be frozen in Phase 4: committed and tagged before any held-out run. No results exist yet. Every number below is either a design choice or a labelled estimate.
+>
+> Draft update 2026-11-16 (before freezing): the provider is the Gemini API free tier (ADR 0026). The arms name their models. Request counts and run days are re-estimated from the feasibility test of 2026-11-16 (`docs/evaluation/feasibility-2026-11-16.md`), which is not an evaluation result.
 
 ## 1. Question and hypothesis
 
@@ -58,8 +60,18 @@
 
 | Arm | Description | Model calls |
 |---|---|---|
-| **A** Full workflow | Page-scoped AI extraction with bounded retry, then normalization, deterministic validation and reconciliation | Yes |
-| **B** Deterministic baseline | Same text input as A (text layer, or the same cached OCR text), then regex/keyword field extraction, then the identical normalization, validation and reconciliation | No extraction-model calls; shares A's cached OCR text if OCR is via Mistral |
+| **A** Full workflow, primary model | Page-scoped AI extraction with bounded retry using the primary model (`gemini-3.5-flash-lite`, the version verified live and recorded at freeze), then normalization, deterministic validation and reconciliation. Pages without a text layer use the route frozen at freeze (route a: Tesseract text, or route b: page image) | Yes (primary only; the evaluation never falls back) |
+| **B** Deterministic baseline | Same text input as A (text layer, or the same cached Tesseract text), then regex/keyword field extraction, then the identical normalization, validation and reconciliation | None |
+
+**Primary comparison (unchanged): A vs B on held-out F1.**
+
+### Secondary arm: second model (G)
+
+| Arm | Description | Model calls |
+|---|---|---|
+| **G** Full workflow, second model | As A, with Gemma 4 31B (`gemma-4-31b-it`) instead of the primary model. If Gemma cannot return schema-valid output for page images, G uses text routes only (text layer and Tesseract text), and that is reported | Yes (Gemma only) |
+
+G is compared with A descriptively (paired bootstrap); it has no decision rule. No arm mixes models: the evaluation runner never falls back, and it refuses to mix model versions within a run.
 
 ## 6. Ablations (secondary, descriptive)
 
@@ -74,6 +86,7 @@
 - **Input:** A's cached, normalized extracted fields for the whole bundle (JSON, no raw document text), plus the discrepancy taxonomy.
 - **Task:** the model returns a schema-constrained list of discrepancies `(type, canonical_field, document_ids, explanation)`.
 - **No deterministic rules or reconciliation run in C.** This tests the "validation is code, never the LLM" design directly.
+- Model: the primary model, as in A.
 - Bounded: 1 call per bundle plus at most 2 retries on schema failure.
 - C is compared with A descriptively, using the same paired bootstrap. It has no decision rule.
 
@@ -99,7 +112,21 @@
 
 - **Cache key:** SHA-256 of document bytes, page (or `whole` for A−P), provider, model, model version, prompt version, schema version and attempt index. Temperature is `MODEL_TEMPERATURE` (0). Cache entries are never edited by hand.
 - **Runner:** resumable and throttled (ADR 0006). Before any run it prints the estimated calls, tokens and time, then waits for approval.
-- **Rough planning estimate (not measured):** ≈ 50 bundles × ≈ 5 documents × ≈ 1.5 pages ≈ 375 pages. A ≈ 375–600 calls including retries; A−P ≈ 250 calls; C ≈ 50–150 calls; dev and held-out together ≈ 700–1,000 calls, ≈ 2–5 M tokens and ≈ 1–3 h at 1 req/s. To be replaced by the runner's own estimate.
+- **Planning estimate (an estimate, not a result):** based on ≈ 50 bundles × ≈ 5 documents × ≈ 1.5 pages ≈ 375 pages (≈ 150 dev, ≈ 225 held-out) and on per-page usage measured in the feasibility test (input ≈ 350–450 tokens per text page and ≈ 1,250 per image page; output ≈ 400–1,200 tokens; 0 retries in 12 primary calls; 5 of 8 Gemma requests failed with 500/503 and were retried).
+
+  | Arm | Model | Requests per full pass (dev + held-out) | Daily limit | Minimum days |
+  |---|---|---|---|---|
+  | A | primary Flash Lite | ≈ 375–415 (pages + ≤ 10% retries) | 500 RPD | shared with A−P and C below |
+  | A−P | primary Flash Lite | ≈ 250–275 (documents) | 500 RPD | shared |
+  | C | primary Flash Lite | ≈ 50–150 (bundles) | 500 RPD | shared |
+  | **Primary total** | | **≈ 675–840 per pass** (dev ≈ 270–340, held-out ≈ 405–500) | 500 RPD | **≥ 2 days per pass** |
+  | G | Gemma 4 31B | ≈ 375–415 successful, up to ≈ 1,000 sent with 500/503 retries | 14,400 RPD (30 RPM, 16K input TPM) | ≈ 1 day; wall time may be many hours because of backoff (feasibility latency 65–104 s per call) |
+  | B, A−V, A−R | none | 0 (computed from cache) | — | — |
+
+  - With two dev passes plus the single held-out pass, the primary model needs ≈ 1,215–1,520 requests, so **≥ 3–4 days** at 500 requests per day.
+  - The held-out pass alone (≈ 405–500 primary requests) may cross one daily reset. The runner then pauses until midnight Pacific and resumes from the cache. That is not a re-run, and no other model is used.
+  - TPM is not binding for the primary (250K input tokens per minute); RPM (15) is. For Gemma, RPM (30) binds before TPM (16K ≈ 35 text pages per minute).
+  - All counts are replaced by the runner's own printed estimate before each approved run.
 - **Dev runs:** may be repeated during development (each approved).
 - **Freeze checklist** (all committed and tagged before held-out):
   - manifest hash
@@ -118,7 +145,8 @@
 ## 11. Threats to validity (to report with results)
 
 - Synthetic data, and the same author wrote the generator and the prompts. Mitigated by unseen held-out templates and no inspection of held-out data.
-- Model version drift; mitigated by the pinned dated version and the cache.
+- Model version drift; mitigated by stable model IDs, the verified version recorded per call, a pause on any change, no mixing of versions within a run, and the cache. The feasibility test showed that `modelVersion` echoes the model ID, so the dated `models.list` version is also recorded at freeze.
+- Free-tier dependence: Google's free limits "are not guaranteed" and may change; the free tier may use inputs, so only synthetic data is sent. Server errors (500/503) were frequent for Gemma in the feasibility test; retries are recorded and reported per arm.
 - Baseline strength depends on regex effort. The baseline is frozen before held-out, and the effort spent on it is documented.
 - A small held-out set gives wide intervals.
 - Uncertain values are routed to Needs review instead of Mismatch (ADR 0011), and Needs review exceptions are not predictions. This trades recall for safety: a real discrepancy involving an uncertain value counts as a false negative. It is reported together with the review rate.

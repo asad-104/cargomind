@@ -164,9 +164,11 @@ def normalize_count(raw: str, ctx: DocContext) -> Normalized:
     return Normalized(str(int(parsed.value)))
 
 
-_KG = re.compile(r"\b(kgs?|kilo(gram)?s?)\b", re.IGNORECASE)
-_LB = re.compile(r"\b(lbs?|pounds?)\b", re.IGNORECASE)
-_TONNE = re.compile(r"\b(t|mt|tonnes?|metric\s+tons?)\b", re.IGNORECASE)
+# Units may follow the number directly ("640.5kg"), so the left edge is "not a letter"
+# rather than a word boundary (found in the 2026-11-16 feasibility test).
+_KG = re.compile(r"(?<![A-Za-z])(kgs?|kilo(gram)?s?)\b", re.IGNORECASE)
+_LB = re.compile(r"(?<![A-Za-z])(lbs?|pounds?)\b", re.IGNORECASE)
+_TONNE = re.compile(r"(?<![A-Za-z])(t|mt|tonnes?|metric\s+tons?)\b", re.IGNORECASE)
 
 
 def normalize_weight(raw: str, ctx: DocContext) -> Normalized:

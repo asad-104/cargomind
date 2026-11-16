@@ -168,6 +168,9 @@ def test_ambiguous_date_without_convention_is_uncertain() -> None:
         ("1.250,5 KGS", "1250.5"),
         ("100 lbs", "45.359"),
         ("2.5 MT", "2500"),
+        ("640.5kg", "640.5"),  # unit attached (OCR output, feasibility test 2026-11-16)
+        ("1,250.5KGS", "1250.5"),
+        ("100lbs", "45.359"),
     ],
 )
 def test_weight_to_kg(raw: str, expected: str) -> None:
@@ -177,6 +180,7 @@ def test_weight_to_kg(raw: str, expected: str) -> None:
 def test_weight_without_unit_is_uncertain() -> None:
     result = nz.normalize("weight", "1250", CTX)
     assert result.canonical is None and result.uncertain
+    assert nz.normalize("weight", "1250 bkg", CTX).uncertain  # no unit word on its own
 
 
 @pytest.mark.parametrize(
