@@ -81,6 +81,7 @@ from cargomind.services.job_outcomes import Failed, JobContext, Outcome, Paused,
 from cargomind.services.model_gateway import (
     AttemptFailed,
     CallContext,
+    Mode,
     ModelGateway,
     NonRetryable,
     PauseJob,
@@ -132,9 +133,15 @@ class PipelineHandler:
         gateway_factory: GatewayFactory,
         nonce: Callable[[], str] = lambda: secrets.token_hex(16),
         ocr_engine: OcrEngine | None = None,
+        *,
+        call_mode: Mode = "app",
+        model_id: str | None = None,
     ) -> None:
         self.container = container
         self.gateway_factory = gateway_factory
+        #: "evaluation" with a fixed model for an evaluation arm: no fallback (ADR 0026 §6).
+        self.call_mode: Mode = call_mode
+        self.model_id = model_id
         self.nonce = nonce
         s = container.settings
         self.ocr: OcrEngine = ocr_engine or TesseractOcr(
@@ -393,7 +400,14 @@ class PipelineHandler:
             result = gateway.chat(
                 request,
                 CallContext(
-                    ctx.job_id, ctx.document_id, None, prompt_version, SCHEMA_VERSION, doc.sha256
+                    ctx.job_id,
+                    ctx.document_id,
+                    None,
+                    prompt_version,
+                    SCHEMA_VERSION,
+                    doc.sha256,
+                    mode=self.call_mode,
+                    model_id=self.model_id,
                 ),
             )
         except (AttemptFailed, NonRetryable):
@@ -471,6 +485,8 @@ class PipelineHandler:
                 SCHEMA_VERSION,
                 doc.sha256,
                 attempts,
+                mode=self.call_mode,
+                model_id=self.model_id,
             )
             try:
                 result = gateway.chat(request, call)
