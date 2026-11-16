@@ -41,7 +41,7 @@ Pipeline: ingest → extract text (PDF text layer or OCR) → classify document 
 8. **Repo content is project material only.** No career, job-search, CV, interview or recruiter text in code, docs, comments or commit messages.
 9. **Scope.** Do not cut scope to save time and do not add unrequested scope. If something is too large, propose options and stop for a decision.
 10. **Every milestone ends with a written report and stops.** Do not start the next milestone without explicit go-ahead.
-11. **Licences.** Dependencies must be permissive (MIT, BSD, Apache, ISC) or LGPL-compatible. MPL-2.0 is allowed for unmodified dependencies. No AGPL (so no PyMuPDF; use pypdf).
+11. **Licences.** Dependencies must be permissive (MIT, BSD, Apache, ISC) or LGPL-compatible. MPL-2.0 is allowed for unmodified dependencies. No AGPL (so no PyMuPDF; use pypdf). Check a package's licence and its transitive dependencies' licences BEFORE installing it, using the package index metadata; never install first and check after.
 12. **ADRs.** Changing an accepted ADR requires a new superseding ADR.
 13. **Commits.** `make check` must pass before every commit; never commit if it fails.
 
