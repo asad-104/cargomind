@@ -48,11 +48,11 @@ allowed-confusables = ["×"]
 "tests/test_review_export.py" = ["F811"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["cargomind"]
+known-first-party = ["cargomind", "eval"]
 
 [tool.mypy]
 python_version = "3.12"
-mypy_path = "src"
+mypy_path = "src:.."
 explicit_package_bases = true
 strict = true
 warn_unreachable = true
@@ -71,7 +71,7 @@ disallow_untyped_calls = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src", "."]
+pythonpath = ["src", ".", ".."]
 addopts = "-ra --strict-markers"
 markers = [
     "unit: pure unit tests, no I/O beyond temp files",

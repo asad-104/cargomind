@@ -37,14 +37,19 @@ test:
 test-all:
 	cd $(BACKEND) && $(UV) run --frozen pytest -m "not integration"
 
+# eval/ (generator, baseline, runner) is linted and type-checked with the backend config.
 lint:
 	cd $(BACKEND) && $(UV) run --frozen ruff check . && $(UV) run --frozen ruff format --check .
+	cd $(BACKEND) && $(UV) run --frozen ruff check --config pyproject.toml ../eval \
+		&& $(UV) run --frozen ruff format --config pyproject.toml --check ../eval
 
 format:
 	cd $(BACKEND) && $(UV) run --frozen ruff format . && $(UV) run --frozen ruff check --fix .
+	cd $(BACKEND) && $(UV) run --frozen ruff format --config pyproject.toml ../eval
 
 typecheck:
 	cd $(BACKEND) && $(UV) run --frozen mypy src tests
+	cd $(BACKEND) && $(UV) run --frozen mypy ../eval
 
 migrate:
 	$(RUN) alembic -c $(BACKEND)/alembic.ini upgrade head

@@ -295,7 +295,9 @@ def score(page: Page, values: dict[str, tuple[str | None, str | None]]) -> dict[
     raws = [v for v, _ in values.values() if v]
     ctx = nz.DocContext(nz.infer_number_convention(raws), nz.infer_date_convention(raws))
     truth_ctx = nz.DocContext(nz.infer_number_convention(list(page.truth.values())), None)
-    correct, wrong, missing = [], [], []
+    correct: list[str] = []
+    wrong: list[str] = []
+    missing: list[str] = []
     for path, expected in page.truth.items():
         got = values.get(path, (None, None))[0]
         if got is None or not got.strip():
