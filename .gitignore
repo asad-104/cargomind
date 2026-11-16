@@ -40,8 +40,9 @@ node_modules/
 *.sqlite-*
 *.sqlite3-*
 
-# Evaluation cache (model outputs cached locally)
+# Evaluation runtime caches (page text, OCR, model responses) and run state. Local only.
 /eval/cache/
+/eval/runs/
 
 # Logs
 *.log
