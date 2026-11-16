@@ -502,7 +502,7 @@ def test_inconclusive_rules_fall_back_to_one_model_call(e2e: Any, db_session: Se
 def test_image_is_ocrd_then_extracted(e2e: Any, db_session: Session) -> None:
     text_ = "\n".join(lading_pages()[0])
     ocr = FakeOcr([text_])
-    client, fake = e2e(ocr=ocr)
+    client, fake = e2e(ocr=ocr, page_image_route="tesseract")  # route (a), ADR 0027
     sid = create_shipment(client)
     doc_id = upload(client, sid, make_png(), "scan.png", "image/png").json()["id"]
     wait_for(lambda: _settled(client, sid, 1))
@@ -515,7 +515,10 @@ def test_image_is_ocrd_then_extracted(e2e: Any, db_session: Session) -> None:
 def test_image_without_tesseract_pauses_ocr_unavailable(
     client_factory: ClientFactory, make_settings: SettingsFactory
 ) -> None:
-    client = client_factory(make_settings(worker_enabled=True), ocr_engine=FakeOcr(available=False))
+    client = client_factory(
+        make_settings(worker_enabled=True, page_image_route="tesseract"),
+        ocr_engine=FakeOcr(available=False),
+    )
     sid = create_shipment(client)
     upload(client, sid, make_png(), "scan.png", "image/png")
     wait_for(lambda: client.get("/api/v1/queue").json()["counts"]["paused"] == 1)

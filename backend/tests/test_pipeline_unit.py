@@ -553,6 +553,9 @@ def test_valid_output_parses() -> None:
         (lambda s: f"```json\n{s}\n```", "strip_code_fence"),
         (lambda s: "﻿" + s, "strip_bom"),
         (lambda s: s[:-1] + ",}", "remove_trailing_commas"),
+        # ADR 0029: Gemma's image answer in the 2026-11-16 feasibility test
+        (lambda s: s + "\n```", "strip_trailing_code_fence"),
+        (lambda s: s + "```\n", "strip_trailing_code_fence"),
     ],
 )
 def test_allowlisted_repairs_do_not_change_values(wrap: Any, repair: str) -> None:
@@ -561,6 +564,36 @@ def test_allowlisted_repairs_do_not_change_values(wrap: Any, repair: str) -> Non
     assert result.ok and repair in result.repairs
     assert result.value is not None
     assert result.value.model_dump() == CommercialInvoicePage.model_validate_json(raw).model_dump()
+
+
+def test_trailing_fence_repair_is_recorded_alone() -> None:
+    result = output.parse_output(json.dumps(_valid_invoice_json()) + "\n```", CommercialInvoicePage)
+    assert result.ok and result.repairs == ["strip_trailing_code_fence"]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        # an opening fence without a closing one is not the unpaired-trailing case
+        "```json\n" + json.dumps(_valid_invoice_json()),
+        # a second fence elsewhere (here inside a string value): not a single unpaired fence
+        json.dumps({**_valid_invoice_json(), "invoice_number": {"value": "```", "excerpt": "x"}})
+        + "\n```",
+        # text after the fence: the fence is not at the very end
+        json.dumps(_valid_invoice_json()) + "\n```\nDone.",
+    ],
+)
+def test_trailing_fence_repair_does_not_apply(text: str) -> None:
+    result = output.parse_output(text, CommercialInvoicePage)
+    assert not result.ok and result.error_kind == "invalid_json"
+    assert "strip_trailing_code_fence" not in result.repairs
+
+
+def test_trailing_fence_inside_unterminated_string_still_rejected() -> None:
+    # The fence is stripped, but what remains is not JSON: the output is rejected.
+    text = json.dumps(_valid_invoice_json())[:-2] + ' "```'
+    result = output.parse_output(text, CommercialInvoicePage)
+    assert not result.ok and result.error_kind == "invalid_json"
 
 
 def test_trailing_comma_inside_string_is_preserved() -> None:

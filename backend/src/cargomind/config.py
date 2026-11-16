@@ -71,6 +71,11 @@ class Settings(BaseSettings):
     gemini_primary_verified_version: str = ""
     gemini_fallback_verified_version: str = ""
     gemini_second_arm_verified_version: str = ""
+    #: Dated `version` from GET /v1beta/models, verified live (e.g. "3.5-flash-lite-07-2026").
+    #: Compared at app and evaluation start; a difference pauses with model_version_changed.
+    gemini_primary_listed_version: str = ""
+    gemini_fallback_listed_version: str = ""
+    gemini_second_arm_listed_version: str = ""
     #: thinkingConfig per model: "MINIMAL" | "LOW" | "MEDIUM" | "HIGH" | "budget:<n>" | "omit".
     gemini_primary_thinking: str = "MINIMAL"
     gemini_fallback_thinking: str = "MINIMAL"
@@ -97,7 +102,7 @@ class Settings(BaseSettings):
     model_monthly_token_budget: int = Field(default=20_000_000, ge=0)
 
     # --- Pages without a text layer (ADR 0026) ---
-    page_image_route: Literal["tesseract", "image"] = "tesseract"
+    page_image_route: Literal["tesseract", "image"] = "image"  # ADR 0027
     render_dpi: int = Field(default=150, ge=72, le=400)
     #: Cap on a rendered page image (separate from the upload pixel limit).
     render_max_pixels: int = Field(default=25_000_000, gt=0)
@@ -173,6 +178,9 @@ class Settings(BaseSettings):
         "gemini_primary_verified_version",
         "gemini_fallback_verified_version",
         "gemini_second_arm_verified_version",
+        "gemini_primary_listed_version",
+        "gemini_fallback_listed_version",
+        "gemini_second_arm_listed_version",
     )
     @classmethod
     def _stable_model_id(cls, value: str) -> str:
@@ -207,7 +215,12 @@ class Settings(BaseSettings):
     def model_configured(self) -> bool:
         if self.ai_provider == "gemini":
             key = self.gemini_api_key.get_secret_value() if self.gemini_api_key else ""
-            return bool(key and self.gemini_primary_model and self.gemini_primary_verified_version)
+            return bool(
+                key
+                and self.gemini_primary_model
+                and self.gemini_primary_verified_version
+                and self.gemini_primary_listed_version
+            )
         key = self.mistral_api_key.get_secret_value() if self.mistral_api_key else ""
         return bool(key and self.model_name and self.model_version)
 

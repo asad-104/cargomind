@@ -97,6 +97,32 @@ def usage(session: Session, monthly_budget: int, now: datetime | None = None) ->
     }
 
 
+def output_counts(session: Session, model: str, since: datetime) -> dict[str, int]:
+    """Extraction output validity for one model since `since` (ADR 0029): first attempts
+    split into valid as returned, valid after an allowlisted repair, and invalid; plus the
+    number of retry calls (attempt > 1). Calls whose output was never parsed are excluded."""
+    base = (ModelCall.model == model, ModelCall.created_at >= since)
+    first: dict[str | None, int] = {
+        status: count
+        for status, count in session.execute(
+            select(ModelCall.output_status, func.count())
+            .where(*base, ModelCall.attempt == 1, ModelCall.output_status.is_not(None))
+            .group_by(ModelCall.output_status)
+        )
+    }
+    retries = session.scalar(
+        select(func.count()).where(
+            *base, ModelCall.attempt > 1, ModelCall.output_status.is_not(None)
+        )
+    )
+    return {
+        "first_attempt_valid_today": first.get("valid", 0),
+        "first_attempt_valid_after_repair_today": first.get("valid_after_repair", 0),
+        "first_attempt_invalid_today": first.get("invalid", 0),
+        "retry_calls_today": int(retries or 0),
+    }
+
+
 def models_today(
     session: Session, settings: Settings, now: datetime | None = None
 ) -> list[dict[str, Any]]:
@@ -131,6 +157,7 @@ def models_today(
                 "output_tokens_today": used.output_tokens_today,
                 "thought_tokens_today": used.thought_tokens_today,
                 "cache_hits_today": used.cache_hits_today,
+                **output_counts(session, model, quota.day_start(now)),
                 "resets_at": quota.next_reset(now),
             }
         )

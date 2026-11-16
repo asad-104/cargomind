@@ -218,6 +218,8 @@ class ExtractedField(TimestampMixin, Base):
     schema_attempt: Mapped[int | None] = mapped_column(Integer)
     uncertain: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     uncertain_reason: Mapped[str | None] = mapped_column(String(300))
+    #: Allowlisted syntactic repairs applied to the model output (ADR 0029).
+    output_repairs: Mapped[list[str] | None] = mapped_column(JSON)
     self_reported_confidence: Mapped[float | None] = mapped_column(Float)
     validation_status: Mapped[FieldValidationStatus] = mapped_column(
         enum_type(FieldValidationStatus, "field_validation_status"),
@@ -430,11 +432,18 @@ class ModelCall(Base):
     #: Thinking tokens as reported by the provider (Gemini thoughtsTokenCount).
     thought_tokens: Mapped[int | None] = mapped_column(Integer)
     finish_reason: Mapped[str | None] = mapped_column(String(32))
+    #: Extraction attempt (1 = first) and whether its output was schema-valid (ADR 0029).
+    attempt: Mapped[int | None] = mapped_column(Integer)
+    output_status: Mapped[str | None] = mapped_column(String(24))
     created_at: Mapped[datetime] = mapped_column(
         UTCDateTime(), default=utcnow, nullable=False, index=True
     )
 
     __table_args__ = (
+        CheckConstraint(
+            "output_status IS NULL OR output_status IN ('valid', 'valid_after_repair', 'invalid')",
+            name="output_status_values",
+        ),
         CheckConstraint("thought_tokens IS NULL OR thought_tokens >= 0", name="thought_tokens_nn"),
         Index("ix_model_calls_model_created", "model", "created_at"),
         CheckConstraint("input_tokens IS NULL OR input_tokens >= 0", name="input_tokens_nn"),

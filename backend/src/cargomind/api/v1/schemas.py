@@ -140,6 +140,11 @@ class ModelUsageOut(BaseModel):
     output_tokens_today: int
     thought_tokens_today: int
     cache_hits_today: int
+    #: Extraction output validity, first attempts only (ADR 0029).
+    first_attempt_valid_today: int = 0
+    first_attempt_valid_after_repair_today: int = 0
+    first_attempt_invalid_today: int = 0
+    retry_calls_today: int = 0
     resets_at: datetime
 
 

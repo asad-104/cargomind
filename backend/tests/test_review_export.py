@@ -372,7 +372,7 @@ def test_failed_page_retried_on_reprocess_flags_source_change(e2e: Any) -> None:
 def test_document_pages_stored_and_reused(e2e: Any, db_session: Session) -> None:
     text_ = "\n".join(lading_pages()[0])
     ocr = FakeOcr([text_])
-    client, _ = e2e(ocr=ocr)
+    client, _ = e2e(ocr=ocr, page_image_route="tesseract")  # route (a), ADR 0027
     sid = create_shipment(client)
     doc_id = upload(client, sid, make_png(), "scan.png", "image/png").json()["id"]
     wait_for(lambda: client.get(f"/api/v1/documents/{doc_id}").json()["status"] == "processed")

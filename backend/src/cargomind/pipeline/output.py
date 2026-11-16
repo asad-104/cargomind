@@ -2,6 +2,8 @@
 
 Allowed repairs, applied only when the raw text is not valid JSON:
 - "strip_code_fence": remove a surrounding ```json … ``` / ``` … ``` fence
+- "strip_trailing_code_fence": remove a single unpaired ``` at the very end (ADR 0029;
+  seen from Gemma in the 2026-11-16 feasibility test)
 - "strip_bom": remove a leading byte-order mark
 - "remove_trailing_commas": drop commas directly before `}` or `]` outside strings
 
@@ -19,6 +21,7 @@ from typing import Any
 from pydantic import BaseModel, ValidationError
 
 _FENCE = re.compile(r"^\s*```(?:json|JSON)?\s*\n(.*)\n\s*```\s*$", re.DOTALL)
+_TRAILING_FENCE = re.compile(r"\s*```\s*$")
 
 
 @dataclass
@@ -74,6 +77,14 @@ def _loads(text: str) -> tuple[Any, list[str], str | None]:
     if m := _FENCE.match(candidate):
         candidate = m.group(1)
         repairs.append("strip_code_fence")
+    elif (
+        not candidate.lstrip().startswith("```")
+        and candidate.count("```") == 1
+        and (m := _TRAILING_FENCE.search(candidate))
+    ):
+        # Exactly one fence, at the very end, with no opening fence: drop it.
+        candidate = candidate[: m.start()]
+        repairs.append("strip_trailing_code_fence")
     try:
         return json.loads(candidate), repairs, None
     except json.JSONDecodeError:

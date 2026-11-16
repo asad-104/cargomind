@@ -34,6 +34,18 @@ PRIMARY, FALLBACK = "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"
 _BLOCK = re.compile(r'<document_text id="(\w+)">\n(.*)\n</document_text id="\1">', re.DOTALL)
 TESSERACT = TesseractOcr()
 
+LISTED = [
+    {"name": f"models/{PRIMARY}", "version": "3.5-flash-lite-07-2026"},
+    {"name": f"models/{FALLBACK}", "version": "3.1-flash-lite-05-2026"},
+]
+#: Verified per-call and listed versions; the fallback is enabled only with both (ADR 0028).
+VERSIONS = {
+    "gemini_primary_verified_version": f"{PRIMARY}-v1",
+    "gemini_primary_listed_version": "3.5-flash-lite-07-2026",
+    "gemini_fallback_verified_version": f"{FALLBACK}-v1",
+    "gemini_fallback_listed_version": "3.1-flash-lite-05-2026",
+}
+
 Answer = Callable[[str, dict[str, Any]], dict[str, Any] | httpx.Response]
 
 
@@ -68,6 +80,9 @@ class GeminiFake:
         self.requests: list[tuple[str, dict[str, Any]]] = []
 
     def __call__(self, request: httpx.Request) -> httpx.Response:
+        if request.method == "GET" and request.url.path.endswith("/models"):
+            # models.list for the startup listed-version check (ADR 0028)
+            return httpx.Response(200, json={"models": LISTED})
         model = request.url.path.split("/models/")[1].split(":")[0]
         body = json.loads(request.content)
         self.requests.append((model, body))
@@ -107,7 +122,7 @@ def app(client_factory: ClientFactory, make_settings: SettingsFactory) -> Any:
             worker_enabled=True,
             gemini_primary_model=PRIMARY,
             gemini_fallback_model=FALLBACK,
-            **overrides,
+            **{**VERSIONS, **overrides},
         )
         return client_factory(settings, model_adapter=adapter, ocr_engine=ocr), fake
 
@@ -245,6 +260,84 @@ def test_route_b_sends_image_and_verifies_against_ocr(app: Any, db_session: Sess
     assert gross.excerpt_verified and not gross.uncertain
 
 
+def test_route_b_is_the_default_and_trailing_fence_repair_is_recorded(
+    app: Any, db_session: Session
+) -> None:
+    # ADR 0027: no page_image_route override, so the scan goes as an image.
+    # ADR 0029: the answer ends with one unpaired fence; it is repaired and recorded.
+    base = honest(image_text=PL_TEXT)
+
+    def fenced(model: str, body: dict[str, Any]) -> httpx.Response:
+        text = json.dumps(base(model, body)) + "\n```"
+        return httpx.Response(
+            200,
+            json={
+                "candidates": [{"content": {"parts": [{"text": text}]}, "finishReason": "STOP"}],
+                "usageMetadata": {"promptTokenCount": 300, "candidatesTokenCount": 40},
+                "modelVersion": f"{model}-v1",
+            },
+        )
+
+    client, fake = app(fenced, ocr=FakeOcr([PL_TEXT]))
+    sid = create_shipment(client)
+    doc_id = upload(client, sid, make_scanned_pdf([PL_LINES]), "scan.pdf").json()["id"]
+    (doc,) = _settle(client, sid)
+    assert doc["status"] == "processed"
+    ((_, body),) = fake.requests
+    assert "inlineData" in body["contents"][0]["parts"][0]
+    gross = _fields(db_session, doc_id)["gross_weight"]
+    assert gross.output_repairs == ["strip_trailing_code_fence"]
+    assert gross.schema_attempt == 1
+    db_session.expire_all()
+    (call,) = db_session.scalars(select(ModelCall).where(ModelCall.document_id == doc_id))
+    assert (call.attempt, call.output_status) == (1, "valid_after_repair")
+    usage = {m["model"]: m for m in client.get("/api/v1/usage").json()["models_today"]}
+    assert usage[PRIMARY]["first_attempt_valid_today"] == 0
+    assert usage[PRIMARY]["first_attempt_valid_after_repair_today"] == 1
+    assert usage[PRIMARY]["first_attempt_invalid_today"] == 0
+    assert usage[PRIMARY]["retry_calls_today"] == 0
+
+
+def test_invalid_first_attempt_and_retry_are_counted(app: Any, db_session: Session) -> None:
+    base = honest()
+    answers: list[str] = []
+
+    def flaky(model: str, body: dict[str, Any]) -> dict[str, Any] | httpx.Response:
+        out = base(model, body)
+        if "doc_type" in body["generationConfig"]["responseJsonSchema"]["properties"]:
+            return out
+        answers.append(model)
+        if len(answers) == 1:  # first extraction attempt: not JSON
+            return httpx.Response(
+                200,
+                json={
+                    "candidates": [
+                        {"content": {"parts": [{"text": "no json"}]}, "finishReason": "STOP"}
+                    ],
+                    "usageMetadata": {"promptTokenCount": 300, "candidatesTokenCount": 4},
+                    "modelVersion": f"{model}-v1",
+                },
+            )
+        return out
+
+    client, _ = app(flaky)
+    sid = create_shipment(client)
+    doc_id = upload(client, sid, make_text_pdf(lading_pages()), "bl.pdf").json()["id"]
+    (doc,) = _settle(client, sid)
+    assert doc["status"] == "processed"
+    db_session.expire_all()
+    calls = db_session.scalars(
+        select(ModelCall).where(ModelCall.document_id == doc_id).order_by(ModelCall.created_at)
+    ).all()
+    assert [(c.attempt, c.output_status) for c in calls] == [(1, "invalid"), (2, "valid")]
+    usage = {m["model"]: m for m in client.get("/api/v1/usage").json()["models_today"]}
+    assert usage[PRIMARY]["first_attempt_invalid_today"] == 1
+    assert usage[PRIMARY]["first_attempt_valid_today"] == 0
+    assert usage[PRIMARY]["retry_calls_today"] == 1
+    gross = _fields(db_session, doc_id)
+    assert all(f.output_repairs is None for f in gross.values())
+
+
 def test_route_b_without_ocr_is_not_independently_verifiable(app: Any, db_session: Session) -> None:
     client, fake = app(
         honest(image_text=PL_TEXT, classify_as="packing_list"),
@@ -348,6 +441,8 @@ def test_no_fallback_configured_pauses_until_pacific_midnight(
     client_factory: ClientFactory, make_settings: SettingsFactory
 ) -> None:
     def handler(request: httpx.Request) -> httpx.Response:
+        if request.method == "GET":
+            return httpx.Response(200, json={"models": LISTED})
         return httpx.Response(429, json={"error": {"code": "quota_exceeded", "message": "d"}})
 
     adapter = GeminiAdapter(
@@ -358,7 +453,13 @@ def test_no_fallback_configured_pauses_until_pacific_midnight(
         transport=httpx.MockTransport(handler),
     )
     client = client_factory(
-        make_settings(worker_enabled=True, gemini_primary_model=PRIMARY), model_adapter=adapter
+        make_settings(
+            worker_enabled=True,
+            gemini_primary_model=PRIMARY,
+            gemini_primary_verified_version=VERSIONS["gemini_primary_verified_version"],
+            gemini_primary_listed_version=VERSIONS["gemini_primary_listed_version"],
+        ),
+        model_adapter=adapter,
     )
     sid = create_shipment(client)
     upload(client, sid, make_text_pdf(packing_pages()), "pl.pdf")

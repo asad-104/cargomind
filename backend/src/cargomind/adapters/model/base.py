@@ -46,6 +46,8 @@ class ChatResult:
     #: Model ID the gateway called (set by the gateway, recorded on every field).
     model_id: str | None = None
     cache_hit: bool = False
+    #: The ModelCall row recorded for this result (set by the gateway).
+    model_call_id: str | None = None
 
 
 @dataclass(frozen=True)

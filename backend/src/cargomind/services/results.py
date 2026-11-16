@@ -40,6 +40,7 @@ from cargomind.db.models import (
     Document,
     DocumentPage,
     ExtractedField,
+    ModelCall,
     ReconciliationResult,
     Shipment,
     ShipmentException,
@@ -91,6 +92,24 @@ class Provenance:
     prompt_version: str
     pipeline_version: str
     schema_attempt: int
+    #: Allowlisted syntactic repairs applied to the model output (ADR 0029).
+    output_repairs: tuple[str, ...] = ()
+
+
+def output_status(ok: bool, repairs: list[str]) -> str:
+    """`valid` (as returned), `valid_after_repair` (allowlisted repair) or `invalid`."""
+    if not ok:
+        return "invalid"
+    return "valid_after_repair" if repairs else "valid"
+
+
+def mark_output(session: Session, model_call_id: str | None, status: str) -> None:
+    """Record on the model call whether its output was schema-valid (ADR 0029)."""
+    if model_call_id is None:
+        return
+    row = session.get(ModelCall, model_call_id)
+    if row is not None:
+        row.output_status = status
 
 
 def page_done(
@@ -189,6 +208,7 @@ def save_page_fields(
             "excerpt_match_type": check.match_type,
             "value_in_excerpt": check.value_in_excerpt,
             "schema_attempt": prov.schema_attempt,
+            "output_repairs": list(prov.output_repairs) or None,
             "uncertain": check.uncertain,
             "uncertain_reason": check.reason,
             "provider": prov.provider,

@@ -227,8 +227,11 @@ def test_model_configured_requires_key_name_and_version() -> None:
     assert Settings(**mistral, mistral_api_key="k").model_configured
     gemini: dict[str, Any] = {"_env_file": None, "gemini_primary_model": "gemini-3.5-flash-lite"}
     assert not Settings(**gemini, gemini_api_key="k").model_configured  # no verified version
+    verified: dict[str, Any] = {"gemini_primary_verified_version": "v1"}
+    # ADR 0028: the listed (models.list) version is required as well.
+    assert not Settings(**gemini, gemini_api_key="k", **verified).model_configured
     assert Settings(
-        **gemini, gemini_api_key="k", gemini_primary_verified_version="v1"
+        **gemini, gemini_api_key="k", **verified, gemini_primary_listed_version="3.5-07-2026"
     ).model_configured
     assert not Settings(**gemini, gemini_primary_verified_version="v1").model_configured
     assert not Settings(_env_file=None, mistral_api_key="k").model_configured

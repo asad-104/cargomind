@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -10,7 +11,7 @@ from fastapi import FastAPI
 from sqlalchemy import inspect
 
 import cargomind
-from cargomind.adapters.model.base import ModelAdapter
+from cargomind.adapters.model.base import ModelAdapter, ModelError
 from cargomind.adapters.model.gemini import GeminiAdapter
 from cargomind.adapters.model.mistral import MistralAdapter
 from cargomind.adapters.storage.local import LocalStorage
@@ -27,7 +28,7 @@ from cargomind.config import Settings, get_settings
 from cargomind.db.session import make_engine, make_session_factory
 from cargomind.db.types import utcnow
 from cargomind.logging_config import configure_logging, log_event
-from cargomind.services import queue
+from cargomind.services import model_versions, queue
 from cargomind.services.container import Container, WorkerStatus
 from cargomind.services.job_outcomes import Handler
 from cargomind.services.model_gateway import ModelGateway, tokens_used_this_month
@@ -62,6 +63,19 @@ def build_adapter(settings: Settings) -> ModelAdapter | None:
             timeout_seconds=settings.model_timeout_seconds,
         )
     return None
+
+
+def check_listed_versions(gateway: ModelGateway, settings: Settings) -> None:
+    """ADR 0028: compare models.list versions with the stored values; block on mismatch."""
+    adapter = gateway.adapter
+    try:
+        models = adapter.list_models() if isinstance(adapter, GeminiAdapter) else None
+    except ModelError as exc:
+        log_event(logger, "models_list_failed", logging.WARNING, error_code=exc.code)
+        models = None
+    gateway.blocked = model_versions.blocked_models(settings, models)
+    for model, reason in gateway.blocked.items():
+        log_event(logger, "model_blocked", logging.WARNING, model=model, reason=reason)
 
 
 def build_gateway(container: Container, adapter: ModelAdapter | None) -> ModelGateway | None:
@@ -103,13 +117,18 @@ def create_app(
         if not inspect(engine).has_table("processing_jobs"):
             raise DatabaseNotMigratedError("Database is not migrated; run `make migrate`")
         storage.ensure_dirs()
+        if gateway is not None and isinstance(gateway.adapter, GeminiAdapter):
+            await asyncio.to_thread(check_listed_versions, gateway, settings)
         with container.session() as session:
             reset = queue.reset_stale_running(session)
             requeued: list[str] = []
             if gateway is not None:
                 requeued += queue.requeue_paused(session, MODEL_UNCONFIGURED)
-                # A person updated the verified version (CLAUDE.md "Model IDs"): retry.
-                requeued += queue.requeue_paused(session, "model_version_changed")
+                # A person updated the verified version (CLAUDE.md "Model IDs"): retry,
+                # unless the listed-version check still blocks a model.
+                if not gateway.blocked:
+                    requeued += queue.requeue_paused(session, "model_version_changed")
+                    requeued += queue.requeue_paused(session, "model_version_unverified")
                 if tokens_used_this_month(session, utcnow()) < settings.model_monthly_token_budget:
                     requeued += queue.requeue_paused(session, "budget_exhausted")
             if pipeline.ocr.available():

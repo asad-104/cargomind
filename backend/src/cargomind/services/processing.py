@@ -475,10 +475,12 @@ class PipelineHandler:
             try:
                 result = gateway.chat(request, call)
                 parsed = parse_output(result.content, model_cls)
+                self._mark_output(result.model_call_id, parsed.ok, parsed.repairs)
                 if result.cache_hit and (not parsed.ok or parsed.value is None):
                     # A cached invalid answer is not replayed: ask again (entry replaced).
                     result = gateway.chat(request, replace(call, use_cache=False))
                     parsed = parse_output(result.content, model_cls)
+                    self._mark_output(result.model_call_id, parsed.ok, parsed.repairs)
             except AttemptFailed as failed:
                 last_error = failed.error_code
                 continue
@@ -505,6 +507,7 @@ class PipelineHandler:
                 prompt_version=prompt_version,
                 pipeline_version=PIPELINE_VERSION,
                 schema_attempt=attempts,
+                output_repairs=tuple(parsed.repairs),
             )
             with self.container.session() as session:
                 row = session.get(Document, ctx.document_id)
@@ -523,6 +526,11 @@ class PipelineHandler:
                     )
                 session.commit()
             return
+
+    def _mark_output(self, model_call_id: str | None, ok: bool, repairs: list[str]) -> None:
+        with self.container.session() as session:
+            results.mark_output(session, model_call_id, results.output_status(ok, repairs))
+            session.commit()
 
     def _page_failed(self, ctx: JobContext, page: int, reason: str) -> None:
         with self.container.session() as session:

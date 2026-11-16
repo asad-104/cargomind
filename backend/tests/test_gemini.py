@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import base64
 import json
+import math
 import random
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
@@ -575,8 +576,15 @@ def test_records_model_version_thought_tokens_and_finish(gw: Any) -> None:
     ) == (PRIMARY, f"{PRIMARY}-v1", 3, "STOP", "schema-v1")
 
 
+#: The fallback is enabled only with both its verified and listed versions (ADR 0028).
+FALLBACK_ON = {
+    "gemini_fallback_verified_version": f"{FALLBACK}-v1",
+    "gemini_fallback_listed_version": "3.1-flash-lite-05-2026",
+}
+
+
 def test_rpd_from_rows_survives_restart_and_falls_back(gw: Any) -> None:  # AC-76, AC-77
-    gateway, fake, factory, clock = gw(_ok_result, gemini_primary_rpd=3)
+    gateway, fake, factory, clock = gw(_ok_result, gemini_primary_rpd=3, **FALLBACK_ON)
     _add_calls(factory, PRIMARY, 3, clock.now - timedelta(hours=1))  # earlier today
     result = gateway.chat(_request(), _ctx())  # a "restarted" gateway reads the rows
     assert result.model_id == FALLBACK
@@ -603,12 +611,41 @@ def test_provider_daily_quota_falls_back_then_pauses(gw: Any) -> None:
     def responder(r: ChatRequest) -> ChatResult:
         raise DailyQuotaExceededError("HTTP 429 quota_exceeded")
 
-    gateway, fake, factory, _ = gw(responder)
+    gateway, fake, factory, _ = gw(responder, **FALLBACK_ON)
     with pytest.raises(PauseJob) as info:
         gateway.chat(_request(), _ctx())
     assert info.value.reason == "daily_quota_exhausted"
     assert [c.request.model_id for c in fake.calls if c.request] == [PRIMARY, FALLBACK]
     assert {r.error_code for r in _rows(factory)} == {"daily_quota_exhausted"}
+
+
+@pytest.mark.parametrize(
+    "versions",
+    [
+        {},
+        {"gemini_fallback_verified_version": f"{FALLBACK}-v1"},
+        {"gemini_fallback_listed_version": "3.1-flash-lite-05-2026"},
+    ],
+)
+def test_fallback_disabled_until_both_versions_set(gw: Any, versions: dict[str, str]) -> None:
+    # ADR 0028: with either version missing, a primary quota exhaustion pauses the job
+    # instead of falling back; the fallback model is never called.
+    gateway, fake, factory, clock = gw(_ok_result, gemini_primary_rpd=3, **versions)
+    _add_calls(factory, PRIMARY, 3, clock.now - timedelta(hours=1))
+    assert gateway.candidates(_ctx()) == [PRIMARY]
+    with pytest.raises(PauseJob) as info:
+        gateway.chat(_request(), _ctx())
+    assert info.value.reason == "daily_quota_exhausted"
+    assert not [c for c in fake.calls if c.request]
+
+
+def test_blocked_model_pauses_without_a_request(gw: Any) -> None:
+    gateway, fake, _, _ = gw(_ok_result)
+    gateway.blocked = {PRIMARY: "model_version_changed"}
+    with pytest.raises(PauseJob) as info:
+        gateway.chat(_request(), _ctx())
+    assert info.value.reason == "model_version_changed"
+    assert not fake.calls
 
 
 def test_rpm_waits_instead_of_failing(gw: Any) -> None:
@@ -755,7 +792,16 @@ def test_request_estimate_includes_each_image() -> None:
 
     text_only = estimate_input_tokens(_request())
     with_image = estimate_input_tokens(_request(images=(ImagePart("image/png", b"x", 1240, 1754),)))
-    assert with_image - text_only == 1548
+    assert with_image - text_only == 1548  # image estimate has no margin
+
+
+def test_text_estimate_has_twenty_percent_margin() -> None:
+    from cargomind.services.model_gateway import estimate_input_tokens
+
+    request = _request(text="x" * 4000)
+    chars = sum(len(m["content"]) for m in request.messages)
+    assert estimate_input_tokens(request) == math.ceil(chars / 4 * 1.2) + 1
+    assert estimate_input_tokens(request) > chars / 4 * 1.19
 
 
 # --- Thinking config per model ---

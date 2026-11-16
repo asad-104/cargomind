@@ -132,6 +132,7 @@ def tokens_used_this_month(session: Session, now: datetime) -> int:
 
 
 IMAGE_TILE_TOKENS = 258
+TEXT_MARGIN = 1.2
 SMALL_IMAGE_MAX_SIDE = 384
 TILE_SIDE = 768
 #: Used only when an image's pixel size is unknown (conservative: 12 tiles).
@@ -156,8 +157,11 @@ def estimate_image_tokens(width: int | None, height: int | None) -> int:
 
 def estimate_input_tokens(request: ChatRequest) -> int:
     """Rough pre-call estimate used only for budget and TPM reservation: about 4 characters
-    per token for text, plus the tile rule per image. Recorded usage comes from the provider."""
-    text = sum(len(m.get("content", "")) for m in request.messages) // 4 + 1
+    per token for text plus a 20% margin, and the tile rule per image (no margin). Recorded
+    usage always comes from the provider."""
+    chars = sum(len(m.get("content", "")) for m in request.messages)
+    # +20% margin: the 2026-11-16 feasibility test measured 9-18% more tokens than chars/4.
+    text = math.ceil(chars / 4 * TEXT_MARGIN) + 1
     return text + sum(estimate_image_tokens(i.width, i.height) for i in request.images)
 
 
@@ -196,6 +200,8 @@ class ModelGateway:
         self._monotonic = monotonic
         self._sleep = sleep
         self._rng = rng or random.Random()  # noqa: S311 - jitter, not security
+        #: model ID → pause reason, set by the listed-version check (ADR 0028).
+        self.blocked: dict[str, str] = {}
 
     # --- model selection ---
 
@@ -208,9 +214,15 @@ class ModelGateway:
             return [ctx.model_id or self.primary_model]  # never falls back
         if ctx.model_id:
             return [ctx.model_id]
-        fallback = self.settings.gemini_fallback_model
         primary = self.primary_model
-        return [primary] + ([fallback] if fallback and fallback != primary else [])
+        fallback = self.settings.gemini_fallback_model
+        # ADR 0028: the fallback is used only once its verified and listed versions are set.
+        enabled = bool(
+            fallback
+            and self.settings.gemini_fallback_verified_version
+            and self.settings.gemini_fallback_listed_version
+        )
+        return [primary] + ([fallback] if enabled and fallback != primary else [])
 
     def verified_version(self, model: str) -> str:
         role = quota.role_of(self.settings, model)
@@ -259,8 +271,10 @@ class ModelGateway:
                 model,
                 cache_hit=True,
             )
-        self._record(ctx, model, ModelCallStatus.cache_hit, 0, None, None, row.api_model_version)
-        return result
+        call_id = self._record(
+            ctx, model, ModelCallStatus.cache_hit, 0, None, None, row.api_model_version
+        )
+        return replace(result, model_call_id=call_id)
 
     def _store(
         self, key: str, model: str, verified: str, ctx: CallContext, result: ChatResult
@@ -298,30 +312,31 @@ class ModelGateway:
         error_code: str | None,
         result: ChatResult | None,
         returned_version: str | None = None,
-    ) -> None:
+    ) -> str:
         version = returned_version or (result.provider_model if result else None) or "unknown"
         with self._session_factory() as session:
-            session.add(
-                ModelCall(
-                    job_id=ctx.job_id,
-                    document_id=ctx.document_id,
-                    page=ctx.page,
-                    provider=self.adapter.provider,
-                    model=model,
-                    model_version=version[:100],
-                    prompt_version=ctx.prompt_version,
-                    schema_version=ctx.schema_version,
-                    input_tokens=result.input_tokens if result else None,
-                    output_tokens=result.output_tokens if result else None,
-                    thought_tokens=result.thought_tokens if result else None,
-                    finish_reason=(result.finish_reason or None) if result else None,
-                    latency_ms=max(latency_ms, 0),
-                    status=status,
-                    error_code=error_code,
-                    created_at=self._now(),
-                )
+            row = ModelCall(
+                job_id=ctx.job_id,
+                document_id=ctx.document_id,
+                page=ctx.page,
+                provider=self.adapter.provider,
+                model=model,
+                model_version=version[:100],
+                prompt_version=ctx.prompt_version,
+                schema_version=ctx.schema_version,
+                input_tokens=result.input_tokens if result else None,
+                output_tokens=result.output_tokens if result else None,
+                thought_tokens=result.thought_tokens if result else None,
+                finish_reason=(result.finish_reason or None) if result else None,
+                latency_ms=max(latency_ms, 0),
+                status=status,
+                error_code=error_code,
+                attempt=ctx.attempt if ctx.page is not None else None,
+                created_at=self._now(),
             )
+            session.add(row)
             session.commit()
+            return row.id
 
     def _check_budget(self, projected: int) -> None:
         now = self._now()
@@ -359,6 +374,8 @@ class ModelGateway:
         return min(max(retry_after, jittered), cap) if retry_after is not None else jittered
 
     def _chat_model(self, request: ChatRequest, ctx: CallContext, model: str) -> ChatResult:
+        if model in self.blocked:  # never switch models silently: pause instead
+            raise PauseJob(self.blocked[model], None)
         verified = self.verified_version(model)
         key = None
         if ctx.document_sha256:
@@ -436,8 +453,8 @@ class ModelGateway:
                 )
                 log_event(logger, "model_version_changed", logging.ERROR, model=model)
                 raise PauseJob("model_version_changed", None)
-            self._record(ctx, model, ModelCallStatus.succeeded, latency, None, result)
-            result = replace(result, model_id=model)
+            call_id = self._record(ctx, model, ModelCallStatus.succeeded, latency, None, result)
+            result = replace(result, model_id=model, model_call_id=call_id)
             if key is not None:
                 self._store(key, model, verified, ctx, result)
             return result
