@@ -1,0 +1,141 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 1
+/Kids [ 4 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F3 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Roman
+/Encoding /WinAnsiEncoding
+>>
+/F4 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F5 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier
+/Encoding /WinAnsiEncoding
+>>
+/F6 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 5 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 2486
+>>
+stream
+0.60 w 45.0 586.4 m 565.0 586.4 l S
+BT /F4 15.0 Tf 50.0 750.0 Td (Purchase Order) Tj ET
+BT /F4 10.0 Tf 50.0 722.1 Td (Supplier) Tj ET
+BT /F3 10.0 Tf 330.0 722.1 Td (Order Number) Tj ET
+BT /F3 10.0 Tf 440.0 722.1 Td (PO-10781) Tj ET
+BT /F3 10.0 Tf 50.0 706.6 Td (Marrow Trading GmbH) Tj ET
+BT /F3 10.0 Tf 330.0 706.6 Td (Order Date) Tj ET
+BT /F3 10.0 Tf 440.0 706.6 Td (2026-01-10) Tj ET
+BT /F3 10.0 Tf 50.0 691.1 Td (325 Riverside Drive) Tj ET
+BT /F3 10.0 Tf 330.0 691.1 Td (Currency Code) Tj ET
+BT /F3 10.0 Tf 440.0 691.1 Td (EUR) Tj ET
+BT /F3 10.0 Tf 50.0 675.6 Td (Shanghai 82242) Tj ET
+BT /F4 10.0 Tf 50.0 660.1 Td (Buyer) Tj ET
+BT /F3 10.0 Tf 50.0 644.6 Td (Oakridge Components Inc) Tj ET
+BT /F3 10.0 Tf 50.0 629.1 Td (353 Market Square) Tj ET
+BT /F3 10.0 Tf 50.0 613.6 Td (Ho Chi Minh City 48117) Tj ET
+BT /F4 10.0 Tf 50.0 590.4 Td (Description of Goods) Tj ET
+BT /F4 10.0 Tf 240.0 590.4 Td (Quantity) Tj ET
+BT /F4 10.0 Tf 302.0 590.4 Td (Unit Price) Tj ET
+BT /F4 10.0 Tf 374.0 590.4 Td (Line Total) Tj ET
+BT /F3 10.0 Tf 50.0 574.9 Td (Steel hex bolt M8 x 40) Tj ET
+BT /F3 10.0 Tf 240.0 574.9 Td (124 pcs) Tj ET
+BT /F3 10.0 Tf 302.0 574.9 Td (129.71) Tj ET
+BT /F3 10.0 Tf 374.0 574.9 Td (16,084.04) Tj ET
+BT /F3 10.0 Tf 50.0 559.4 Td (Power adapter 12 V) Tj ET
+BT /F3 10.0 Tf 240.0 559.4 Td (1,518 pcs) Tj ET
+BT /F3 10.0 Tf 302.0 559.4 Td (4.42) Tj ET
+BT /F3 10.0 Tf 374.0 559.4 Td (6,709.56) Tj ET
+BT /F3 10.0 Tf 50.0 543.9 Td (LED panel 600 x 600) Tj ET
+BT /F3 10.0 Tf 240.0 543.9 Td (93 pcs) Tj ET
+BT /F3 10.0 Tf 302.0 543.9 Td (210.44) Tj ET
+BT /F3 10.0 Tf 374.0 543.9 Td (19,570.92) Tj ET
+BT /F3 10.0 Tf 50.0 528.4 Td (Hinge assembly 40 mm) Tj ET
+BT /F3 10.0 Tf 240.0 528.4 Td (181 pcs) Tj ET
+BT /F3 10.0 Tf 302.0 528.4 Td (45.00) Tj ET
+BT /F3 10.0 Tf 374.0 528.4 Td (8,145.00) Tj ET
+BT /F3 10.0 Tf 50.0 512.9 Td (Plastic crate 40 L) Tj ET
+BT /F3 10.0 Tf 240.0 512.9 Td (146 pcs) Tj ET
+BT /F3 10.0 Tf 302.0 512.9 Td (118.43) Tj ET
+BT /F3 10.0 Tf 374.0 512.9 Td (17,290.78) Tj ET
+BT /F3 10.0 Tf 50.0 497.4 Td (Desk lamp, black) Tj ET
+BT /F3 10.0 Tf 240.0 497.4 Td (1,046 pcs) Tj ET
+BT /F3 10.0 Tf 302.0 497.4 Td (229.39) Tj ET
+BT /F3 10.0 Tf 374.0 497.4 Td (239,941.94) Tj ET
+BT /F3 10.0 Tf 330.0 474.1 Td (Total Qty 3,108 pcs) Tj ET
+BT /F3 10.0 Tf 330.0 458.6 Td (Total Amount 307,742.24) Tj ET
+BT /F3 9.0 Tf 50.0 435.4 Td (Delivery date: as agreed) Tj ET
+BT /F3 9.0 Tf 50.0 421.4 Td (Please confirm this order by return) Tj ET
+BT /F3 8.0 Tf 480.0 30.0 Td (Page 1 of 1) Tj ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000113 00000 n 
+0000000162 00000 n 
+0000000809 00000 n 
+trailer
+<<
+/Size 6
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+3347
+%%EOF

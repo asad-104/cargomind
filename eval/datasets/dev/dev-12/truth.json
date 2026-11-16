@@ -1,0 +1,586 @@
+{
+ "bundle_id": "dev-12",
+ "categories": [
+  "near_miss"
+ ],
+ "discrepancies": [],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "commercial_invoice",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-9692"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-15430"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "2026-02-25"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Chennai, India"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Ningbo, China"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "SEGU1397545"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Coldharbour Distribution Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Elstree Engineering B.V."
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Polyester fabric roll"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "109 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "14.86"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "1,619.74"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Stainless sink 50 cm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "125 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "57.63"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "7,203.75"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Wooden pallet 1200 x 800"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "105 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "220.60"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "23,163.00"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Rubber gasket 25 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "343 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "75.89"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "26,030.27"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "682 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "45"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "1,587.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "1,531.2 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "58,016.76"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "COMMERCIAL INVOICE\nInvoice No.: INV-2026-9692\nPO Number: PO-15430\nInvoice Date: 2026-02-25\nCurrency: USD\nPort of Loading: Chennai, India\nPort of Discharge: Ningbo, China\nContainer No.: SEGU1397545\nShipper:\nColdharbour Distribution Ltd\n150 Riverside Drive\nNingbo 86171\nConsignee:\nElstree Engineering B.V.\n27 Dock Road\nShenzhen 80260\nIncoterm: EXW\nNo.  Description  Qty  Unit Price  Amount\n--------------------------------------------------------------------------------------------\n1  Polyester fabric roll  109 pcs  14.86  1,619.74\n2  Stainless sink 50 cm  125 pcs  57.63  7,203.75\n3  Wooden pallet 1200 x 800  105 pcs  220.60  23,163.00\n4  Rubber gasket 25 mm  343 pcs  75.89  26,030.27\nTotal Quantity: 682 pcs\nTotal Packages: 45\nGross Weight: 1,587.8 kg\nNet Weight: 1,531.2 kg\nInvoice Total: 58,016.76\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "purchase_order",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-15430"
+    },
+    {
+     "page": 1,
+     "path": "order_date",
+     "value": "2026-02-15"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Coldharbour Distribution Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Elstree Engineering B.V."
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Polyester fabric roll"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "109 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "14.86"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "1,619.74"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Stainless sink 50 cm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "125 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "57.63"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "7,203.75"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Wooden pallet 1200 x 800"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "105 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "220.60"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "23,163.00"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Rubber gasket 25 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "343 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "75.89"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "26,030.27"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "682 pcs"
+    },
+    {
+     "page": 1,
+     "path": "total_amount",
+     "value": "58,016.76"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "PURCHASE ORDER\nPO Number: PO-15430\nOrder Date: 2026-02-15\nCurrency: USD\nVendor:\nColdharbour Distribution Ltd\n150 Riverside Drive\nNingbo 86171\nShip To:\nElstree Engineering B.V.\n27 Dock Road\nShenzhen 80260\nNo.  Description  Qty  Unit Price  Amount\n--------------------------------------------------------------------------------------------\n1  Polyester fabric roll  109 pcs  14.86  1,619.74\n2  Stainless sink 50 cm  125 pcs  57.63  7,203.75\n3  Wooden pallet 1200 x 800  105 pcs  220.60  23,163.00\n4  Rubber gasket 25 mm  343 pcs  75.89  26,030.27\nTotal Quantity: 682 pcs\nOrder Total: 58,016.76\nDelivery date: as agreed\nPlease confirm this order by return\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "bill_of_lading",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLSIN451518"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-15430"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Chennai, India"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Ningbo, China"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "SEGU1397545"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Coldharbour Distribution Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Elstree Engineering B.V."
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "45"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "1,584.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "1,531.2 kg"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "BILL OF LADING\nB/L No.: BLSIN451518\nShipper's Ref (PO): PO-15430\nPort of Loading: Chennai, India\nPort of Discharge: Ningbo, China\nContainer No.: SEGU1397545\nShipper:\nColdharbour Distribution Ltd\n150 Riverside Drive\nNingbo 86171\nConsignee:\nElstree Engineering B.V.\n27 Dock Road\nShenzhen 80260\nNotify Party: Elstree Manufacturing Ltd\nVessel / Voyage: MV Westbrook Express / 882S\nTotal Packages: 45\nGross Weight: 1,584.6 kg\nNet Weight: 1,531.2 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "packing_list",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-6025"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-9692"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-15430"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Chennai, India"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Ningbo, China"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "SEGU1397545"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Coldharbour Distribution Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Elstree Engineering B.V."
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Polyester fabric roll"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "109 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "3"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "260.9 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "259.4 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Stainless sink 50 cm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "125 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "13"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "410.5 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "396.2 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Wooden pallet 1200 x 800"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "105 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "11"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "414.9 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "388.5 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Rubber gasket 25 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "343 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].package_count",
+     "value": "18"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].gross_weight",
+     "value": "501.5 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].net_weight",
+     "value": "487.1 kg"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "682 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "45"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "1,587.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "1,531.2 kg"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "PACKING LIST\nPacking List No.: PL-6025\nInvoice No.: INV-2026-9692\nPO Number: PO-15430\nPort of Loading: Chennai, India\nPort of Discharge: Ningbo, China\nContainer No.: SEGU1397545\nShipper:\nColdharbour Distribution Ltd\n150 Riverside Drive\nNingbo 86171\nConsignee:\nElstree Engineering B.V.\n27 Dock Road\nShenzhen 80260\nDescription  Qty  Pkgs  Gross  Net\n--------------------------------------------------------------------------------------------\nPolyester fabric roll  109 pcs  3  260.9 kg  259.4 kg\nStainless sink 50 cm  125 pcs  13  410.5 kg  396.2 kg\nWooden pallet 1200 x 800  105 pcs  11  414.9 kg  388.5 kg\nRubber gasket 25 mm  343 pcs  18  501.5 kg  487.1 kg\nTotal Quantity: 682 pcs\nTotal Packages: 45\nGross Weight: 1,587.8 kg\nNet Weight: 1,531.2 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc5",
+   "doc_type": "delivery_instruction",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "reference_number",
+     "value": "DI-8804"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-15430"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Ningbo, China"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "SEGU1397545"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Elstree Engineering B.V."
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "45"
+    }
+   ],
+   "file": "doc5.pdf",
+   "page_texts": [
+    "DELIVERY INSTRUCTION\nReference: DI-8804\nPO Number: PO-15430\nDischarge Port: Ningbo, China\nContainer No.: SEGU1397545\nDeliver To:\nElstree Engineering B.V.\n27 Dock Road\nShenzhen 80260\nTotal Packages: 45\nRelease to the nominated haulier on presentation of this instruction.\nDelivery address: consignee warehouse, dock 4\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc3: gross weight differs by ≤ 0.35% (within tolerance)"
+ ],
+ "split": "dev",
+ "variations": []
+}

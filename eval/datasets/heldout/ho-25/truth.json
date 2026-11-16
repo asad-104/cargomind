@@ -1,0 +1,463 @@
+{
+ "bundle_id": "ho-25",
+ "categories": [
+  "clean",
+  "format_variation",
+  "scanned_pages"
+ ],
+ "discrepancies": [],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "packing_list",
+   "family": "F4",
+   "fields": [
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-3430"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-3000"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-76753"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Rotterdam, Netherlands"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Savannah, USA"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "TGHU-590664-9"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "OOLU-800892-0"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "OOLU-964428-0"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Juniper Commerce Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Bellwood Imports LLC"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Spring clip 30 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "1,318.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "1,259.2 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "66"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "1,574 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Ball bearing 6204"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "276.2 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "240.2 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "15"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "143 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Rubber gasket 25 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "600.4 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "596.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "4"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "172 pcs"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "1,889 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "85"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "2,195.2 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "2,096.2 kg"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "Packing slip\nPL # PL-3430  Inv # INV-2026-3000  Your order PO-76753  Loaded at Rotterdam, Netherlands\nDischarged at Savannah, USA  Boxes TGHU-590664-9, OOLU-800892-0, OOLU-964428-0\nFrom: Juniper Commerce Pte Ltd - 36 Riverside Drive, Shenzhen 81681\nTo: Bellwood Imports LLC - 296 Harbour Road, Gdansk 9638\nItem  Gross  Net  Pkgs  Qty\nSpring clip 30 mm  1,318.6 kg  1,259.2 kg  66  1,574 pcs\nBall bearing 6204  276.2 kg  240.2 kg  15  143 pcs\nRubber gasket 25 mm  600.4 kg  596.8 kg  4  172 pcs\nUnits 1,889 pcs\nCartons 85\nGross mass 2,195.2 kg\nNet mass 2,096.2 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": true
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "bill_of_lading",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLSHA395649"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-76753"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Rotterdam, Netherlands"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Savannah, USA"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Juniper Commerce Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Bellwood Imports LLC"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "TGHU-590664-9"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "OOLU-800892-0"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "OOLU-964428-0"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "85"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "2,195.2 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "2,096.2 kg"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "SEA WAYBILL\nB/L NO.    BLSHA395649  PO REF    PO-76753\nPOL    Rotterdam, Netherlands  POD    Savannah, USA\nSELLER  BUYER\nJuniper Commerce Pte Ltd  Bellwood Imports LLC\n36 Riverside Drive  296 Harbour Road\nShenzhen 81681  Gdansk 9638\nEQUIPMENT  TGHU-590664-9, OOLU-800892-0, OOLU-964428-0\nNotify Party: Yarrow Commerce B.V.\nVessel / Voyage: MV Ashgrove Star / 995N\nPKGS  G.W.  N.W.\n  85    2,195.2 kg    2,096.2 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "commercial_invoice",
+   "family": "F4",
+   "fields": [
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-3000"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-76753"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "2026-02-10"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Rotterdam, Netherlands"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Savannah, USA"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "TGHU5906649"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "OOLU8008920"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "OOLU9644280"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Juniper Commerce Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Bellwood Imports LLC"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Spring clip 30 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "225.554,20"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "1.574 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "143,30"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Ball bearing 6204"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "3.933,93"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "143 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "27,51"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Rubber gasket 25 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "39.449,92"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "172 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "229,36"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "1.889 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "85"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "2.195,2 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "2.096,2 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "268.938,05"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "Commercial invoice\nInv # INV-2026-3000  Your order PO-76753  Dated 2026-02-10  Currency USD\nLoaded at Rotterdam, Netherlands  Discharged at Savannah, USA\nBoxes TGHU5906649, OOLU8008920, OOLU9644280\nFrom: Juniper Commerce Pte Ltd - 36 Riverside Drive, Shenzhen 81681\nTo: Bellwood Imports LLC - 296 Harbour Road, Gdansk 9638\nIncoterm: DAP\nItem  Total  Qty  Each\nSpring clip 30 mm  225.554,20  1.574 pcs  143,30\nBall bearing 6204  3.933,93  143 pcs  27,51\nRubber gasket 25 mm  39.449,92  172 pcs  229,36\nUnits 1.889 pcs\nCartons 85\nGross mass 2.195,2 kg\nNet mass 2.096,2 kg\nAmount payable 268.938,05\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "delivery_instruction",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "reference_number",
+     "value": "DI-6135"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-76753"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Savannah, USA"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Bellwood Imports LLC"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "TGHU 590664 9"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "OOLU 800892 0"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "OOLU 964428 0"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "85"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "DELIVERY ORDER\nDI NO.    DI-6135  CUSTOMER PO    PO-76753\nPOD    Savannah, USA\nDELIVER TO\nBellwood Imports LLC\n296 Harbour Road\nGdansk 9638\nEQUIPMENT  TGHU 590664 9, OOLU 800892 0, OOLU 964428 0\nPKGS\n  85\nRelease to the nominated haulier on presentation of this instruction.\nDelivery address: consignee warehouse, dock 4\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": true
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc1: container numbers spaced",
+  "doc2: container numbers spaced",
+  "doc4: container numbers spaced",
+  "doc3: 1.234,56 number convention",
+  "doc4: scanned (image only, no text layer)",
+  "doc1: scanned (image only, no text layer)"
+ ],
+ "split": "heldout",
+ "variations": [
+  "container_format",
+  "number_convention"
+ ]
+}

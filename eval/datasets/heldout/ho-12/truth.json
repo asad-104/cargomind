@@ -1,0 +1,717 @@
+{
+ "bundle_id": "ho-12",
+ "categories": [
+  "cross_doc_qty_weight_pkg",
+  "line_arithmetic"
+ ],
+ "discrepancies": [
+  {
+   "detail": "3721.8 vs 4019.5",
+   "documents": [
+    "doc1",
+    "doc4"
+   ],
+   "field": "gross_weight",
+   "type": "mismatch"
+  },
+  {
+   "detail": "3721.8 vs 4019.5",
+   "documents": [
+    "doc3",
+    "doc4"
+   ],
+   "field": "gross_weight",
+   "type": "mismatch"
+  },
+  {
+   "detail": "lines [0]",
+   "documents": [
+    "doc4"
+   ],
+   "field": "line_items",
+   "type": "line_arithmetic"
+  }
+ ],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "bill_of_lading",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLHAM311035"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-30293"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Singapore"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Northgate Hardware B.V."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Larkspur Hardware Inc"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Felixstowe, United Kingdom"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "TCNU0379585"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MSCU7279969"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "131"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "3,721.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "3,588.2 kg"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "SEA WAYBILL\nB/L NO.    BLHAM311035  PO REF    PO-30293\nPOL    Singapore\nSELLER  BUYER\nNorthgate Hardware B.V.  Larkspur Hardware Inc\n147 Quay Street  182 Riverside Drive\nNingbo 54970  Gdansk 36854\nPOD  Felixstowe, United Kingdom\nEQUIPMENT  TCNU0379585, MSCU7279969\nNotify Party: Fairhaven Supply B.V.\nVessel / Voyage: MV Ashgrove Trader / 573W\nPKGS  G.W.  N.W.\n  131    3,721.8 kg    3,588.2 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "purchase_order",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-30293"
+    },
+    {
+     "page": 1,
+     "path": "order_date",
+     "value": "2026-07-10"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Northgate Hardware B.V."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Larkspur Hardware Inc"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Polyester fabric roll"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "191.33"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "64"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "12,245.12"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "PVC pipe 32 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "88.14"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "1,046"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "92,194.44"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Brass valve 3/4 in"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "168.88"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "146"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "24,656.48"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Aluminium profile 2 m"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "205.97"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "100"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "20,597.00"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Power adapter 12 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].unit_price",
+     "value": "196.12"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "135"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].line_total",
+     "value": "26,476.20"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "Steel hex bolt M8 x 40"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].unit_price",
+     "value": "143.62"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "156"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].line_total",
+     "value": "22,404.72"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "1,647"
+    },
+    {
+     "page": 1,
+     "path": "total_amount",
+     "value": "198,573.96"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "PURCHASE ORDER\nPO NO.    PO-30293  ORDER DATE    2026-07-10\nCCY    USD\nVENDOR  SHIP TO\nNorthgate Hardware B.V.  Larkspur Hardware Inc\n147 Quay Street  182 Riverside Drive\nNingbo 54970  Gdansk 36854\nITEM  GOODS  PRICE  UNITS  VALUE\n1  Polyester fabric roll  191.33  64  12,245.12\n2  PVC pipe 32 mm  88.14  1,046  92,194.44\n3  Brass valve 3/4 in  168.88  146  24,656.48\n4  Aluminium profile 2 m  205.97  100  20,597.00\n5  Power adapter 12 V  196.12  135  26,476.20\n6  Steel hex bolt M8 x 40  143.62  156  22,404.72\nTOTAL UNITS  ORDER VALUE\n  1,647    198,573.96\nDelivery date: as agreed\nPlease confirm this order by return\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "packing_list",
+   "family": "F4",
+   "fields": [
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-6522"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-3477"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-30293"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Singapore"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Felixstowe, United Kingdom"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "TCNU0379585"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MSCU7279969"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Northgate Hardware B.V."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Larkspur Hardware Inc"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Polyester fabric roll"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "250.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "240.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "6"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "64"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "PVC pipe 32 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "2,312.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "2,217.5 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "105"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "1,046"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Brass valve 3/4 in"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "462.4 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "452.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "7"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "146"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Aluminium profile 2 m"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].gross_weight",
+     "value": "272.5 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].net_weight",
+     "value": "262.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].package_count",
+     "value": "5"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "100"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Power adapter 12 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].gross_weight",
+     "value": "272.7 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].net_weight",
+     "value": "267.3 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].package_count",
+     "value": "6"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "135"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "Steel hex bolt M8 x 40"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].gross_weight",
+     "value": "151.4 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].net_weight",
+     "value": "148.2 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].package_count",
+     "value": "2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "156"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "1,647"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "131"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "3,721.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "3,588.2 kg"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "Packing slip\nPL # PL-6522  Inv # INV-2026-3477  Your order PO-30293  Loaded at Singapore\nDischarged at Felixstowe, United Kingdom  Boxes TCNU0379585, MSCU7279969\nFrom: Northgate Hardware B.V. - 147 Quay Street, Ningbo 54970\nTo: Larkspur Hardware Inc - 182 Riverside Drive, Gdansk 36854\nItem  Gross  Net  Pkgs  Qty\nPolyester fabric roll  250.8 kg  240.6 kg  6  64\nPVC pipe 32 mm  2,312.0 kg  2,217.5 kg  105  1,046\nBrass valve 3/4 in  462.4 kg  452.6 kg  7  146\nAluminium profile 2 m  272.5 kg  262.0 kg  5  100\nPower adapter 12 V  272.7 kg  267.3 kg  6  135\nSteel hex bolt M8 x 40  151.4 kg  148.2 kg  2  156\nUnits 1,647\nCartons 131\nGross mass 3,721.8 kg\nNet mass 3,588.2 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "commercial_invoice",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-3477"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-30293"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "2026-07-26"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Singapore"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Northgate Hardware B.V."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Larkspur Hardware Inc"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Felixstowe, United Kingdom"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "TCNU0379585"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MSCU7279969"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Polyester fabric roll"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "191.33"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "64"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "12,745.12"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "PVC pipe 32 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "88.14"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "1,046"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "92,194.44"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Brass valve 3/4 in"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "168.88"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "146"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "24,656.48"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Aluminium profile 2 m"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "205.97"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "100"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "20,597.00"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Power adapter 12 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].unit_price",
+     "value": "196.12"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "135"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].line_total",
+     "value": "26,476.20"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "Steel hex bolt M8 x 40"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].unit_price",
+     "value": "143.62"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "156"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].line_total",
+     "value": "22,404.72"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "1,647 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "131"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "4,019.5 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "3,588.2 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "199,073.96"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "COMMERCIAL INVOICE\nINVOICE NO.    INV-2026-3477  CUSTOMER PO    PO-30293\nDATE    2026-07-26  CCY    USD\nPOL    Singapore\nSELLER  BUYER\nNorthgate Hardware B.V.  Larkspur Hardware Inc\n147 Quay Street  182 Riverside Drive\nNingbo 54970  Gdansk 36854\nPOD  Felixstowe, United Kingdom\nEQUIPMENT  TCNU0379585, MSCU7279969\nIncoterm: FOB\nITEM  GOODS  PRICE  UNITS  VALUE\n1  Polyester fabric roll  191.33  64  12,745.12\n2  PVC pipe 32 mm  88.14  1,046  92,194.44\n3  Brass valve 3/4 in  168.88  146  24,656.48\n4  Aluminium profile 2 m  205.97  100  20,597.00\n5  Power adapter 12 V  196.12  135  26,476.20\n6  Steel hex bolt M8 x 40  143.62  156  22,404.72\nTOTAL UNITS  PKGS  G.W.  N.W.  TOTAL DUE\n  1,647 pcs    131    4,019.5 kg    3,588.2 kg    199,073.96\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc4: line 1 total does not equal quantity × unit price",
+  "doc4: gross_weight differs from the other documents"
+ ],
+ "split": "heldout",
+ "variations": []
+}

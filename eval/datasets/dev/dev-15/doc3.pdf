@@ -1,0 +1,232 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 2
+/Kids [ 4 0 R 6 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F3 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Roman
+/Encoding /WinAnsiEncoding
+>>
+/F4 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F5 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier
+/Encoding /WinAnsiEncoding
+>>
+/F6 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 5 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 2578
+>>
+stream
+0.60 w 45.0 586.4 m 565.0 586.4 l S
+BT /F4 15.0 Tf 50.0 750.0 Td (Purchase Order) Tj ET
+BT /F4 10.0 Tf 50.0 722.1 Td (Supplier) Tj ET
+BT /F3 10.0 Tf 330.0 722.1 Td (Order Number) Tj ET
+BT /F3 10.0 Tf 440.0 722.1 Td (PO-28576) Tj ET
+BT /F3 10.0 Tf 50.0 706.6 Td (Aster Commerce S.r.l.) Tj ET
+BT /F3 10.0 Tf 330.0 706.6 Td (Order Date) Tj ET
+BT /F3 10.0 Tf 440.0 706.6 Td (2026-06-13) Tj ET
+BT /F3 10.0 Tf 50.0 691.1 Td (133 Riverside Drive) Tj ET
+BT /F3 10.0 Tf 330.0 691.1 Td (Currency Code) Tj ET
+BT /F3 10.0 Tf 440.0 691.1 Td (USD) Tj ET
+BT /F3 10.0 Tf 50.0 675.6 Td (Shenzhen 23893) Tj ET
+BT /F4 10.0 Tf 50.0 660.1 Td (Buyer) Tj ET
+BT /F3 10.0 Tf 50.0 644.6 Td (Ivory Coast Imports LLC) Tj ET
+BT /F3 10.0 Tf 50.0 629.1 Td (26 Quay Street) Tj ET
+BT /F3 10.0 Tf 50.0 613.6 Td (Savannah 74013) Tj ET
+BT /F4 10.0 Tf 50.0 590.4 Td (Description of Goods) Tj ET
+BT /F4 10.0 Tf 240.0 590.4 Td (Quantity) Tj ET
+BT /F4 10.0 Tf 302.0 590.4 Td (Unit Price) Tj ET
+BT /F4 10.0 Tf 374.0 590.4 Td (Line Total) Tj ET
+BT /F3 10.0 Tf 50.0 574.9 Td (Solar cell 5 W) Tj ET
+BT /F3 10.0 Tf 240.0 574.9 Td (17) Tj ET
+BT /F3 10.0 Tf 302.0 574.9 Td (37.29) Tj ET
+BT /F3 10.0 Tf 374.0 574.9 Td (633.93) Tj ET
+BT /F3 10.0 Tf 50.0 559.4 Td (Ceramic mug 350 ml) Tj ET
+BT /F3 10.0 Tf 240.0 559.4 Td (1,458) Tj ET
+BT /F3 10.0 Tf 302.0 559.4 Td (122.90) Tj ET
+BT /F3 10.0 Tf 374.0 559.4 Td (179,188.20) Tj ET
+BT /F3 10.0 Tf 50.0 543.9 Td (Cotton T-shirt, navy) Tj ET
+BT /F3 10.0 Tf 240.0 543.9 Td (42) Tj ET
+BT /F3 10.0 Tf 302.0 543.9 Td (58.07) Tj ET
+BT /F3 10.0 Tf 374.0 543.9 Td (2,438.94) Tj ET
+BT /F3 10.0 Tf 50.0 528.4 Td (Desk lamp, black) Tj ET
+BT /F3 10.0 Tf 240.0 528.4 Td (13) Tj ET
+BT /F3 10.0 Tf 302.0 528.4 Td (117.29) Tj ET
+BT /F3 10.0 Tf 374.0 528.4 Td (1,524.77) Tj ET
+BT /F3 10.0 Tf 50.0 512.9 Td (Wooden pallet 1200 x 800) Tj ET
+BT /F3 10.0 Tf 240.0 512.9 Td (125) Tj ET
+BT /F3 10.0 Tf 302.0 512.9 Td (171.57) Tj ET
+BT /F3 10.0 Tf 374.0 512.9 Td (21,446.25) Tj ET
+BT /F3 10.0 Tf 50.0 497.4 Td (Hydraulic hose 1/2 in) Tj ET
+BT /F3 10.0 Tf 240.0 497.4 Td (1,075) Tj ET
+BT /F3 10.0 Tf 302.0 497.4 Td (25.03) Tj ET
+BT /F3 10.0 Tf 374.0 497.4 Td (26,907.25) Tj ET
+BT /F3 10.0 Tf 50.0 481.9 Td (Power adapter 12 V) Tj ET
+BT /F3 10.0 Tf 240.0 481.9 Td (2,383) Tj ET
+BT /F3 10.0 Tf 302.0 481.9 Td (10.94) Tj ET
+BT /F3 10.0 Tf 374.0 481.9 Td (26,070.02) Tj ET
+BT /F3 10.0 Tf 50.0 466.4 Td (Gear motor 24 V) Tj ET
+BT /F3 10.0 Tf 240.0 466.4 Td (1,177) Tj ET
+BT /F3 10.0 Tf 302.0 466.4 Td (224.59) Tj ET
+BT /F3 10.0 Tf 374.0 466.4 Td (264,342.43) Tj ET
+BT /F3 8.0 Tf 480.0 30.0 Td (Page 1 of 2) Tj ET
+endstream
+endobj
+6 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F3 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Roman
+/Encoding /WinAnsiEncoding
+>>
+/F4 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F5 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier
+/Encoding /WinAnsiEncoding
+>>
+/F6 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 7 0 R
+>>
+endobj
+7 0 obj
+<<
+/Length 1491
+>>
+stream
+0.60 w 45.0 746.0 m 565.0 746.0 l S
+BT /F4 10.0 Tf 50.0 750.0 Td (Description of Goods) Tj ET
+BT /F4 10.0 Tf 240.0 750.0 Td (Quantity) Tj ET
+BT /F4 10.0 Tf 302.0 750.0 Td (Unit Price) Tj ET
+BT /F4 10.0 Tf 374.0 750.0 Td (Line Total) Tj ET
+BT /F3 10.0 Tf 50.0 734.5 Td (Brass valve 3/4 in) Tj ET
+BT /F3 10.0 Tf 240.0 734.5 Td (106) Tj ET
+BT /F3 10.0 Tf 302.0 734.5 Td (244.81) Tj ET
+BT /F3 10.0 Tf 374.0 734.5 Td (25,949.86) Tj ET
+BT /F3 10.0 Tf 50.0 719.0 Td (Zinc washer 10 mm) Tj ET
+BT /F3 10.0 Tf 240.0 719.0 Td (1,803) Tj ET
+BT /F3 10.0 Tf 302.0 719.0 Td (86.60) Tj ET
+BT /F3 10.0 Tf 374.0 719.0 Td (156,139.80) Tj ET
+BT /F3 10.0 Tf 50.0 703.5 Td (Cable tie 200 mm) Tj ET
+BT /F3 10.0 Tf 240.0 703.5 Td (200) Tj ET
+BT /F3 10.0 Tf 302.0 703.5 Td (48.37) Tj ET
+BT /F3 10.0 Tf 374.0 703.5 Td (9,674.00) Tj ET
+BT /F3 10.0 Tf 50.0 688.0 Td (Steel hex bolt M8 x 40) Tj ET
+BT /F3 10.0 Tf 240.0 688.0 Td (191) Tj ET
+BT /F3 10.0 Tf 302.0 688.0 Td (140.80) Tj ET
+BT /F3 10.0 Tf 374.0 688.0 Td (26,892.80) Tj ET
+BT /F3 10.0 Tf 50.0 672.5 Td (Stainless sink 50 cm) Tj ET
+BT /F3 10.0 Tf 240.0 672.5 Td (50) Tj ET
+BT /F3 10.0 Tf 302.0 672.5 Td (114.84) Tj ET
+BT /F3 10.0 Tf 374.0 672.5 Td (5,742.00) Tj ET
+BT /F3 10.0 Tf 330.0 649.2 Td (Total Qty 8,640) Tj ET
+BT /F3 10.0 Tf 330.0 633.8 Td (Total Amount 746,950.25) Tj ET
+BT /F3 9.0 Tf 50.0 610.5 Td (Delivery date: as agreed) Tj ET
+BT /F3 9.0 Tf 50.0 596.5 Td (Please confirm this order by return) Tj ET
+BT /F3 8.0 Tf 480.0 30.0 Td (Page 2 of 2) Tj ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000119 00000 n 
+0000000168 00000 n 
+0000000815 00000 n 
+0000003445 00000 n 
+0000004092 00000 n 
+trailer
+<<
+/Size 8
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+5635
+%%EOF

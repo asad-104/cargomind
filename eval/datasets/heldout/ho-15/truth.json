@@ -1,0 +1,444 @@
+{
+ "bundle_id": "ho-15",
+ "categories": [
+  "format_variation",
+  "near_miss",
+  "scanned_pages"
+ ],
+ "discrepancies": [],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "bill_of_lading",
+   "family": "F4",
+   "fields": [
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLHAM434495"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-99916"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Singapore"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Savannah, USA"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "GESU7105688"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MAEU4904472"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Oakridge Industrial S.r.l."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Coldharbour Textiles GmbH"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "15"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "441.7 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "426.7 kg"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "Combined transport bill of lading\nWaybill # BLHAM434495  Your order PO-99916  Loaded at Singapore\nDischarged at Savannah, USA  Boxes GESU7105688, MAEU4904472\nFrom: Oakridge Industrial S.r.l. - 277 Harbour Road, Busan 78185\nTo: Coldharbour Textiles GmbH - 248 Industrial Park Ave, Felixstowe 70156\nNotify Party: Marrow Commerce Co., Ltd\nVessel / Voyage: MV Umber Spirit / 809W\nCartons 15\nGross mass 441.7 kg\nNet mass 426.7 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "packing_list",
+   "family": "F5",
+   "fields": [
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-4637"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-1795"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-99916"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Singapore"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Savannah, USA"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Oakridge Industrial S.r.l."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Coldharbour Textiles GmbH"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "GESU7105688"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MAEU4904472"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "1"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Cotton T-shirt, navy"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "54"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "122,1"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "116,6"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "1"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Steel hex bolt M8 x 40"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "48"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "316,8"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "312,2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "13"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Zinc washer 10 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "129"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "534,8"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "511,9"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "231 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "15"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "973,8 lb"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "940,7 lb"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "PACKING LIST / WEIGHT NOTE\nREF  INVOICE REF  ORDER REF\n  PL-4637    INV-2026-1795    PO-99916\nPORT OF LOADING  PORT OF DISCHARGE\n  Singapore    Savannah, USA\nSHIPPER / EXPORTER  CONSIGNEE\nOakridge Industrial S.r.l.  Coldharbour Textiles GmbH\n277 Harbour Road  248 Industrial Park Ave\nBusan 78185  Felixstowe 70156\nCONTAINER(S)  GESU7105688, MAEU4904472\nPACKAGES  DESCRIPTION  QTY  GROSS (lb)  NET (lb)\n1  Cotton T-shirt, navy  54  122,1  116,6\n1  Steel hex bolt M8 x 40  48  316,8  312,2\n13  Zinc washer 10 mm  129  534,8  511,9\nQUANTITY  PACKAGES  GROSS  NET\n  231 pcs    15    973,8 lb    940,7 lb\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": true
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "commercial_invoice",
+   "family": "F4",
+   "fields": [
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-1795"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-99916"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "08/07/2026"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Singapore"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Savannah, USA"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "GESU7105688"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MAEU4904472"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Oakridge Industrial S.r.l."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Coldharbour Textiles GmbH"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Cotton T-shirt, navy"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "11,995.57"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "54 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "222.14"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Steel hex bolt M8 x 40"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "5,186.88"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "48 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "108.06"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Zinc washer 10 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "3,004.41"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "129 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "23.29"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "231 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "15"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "441.7 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "426.7 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "20,186.87"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "Commercial invoice\nInv # INV-2026-1795  Your order PO-99916  Dated 08/07/2026  Currency USD\nLoaded at Singapore  Discharged at Savannah, USA  Boxes GESU7105688, MAEU4904472\nFrom: Oakridge Industrial S.r.l. - 277 Harbour Road, Busan 78185\nTo: Coldharbour Textiles GmbH - 248 Industrial Park Ave, Felixstowe 70156\nIncoterm: FOB\nItem  Total  Qty  Each\nCotton T-shirt, navy  11,995.57  54 pcs  222.14\nSteel hex bolt M8 x 40  5,186.88  48 pcs  108.06\nZinc washer 10 mm  3,004.41  129 pcs  23.29\nUnits 231 pcs\nCartons 15\nGross mass 441.7 kg\nNet mass 426.7 kg\nAmount payable 20,186.87\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "delivery_instruction",
+   "family": "F5",
+   "fields": [
+    {
+     "page": 1,
+     "path": "reference_number",
+     "value": "DI-3364"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-99916"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Savannah, USA"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Coldharbour Textiles GmbH"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "GESU7105688"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MAEU4904472"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "15"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "DELIVERY INSTRUCTIONS\nINSTRUCTION NO.  ORDER REF  PORT\n  DI-3364    PO-99916    Savannah, USA\nDELIVER TO\nColdharbour Textiles GmbH\n248 Industrial Park Ave\nFelixstowe 70156\nCONTAINER(S)  GESU7105688, MAEU4904472\nPACKAGES\n  15\nRelease to the nominated haulier on presentation of this instruction.\nDelivery address: consignee warehouse, dock 4\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc3: date format dmy_slash",
+  "doc2: weights in lb",
+  "doc2: 1.234,56 number convention",
+  "doc3: one line total off by 0.01 (within tolerance)",
+  "doc3: invoice total off by 0.01 (within tolerance)",
+  "doc2: scanned (image only, no text layer)"
+ ],
+ "split": "heldout",
+ "variations": [
+  "date_formats",
+  "lb_weights",
+  "number_convention"
+ ]
+}

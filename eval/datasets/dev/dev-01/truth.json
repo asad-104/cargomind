@@ -1,0 +1,1544 @@
+{
+ "bundle_id": "dev-01",
+ "categories": [
+  "cross_doc_qty_weight_pkg",
+  "format_variation",
+  "line_arithmetic"
+ ],
+ "discrepancies": [
+  {
+   "detail": "16752 vs 16758",
+   "documents": [
+    "doc2",
+    "doc3"
+   ],
+   "field": "total_quantity",
+   "type": "mismatch"
+  },
+  {
+   "detail": "lines [13]",
+   "documents": [
+    "doc3"
+   ],
+   "field": "line_items",
+   "type": "line_arithmetic"
+  }
+ ],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "supporting_certificate",
+   "family": "F2",
+   "fields": [
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Larkspur Distribution Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Corvane Engineering Inc"
+    },
+    {
+     "page": 1,
+     "path": "certificate_number",
+     "value": "CO-2026-2453"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-99839"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Antwerp, Belgium"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Chennai, India"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "Certificate of Origin\nExporter  Certificate Number  CO-2026-2453\nLarkspur Distribution Pte Ltd  Order Reference  PO-99839\n403 Dock Road  Loaded at  Antwerp, Belgium\nHamburg 31657  Discharge Port  Chennai, India\nImporter\nCorvane Engineering Inc\n466 Mill Street\nShanghai 22903\nWe hereby certify that the particulars given in this certificate are correct.\nIssuing authority: Regional Chamber of Commerce\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "packing_list",
+   "family": "F2",
+   "fields": [
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Larkspur Distribution Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Corvane Engineering Inc"
+    },
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-9164"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-5636"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-99839"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Antwerp, Belgium"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Chennai, India"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "CMAU7491003"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "GESU8530510"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Stainless sink 50 cm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "1"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "22"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "47.5 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "49.4 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Ceramic mug 350 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "22"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "515"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "1,313.2 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "1,363.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Nylon rope 12 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "31"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "365"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "817.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "864.1 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Power adapter 12 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].package_count",
+     "value": "1"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "56"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].net_weight",
+     "value": "44.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].gross_weight",
+     "value": "47.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Desk lamp, black"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].package_count",
+     "value": "8"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "771"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].net_weight",
+     "value": "1,565.1 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].gross_weight",
+     "value": "1,570.7 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "Ball bearing 6204"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].package_count",
+     "value": "40"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "991"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].net_weight",
+     "value": "2,973.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].gross_weight",
+     "value": "3,013.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].description",
+     "value": "Hydraulic hose 1/2 in"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].package_count",
+     "value": "1"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].quantity",
+     "value": "30"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].net_weight",
+     "value": "78.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].gross_weight",
+     "value": "80.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].description",
+     "value": "Cable tie 200 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].package_count",
+     "value": "184"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].quantity",
+     "value": "2,208"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].net_weight",
+     "value": "3,444.5 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].gross_weight",
+     "value": "3,996.5 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].description",
+     "value": "Wooden pallet 1200 x 800"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].package_count",
+     "value": "24"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].quantity",
+     "value": "554"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].net_weight",
+     "value": "343.5 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].gross_weight",
+     "value": "391.5 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].description",
+     "value": "Safety gloves, size L"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].package_count",
+     "value": "2"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].quantity",
+     "value": "101"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].net_weight",
+     "value": "58.6 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].gross_weight",
+     "value": "59.8 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[2].description",
+     "value": "Plastic crate 40 L"
+    },
+    {
+     "page": 2,
+     "path": "line_items[2].package_count",
+     "value": "73"
+    },
+    {
+     "page": 2,
+     "path": "line_items[2].quantity",
+     "value": "1,458"
+    },
+    {
+     "page": 2,
+     "path": "line_items[2].net_weight",
+     "value": "4,024.1 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[2].gross_weight",
+     "value": "4,170.1 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[3].description",
+     "value": "Garden hose 15 m"
+    },
+    {
+     "page": 2,
+     "path": "line_items[3].package_count",
+     "value": "68"
+    },
+    {
+     "page": 2,
+     "path": "line_items[3].quantity",
+     "value": "672"
+    },
+    {
+     "page": 2,
+     "path": "line_items[3].net_weight",
+     "value": "2,042.9 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[3].gross_weight",
+     "value": "2,219.7 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[4].description",
+     "value": "Hinge assembly 40 mm"
+    },
+    {
+     "page": 2,
+     "path": "line_items[4].package_count",
+     "value": "89"
+    },
+    {
+     "page": 2,
+     "path": "line_items[4].quantity",
+     "value": "2,129"
+    },
+    {
+     "page": 2,
+     "path": "line_items[4].net_weight",
+     "value": "3,278.7 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[4].gross_weight",
+     "value": "3,403.3 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[5].description",
+     "value": "Copper wire 2.5 mm2"
+    },
+    {
+     "page": 2,
+     "path": "line_items[5].package_count",
+     "value": "9"
+    },
+    {
+     "page": 2,
+     "path": "line_items[5].quantity",
+     "value": "198"
+    },
+    {
+     "page": 2,
+     "path": "line_items[5].net_weight",
+     "value": "786.1 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[5].gross_weight",
+     "value": "809.5 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[6].description",
+     "value": "Rubber gasket 25 mm"
+    },
+    {
+     "page": 2,
+     "path": "line_items[6].package_count",
+     "value": "22"
+    },
+    {
+     "page": 2,
+     "path": "line_items[6].quantity",
+     "value": "1,076"
+    },
+    {
+     "page": 2,
+     "path": "line_items[6].net_weight",
+     "value": "2,334.9 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[6].gross_weight",
+     "value": "2,398.7 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[7].description",
+     "value": "LED panel 600 x 600"
+    },
+    {
+     "page": 2,
+     "path": "line_items[7].package_count",
+     "value": "7"
+    },
+    {
+     "page": 2,
+     "path": "line_items[7].quantity",
+     "value": "131"
+    },
+    {
+     "page": 2,
+     "path": "line_items[7].net_weight",
+     "value": "421.8 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[7].gross_weight",
+     "value": "437.2 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[8].description",
+     "value": "Cotton T-shirt, navy"
+    },
+    {
+     "page": 2,
+     "path": "line_items[8].package_count",
+     "value": "6"
+    },
+    {
+     "page": 2,
+     "path": "line_items[8].quantity",
+     "value": "140"
+    },
+    {
+     "page": 2,
+     "path": "line_items[8].net_weight",
+     "value": "324.8 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[8].gross_weight",
+     "value": "329.6 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[9].description",
+     "value": "Spring clip 30 mm"
+    },
+    {
+     "page": 2,
+     "path": "line_items[9].package_count",
+     "value": "12"
+    },
+    {
+     "page": 2,
+     "path": "line_items[9].quantity",
+     "value": "287"
+    },
+    {
+     "page": 2,
+     "path": "line_items[9].net_weight",
+     "value": "212.4 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[9].gross_weight",
+     "value": "220.8 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[10].description",
+     "value": "PVC pipe 32 mm"
+    },
+    {
+     "page": 2,
+     "path": "line_items[10].package_count",
+     "value": "62"
+    },
+    {
+     "page": 2,
+     "path": "line_items[10].quantity",
+     "value": "1,528"
+    },
+    {
+     "page": 2,
+     "path": "line_items[10].net_weight",
+     "value": "5,959.2 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[10].gross_weight",
+     "value": "6,095.6 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[11].description",
+     "value": "Rivet 4 x 10"
+    },
+    {
+     "page": 2,
+     "path": "line_items[11].package_count",
+     "value": "16"
+    },
+    {
+     "page": 2,
+     "path": "line_items[11].quantity",
+     "value": "376"
+    },
+    {
+     "page": 2,
+     "path": "line_items[11].net_weight",
+     "value": "1,473.9 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[11].gross_weight",
+     "value": "1,481.9 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[12].description",
+     "value": "Brass valve 3/4 in"
+    },
+    {
+     "page": 2,
+     "path": "line_items[12].package_count",
+     "value": "1"
+    },
+    {
+     "page": 2,
+     "path": "line_items[12].quantity",
+     "value": "30"
+    },
+    {
+     "page": 2,
+     "path": "line_items[12].net_weight",
+     "value": "86.1 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[12].gross_weight",
+     "value": "88.2 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[13].description",
+     "value": "Aluminium profile 2 m"
+    },
+    {
+     "page": 2,
+     "path": "line_items[13].package_count",
+     "value": "5"
+    },
+    {
+     "page": 2,
+     "path": "line_items[13].quantity",
+     "value": "102"
+    },
+    {
+     "page": 2,
+     "path": "line_items[13].net_weight",
+     "value": "222.4 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[13].gross_weight",
+     "value": "235.9 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[14].description",
+     "value": "Zinc washer 10 mm"
+    },
+    {
+     "page": 2,
+     "path": "line_items[14].package_count",
+     "value": "7"
+    },
+    {
+     "page": 2,
+     "path": "line_items[14].quantity",
+     "value": "126"
+    },
+    {
+     "page": 2,
+     "path": "line_items[14].net_weight",
+     "value": "59.2 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[14].gross_weight",
+     "value": "78.1 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[15].description",
+     "value": "Polyester fabric roll"
+    },
+    {
+     "page": 2,
+     "path": "line_items[15].package_count",
+     "value": "6"
+    },
+    {
+     "page": 2,
+     "path": "line_items[15].quantity",
+     "value": "134"
+    },
+    {
+     "page": 2,
+     "path": "line_items[15].net_weight",
+     "value": "359.1 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[15].gross_weight",
+     "value": "365.7 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[16].description",
+     "value": "Solar cell 5 W"
+    },
+    {
+     "page": 2,
+     "path": "line_items[16].package_count",
+     "value": "18"
+    },
+    {
+     "page": 2,
+     "path": "line_items[16].quantity",
+     "value": "893"
+    },
+    {
+     "page": 2,
+     "path": "line_items[16].net_weight",
+     "value": "62.5 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[16].gross_weight",
+     "value": "85.9 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[17].description",
+     "value": "Steel hex bolt M8 x 40"
+    },
+    {
+     "page": 2,
+     "path": "line_items[17].package_count",
+     "value": "19"
+    },
+    {
+     "page": 2,
+     "path": "line_items[17].quantity",
+     "value": "1,804"
+    },
+    {
+     "page": 2,
+     "path": "line_items[17].net_weight",
+     "value": "6,765.0 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[17].gross_weight",
+     "value": "6,814.4 kg"
+    },
+    {
+     "page": 3,
+     "path": "line_items[0].description",
+     "value": "Glass jar 500 ml"
+    },
+    {
+     "page": 3,
+     "path": "line_items[0].package_count",
+     "value": "7"
+    },
+    {
+     "page": 3,
+     "path": "line_items[0].quantity",
+     "value": "61"
+    },
+    {
+     "page": 3,
+     "path": "line_items[0].net_weight",
+     "value": "234.2 kg"
+    },
+    {
+     "page": 3,
+     "path": "line_items[0].gross_weight",
+     "value": "241.2 kg"
+    },
+    {
+     "page": 3,
+     "path": "total_quantity",
+     "value": "16,752"
+    },
+    {
+     "page": 3,
+     "path": "package_count",
+     "value": "741"
+    },
+    {
+     "page": 3,
+     "path": "gross_weight",
+     "value": "40,912.4 kg"
+    },
+    {
+     "page": 3,
+     "path": "net_weight",
+     "value": "39,333.1 kg"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "Packing List\nExporter  Packing List Number  PL-9164\nLarkspur Distribution Pte Ltd  Invoice Number  INV-2026-5636\n403 Dock Road  Order Reference  PO-99839\nHamburg 31657  Loading Port  Antwerp, Belgium\nImporter  Discharge Port  Chennai, India\nCorvane Engineering Inc\n466 Mill Street\nShanghai 22903\nContainers  CMAU7491003, GESU8530510\nDescription of Goods  Cartons  Quantity  Net Wt  Gross Wt\nStainless sink 50 cm  1  22  47.5 kg  49.4 kg\nCeramic mug 350 ml  22  515  1,313.2 kg  1,363.8 kg\nNylon rope 12 mm  31  365  817.6 kg  864.1 kg\nPower adapter 12 V  1  56  44.8 kg  47.0 kg\nDesk lamp, black  8  771  1,565.1 kg  1,570.7 kg\nBall bearing 6204  40  991  2,973.0 kg  3,013.0 kg\nHydraulic hose 1/2 in  1  30  78.0 kg  80.8 kg\nCable tie 200 mm  184  2,208  3,444.5 kg  3,996.5 kg\nPage 1 of 3",
+    "Description of Goods  Cartons  Quantity  Net Wt  Gross Wt\nWooden pallet 1200 x 800  24  554  343.5 kg  391.5 kg\nSafety gloves, size L  2  101  58.6 kg  59.8 kg\nPlastic crate 40 L  73  1,458  4,024.1 kg  4,170.1 kg\nGarden hose 15 m  68  672  2,042.9 kg  2,219.7 kg\nHinge assembly 40 mm  89  2,129  3,278.7 kg  3,403.3 kg\nCopper wire 2.5 mm2  9  198  786.1 kg  809.5 kg\nRubber gasket 25 mm  22  1,076  2,334.9 kg  2,398.7 kg\nLED panel 600 x 600  7  131  421.8 kg  437.2 kg\nCotton T-shirt, navy  6  140  324.8 kg  329.6 kg\nSpring clip 30 mm  12  287  212.4 kg  220.8 kg\nPVC pipe 32 mm  62  1,528  5,959.2 kg  6,095.6 kg\nRivet 4 x 10  16  376  1,473.9 kg  1,481.9 kg\nBrass valve 3/4 in  1  30  86.1 kg  88.2 kg\nAluminium profile 2 m  5  102  222.4 kg  235.9 kg\nZinc washer 10 mm  7  126  59.2 kg  78.1 kg\nPolyester fabric roll  6  134  359.1 kg  365.7 kg\nSolar cell 5 W  18  893  62.5 kg  85.9 kg\nSteel hex bolt M8 x 40  19  1,804  6,765.0 kg  6,814.4 kg\nPage 2 of 3",
+    "Description of Goods  Cartons  Quantity  Net Wt  Gross Wt\nGlass jar 500 ml  7  61  234.2 kg  241.2 kg\nTotal Qty 16,752\nNo. of Packages 741\nGross Wt 40,912.4 kg\nNet Wt 39,333.1 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 3 of 3"
+   ],
+   "pages": 3,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "commercial_invoice",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-5636"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-99839"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "26/05/2026"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Antwerp, Belgium"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Chennai, India"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "CMAU7491003"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "GESU8530510"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Larkspur Distribution Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Corvane Engineering Inc"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Stainless sink 50 cm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "22"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "11.29"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "248.38"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Ceramic mug 350 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "515"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "188.52"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "97087.80"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Nylon rope 12 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "365"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "60.61"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "22122.65"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Power adapter 12 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "56"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "146.12"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "8182.72"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Desk lamp, black"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "771"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].unit_price",
+     "value": "104.84"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].line_total",
+     "value": "80831.64"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "Ball bearing 6204"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "991"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].unit_price",
+     "value": "44.56"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].line_total",
+     "value": "44158.96"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].description",
+     "value": "Hydraulic hose 1/2 in"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].quantity",
+     "value": "30"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].unit_price",
+     "value": "33.53"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].line_total",
+     "value": "1005.90"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].description",
+     "value": "Cable tie 200 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].quantity",
+     "value": "2208"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].unit_price",
+     "value": "235.49"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].line_total",
+     "value": "519961.92"
+    },
+    {
+     "page": 1,
+     "path": "line_items[8].description",
+     "value": "Wooden pallet 1200 x 800"
+    },
+    {
+     "page": 1,
+     "path": "line_items[8].quantity",
+     "value": "554"
+    },
+    {
+     "page": 1,
+     "path": "line_items[8].unit_price",
+     "value": "221.08"
+    },
+    {
+     "page": 1,
+     "path": "line_items[8].line_total",
+     "value": "122478.32"
+    },
+    {
+     "page": 2,
+     "path": "invoice_number",
+     "value": "INV-2026-5636"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].description",
+     "value": "Safety gloves, size L"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].quantity",
+     "value": "101"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].unit_price",
+     "value": "84.82"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].line_total",
+     "value": "8566.82"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].description",
+     "value": "Plastic crate 40 L"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].quantity",
+     "value": "1458"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].unit_price",
+     "value": "190.37"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].line_total",
+     "value": "277559.46"
+    },
+    {
+     "page": 2,
+     "path": "line_items[2].description",
+     "value": "Garden hose 15 m"
+    },
+    {
+     "page": 2,
+     "path": "line_items[2].quantity",
+     "value": "672"
+    },
+    {
+     "page": 2,
+     "path": "line_items[2].unit_price",
+     "value": "49.43"
+    },
+    {
+     "page": 2,
+     "path": "line_items[2].line_total",
+     "value": "33216.96"
+    },
+    {
+     "page": 2,
+     "path": "line_items[3].description",
+     "value": "Hinge assembly 40 mm"
+    },
+    {
+     "page": 2,
+     "path": "line_items[3].quantity",
+     "value": "2129"
+    },
+    {
+     "page": 2,
+     "path": "line_items[3].unit_price",
+     "value": "182.47"
+    },
+    {
+     "page": 2,
+     "path": "line_items[3].line_total",
+     "value": "388478.63"
+    },
+    {
+     "page": 2,
+     "path": "line_items[4].description",
+     "value": "Copper wire 2.5 mm2"
+    },
+    {
+     "page": 2,
+     "path": "line_items[4].quantity",
+     "value": "198"
+    },
+    {
+     "page": 2,
+     "path": "line_items[4].unit_price",
+     "value": "67.16"
+    },
+    {
+     "page": 2,
+     "path": "line_items[4].line_total",
+     "value": "13097.68"
+    },
+    {
+     "page": 2,
+     "path": "line_items[5].description",
+     "value": "Rubber gasket 25 mm"
+    },
+    {
+     "page": 2,
+     "path": "line_items[5].quantity",
+     "value": "1076"
+    },
+    {
+     "page": 2,
+     "path": "line_items[5].unit_price",
+     "value": "177.54"
+    },
+    {
+     "page": 2,
+     "path": "line_items[5].line_total",
+     "value": "191033.04"
+    },
+    {
+     "page": 2,
+     "path": "line_items[6].description",
+     "value": "LED panel 600 x 600"
+    },
+    {
+     "page": 2,
+     "path": "line_items[6].quantity",
+     "value": "131"
+    },
+    {
+     "page": 2,
+     "path": "line_items[6].unit_price",
+     "value": "132.87"
+    },
+    {
+     "page": 2,
+     "path": "line_items[6].line_total",
+     "value": "17405.97"
+    },
+    {
+     "page": 2,
+     "path": "line_items[7].description",
+     "value": "Cotton T-shirt, navy"
+    },
+    {
+     "page": 2,
+     "path": "line_items[7].quantity",
+     "value": "140"
+    },
+    {
+     "page": 2,
+     "path": "line_items[7].unit_price",
+     "value": "190.34"
+    },
+    {
+     "page": 2,
+     "path": "line_items[7].line_total",
+     "value": "26647.60"
+    },
+    {
+     "page": 2,
+     "path": "line_items[8].description",
+     "value": "Spring clip 30 mm"
+    },
+    {
+     "page": 2,
+     "path": "line_items[8].quantity",
+     "value": "287"
+    },
+    {
+     "page": 2,
+     "path": "line_items[8].unit_price",
+     "value": "26.57"
+    },
+    {
+     "page": 2,
+     "path": "line_items[8].line_total",
+     "value": "7625.59"
+    },
+    {
+     "page": 2,
+     "path": "line_items[9].description",
+     "value": "PVC pipe 32 mm"
+    },
+    {
+     "page": 2,
+     "path": "line_items[9].quantity",
+     "value": "1528"
+    },
+    {
+     "page": 2,
+     "path": "line_items[9].unit_price",
+     "value": "109.93"
+    },
+    {
+     "page": 2,
+     "path": "line_items[9].line_total",
+     "value": "167973.04"
+    },
+    {
+     "page": 2,
+     "path": "line_items[10].description",
+     "value": "Rivet 4 x 10"
+    },
+    {
+     "page": 2,
+     "path": "line_items[10].quantity",
+     "value": "376"
+    },
+    {
+     "page": 2,
+     "path": "line_items[10].unit_price",
+     "value": "208.77"
+    },
+    {
+     "page": 2,
+     "path": "line_items[10].line_total",
+     "value": "78497.52"
+    },
+    {
+     "page": 2,
+     "path": "line_items[11].description",
+     "value": "Brass valve 3/4 in"
+    },
+    {
+     "page": 2,
+     "path": "line_items[11].quantity",
+     "value": "30"
+    },
+    {
+     "page": 2,
+     "path": "line_items[11].unit_price",
+     "value": "57.53"
+    },
+    {
+     "page": 2,
+     "path": "line_items[11].line_total",
+     "value": "1725.90"
+    },
+    {
+     "page": 2,
+     "path": "line_items[12].description",
+     "value": "Aluminium profile 2 m"
+    },
+    {
+     "page": 2,
+     "path": "line_items[12].quantity",
+     "value": "102"
+    },
+    {
+     "page": 2,
+     "path": "line_items[12].unit_price",
+     "value": "65.54"
+    },
+    {
+     "page": 2,
+     "path": "line_items[12].line_total",
+     "value": "6685.08"
+    },
+    {
+     "page": 2,
+     "path": "line_items[13].description",
+     "value": "Zinc washer 10 mm"
+    },
+    {
+     "page": 2,
+     "path": "line_items[13].quantity",
+     "value": "126"
+    },
+    {
+     "page": 2,
+     "path": "line_items[13].unit_price",
+     "value": "109.55"
+    },
+    {
+     "page": 2,
+     "path": "line_items[13].line_total",
+     "value": "13803.30"
+    },
+    {
+     "page": 2,
+     "path": "line_items[14].description",
+     "value": "Polyester fabric roll"
+    },
+    {
+     "page": 2,
+     "path": "line_items[14].quantity",
+     "value": "134"
+    },
+    {
+     "page": 2,
+     "path": "line_items[14].unit_price",
+     "value": "10.74"
+    },
+    {
+     "page": 2,
+     "path": "line_items[14].line_total",
+     "value": "1439.16"
+    },
+    {
+     "page": 2,
+     "path": "line_items[15].description",
+     "value": "Solar cell 5 W"
+    },
+    {
+     "page": 2,
+     "path": "line_items[15].quantity",
+     "value": "893"
+    },
+    {
+     "page": 2,
+     "path": "line_items[15].unit_price",
+     "value": "95.23"
+    },
+    {
+     "page": 2,
+     "path": "line_items[15].line_total",
+     "value": "85040.39"
+    },
+    {
+     "page": 2,
+     "path": "line_items[16].description",
+     "value": "Steel hex bolt M8 x 40"
+    },
+    {
+     "page": 2,
+     "path": "line_items[16].quantity",
+     "value": "1804"
+    },
+    {
+     "page": 2,
+     "path": "line_items[16].unit_price",
+     "value": "43.26"
+    },
+    {
+     "page": 2,
+     "path": "line_items[16].line_total",
+     "value": "78041.04"
+    },
+    {
+     "page": 2,
+     "path": "line_items[17].description",
+     "value": "Glass jar 500 ml"
+    },
+    {
+     "page": 2,
+     "path": "line_items[17].quantity",
+     "value": "61"
+    },
+    {
+     "page": 2,
+     "path": "line_items[17].unit_price",
+     "value": "98.78"
+    },
+    {
+     "page": 2,
+     "path": "line_items[17].line_total",
+     "value": "6025.58"
+    },
+    {
+     "page": 2,
+     "path": "total_quantity",
+     "value": "16758"
+    },
+    {
+     "page": 2,
+     "path": "package_count",
+     "value": "741"
+    },
+    {
+     "page": 2,
+     "path": "gross_weight",
+     "value": "40912.4 kg"
+    },
+    {
+     "page": 2,
+     "path": "net_weight",
+     "value": "39333.1 kg"
+    },
+    {
+     "page": 2,
+     "path": "invoice_total",
+     "value": "2298941.05"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "COMMERCIAL INVOICE\nInvoice No.: INV-2026-5636\nPO Number: PO-99839\nInvoice Date: 26/05/2026\nCurrency: USD\nPort of Loading: Antwerp, Belgium\nPort of Discharge: Chennai, India\nContainer No.: CMAU7491003, GESU8530510\nShipper:\nLarkspur Distribution Pte Ltd\n403 Dock Road\nHamburg 31657\nConsignee:\nCorvane Engineering Inc\n466 Mill Street\nShanghai 22903\nIncoterm: DAP\nNo.  Description  Qty  Unit Price  Amount\n--------------------------------------------------------------------------------------------\n1  Stainless sink 50 cm  22  11.29  248.38\n2  Ceramic mug 350 ml  515  188.52  97087.80\n3  Nylon rope 12 mm  365  60.61  22122.65\n4  Power adapter 12 V  56  146.12  8182.72\n5  Desk lamp, black  771  104.84  80831.64\n6  Ball bearing 6204  991  44.56  44158.96\n7  Hydraulic hose 1/2 in  30  33.53  1005.90\n8  Cable tie 200 mm  2208  235.49  519961.92\n9  Wooden pallet 1200 x 800  554  221.08  122478.32\nPage 1 of 2",
+    "Invoice No.: INV-2026-5636 (continued)\nNo.  Description  Qty  Unit Price  Amount\n--------------------------------------------------------------------------------------------\n10  Safety gloves, size L  101  84.82  8566.82\n11  Plastic crate 40 L  1458  190.37  277559.46\n12  Garden hose 15 m  672  49.43  33216.96\n13  Hinge assembly 40 mm  2129  182.47  388478.63\n14  Copper wire 2.5 mm2  198  67.16  13097.68\n15  Rubber gasket 25 mm  1076  177.54  191033.04\n16  LED panel 600 x 600  131  132.87  17405.97\n17  Cotton T-shirt, navy  140  190.34  26647.60\n18  Spring clip 30 mm  287  26.57  7625.59\n19  PVC pipe 32 mm  1528  109.93  167973.04\n20  Rivet 4 x 10  376  208.77  78497.52\n21  Brass valve 3/4 in  30  57.53  1725.90\n22  Aluminium profile 2 m  102  65.54  6685.08\n23  Zinc washer 10 mm  126  109.55  13803.30\n24  Polyester fabric roll  134  10.74  1439.16\n25  Solar cell 5 W  893  95.23  85040.39\n26  Steel hex bolt M8 x 40  1804  43.26  78041.04\n27  Glass jar 500 ml  61  98.78  6025.58\nTotal Quantity: 16758\nTotal Packages: 741\nGross Weight: 40912.4 kg\nNet Weight: 39333.1 kg\nInvoice Total: 2298941.05\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 2 of 2"
+   ],
+   "pages": 2,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "bill_of_lading",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLHAM602155"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-99839"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Antwerp, Belgium"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Chennai, India"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "CMAU7491003"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "GESU8530510"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Larkspur Distribution Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Corvane Engineering Inc"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "741"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "40,912.4 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "39,333.1 kg"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "BILL OF LADING\nB/L No.: BLHAM602155\nShipper's Ref (PO): PO-99839\nPort of Loading: Antwerp, Belgium\nPort of Discharge: Chennai, India\nContainer No.: CMAU7491003, GESU8530510\nShipper:\nLarkspur Distribution Pte Ltd\n403 Dock Road\nHamburg 31657\nConsignee:\nCorvane Engineering Inc\n466 Mill Street\nShanghai 22903\nNotify Party: Juniper Industrial B.V.\nVessel / Voyage: MV Glenrock Trader / 448S\nTotal Packages: 741\nGross Weight: 40,912.4 kg\nNet Weight: 39,333.1 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc3: date format dmy_slash",
+  "doc3: no thousands separators",
+  "line items span pages",
+  "doc3: line 14 total does not equal quantity × unit price",
+  "doc2: total_quantity differs from the other documents"
+ ],
+ "split": "dev",
+ "variations": [
+  "date_formats",
+  "no_grouping",
+  "spanning"
+ ]
+}

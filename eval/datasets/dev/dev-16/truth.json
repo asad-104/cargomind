@@ -1,0 +1,1107 @@
+{
+ "bundle_id": "dev-16",
+ "categories": [
+  "container",
+  "cross_doc_qty_weight_pkg",
+  "currency",
+  "format_variation",
+  "scanned_pages"
+ ],
+ "discrepancies": [
+  {
+   "detail": "GBP vs USD",
+   "documents": [
+    "doc1",
+    "doc4"
+   ],
+   "field": "currency",
+   "type": "mismatch"
+  },
+  {
+   "detail": "17475.8 vs 18204.0",
+   "documents": [
+    "doc2",
+    "doc3"
+   ],
+   "field": "net_weight",
+   "type": "mismatch"
+  },
+  {
+   "detail": "17475.8 vs 18204.0",
+   "documents": [
+    "doc2",
+    "doc4"
+   ],
+   "field": "net_weight",
+   "type": "mismatch"
+  },
+  {
+   "detail": "HLXU2478511",
+   "documents": [
+    "doc2"
+   ],
+   "field": "container_numbers",
+   "type": "container_check_digit"
+  },
+  {
+   "detail": "HLXU2478511",
+   "documents": [
+    "doc3"
+   ],
+   "field": "container_numbers",
+   "type": "container_check_digit"
+  },
+  {
+   "detail": "HLXU2478511",
+   "documents": [
+    "doc4"
+   ],
+   "field": "container_numbers",
+   "type": "container_check_digit"
+  }
+ ],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "purchase_order",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-92239"
+    },
+    {
+     "page": 1,
+     "path": "order_date",
+     "value": "25/12/2025"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "GBP"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Westbrook Industrial Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Northgate Hardware B.V."
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Brass valve 3/4 in"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "79"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "127.08"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "10,039.32"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Gear motor 24 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "38"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "78.55"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "2,984.90"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Power adapter 12 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "122"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "171.27"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "20,894.94"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Solar cell 5 W"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "848"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "136.66"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "115,887.68"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Polyester fabric roll"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "1,247"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].unit_price",
+     "value": "231.02"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].line_total",
+     "value": "288,081.94"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "Rivet 4 x 10"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "178"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].unit_price",
+     "value": "88.21"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].line_total",
+     "value": "15,701.38"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].description",
+     "value": "Nylon rope 12 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].quantity",
+     "value": "2,212"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].unit_price",
+     "value": "154.15"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].line_total",
+     "value": "340,979.80"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].description",
+     "value": "Ball bearing 6204"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].quantity",
+     "value": "730"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].unit_price",
+     "value": "96.21"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].line_total",
+     "value": "70,233.30"
+    },
+    {
+     "page": 1,
+     "path": "line_items[8].description",
+     "value": "Cotton T-shirt, navy"
+    },
+    {
+     "page": 1,
+     "path": "line_items[8].quantity",
+     "value": "735"
+    },
+    {
+     "page": 1,
+     "path": "line_items[8].unit_price",
+     "value": "12.91"
+    },
+    {
+     "page": 1,
+     "path": "line_items[8].line_total",
+     "value": "9,488.85"
+    },
+    {
+     "page": 2,
+     "path": "po_number",
+     "value": "PO-92239"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].description",
+     "value": "Zinc washer 10 mm"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].quantity",
+     "value": "1,851"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].unit_price",
+     "value": "143.42"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].line_total",
+     "value": "265,470.42"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].description",
+     "value": "Garden hose 15 m"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].quantity",
+     "value": "162"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].unit_price",
+     "value": "248.82"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].line_total",
+     "value": "40,308.84"
+    },
+    {
+     "page": 2,
+     "path": "total_quantity",
+     "value": "8,202"
+    },
+    {
+     "page": 2,
+     "path": "total_amount",
+     "value": "1,180,071.37"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "PURCHASE ORDER\nPO Number: PO-92239\nOrder Date: 25/12/2025\nCurrency: GBP\nVendor:\nWestbrook Industrial Ltd\n242 Market Square\nShanghai 41006\nShip To:\nNorthgate Hardware B.V.\n421 Commerce Way\nSingapore 40095\nNo.  Description  Qty  Unit Price  Amount\n--------------------------------------------------------------------------------------------\n1  Brass valve 3/4 in  79  127.08  10,039.32\n2  Gear motor 24 V  38  78.55  2,984.90\n3  Power adapter 12 V  122  171.27  20,894.94\n4  Solar cell 5 W  848  136.66  115,887.68\n5  Polyester fabric roll  1,247  231.02  288,081.94\n6  Rivet 4 x 10  178  88.21  15,701.38\n7  Nylon rope 12 mm  2,212  154.15  340,979.80\n8  Ball bearing 6204  730  96.21  70,233.30\n9  Cotton T-shirt, navy  735  12.91  9,488.85\nPage 1 of 2",
+    "PO Number: PO-92239 (continued)\nNo.  Description  Qty  Unit Price  Amount\n--------------------------------------------------------------------------------------------\n10  Zinc washer 10 mm  1,851  143.42  265,470.42\n11  Garden hose 15 m  162  248.82  40,308.84\nTotal Quantity: 8,202\nOrder Total: 1,180,071.37\nDelivery date: as agreed\nPlease confirm this order by return\nPage 2 of 2"
+   ],
+   "pages": 2,
+   "scanned": true
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "packing_list",
+   "family": "F2",
+   "fields": [
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Westbrook Industrial Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Northgate Hardware B.V."
+    },
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-9427"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-9484"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-92239"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Hamburg, Germany"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Busan, South Korea"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "GESU6139071"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "HLXU2478511"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "MSCU8955754"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Brass valve 3/4 in"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "7"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "79 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "160.4 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "163.9 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Gear motor 24 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "38 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "130.3 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "136.1 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Power adapter 12 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "13"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "122 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "111.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "127.9 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Solar cell 5 W"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].package_count",
+     "value": "17"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "848 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].net_weight",
+     "value": "2,730.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].gross_weight",
+     "value": "2,751.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Polyester fabric roll"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].package_count",
+     "value": "50"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "1,247 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].net_weight",
+     "value": "4,327.1 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].gross_weight",
+     "value": "4,437.1 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "Rivet 4 x 10"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].package_count",
+     "value": "9"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "178 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].net_weight",
+     "value": "386.3 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].gross_weight",
+     "value": "411.5 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].description",
+     "value": "Nylon rope 12 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].package_count",
+     "value": "222"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].quantity",
+     "value": "2,212 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].net_weight",
+     "value": "5,087.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].gross_weight",
+     "value": "5,420.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].description",
+     "value": "Ball bearing 6204"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].package_count",
+     "value": "31"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].quantity",
+     "value": "730 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].net_weight",
+     "value": "1,065.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].gross_weight",
+     "value": "1,127.8 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].description",
+     "value": "Cotton T-shirt, navy"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].package_count",
+     "value": "37"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].quantity",
+     "value": "735 pcs"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].net_weight",
+     "value": "2,440.2 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].gross_weight",
+     "value": "2,517.9 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].description",
+     "value": "Zinc washer 10 mm"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].package_count",
+     "value": "78"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].quantity",
+     "value": "1,851 pcs"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].net_weight",
+     "value": "1,536.3 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].gross_weight",
+     "value": "1,598.7 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[2].description",
+     "value": "Garden hose 15 m"
+    },
+    {
+     "page": 2,
+     "path": "line_items[2].package_count",
+     "value": "2"
+    },
+    {
+     "page": 2,
+     "path": "line_items[2].quantity",
+     "value": "162 pcs"
+    },
+    {
+     "page": 2,
+     "path": "line_items[2].net_weight",
+     "value": "228.4 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[2].gross_weight",
+     "value": "234.2 kg"
+    },
+    {
+     "page": 2,
+     "path": "total_quantity",
+     "value": "8,202 pcs"
+    },
+    {
+     "page": 2,
+     "path": "package_count",
+     "value": "468"
+    },
+    {
+     "page": 2,
+     "path": "gross_weight",
+     "value": "18,926.7 kg"
+    },
+    {
+     "page": 2,
+     "path": "net_weight",
+     "value": "17,475.8 kg"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "Packing List\nExporter  Packing List Number  PL-9427\nWestbrook Industrial Ltd  Invoice Number  INV-2026-9484\n242 Market Square  Order Reference  PO-92239\nShanghai 41006  Loading Port  Hamburg, Germany\nImporter  Discharge Port  Busan, South Korea\nNorthgate Hardware B.V.\n421 Commerce Way\nSingapore 40095\nContainers  GESU6139071, HLXU2478511, MSCU8955754\nDescription of Goods  Cartons  Quantity  Net Wt  Gross Wt\nBrass valve 3/4 in  7  79 pcs  160.4 kg  163.9 kg\nGear motor 24 V  2  38 pcs  130.3 kg  136.1 kg\nPower adapter 12 V  13  122 pcs  111.0 kg  127.9 kg\nSolar cell 5 W  17  848 pcs  2,730.6 kg  2,751.0 kg\nPolyester fabric roll  50  1,247 pcs  4,327.1 kg  4,437.1 kg\nRivet 4 x 10  9  178 pcs  386.3 kg  411.5 kg\nNylon rope 12 mm  222  2,212 pcs  5,087.6 kg  5,420.6 kg\nBall bearing 6204  31  730 pcs  1,065.8 kg  1,127.8 kg\nPage 1 of 2",
+    "Description of Goods  Cartons  Quantity  Net Wt  Gross Wt\nCotton T-shirt, navy  37  735 pcs  2,440.2 kg  2,517.9 kg\nZinc washer 10 mm  78  1,851 pcs  1,536.3 kg  1,598.7 kg\nGarden hose 15 m  2  162 pcs  228.4 kg  234.2 kg\nTotal Qty 8,202 pcs\nNo. of Packages 468\nGross Wt 18,926.7 kg\nNet Wt 17,475.8 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 2 of 2"
+   ],
+   "pages": 2,
+   "scanned": true
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "bill_of_lading",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLHAM122296"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-92239"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Hamburg, Germany"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Busan, South Korea"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "GESU6139071"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "HLXU2478511"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "MSCU8955754"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Westbrook Industrial Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Northgate Hardware B.V."
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "468"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "18,926.7 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "18,204.0 kg"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "BILL OF LADING\nB/L No.: BLHAM122296\nShipper's Ref (PO): PO-92239\nPort of Loading: Hamburg, Germany\nPort of Discharge: Busan, South Korea\nContainer No.: GESU6139071, HLXU2478511, MSCU8955754\nShipper:\nWestbrook Industrial Ltd\n242 Market Square\nShanghai 41006\nConsignee:\nNorthgate Hardware B.V.\n421 Commerce Way\nSingapore 40095\nNotify Party: Ivory Coast Commerce S.r.l.\nVessel / Voyage: MV Juniper Spirit / 216E\nTotal Packages: 468\nGross Weight: 18,926.7 kg\nNet Weight: 18,204.0 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "commercial_invoice",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-9484"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-92239"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "Jan 25, 2026"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Hamburg, Germany"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Busan, South Korea"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "GESU6139071"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "HLXU2478511"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "MSCU8955754"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Westbrook Industrial Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Northgate Hardware B.V."
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Brass valve 3/4 in"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "79 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "127.08"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "10,039.32"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Gear motor 24 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "38 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "78.55"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "2,984.90"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Power adapter 12 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "122 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "171.27"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "20,894.94"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Solar cell 5 W"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "848 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "136.66"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "115,887.68"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Polyester fabric roll"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "1,247 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].unit_price",
+     "value": "231.02"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].line_total",
+     "value": "288,081.94"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "Rivet 4 x 10"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "178 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].unit_price",
+     "value": "88.21"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].line_total",
+     "value": "15,701.38"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].description",
+     "value": "Nylon rope 12 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].quantity",
+     "value": "2,212 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].unit_price",
+     "value": "154.15"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].line_total",
+     "value": "340,979.80"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].description",
+     "value": "Ball bearing 6204"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].quantity",
+     "value": "730 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].unit_price",
+     "value": "96.21"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].line_total",
+     "value": "70,233.30"
+    },
+    {
+     "page": 1,
+     "path": "line_items[8].description",
+     "value": "Cotton T-shirt, navy"
+    },
+    {
+     "page": 1,
+     "path": "line_items[8].quantity",
+     "value": "735 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[8].unit_price",
+     "value": "12.91"
+    },
+    {
+     "page": 1,
+     "path": "line_items[8].line_total",
+     "value": "9,488.85"
+    },
+    {
+     "page": 2,
+     "path": "invoice_number",
+     "value": "INV-2026-9484"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].description",
+     "value": "Zinc washer 10 mm"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].quantity",
+     "value": "1,851 pcs"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].unit_price",
+     "value": "143.42"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].line_total",
+     "value": "265,470.42"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].description",
+     "value": "Garden hose 15 m"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].quantity",
+     "value": "162 pcs"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].unit_price",
+     "value": "248.82"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].line_total",
+     "value": "40,308.84"
+    },
+    {
+     "page": 2,
+     "path": "total_quantity",
+     "value": "8,202 pcs"
+    },
+    {
+     "page": 2,
+     "path": "package_count",
+     "value": "468"
+    },
+    {
+     "page": 2,
+     "path": "gross_weight",
+     "value": "18,926.7 kg"
+    },
+    {
+     "page": 2,
+     "path": "net_weight",
+     "value": "18,204.0 kg"
+    },
+    {
+     "page": 2,
+     "path": "invoice_total",
+     "value": "1,180,071.37"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "COMMERCIAL INVOICE\nInvoice No.: INV-2026-9484\nPO Number: PO-92239\nInvoice Date: Jan 25, 2026\nCurrency: USD\nPort of Loading: Hamburg, Germany\nPort of Discharge: Busan, South Korea\nContainer No.: GESU6139071, HLXU2478511, MSCU8955754\nShipper:\nWestbrook Industrial Ltd\n242 Market Square\nShanghai 41006\nConsignee:\nNorthgate Hardware B.V.\n421 Commerce Way\nSingapore 40095\nIncoterm: DAP\nNo.  Description  Qty  Unit Price  Amount\n--------------------------------------------------------------------------------------------\n1  Brass valve 3/4 in  79 pcs  127.08  10,039.32\n2  Gear motor 24 V  38 pcs  78.55  2,984.90\n3  Power adapter 12 V  122 pcs  171.27  20,894.94\n4  Solar cell 5 W  848 pcs  136.66  115,887.68\n5  Polyester fabric roll  1,247 pcs  231.02  288,081.94\n6  Rivet 4 x 10  178 pcs  88.21  15,701.38\n7  Nylon rope 12 mm  2,212 pcs  154.15  340,979.80\n8  Ball bearing 6204  730 pcs  96.21  70,233.30\n9  Cotton T-shirt, navy  735 pcs  12.91  9,488.85\nPage 1 of 2",
+    "Invoice No.: INV-2026-9484 (continued)\nNo.  Description  Qty  Unit Price  Amount\n--------------------------------------------------------------------------------------------\n10  Zinc washer 10 mm  1,851 pcs  143.42  265,470.42\n11  Garden hose 15 m  162 pcs  248.82  40,308.84\nTotal Quantity: 8,202 pcs\nTotal Packages: 468\nGross Weight: 18,926.7 kg\nNet Weight: 18,204.0 kg\nInvoice Total: 1,180,071.37\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 2 of 2"
+   ],
+   "pages": 2,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc1: date format dmy_slash",
+  "doc4: date format mon_d_y",
+  "line items span pages",
+  "doc2: net_weight differs from the other documents",
+  "doc1: currency GBP differs from the invoice",
+  "container HLXU2478511: invalid check digit on every document",
+  "doc2: scanned (image only, no text layer)",
+  "doc1: scanned (image only, no text layer)"
+ ],
+ "split": "dev",
+ "variations": [
+  "date_formats",
+  "spanning"
+ ]
+}

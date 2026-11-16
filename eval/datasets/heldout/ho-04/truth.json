@@ -1,0 +1,531 @@
+{
+ "bundle_id": "ho-04",
+ "categories": [
+  "container",
+  "cross_doc_qty_weight_pkg",
+  "net_exceeds_gross",
+  "scanned_pages"
+ ],
+ "discrepancies": [
+  {
+   "detail": "10233.6 vs 12039.5",
+   "documents": [
+    "doc1",
+    "doc2"
+   ],
+   "field": "net_weight",
+   "type": "mismatch"
+  },
+  {
+   "detail": "10233.6 vs 12039.5",
+   "documents": [
+    "doc1",
+    "doc4"
+   ],
+   "field": "net_weight",
+   "type": "mismatch"
+  },
+  {
+   "detail": "HLXU8837575",
+   "documents": [
+    "doc1"
+   ],
+   "field": "container_numbers",
+   "type": "container_check_digit"
+  },
+  {
+   "detail": "net 12039.5 > gross 11813.7",
+   "documents": [
+    "doc2"
+   ],
+   "field": "net_weight",
+   "type": "net_exceeds_gross"
+  },
+  {
+   "detail": "HLXU8837575",
+   "documents": [
+    "doc2"
+   ],
+   "field": "container_numbers",
+   "type": "container_check_digit"
+  },
+  {
+   "detail": "HLXU8837575",
+   "documents": [
+    "doc3"
+   ],
+   "field": "container_numbers",
+   "type": "container_check_digit"
+  },
+  {
+   "detail": "net 12039.5 > gross 11813.7",
+   "documents": [
+    "doc4"
+   ],
+   "field": "net_weight",
+   "type": "net_exceeds_gross"
+  },
+  {
+   "detail": "HLXU8837575",
+   "documents": [
+    "doc4"
+   ],
+   "field": "container_numbers",
+   "type": "container_check_digit"
+  }
+ ],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "commercial_invoice",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-3988"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-59335"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "2026-05-28"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Chennai, India"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Valencia, Spain"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "HLXU8837575"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Oakridge Textiles S.A."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Juniper Commerce LLC"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Stainless sink 50 cm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "211.46"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "2,212"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "467,749.52"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Ceramic mug 350 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "3.64"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "1,305"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "4,750.20"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Rubber gasket 25 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "177.40"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "29"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "5,144.60"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Polyester fabric roll"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "82.72"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "147"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "12,159.84"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "3,693 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "152"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "11,813.7 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "10,233.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "489,804.16"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "COMMERCIAL INVOICE\nINVOICE NO.    INV-2026-3988  CUSTOMER PO    PO-59335\nDATE    2026-05-28  CCY    USD\nPOL    Chennai, India  POD    Valencia, Spain\nEQUIPMENT    HLXU8837575\nSELLER  BUYER\nOakridge Textiles S.A.  Juniper Commerce LLC\n304 Quay Street  3 Commerce Way\nFelixstowe 65574  Felixstowe 89769\nIncoterm: FOB\nITEM  GOODS  PRICE  UNITS  VALUE\n1  Stainless sink 50 cm  211.46  2,212  467,749.52\n2  Ceramic mug 350 ml  3.64  1,305  4,750.20\n3  Rubber gasket 25 mm  177.40  29  5,144.60\n4  Polyester fabric roll  82.72  147  12,159.84\nTOTAL UNITS  PKGS  G.W.  N.W.  TOTAL DUE\n  3,693 pcs    152    11,813.7 kg    10,233.6 kg    489,804.16\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "packing_list",
+   "family": "F5",
+   "fields": [
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-4958"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-3988"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-59335"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Chennai, India"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Valencia, Spain"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "HLXU8837575"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Oakridge Textiles S.A."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Juniper Commerce LLC"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "93"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Stainless sink 50 cm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "2,212"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "6,789.6"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "6,724.5"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "55"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Ceramic mug 350 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "1,305"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "4,825.9"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "4,671.9"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "1"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Rubber gasket 25 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "29"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "101.1"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "98.3"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].package_count",
+     "value": "3"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Polyester fabric roll"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "147"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].gross_weight",
+     "value": "322.9"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].net_weight",
+     "value": "319.0"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "3,693"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "152"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "11,813.7 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "12,039.5 kg"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "PACKING LIST / WEIGHT NOTE\nREF  INVOICE REF  ORDER REF\n  PL-4958    INV-2026-3988    PO-59335\nPORT OF LOADING  PORT OF DISCHARGE  CONTAINER(S)\n  Chennai, India    Valencia, Spain    HLXU8837575\nSHIPPER / EXPORTER  CONSIGNEE\nOakridge Textiles S.A.  Juniper Commerce LLC\n304 Quay Street  3 Commerce Way\nFelixstowe 65574  Felixstowe 89769\nPACKAGES  DESCRIPTION  QTY  GROSS (kg)  NET (kg)\n93  Stainless sink 50 cm  2,212  6,789.6  6,724.5\n55  Ceramic mug 350 ml  1,305  4,825.9  4,671.9\n1  Rubber gasket 25 mm  29  101.1  98.3\n3  Polyester fabric roll  147  322.9  319.0\nQUANTITY  PACKAGES  GROSS  NET\n  3,693    152    11,813.7 kg    12,039.5 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": true
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "delivery_instruction",
+   "family": "F5",
+   "fields": [
+    {
+     "page": 1,
+     "path": "reference_number",
+     "value": "DI-1223"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-59335"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Valencia, Spain"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "HLXU8837575"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Juniper Commerce LLC"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "152"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "DELIVERY INSTRUCTIONS\nINSTRUCTION NO.  ORDER REF  PORT\n  DI-1223    PO-59335    Valencia, Spain\nCONTAINER(S)\n  HLXU8837575\nDELIVER TO\nJuniper Commerce LLC\n3 Commerce Way\nFelixstowe 89769\nPACKAGES\n  152\nRelease to the nominated haulier on presentation of this instruction.\nDelivery address: consignee warehouse, dock 4\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "bill_of_lading",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLHAM956697"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-59335"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Chennai, India"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Valencia, Spain"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "HLXU8837575"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Oakridge Textiles S.A."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Juniper Commerce LLC"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "152"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "11,813.7 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "12,039.5 kg"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "SEA WAYBILL\nB/L NO.    BLHAM956697  PO REF    PO-59335\nPOL    Chennai, India  POD    Valencia, Spain\nEQUIPMENT    HLXU8837575\nSELLER  BUYER\nOakridge Textiles S.A.  Juniper Commerce LLC\n304 Quay Street  3 Commerce Way\nFelixstowe 65574  Felixstowe 89769\nNotify Party: Glenrock Commerce Inc\nVessel / Voyage: MV Elstree Spirit / 455E\nPKGS  G.W.  N.W.\n  152    11,813.7 kg    12,039.5 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc1, doc2, doc4: gross and net weights swapped (net > gross)",
+  "doc1: net_weight differs from the other documents",
+  "container HLXU8837575: invalid check digit on every document",
+  "doc2: scanned (image only, no text layer)"
+ ],
+ "split": "heldout",
+ "variations": []
+}

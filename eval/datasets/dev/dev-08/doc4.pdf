@@ -1,0 +1,157 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 1
+/Kids [ 4 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F3 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Roman
+/Encoding /WinAnsiEncoding
+>>
+/F4 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F5 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier
+/Encoding /WinAnsiEncoding
+>>
+/F6 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 5 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 3319
+>>
+stream
+0.60 w 45.0 572.4 m 565.0 572.4 l S
+BT /F4 15.0 Tf 50.0 750.0 Td (Commercial Invoice) Tj ET
+BT /F4 10.0 Tf 50.0 722.1 Td (Exporter) Tj ET
+BT /F3 10.0 Tf 330.0 722.1 Td (Invoice Number) Tj ET
+BT /F3 10.0 Tf 440.0 722.1 Td (INV-2026-5197) Tj ET
+BT /F3 10.0 Tf 50.0 706.6 Td (Quayside Engineering Pte Ltd) Tj ET
+BT /F3 10.0 Tf 330.0 706.6 Td (Order Reference) Tj ET
+BT /F3 10.0 Tf 440.0 706.6 Td (PO-88214) Tj ET
+BT /F3 10.0 Tf 50.0 691.1 Td (272 Dock Road) Tj ET
+BT /F3 10.0 Tf 330.0 691.1 Td (Date of Invoice) Tj ET
+BT /F3 10.0 Tf 440.0 691.1 Td (2026-04-16) Tj ET
+BT /F3 10.0 Tf 50.0 675.6 Td (Busan 36850) Tj ET
+BT /F3 10.0 Tf 330.0 675.6 Td (Currency Code) Tj ET
+BT /F3 10.0 Tf 440.0 675.6 Td (USD) Tj ET
+BT /F4 10.0 Tf 50.0 660.1 Td (Importer) Tj ET
+BT /F3 10.0 Tf 330.0 660.1 Td (Loading Port) Tj ET
+BT /F3 10.0 Tf 440.0 660.1 Td (Gdansk, Poland) Tj ET
+BT /F3 10.0 Tf 50.0 644.6 Td (Fairhaven Hardware Inc) Tj ET
+BT /F3 10.0 Tf 330.0 644.6 Td (Discharge Port) Tj ET
+BT /F3 10.0 Tf 440.0 644.6 Td (Antwerp, Belgium) Tj ET
+BT /F3 10.0 Tf 50.0 629.1 Td (418 Mill Street) Tj ET
+BT /F3 10.0 Tf 330.0 629.1 Td (Containers) Tj ET
+BT /F3 10.0 Tf 440.0 629.1 Td (MAEU1182571) Tj ET
+BT /F3 10.0 Tf 50.0 613.6 Td (Ningbo 78211) Tj ET
+BT /F3 9.0 Tf 50.0 590.4 Td (Incoterm: EXW) Tj ET
+BT /F4 10.0 Tf 50.0 576.4 Td (Description of Goods) Tj ET
+BT /F4 10.0 Tf 240.0 576.4 Td (Quantity) Tj ET
+BT /F4 10.0 Tf 302.0 576.4 Td (Unit Price) Tj ET
+BT /F4 10.0 Tf 374.0 576.4 Td (Line Total) Tj ET
+BT /F3 10.0 Tf 50.0 560.9 Td (Glass jar 500 ml) Tj ET
+BT /F3 10.0 Tf 240.0 560.9 Td (442 pcs) Tj ET
+BT /F3 10.0 Tf 302.0 560.9 Td (81.43) Tj ET
+BT /F3 10.0 Tf 374.0 560.9 Td (35,992.06) Tj ET
+BT /F3 10.0 Tf 50.0 545.4 Td (Aluminium profile 2 m) Tj ET
+BT /F3 10.0 Tf 240.0 545.4 Td (888 pcs) Tj ET
+BT /F3 10.0 Tf 302.0 545.4 Td (37.12) Tj ET
+BT /F3 10.0 Tf 374.0 545.4 Td (32,962.56) Tj ET
+BT /F3 10.0 Tf 50.0 529.9 Td (Garden hose 15 m) Tj ET
+BT /F3 10.0 Tf 240.0 529.9 Td (184 pcs) Tj ET
+BT /F3 10.0 Tf 302.0 529.9 Td (23.28) Tj ET
+BT /F3 10.0 Tf 374.0 529.9 Td (4,283.52) Tj ET
+BT /F3 10.0 Tf 50.0 514.4 Td (Nylon rope 12 mm) Tj ET
+BT /F3 10.0 Tf 240.0 514.4 Td (1,191 pcs) Tj ET
+BT /F3 10.0 Tf 302.0 514.4 Td (37.82) Tj ET
+BT /F3 10.0 Tf 374.0 514.4 Td (45,043.62) Tj ET
+BT /F3 10.0 Tf 50.0 498.9 Td (Stainless sink 50 cm) Tj ET
+BT /F3 10.0 Tf 240.0 498.9 Td (659 pcs) Tj ET
+BT /F3 10.0 Tf 302.0 498.9 Td (181.21) Tj ET
+BT /F3 10.0 Tf 374.0 498.9 Td (119,417.39) Tj ET
+BT /F3 10.0 Tf 50.0 483.4 Td (Plastic crate 40 L) Tj ET
+BT /F3 10.0 Tf 240.0 483.4 Td (1,327 pcs) Tj ET
+BT /F3 10.0 Tf 302.0 483.4 Td (30.64) Tj ET
+BT /F3 10.0 Tf 374.0 483.4 Td (40,659.28) Tj ET
+BT /F3 10.0 Tf 50.0 467.9 Td (Solar cell 5 W) Tj ET
+BT /F3 10.0 Tf 240.0 467.9 Td (2,368 pcs) Tj ET
+BT /F3 10.0 Tf 302.0 467.9 Td (68.74) Tj ET
+BT /F3 10.0 Tf 374.0 467.9 Td (162,776.32) Tj ET
+BT /F3 10.0 Tf 330.0 444.6 Td (Total Qty 7,059 pcs) Tj ET
+BT /F3 10.0 Tf 330.0 429.1 Td (No. of Packages 353) Tj ET
+BT /F3 10.0 Tf 330.0 413.6 Td (Gross Wt 14,579.3 kg) Tj ET
+BT /F3 10.0 Tf 330.0 398.1 Td (Net Wt 14,014.0 kg) Tj ET
+BT /F3 10.0 Tf 330.0 382.6 Td (Total Amount 441,134.75) Tj ET
+BT /F3 9.0 Tf 50.0 359.4 Td (Payment terms: 30 days net) Tj ET
+BT /F3 9.0 Tf 50.0 345.4 Td (Bank: Synthetic Bank, account on file) Tj ET
+BT /F3 8.0 Tf 480.0 30.0 Td (Page 1 of 1) Tj ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000113 00000 n 
+0000000162 00000 n 
+0000000809 00000 n 
+trailer
+<<
+/Size 6
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+4180
+%%EOF

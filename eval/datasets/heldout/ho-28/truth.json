@@ -1,0 +1,536 @@
+{
+ "bundle_id": "ho-28",
+ "categories": [
+  "format_variation",
+  "missing_value",
+  "net_exceeds_gross"
+ ],
+ "discrepancies": [
+  {
+   "detail": "present on one document only",
+   "documents": [
+    "doc1",
+    "doc2"
+   ],
+   "field": "shipper",
+   "type": "missing_value"
+  },
+  {
+   "detail": "present on one document only",
+   "documents": [
+    "doc1",
+    "doc3"
+   ],
+   "field": "shipper",
+   "type": "missing_value"
+  },
+  {
+   "detail": "present on one document only",
+   "documents": [
+    "doc1",
+    "doc4"
+   ],
+   "field": "shipper",
+   "type": "missing_value"
+  },
+  {
+   "detail": "net 2273.6 > gross 2233.4",
+   "documents": [
+    "doc1"
+   ],
+   "field": "net_weight",
+   "type": "net_exceeds_gross"
+  },
+  {
+   "detail": "net 2273.586395388 > gross 2233.398111406",
+   "documents": [
+    "doc2"
+   ],
+   "field": "net_weight",
+   "type": "net_exceeds_gross"
+  },
+  {
+   "detail": "net 2273.6 > gross 2233.4",
+   "documents": [
+    "doc4"
+   ],
+   "field": "net_weight",
+   "type": "net_exceeds_gross"
+  }
+ ],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "commercial_invoice",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-2122"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-45884"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "15/09/2026"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Gdansk, Poland"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Singapore"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "HLXU9955667"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Zephyr Supply Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Aluminium profile 2 m"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "80.12"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "125"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "10,015.00"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "PVC pipe 32 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "61.53"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "1,346"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "82,819.38"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Ceramic mug 350 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "109.95"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "15"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "1,649.25"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "1,486 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "35"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "2,233.4 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "2,273.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "94,483.63"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "COMMERCIAL INVOICE\nINVOICE NO.    INV-2026-2122  CUSTOMER PO    PO-45884\nDATE    15/09/2026  CCY    USD\nPOL    Gdansk, Poland  POD    Singapore\nEQUIPMENT    HLXU9955667\nBUYER\nZephyr Supply Pte Ltd\n404 Mill Street\nHo Chi Minh City 71293\nIncoterm: CFR\nITEM  GOODS  PRICE  UNITS  VALUE\n1  Aluminium profile 2 m  80.12  125  10,015.00\n2  PVC pipe 32 mm  61.53  1,346  82,819.38\n3  Ceramic mug 350 ml  109.95  15  1,649.25\nTOTAL UNITS  PKGS  G.W.  N.W.  TOTAL DUE\n  1,486 pcs    35    2,233.4 kg    2,273.6 kg    94,483.63\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "bill_of_lading",
+   "family": "F5",
+   "fields": [
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLSIN517893"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-45884"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Gdansk, Poland"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Singapore"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "HLXU9955667"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "CORVANE MANUFACTURING PTE LTD."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "ZEPHYR SUPPLY PTE LTD."
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "35"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "4,923.8 lb"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "5,012.4 lb"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "BILL OF LADING - NON-NEGOTIABLE COPY\nB/L NUMBER  PO NO.  PORT OF LOADING\n  BLSIN517893    PO-45884    Gdansk, Poland\nPORT OF DISCHARGE  CONTAINER(S)\n  Singapore    HLXU9955667\nSHIPPER / EXPORTER  CONSIGNEE\nCORVANE MANUFACTURING PTE LTD.  ZEPHYR SUPPLY PTE LTD.\n258 Industrial Park Ave  404 Mill Street\nSingapore 83991  Ho Chi Minh City 71293\nNotify Party: Redfern Trading B.V.\nVessel / Voyage: MV Tidewater Express / 116W\nPACKAGES  GROSS  NET\n  35    4,923.8 lb    5,012.4 lb\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "purchase_order",
+   "family": "F4",
+   "fields": [
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-45884"
+    },
+    {
+     "page": 1,
+     "path": "order_date",
+     "value": "Sep 8, 2026"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Corvane Manufacturing Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Zephyr Supply Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Aluminium profile 2 m"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "10,015.00"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "125"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "80.12"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "PVC pipe 32 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "82,819.38"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "1,346"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "61.53"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Ceramic mug 350 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "1,649.25"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "15"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "109.95"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "1,486"
+    },
+    {
+     "page": 1,
+     "path": "total_amount",
+     "value": "94,483.63"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "Purchase order\nOrder # PO-45884  Ordered Sep 8, 2026  Currency USD\nSupplier: Corvane Manufacturing Pte Ltd - 258 Industrial Park Ave, Singapore 83991\nShip to: Zephyr Supply Pte Ltd - 404 Mill Street, Ho Chi Minh City 71293\nItem  Total  Qty  Each\nAluminium profile 2 m  10,015.00  125  80.12\nPVC pipe 32 mm  82,819.38  1,346  61.53\nCeramic mug 350 ml  1,649.25  15  109.95\nUnits 1,486\nOrder value 94,483.63\nDelivery date: as agreed\nPlease confirm this order by return\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "packing_list",
+   "family": "F5",
+   "fields": [
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-3835"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-2122"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-45884"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Gdansk, Poland"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Singapore"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "HLXU9955667"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Corvane Manufacturing Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Zephyr Supply Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "7"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Aluminium profile 2 m"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "125"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "251.0"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "247.5"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "27"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "PVC pipe 32 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "1,346"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "1,986.8"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "1,951.7"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "1"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Ceramic mug 350 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "15"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "35.8"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "34.2"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "1,486 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "35"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "2,233.4 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "2,273.6 kg"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "PACKING LIST / WEIGHT NOTE\nREF  INVOICE REF  ORDER REF\n  PL-3835    INV-2026-2122    PO-45884\nPORT OF LOADING  PORT OF DISCHARGE  CONTAINER(S)\n  Gdansk, Poland    Singapore    HLXU9955667\nSHIPPER / EXPORTER  CONSIGNEE\nCorvane Manufacturing Pte Ltd  Zephyr Supply Pte Ltd\n258 Industrial Park Ave  404 Mill Street\nSingapore 83991  Ho Chi Minh City 71293\nPACKAGES  DESCRIPTION  QTY  GROSS (kg)  NET (kg)\n7  Aluminium profile 2 m  125  251.0  247.5\n27  PVC pipe 32 mm  1,346  1,986.8  1,951.7\n1  Ceramic mug 350 ml  15  35.8  34.2\nQUANTITY  PACKAGES  GROSS  NET\n  1,486 pcs    35    2,233.4 kg    2,273.6 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc1: date format dmy_slash",
+  "doc3: date format mon_d_y",
+  "doc2: weights in lb",
+  "doc2: party names in upper case",
+  "doc1: shipper not printed",
+  "doc1, doc2, doc4: gross and net weights swapped (net > gross)"
+ ],
+ "split": "heldout",
+ "variations": [
+  "date_formats",
+  "lb_weights",
+  "party_case"
+ ]
+}

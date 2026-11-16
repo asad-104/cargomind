@@ -1,0 +1,514 @@
+{
+ "bundle_id": "ho-30",
+ "categories": [
+  "clean",
+  "format_variation"
+ ],
+ "discrepancies": [],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "packing_list",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-7417"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-5112"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-52668"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Gdansk, Poland"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Shanghai, China"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Dunmore Commerce Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Dunmore Textiles S.r.l."
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "MAEU3695399"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "SEGU4434154"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "CMAU6140508"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "PVC pipe 32 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "115"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "897.5"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "901.9"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Hinge assembly 40 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "167"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "7"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "162.0"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "203.7"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Aluminium profile 2 m"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "140"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "104.9"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "116.8"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "422 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "11"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "1,222.5 lb"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "1,164.5 lb"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "PACKING LIST\nPL NO.    PL-7417  INVOICE NO.    INV-2026-5112\nCUSTOMER PO    PO-52668  POL    Gdansk, Poland\nPOD    Shanghai, China\nSELLER  BUYER\nDunmore Commerce Ltd  Dunmore Textiles S.r.l.\n292 Station Lane  154 Market Square\nBusan 20795  Singapore 49853\nEQUIPMENT  MAEU3695399, SEGU4434154, CMAU6140508\nITEM  GOODS  UNITS  CTNS  N.W. (lb)  G.W. (lb)\n1  PVC pipe 32 mm  115  2  897.5  901.9\n2  Hinge assembly 40 mm  167  7  162.0  203.7\n3  Aluminium profile 2 m  140  2  104.9  116.8\nTOTAL UNITS  PKGS  G.W.  N.W.\n  422 pcs    11    1,222.5 lb    1,164.5 lb\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "purchase_order",
+   "family": "F4",
+   "fields": [
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-52668"
+    },
+    {
+     "page": 1,
+     "path": "order_date",
+     "value": "29.07.2026"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Dunmore Commerce Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Dunmore Textiles S.r.l."
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "PVC pipe 32 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "9,819.85"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "115 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "85.39"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Hinge assembly 40 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "4,453.89"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "167 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "26.67"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Aluminium profile 2 m"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "6,400.80"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "140 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "45.72"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "422 pcs"
+    },
+    {
+     "page": 1,
+     "path": "total_amount",
+     "value": "20,674.54"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "Purchase order\nOrder # PO-52668  Ordered 29.07.2026  Currency USD\nSupplier: Dunmore Commerce Ltd - 292 Station Lane, Busan 20795\nShip to: Dunmore Textiles S.r.l. - 154 Market Square, Singapore 49853\nItem  Total  Qty  Each\nPVC pipe 32 mm  9,819.85  115 pcs  85.39\nHinge assembly 40 mm  4,453.89  167 pcs  26.67\nAluminium profile 2 m  6,400.80  140 pcs  45.72\nUnits 422 pcs\nOrder value 20,674.54\nDelivery date: as agreed\nPlease confirm this order by return\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "commercial_invoice",
+   "family": "F5",
+   "fields": [
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-5112"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-52668"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "11/08/2026"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Gdansk, Poland"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Shanghai, China"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Dunmore Commerce Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Dunmore Textiles S.r.l."
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "MAEU3695399"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "SEGU4434154"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "CMAU6140508"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "115"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "PVC pipe 32 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "85.39"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "9,819.85"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "167"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Hinge assembly 40 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "26.67"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "4,453.89"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "140"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Aluminium profile 2 m"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "45.72"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "6,400.80"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "422 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "11"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "554.5 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "528.2 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "20,674.54"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "COMMERCIAL INVOICE / ORIGINAL\nINVOICE REF  ORDER REF  ISSUE DATE\n  INV-2026-5112    PO-52668    11/08/2026\nCURRENCY  PORT OF LOADING  PORT OF DISCHARGE\n  USD    Gdansk, Poland    Shanghai, China\nSHIPPER / EXPORTER  CONSIGNEE\nDunmore Commerce Ltd  Dunmore Textiles S.r.l.\n292 Station Lane  154 Market Square\nBusan 20795  Singapore 49853\nCONTAINER(S)  MAEU3695399, SEGU4434154, CMAU6140508\nIncoterm: CIF\nQTY  DESCRIPTION  UNIT PRICE  AMOUNT\n115  PVC pipe 32 mm  85.39  9,819.85\n167  Hinge assembly 40 mm  26.67  4,453.89\n140  Aluminium profile 2 m  45.72  6,400.80\nQUANTITY  PACKAGES  GROSS  NET  TOTAL\n  422 pcs    11    554.5 kg    528.2 kg    20,674.54\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "bill_of_lading",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLRTM834755"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-52668"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Gdansk, Poland"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Shanghai, China"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Dunmore Commerce Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Dunmore Textiles S.r.l."
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "MAEU3695399"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "SEGU4434154"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "CMAU6140508"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "11"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "554.5 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "528.2 kg"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "SEA WAYBILL\nB/L NO.    BLRTM834755  PO REF    PO-52668\nPOL    Gdansk, Poland  POD    Shanghai, China\nSELLER  BUYER\nDunmore Commerce Ltd  Dunmore Textiles S.r.l.\n292 Station Lane  154 Market Square\nBusan 20795  Singapore 49853\nEQUIPMENT  MAEU3695399, SEGU4434154, CMAU6140508\nNotify Party: Oakridge Commerce Co., Ltd\nVessel / Voyage: MV Harlow Trader / 909E\nPKGS  G.W.  N.W.\n  11    554.5 kg    528.2 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc2: date format dmy_dot",
+  "doc3: date format dmy_slash",
+  "doc1: weights in lb"
+ ],
+ "split": "heldout",
+ "variations": [
+  "date_formats",
+  "lb_weights"
+ ]
+}

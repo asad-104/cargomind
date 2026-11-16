@@ -1,0 +1,739 @@
+{
+ "bundle_id": "ho-19",
+ "categories": [
+  "clean",
+  "scanned_pages"
+ ],
+ "discrepancies": [],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "packing_list",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-4158"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-8720"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-30416"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Shenzhen, China"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Savannah, USA"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "SEGU8816643"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Coldharbour Logistics S.A."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Silverline Hardware GmbH"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Hydraulic hose 1/2 in"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "31"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "1"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "4.6"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "6.1"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Cable tie 200 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "887"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "18"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "2,217.5"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "2,257.1"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Rivet 4 x 10"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "98"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "1"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "269.5"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "271.5"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "LED panel 600 x 600"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "2,238"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].package_count",
+     "value": "224"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].net_weight",
+     "value": "7,833.0"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].gross_weight",
+     "value": "8,124.2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Stainless sink 50 cm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "57"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].package_count",
+     "value": "1"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].net_weight",
+     "value": "172.1"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].gross_weight",
+     "value": "172.9"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "Plastic crate 40 L"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "2,179"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].package_count",
+     "value": "182"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].net_weight",
+     "value": "3,987.6"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].gross_weight",
+     "value": "4,206.0"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].description",
+     "value": "Power adapter 12 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].quantity",
+     "value": "1,813"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].package_count",
+     "value": "76"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].net_weight",
+     "value": "453.2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].gross_weight",
+     "value": "498.8"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "7,303 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "503"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "15,536.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "14,937.5 kg"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "PACKING LIST\nPL NO.    PL-4158  INVOICE NO.    INV-2026-8720\nCUSTOMER PO    PO-30416  POL    Shenzhen, China\nPOD    Savannah, USA  EQUIPMENT    SEGU8816643\nSELLER  BUYER\nColdharbour Logistics S.A.  Silverline Hardware GmbH\n193 Commerce Way  458 Industrial Park Ave\nValencia 21071  Singapore 68658\nITEM  GOODS  UNITS  CTNS  N.W. (kg)  G.W. (kg)\n1  Hydraulic hose 1/2 in  31  1  4.6  6.1\n2  Cable tie 200 mm  887  18  2,217.5  2,257.1\n3  Rivet 4 x 10  98  1  269.5  271.5\n4  LED panel 600 x 600  2,238  224  7,833.0  8,124.2\n5  Stainless sink 50 cm  57  1  172.1  172.9\n6  Plastic crate 40 L  2,179  182  3,987.6  4,206.0\n7  Power adapter 12 V  1,813  76  453.2  498.8\nTOTAL UNITS  PKGS  G.W.  N.W.\n  7,303 pcs    503    15,536.6 kg    14,937.5 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "bill_of_lading",
+   "family": "F4",
+   "fields": [
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLSHA356451"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-30416"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Shenzhen, China"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Savannah, USA"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "SEGU8816643"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Coldharbour Logistics S.A."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Silverline Hardware GmbH"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "503"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "15,536.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "14,937.5 kg"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "Combined transport bill of lading\nWaybill # BLSHA356451  Your order PO-30416  Loaded at Shenzhen, China\nDischarged at Savannah, USA  Boxes SEGU8816643\nFrom: Coldharbour Logistics S.A. - 193 Commerce Way, Valencia 21071\nTo: Silverline Hardware GmbH - 458 Industrial Park Ave, Singapore 68658\nNotify Party: Brightwater Trading S.A.\nVessel / Voyage: MV Larkspur Star / 690N\nCartons 503\nGross mass 15,536.6 kg\nNet mass 14,937.5 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "purchase_order",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-30416"
+    },
+    {
+     "page": 1,
+     "path": "order_date",
+     "value": "2026-09-17"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Coldharbour Logistics S.A."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Silverline Hardware GmbH"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Hydraulic hose 1/2 in"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "94.19"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "31"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "2,919.89"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Cable tie 200 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "73.56"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "887"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "65,247.72"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Rivet 4 x 10"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "59.08"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "98"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "5,789.84"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "LED panel 600 x 600"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "85.71"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "2,238"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "191,818.98"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Stainless sink 50 cm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].unit_price",
+     "value": "233.65"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "57"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].line_total",
+     "value": "13,318.05"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "Plastic crate 40 L"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].unit_price",
+     "value": "170.42"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "2,179"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].line_total",
+     "value": "371,345.18"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].description",
+     "value": "Power adapter 12 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].unit_price",
+     "value": "16.90"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].quantity",
+     "value": "1,813"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].line_total",
+     "value": "30,639.70"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "7,303 pcs"
+    },
+    {
+     "page": 1,
+     "path": "total_amount",
+     "value": "681,079.36"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "PURCHASE ORDER\nPO NO.    PO-30416  ORDER DATE    2026-09-17\nCCY    USD\nVENDOR  SHIP TO\nColdharbour Logistics S.A.  Silverline Hardware GmbH\n193 Commerce Way  458 Industrial Park Ave\nValencia 21071  Singapore 68658\nITEM  GOODS  PRICE  UNITS  VALUE\n1  Hydraulic hose 1/2 in  94.19  31  2,919.89\n2  Cable tie 200 mm  73.56  887  65,247.72\n3  Rivet 4 x 10  59.08  98  5,789.84\n4  LED panel 600 x 600  85.71  2,238  191,818.98\n5  Stainless sink 50 cm  233.65  57  13,318.05\n6  Plastic crate 40 L  170.42  2,179  371,345.18\n7  Power adapter 12 V  16.90  1,813  30,639.70\nTOTAL UNITS  ORDER VALUE\n  7,303 pcs    681,079.36\nDelivery date: as agreed\nPlease confirm this order by return\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": true
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "commercial_invoice",
+   "family": "F4",
+   "fields": [
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-8720"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-30416"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "2026-09-26"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Shenzhen, China"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Savannah, USA"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "SEGU8816643"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Coldharbour Logistics S.A."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Silverline Hardware GmbH"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Hydraulic hose 1/2 in"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "2,919.89"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "31"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "94.19"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Cable tie 200 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "65,247.72"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "887"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "73.56"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Rivet 4 x 10"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "5,789.84"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "98"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "59.08"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "LED panel 600 x 600"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "191,818.98"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "2,238"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "85.71"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Stainless sink 50 cm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].line_total",
+     "value": "13,318.05"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "57"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].unit_price",
+     "value": "233.65"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "Plastic crate 40 L"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].line_total",
+     "value": "371,345.18"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "2,179"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].unit_price",
+     "value": "170.42"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].description",
+     "value": "Power adapter 12 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].line_total",
+     "value": "30,639.70"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].quantity",
+     "value": "1,813"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].unit_price",
+     "value": "16.90"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "7,303"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "503"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "15,536.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "14,937.5 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "681,079.36"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "Commercial invoice\nInv # INV-2026-8720  Your order PO-30416  Dated 2026-09-26  Currency USD\nLoaded at Shenzhen, China  Discharged at Savannah, USA  Boxes SEGU8816643\nFrom: Coldharbour Logistics S.A. - 193 Commerce Way, Valencia 21071\nTo: Silverline Hardware GmbH - 458 Industrial Park Ave, Singapore 68658\nIncoterm: DAP\nItem  Total  Qty  Each\nHydraulic hose 1/2 in  2,919.89  31  94.19\nCable tie 200 mm  65,247.72  887  73.56\nRivet 4 x 10  5,789.84  98  59.08\nLED panel 600 x 600  191,818.98  2,238  85.71\nStainless sink 50 cm  13,318.05  57  233.65\nPlastic crate 40 L  371,345.18  2,179  170.42\nPower adapter 12 V  30,639.70  1,813  16.90\nUnits 7,303\nCartons 503\nGross mass 15,536.6 kg\nNet mass 14,937.5 kg\nAmount payable 681,079.36\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc3: scanned (image only, no text layer)"
+ ],
+ "split": "heldout",
+ "variations": []
+}

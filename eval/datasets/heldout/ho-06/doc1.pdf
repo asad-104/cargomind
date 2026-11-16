@@ -1,0 +1,127 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 1
+/Kids [ 4 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F3 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Roman
+/Encoding /WinAnsiEncoding
+>>
+/F4 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F5 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier
+/Encoding /WinAnsiEncoding
+>>
+/F6 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 5 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 1818
+>>
+stream
+BT /F6 13.5 Tf 50.0 750.0 Td (Purchase order) Tj ET
+BT /F5 8.5 Tf 50.0 726.3 Td (Order # PO-71030) Tj ET
+BT /F5 8.5 Tf 152.3 726.3 Td (Ordered 2026-08-21) Tj ET
+BT /F5 8.5 Tf 265.2 726.3 Td (Currency USD) Tj ET
+BT /F5 8.5 Tf 50.0 707.8 Td (Supplier: Harlow Engineering Inc - 111 Industrial Park Ave, Singapore 72922) Tj ET
+BT /F5 8.5 Tf 50.0 694.7 Td (Ship to: Larkspur Manufacturing Ltd - 311 Market Square, Savannah 10121) Tj ET
+BT /F6 8.5 Tf 50.0 676.2 Td (Item) Tj ET
+BT /F6 8.5 Tf 240.0 676.2 Td (Total) Tj ET
+BT /F6 8.5 Tf 324.0 676.2 Td (Qty) Tj ET
+BT /F6 8.5 Tf 386.0 676.2 Td (Each) Tj ET
+BT /F5 8.5 Tf 50.0 663.0 Td (Spring clip 30 mm) Tj ET
+BT /F5 8.5 Tf 240.0 663.0 Td (34,421.09) Tj ET
+BT /F5 8.5 Tf 324.0 663.0 Td (233) Tj ET
+BT /F5 8.5 Tf 386.0 663.0 Td (147.73) Tj ET
+BT /F5 8.5 Tf 50.0 649.9 Td (Ball bearing 6204) Tj ET
+BT /F5 8.5 Tf 240.0 649.9 Td (9,527.70) Tj ET
+BT /F5 8.5 Tf 324.0 649.9 Td (182) Tj ET
+BT /F5 8.5 Tf 386.0 649.9 Td (52.35) Tj ET
+BT /F5 8.5 Tf 50.0 636.7 Td (Rubber gasket 25 mm) Tj ET
+BT /F5 8.5 Tf 240.0 636.7 Td (387,482.28) Tj ET
+BT /F5 8.5 Tf 324.0 636.7 Td (1,884) Tj ET
+BT /F5 8.5 Tf 386.0 636.7 Td (205.67) Tj ET
+BT /F5 8.5 Tf 50.0 623.5 Td (PVC pipe 32 mm) Tj ET
+BT /F5 8.5 Tf 240.0 623.5 Td (36,690.67) Tj ET
+BT /F5 8.5 Tf 324.0 623.5 Td (1,667) Tj ET
+BT /F5 8.5 Tf 386.0 623.5 Td (22.01) Tj ET
+BT /F5 8.5 Tf 50.0 610.3 Td (Plastic crate 40 L) Tj ET
+BT /F5 8.5 Tf 240.0 610.3 Td (13,537.88) Tj ET
+BT /F5 8.5 Tf 324.0 610.3 Td (76) Tj ET
+BT /F5 8.5 Tf 386.0 610.3 Td (178.13) Tj ET
+BT /F5 8.5 Tf 330.0 590.6 Td (Units 4,042) Tj ET
+BT /F5 8.5 Tf 330.0 577.4 Td (Order value 481,659.62) Tj ET
+BT /F5 7.5 Tf 50.0 557.6 Td (Delivery date: as agreed) Tj ET
+BT /F5 7.5 Tf 50.0 545.8 Td (Please confirm this order by return) Tj ET
+BT /F5 6.5 Tf 480.0 30.0 Td (Page 1 of 1) Tj ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000113 00000 n 
+0000000162 00000 n 
+0000000809 00000 n 
+trailer
+<<
+/Size 6
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+2679
+%%EOF

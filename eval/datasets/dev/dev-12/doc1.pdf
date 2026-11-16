@@ -1,0 +1,143 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 1
+/Kids [ 4 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F3 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Roman
+/Encoding /WinAnsiEncoding
+>>
+/F4 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F5 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier
+/Encoding /WinAnsiEncoding
+>>
+/F6 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 5 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 2717
+>>
+stream
+BT /F2 14.5 Tf 50.0 750.0 Td (COMMERCIAL INVOICE) Tj ET
+BT /F1 9.5 Tf 50.0 723.5 Td (Invoice No.: INV-2026-9692) Tj ET
+BT /F1 9.5 Tf 50.0 708.8 Td (PO Number: PO-15430) Tj ET
+BT /F1 9.5 Tf 50.0 694.0 Td (Invoice Date: 2026-02-25) Tj ET
+BT /F1 9.5 Tf 50.0 679.3 Td (Currency: USD) Tj ET
+BT /F1 9.5 Tf 50.0 664.6 Td (Port of Loading: Chennai, India) Tj ET
+BT /F1 9.5 Tf 50.0 649.9 Td (Port of Discharge: Ningbo, China) Tj ET
+BT /F1 9.5 Tf 50.0 635.1 Td (Container No.: SEGU1397545) Tj ET
+BT /F2 9.5 Tf 50.0 613.1 Td (Shipper:) Tj ET
+BT /F1 9.5 Tf 50.0 598.3 Td (Coldharbour Distribution Ltd) Tj ET
+BT /F1 9.5 Tf 50.0 583.6 Td (150 Riverside Drive) Tj ET
+BT /F1 9.5 Tf 50.0 568.9 Td (Ningbo 86171) Tj ET
+BT /F2 9.5 Tf 50.0 548.3 Td (Consignee:) Tj ET
+BT /F1 9.5 Tf 50.0 533.5 Td (Elstree Engineering B.V.) Tj ET
+BT /F1 9.5 Tf 50.0 518.8 Td (27 Dock Road) Tj ET
+BT /F1 9.5 Tf 50.0 504.1 Td (Shenzhen 80260) Tj ET
+BT /F1 8.5 Tf 50.0 483.5 Td (Incoterm: EXW) Tj ET
+BT /F2 9.5 Tf 50.0 470.2 Td (No.) Tj ET
+BT /F2 9.5 Tf 78.0 470.2 Td (Description) Tj ET
+BT /F2 9.5 Tf 268.0 470.2 Td (Qty) Tj ET
+BT /F2 9.5 Tf 330.0 470.2 Td (Unit Price) Tj ET
+BT /F2 9.5 Tf 402.0 470.2 Td (Amount) Tj ET
+BT /F1 7.5 Tf 50.0 461.4 Td (--------------------------------------------------------------------------------------------) Tj ET
+BT /F1 9.5 Tf 50.0 446.7 Td (1) Tj ET
+BT /F1 9.5 Tf 78.0 446.7 Td (Polyester fabric roll) Tj ET
+BT /F1 9.5 Tf 268.0 446.7 Td (109 pcs) Tj ET
+BT /F1 9.5 Tf 330.0 446.7 Td (14.86) Tj ET
+BT /F1 9.5 Tf 402.0 446.7 Td (1,619.74) Tj ET
+BT /F1 9.5 Tf 50.0 431.9 Td (2) Tj ET
+BT /F1 9.5 Tf 78.0 431.9 Td (Stainless sink 50 cm) Tj ET
+BT /F1 9.5 Tf 268.0 431.9 Td (125 pcs) Tj ET
+BT /F1 9.5 Tf 330.0 431.9 Td (57.63) Tj ET
+BT /F1 9.5 Tf 402.0 431.9 Td (7,203.75) Tj ET
+BT /F1 9.5 Tf 50.0 417.2 Td (3) Tj ET
+BT /F1 9.5 Tf 78.0 417.2 Td (Wooden pallet 1200 x 800) Tj ET
+BT /F1 9.5 Tf 268.0 417.2 Td (105 pcs) Tj ET
+BT /F1 9.5 Tf 330.0 417.2 Td (220.60) Tj ET
+BT /F1 9.5 Tf 402.0 417.2 Td (23,163.00) Tj ET
+BT /F1 9.5 Tf 50.0 402.5 Td (4) Tj ET
+BT /F1 9.5 Tf 78.0 402.5 Td (Rubber gasket 25 mm) Tj ET
+BT /F1 9.5 Tf 268.0 402.5 Td (343 pcs) Tj ET
+BT /F1 9.5 Tf 330.0 402.5 Td (75.89) Tj ET
+BT /F1 9.5 Tf 402.0 402.5 Td (26,030.27) Tj ET
+BT /F1 9.5 Tf 330.0 380.4 Td (Total Quantity: 682 pcs) Tj ET
+BT /F1 9.5 Tf 330.0 365.7 Td (Total Packages: 45) Tj ET
+BT /F1 9.5 Tf 330.0 351.0 Td (Gross Weight: 1,587.8 kg) Tj ET
+BT /F1 9.5 Tf 330.0 336.2 Td (Net Weight: 1,531.2 kg) Tj ET
+BT /F1 9.5 Tf 330.0 321.5 Td (Invoice Total: 58,016.76) Tj ET
+BT /F1 8.5 Tf 50.0 299.4 Td (Payment terms: 30 days net) Tj ET
+BT /F1 8.5 Tf 50.0 286.2 Td (Bank: Synthetic Bank, account on file) Tj ET
+BT /F1 7.5 Tf 480.0 30.0 Td (Page 1 of 1) Tj ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000113 00000 n 
+0000000162 00000 n 
+0000000809 00000 n 
+trailer
+<<
+/Size 6
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+3578
+%%EOF

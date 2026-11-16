@@ -1,0 +1,751 @@
+{
+ "bundle_id": "ho-11",
+ "categories": [
+  "clean"
+ ],
+ "discrepancies": [],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "bill_of_lading",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLHAM854064"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-19193"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Singapore"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Shanghai, China"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Redfern Manufacturing S.r.l."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Valemont Engineering Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "OOLU8941073"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "CSQU0365967"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "271"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "14,292.2 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "13,868.3 kg"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "SEA WAYBILL\nB/L NO.    BLHAM854064  PO REF    PO-19193\nPOL    Singapore  POD    Shanghai, China\nSELLER  BUYER\nRedfern Manufacturing S.r.l.  Valemont Engineering Co., Ltd\n90 Quay Street  212 Harbour Road\nShanghai 5199  Busan 53770\nEQUIPMENT  OOLU8941073, CSQU0365967\nNotify Party: Corvane Imports S.A.\nVessel / Voyage: MV Kestrel Trader / 187W\nPKGS  G.W.  N.W.\n  271    14,292.2 kg    13,868.3 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "commercial_invoice",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-1690"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-19193"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "2026-03-20"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Singapore"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Shanghai, China"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Redfern Manufacturing S.r.l."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Valemont Engineering Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "OOLU8941073"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "CSQU0365967"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Polyester fabric roll"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "228.76"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "1,544"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "353,205.44"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Desk lamp, black"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "20.17"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "514"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "10,367.38"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Garden hose 15 m"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "25.99"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "136"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "3,534.64"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Copper wire 2.5 mm2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "133.45"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "362"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "48,308.90"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Rivet 4 x 10"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].unit_price",
+     "value": "209.54"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "2,146"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].line_total",
+     "value": "449,672.84"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "Wooden pallet 1200 x 800"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].unit_price",
+     "value": "150.11"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "100"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].line_total",
+     "value": "15,011.00"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].description",
+     "value": "Ceramic mug 350 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].unit_price",
+     "value": "139.48"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].quantity",
+     "value": "1,324"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].line_total",
+     "value": "184,671.52"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "6,126 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "271"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "14,292.2 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "13,868.3 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "1,064,771.72"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "COMMERCIAL INVOICE\nINVOICE NO.    INV-2026-1690  CUSTOMER PO    PO-19193\nDATE    2026-03-20  CCY    USD\nPOL    Singapore  POD    Shanghai, China\nSELLER  BUYER\nRedfern Manufacturing S.r.l.  Valemont Engineering Co., Ltd\n90 Quay Street  212 Harbour Road\nShanghai 5199  Busan 53770\nEQUIPMENT  OOLU8941073, CSQU0365967\nIncoterm: FOB\nITEM  GOODS  PRICE  UNITS  VALUE\n1  Polyester fabric roll  228.76  1,544  353,205.44\n2  Desk lamp, black  20.17  514  10,367.38\n3  Garden hose 15 m  25.99  136  3,534.64\n4  Copper wire 2.5 mm2  133.45  362  48,308.90\n5  Rivet 4 x 10  209.54  2,146  449,672.84\n6  Wooden pallet 1200 x 800  150.11  100  15,011.00\n7  Ceramic mug 350 ml  139.48  1,324  184,671.52\nTOTAL UNITS  PKGS  G.W.  N.W.  TOTAL DUE\n  6,126 pcs    271    14,292.2 kg    13,868.3 kg    1,064,771.72\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "packing_list",
+   "family": "F4",
+   "fields": [
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-3355"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-1690"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-19193"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Singapore"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Shanghai, China"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "OOLU8941073"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "CSQU0365967"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Redfern Manufacturing S.r.l."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Valemont Engineering Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Polyester fabric roll"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "5,937.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "5,851.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "78"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "1,544"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Desk lamp, black"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "386.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "344.4 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "52"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "514"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Garden hose 15 m"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "206.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "195.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "6"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "136"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Copper wire 2.5 mm2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].gross_weight",
+     "value": "1,123.7 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].net_weight",
+     "value": "1,089.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].package_count",
+     "value": "31"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "362"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Rivet 4 x 10"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].gross_weight",
+     "value": "2,077.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].net_weight",
+     "value": "1,845.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].package_count",
+     "value": "86"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "2,146"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "Wooden pallet 1200 x 800"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].gross_weight",
+     "value": "405.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].net_weight",
+     "value": "397.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].package_count",
+     "value": "4"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "100"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].description",
+     "value": "Ceramic mug 350 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].gross_weight",
+     "value": "4,155.3 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].net_weight",
+     "value": "4,144.1 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].package_count",
+     "value": "14"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].quantity",
+     "value": "1,324"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "6,126"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "271"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "14,292.2 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "13,868.3 kg"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "Packing slip\nPL # PL-3355  Inv # INV-2026-1690  Your order PO-19193  Loaded at Singapore\nDischarged at Shanghai, China  Boxes OOLU8941073, CSQU0365967\nFrom: Redfern Manufacturing S.r.l. - 90 Quay Street, Shanghai 5199\nTo: Valemont Engineering Co., Ltd - 212 Harbour Road, Busan 53770\nItem  Gross  Net  Pkgs  Qty\nPolyester fabric roll  5,937.6 kg  5,851.8 kg  78  1,544\nDesk lamp, black  386.0 kg  344.4 kg  52  514\nGarden hose 15 m  206.0 kg  195.8 kg  6  136\nCopper wire 2.5 mm2  1,123.7 kg  1,089.6 kg  31  362\nRivet 4 x 10  2,077.8 kg  1,845.6 kg  86  2,146\nWooden pallet 1200 x 800  405.8 kg  397.0 kg  4  100\nCeramic mug 350 ml  4,155.3 kg  4,144.1 kg  14  1,324\nUnits 6,126\nCartons 271\nGross mass 14,292.2 kg\nNet mass 13,868.3 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "purchase_order",
+   "family": "F5",
+   "fields": [
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-19193"
+    },
+    {
+     "page": 1,
+     "path": "order_date",
+     "value": "2026-03-01"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Redfern Manufacturing S.r.l."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Valemont Engineering Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "1,544"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Polyester fabric roll"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "228.76"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "353,205.44"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "514"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Desk lamp, black"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "20.17"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "10,367.38"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "136"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Garden hose 15 m"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "25.99"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "3,534.64"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "362"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Copper wire 2.5 mm2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "133.45"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "48,308.90"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "2,146"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Rivet 4 x 10"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].unit_price",
+     "value": "209.54"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].line_total",
+     "value": "449,672.84"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "100"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "Wooden pallet 1200 x 800"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].unit_price",
+     "value": "150.11"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].line_total",
+     "value": "15,011.00"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].quantity",
+     "value": "1,324"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].description",
+     "value": "Ceramic mug 350 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].unit_price",
+     "value": "139.48"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].line_total",
+     "value": "184,671.52"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "6,126 pcs"
+    },
+    {
+     "page": 1,
+     "path": "total_amount",
+     "value": "1,064,771.72"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "PURCHASE ORDER CONFIRMATION\nORDER NO.  ORDER DATE  CURRENCY\n  PO-19193    2026-03-01    USD\nVENDOR  BUYER / SHIP TO\nRedfern Manufacturing S.r.l.  Valemont Engineering Co., Ltd\n90 Quay Street  212 Harbour Road\nShanghai 5199  Busan 53770\nQTY  DESCRIPTION  UNIT PRICE  AMOUNT\n1,544  Polyester fabric roll  228.76  353,205.44\n514  Desk lamp, black  20.17  10,367.38\n136  Garden hose 15 m  25.99  3,534.64\n362  Copper wire 2.5 mm2  133.45  48,308.90\n2,146  Rivet 4 x 10  209.54  449,672.84\n100  Wooden pallet 1200 x 800  150.11  15,011.00\n1,324  Ceramic mug 350 ml  139.48  184,671.52\nQUANTITY  TOTAL\n  6,126 pcs    1,064,771.72\nDelivery date: as agreed\nPlease confirm this order by return\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [],
+ "split": "heldout",
+ "variations": []
+}

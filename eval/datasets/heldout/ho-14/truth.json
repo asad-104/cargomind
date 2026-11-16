@@ -1,0 +1,669 @@
+{
+ "bundle_id": "ho-14",
+ "categories": [
+  "near_miss"
+ ],
+ "discrepancies": [],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "delivery_instruction",
+   "family": "F4",
+   "fields": [
+    {
+     "page": 1,
+     "path": "reference_number",
+     "value": "DI-2172"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-87518"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Chennai, India"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "HLXU9406780"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "GESU3010619"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "TGHU4196141"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Yarrow Commerce GmbH"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "280"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "Delivery instruction\nRef # DI-2172  Your order PO-87518  At port Chennai, India\nBoxes HLXU9406780, GESU3010619, TGHU4196141\nDeliver to: Yarrow Commerce GmbH - 149 Mill Street, Shenzhen 25706\nCartons 280\nRelease to the nominated haulier on presentation of this instruction.\nDelivery address: consignee warehouse, dock 4\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "purchase_order",
+   "family": "F4",
+   "fields": [
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-87518"
+    },
+    {
+     "page": 1,
+     "path": "order_date",
+     "value": "2026-04-09"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "EUR"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Zephyr Components B.V."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Yarrow Commerce GmbH"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Cotton T-shirt, navy"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "70,731.56"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "1,003"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "70.52"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Stainless sink 50 cm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "2,575.33"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "17"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "151.49"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Nylon rope 12 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "52,283.27"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "2,021"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "25.87"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Rubber gasket 25 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "145,504.32"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "1,248"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "116.59"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "4,289"
+    },
+    {
+     "page": 1,
+     "path": "total_amount",
+     "value": "271,094.48"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "Purchase order\nOrder # PO-87518  Ordered 2026-04-09  Currency EUR\nSupplier: Zephyr Components B.V. - 122 Canal Street, Ho Chi Minh City 22120\nShip to: Yarrow Commerce GmbH - 149 Mill Street, Shenzhen 25706\nItem  Total  Qty  Each\nCotton T-shirt, navy  70,731.56  1,003  70.52\nStainless sink 50 cm  2,575.33  17  151.49\nNylon rope 12 mm  52,283.27  2,021  25.87\nRubber gasket 25 mm  145,504.32  1,248  116.59\nUnits 4,289\nOrder value 271,094.48\nDelivery date: as agreed\nPlease confirm this order by return\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "bill_of_lading",
+   "family": "F5",
+   "fields": [
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLHAM931661"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-87518"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Rotterdam, Netherlands"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Chennai, India"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Zephyr Components B.V."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Yarrow Commerce GmbH"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "HLXU9406780"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "GESU3010619"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "TGHU4196141"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "280"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "9,829.7 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "9,470.9 kg"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "BILL OF LADING - NON-NEGOTIABLE COPY\nB/L NUMBER  PO NO.  PORT OF LOADING\n  BLHAM931661    PO-87518    Rotterdam, Netherlands\nPORT OF DISCHARGE\n  Chennai, India\nSHIPPER / EXPORTER  CONSIGNEE\nZephyr Components B.V.  Yarrow Commerce GmbH\n122 Canal Street  149 Mill Street\nHo Chi Minh City 22120  Shenzhen 25706\nCONTAINER(S)  HLXU9406780, GESU3010619, TGHU4196141\nNotify Party: Oakridge Hardware LLC\nVessel / Voyage: MV Harlow Spirit / 929W\nPACKAGES  GROSS  NET\n  280    9,829.7 kg    9,470.9 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "packing_list",
+   "family": "F5",
+   "fields": [
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-9554"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-6317"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-87518"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Rotterdam, Netherlands"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Chennai, India"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Zephyr Components B.V."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Yarrow Commerce GmbH"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "HLXU9406780"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "GESU3010619"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "TGHU4196141"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "51"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Cotton T-shirt, navy"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "1,003"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "2,173.8"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "2,036.1"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "1"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Stainless sink 50 cm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "17"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "60.6"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "60.0"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "203"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Nylon rope 12 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "2,021"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "7,215.9"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "7,012.9"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].package_count",
+     "value": "25"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Rubber gasket 25 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "1,248"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].gross_weight",
+     "value": "379.4"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].net_weight",
+     "value": "361.9"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "4,289 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "280"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "9,829.7 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "9,470.9 kg"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "PACKING LIST / WEIGHT NOTE\nREF  INVOICE REF  ORDER REF\n  PL-9554    INV-2026-6317    PO-87518\nPORT OF LOADING  PORT OF DISCHARGE\n  Rotterdam, Netherlands    Chennai, India\nSHIPPER / EXPORTER  CONSIGNEE\nZephyr Components B.V.  Yarrow Commerce GmbH\n122 Canal Street  149 Mill Street\nHo Chi Minh City 22120  Shenzhen 25706\nCONTAINER(S)  HLXU9406780, GESU3010619, TGHU4196141\nPACKAGES  DESCRIPTION  QTY  GROSS (kg)  NET (kg)\n51  Cotton T-shirt, navy  1,003  2,173.8  2,036.1\n1  Stainless sink 50 cm  17  60.6  60.0\n203  Nylon rope 12 mm  2,021  7,215.9  7,012.9\n25  Rubber gasket 25 mm  1,248  379.4  361.9\nQUANTITY  PACKAGES  GROSS  NET\n  4,289 pcs    280    9,829.7 kg    9,470.9 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc5",
+   "doc_type": "commercial_invoice",
+   "family": "F4",
+   "fields": [
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-6317"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-87518"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "2026-04-14"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "EUR"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Rotterdam, Netherlands"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Chennai, India"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "HLXU9406780"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "GESU3010619"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "TGHU4196141"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Zephyr Components B.V."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Yarrow Commerce GmbH"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Cotton T-shirt, navy"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "70,731.56"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "1,003 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "70.52"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Stainless sink 50 cm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "2,575.33"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "17 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "151.49"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Nylon rope 12 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "52,283.27"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "2,021 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "25.87"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Rubber gasket 25 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "145,504.32"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "1,248 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "116.59"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "4,289 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "280"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "9,849.4 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "9,470.9 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "271,094.48"
+    }
+   ],
+   "file": "doc5.pdf",
+   "page_texts": [
+    "Commercial invoice\nInv # INV-2026-6317  Your order PO-87518  Dated 2026-04-14  Currency EUR\nLoaded at Rotterdam, Netherlands  Discharged at Chennai, India\nBoxes HLXU9406780, GESU3010619, TGHU4196141\nFrom: Zephyr Components B.V. - 122 Canal Street, Ho Chi Minh City 22120\nTo: Yarrow Commerce GmbH - 149 Mill Street, Shenzhen 25706\nIncoterm: FOB\nItem  Total  Qty  Each\nCotton T-shirt, navy  70,731.56  1,003 pcs  70.52\nStainless sink 50 cm  2,575.33  17 pcs  151.49\nNylon rope 12 mm  52,283.27  2,021 pcs  25.87\nRubber gasket 25 mm  145,504.32  1,248 pcs  116.59\nUnits 4,289 pcs\nCartons 280\nGross mass 9,849.4 kg\nNet mass 9,470.9 kg\nAmount payable 271,094.48\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc6",
+   "doc_type": "supporting_certificate",
+   "family": "F5",
+   "fields": [
+    {
+     "page": 1,
+     "path": "certificate_number",
+     "value": "CO-2026-2199"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-87518"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Rotterdam, Netherlands"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Chennai, India"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Zephyr Components B.V."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Yarrow Commerce GmbH"
+    }
+   ],
+   "file": "doc6.pdf",
+   "page_texts": [
+    "CERTIFICATE OF INSPECTION\nCERTIFICATE NO.  ORDER REF  PLACE OF LOADING\n  CO-2026-2199    PO-87518    Rotterdam, Netherlands\nPORT OF DISCHARGE\n  Chennai, India\nEXPORTER  CONSIGNEE\nZephyr Components B.V.  Yarrow Commerce GmbH\n122 Canal Street  149 Mill Street\nHo Chi Minh City 22120  Shenzhen 25706\nWe hereby certify that the particulars given in this certificate are correct.\nIssuing authority: Regional Chamber of Commerce\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc5: gross weight differs by ≤ 0.35% (within tolerance)"
+ ],
+ "split": "heldout",
+ "variations": []
+}

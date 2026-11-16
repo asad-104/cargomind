@@ -1,0 +1,611 @@
+{
+ "bundle_id": "ho-07",
+ "categories": [
+  "line_arithmetic",
+  "reference_party"
+ ],
+ "discrepancies": [
+  {
+   "detail": "INV-2826-1533 vs INV-2026-1533",
+   "documents": [
+    "doc3",
+    "doc4"
+   ],
+   "field": "invoice_number",
+   "type": "mismatch"
+  },
+  {
+   "detail": "lines [3]",
+   "documents": [
+    "doc3"
+   ],
+   "field": "line_items",
+   "type": "line_arithmetic"
+  }
+ ],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "supporting_certificate",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "certificate_number",
+     "value": "CO-2026-2969"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-12337"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Valencia, Spain"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Rotterdam, Netherlands"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Kestrel Engineering Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Redfern Components Pte Ltd"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "CERTIFICATE OF ORIGIN\nCERT NO.    CO-2026-2969  CUSTOMER PO    PO-12337\nLOADING    Valencia, Spain  POD    Rotterdam, Netherlands\nEXPORTER  BUYER\nKestrel Engineering Co., Ltd  Redfern Components Pte Ltd\n364 Quay Street  464 Market Square\nRotterdam 66754  Ho Chi Minh City 51489\nWe hereby certify that the particulars given in this certificate are correct.\nIssuing authority: Regional Chamber of Commerce\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "delivery_instruction",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "reference_number",
+     "value": "DI-8122"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-12337"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Rotterdam, Netherlands"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "GESU6437190"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Redfern Components Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "254"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "DELIVERY ORDER\nDI NO.    DI-8122  CUSTOMER PO    PO-12337\nPOD    Rotterdam, Netherlands  EQUIPMENT    GESU6437190\nDELIVER TO\nRedfern Components Pte Ltd\n464 Market Square\nHo Chi Minh City 51489\nPKGS\n  254\nRelease to the nominated haulier on presentation of this instruction.\nDelivery address: consignee warehouse, dock 4\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "commercial_invoice",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2826-1533"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-12337"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "2026-08-24"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Valencia, Spain"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Rotterdam, Netherlands"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "GESU6437190"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Kestrel Engineering Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Redfern Components Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Ceramic mug 350 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "221.49"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "1,006"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "222,818.94"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Ball bearing 6204"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "225.26"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "99"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "22,300.74"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Zinc washer 10 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "194.76"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "238"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "46,352.88"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Solar cell 5 W"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "20.24"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "55"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "1,413.20"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Brass valve 3/4 in"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].unit_price",
+     "value": "60.94"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "1,516"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].line_total",
+     "value": "92,385.04"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "PVC pipe 32 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].unit_price",
+     "value": "126.16"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "1,698"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].line_total",
+     "value": "214,219.68"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "4,612 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "254"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "10,436.2 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "10,228.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "599,490.48"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "COMMERCIAL INVOICE\nINVOICE NO.    INV-2826-1533  CUSTOMER PO    PO-12337\nDATE    2026-08-24  CCY    USD\nPOL    Valencia, Spain  POD    Rotterdam, Netherlands\nEQUIPMENT    GESU6437190\nSELLER  BUYER\nKestrel Engineering Co., Ltd  Redfern Components Pte Ltd\n364 Quay Street  464 Market Square\nRotterdam 66754  Ho Chi Minh City 51489\nIncoterm: DAP\nITEM  GOODS  PRICE  UNITS  VALUE\n1  Ceramic mug 350 ml  221.49  1,006  222,818.94\n2  Ball bearing 6204  225.26  99  22,300.74\n3  Zinc washer 10 mm  194.76  238  46,352.88\n4  Solar cell 5 W  20.24  55  1,413.20\n5  Brass valve 3/4 in  60.94  1,516  92,385.04\n6  PVC pipe 32 mm  126.16  1,698  214,219.68\nTOTAL UNITS  PKGS  G.W.  N.W.  TOTAL DUE\n  4,612 pcs    254    10,436.2 kg    10,228.8 kg    599,490.48\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "packing_list",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-9875"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-1533"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-12337"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Valencia, Spain"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Rotterdam, Netherlands"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "GESU6437190"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Kestrel Engineering Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Redfern Components Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Ceramic mug 350 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "1,006"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "42"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "3,561.2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "3,582.2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Ball bearing 6204"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "99"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "4"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "87.1"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "99.1"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Zinc washer 10 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "238"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "20"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "33.3"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "43.3"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Solar cell 5 W"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "55"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].package_count",
+     "value": "2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].net_weight",
+     "value": "43.4"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].gross_weight",
+     "value": "47.8"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Brass valve 3/4 in"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "1,516"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].package_count",
+     "value": "16"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].net_weight",
+     "value": "2,258.8"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].gross_weight",
+     "value": "2,282.8"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "PVC pipe 32 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "1,698"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].package_count",
+     "value": "170"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].net_weight",
+     "value": "4,245.0"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].gross_weight",
+     "value": "4,381.0"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "4,612 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "254"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "10,436.2 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "10,228.8 kg"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "PACKING LIST\nPL NO.    PL-9875  INVOICE NO.    INV-2026-1533\nCUSTOMER PO    PO-12337  POL    Valencia, Spain\nPOD    Rotterdam, Netherlands  EQUIPMENT    GESU6437190\nSELLER  BUYER\nKestrel Engineering Co., Ltd  Redfern Components Pte Ltd\n364 Quay Street  464 Market Square\nRotterdam 66754  Ho Chi Minh City 51489\nITEM  GOODS  UNITS  CTNS  N.W. (kg)  G.W. (kg)\n1  Ceramic mug 350 ml  1,006  42  3,561.2  3,582.2\n2  Ball bearing 6204  99  4  87.1  99.1\n3  Zinc washer 10 mm  238  20  33.3  43.3\n4  Solar cell 5 W  55  2  43.4  47.8\n5  Brass valve 3/4 in  1,516  16  2,258.8  2,282.8\n6  PVC pipe 32 mm  1,698  170  4,245.0  4,381.0\nTOTAL UNITS  PKGS  G.W.  N.W.\n  4,612 pcs    254    10,436.2 kg    10,228.8 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc5",
+   "doc_type": "bill_of_lading",
+   "family": "F5",
+   "fields": [
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLNGB307817"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-12337"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Valencia, Spain"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Rotterdam, Netherlands"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "GESU6437190"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Kestrel Engineering Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Redfern Components Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "254"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "10,436.2 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "10,228.8 kg"
+    }
+   ],
+   "file": "doc5.pdf",
+   "page_texts": [
+    "BILL OF LADING - NON-NEGOTIABLE COPY\nB/L NUMBER  PO NO.  PORT OF LOADING\n  BLNGB307817    PO-12337    Valencia, Spain\nPORT OF DISCHARGE  CONTAINER(S)\n  Rotterdam, Netherlands    GESU6437190\nSHIPPER / EXPORTER  CONSIGNEE\nKestrel Engineering Co., Ltd  Redfern Components Pte Ltd\n364 Quay Street  464 Market Square\nRotterdam 66754  Ho Chi Minh City 51489\nNotify Party: Oakridge Hardware S.r.l.\nVessel / Voyage: MV Pinecrest Express / 188W\nPACKAGES  GROSS  NET\n  254    10,436.2 kg    10,228.8 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc3: line 4 total does not equal quantity × unit price",
+  "doc3: invoice_number differs from the other documents"
+ ],
+ "split": "heldout",
+ "variations": []
+}

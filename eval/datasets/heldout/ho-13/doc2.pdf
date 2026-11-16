@@ -1,0 +1,138 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 1
+/Kids [ 4 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F3 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Roman
+/Encoding /WinAnsiEncoding
+>>
+/F4 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F5 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier
+/Encoding /WinAnsiEncoding
+>>
+/F6 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 5 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 2103
+>>
+stream
+0.60 w 45.0 733.9 m 565.0 733.9 l S
+0.60 w 45.0 719.9 m 565.0 719.9 l S
+0.60 w 45.0 704.0 m 565.0 704.0 l S
+0.60 w 45.0 623.2 m 565.0 623.2 l S
+BT /F2 14.0 Tf 50.0 750.0 Td (PURCHASE ORDER) Tj ET
+BT /F2 7.5 Tf 50.0 724.9 Td (PO NO.) Tj ET
+BT /F1 9.0 Tf 50.0 724.9 Td () Tj ET
+BT /F1 9.0 Tf 120.0 724.9 Td (PO-44736) Tj ET
+BT /F2 7.5 Tf 308.0 724.9 Td (ORDER DATE) Tj ET
+BT /F1 9.0 Tf 308.0 724.9 Td () Tj ET
+BT /F1 9.0 Tf 378.0 724.9 Td (2026-06-30) Tj ET
+BT /F2 7.5 Tf 50.0 710.9 Td (CCY) Tj ET
+BT /F1 9.0 Tf 50.0 710.9 Td () Tj ET
+BT /F1 9.0 Tf 120.0 710.9 Td (EUR) Tj ET
+BT /F2 9.0 Tf 50.0 688.6 Td (VENDOR) Tj ET
+BT /F2 9.0 Tf 308.0 688.6 Td (SHIP TO) Tj ET
+BT /F1 9.0 Tf 50.0 674.7 Td (Ashgrove Imports Co., Ltd) Tj ET
+BT /F1 9.0 Tf 308.0 674.7 Td (Silverline Commerce LLC) Tj ET
+BT /F1 9.0 Tf 50.0 660.7 Td (348 Canal Street) Tj ET
+BT /F1 9.0 Tf 308.0 660.7 Td (34 Industrial Park Ave) Tj ET
+BT /F1 9.0 Tf 50.0 646.8 Td (Los Angeles 15415) Tj ET
+BT /F1 9.0 Tf 308.0 646.8 Td (Busan 34560) Tj ET
+BT /F2 9.0 Tf 50.0 627.2 Td (ITEM) Tj ET
+BT /F2 9.0 Tf 78.0 627.2 Td (GOODS) Tj ET
+BT /F2 9.0 Tf 268.0 627.2 Td (PRICE) Tj ET
+BT /F2 9.0 Tf 340.0 627.2 Td (UNITS) Tj ET
+BT /F2 9.0 Tf 402.0 627.2 Td (VALUE) Tj ET
+BT /F1 9.0 Tf 50.0 613.3 Td (1) Tj ET
+BT /F1 9.0 Tf 78.0 613.3 Td (Glass jar 500 ml) Tj ET
+BT /F1 9.0 Tf 268.0 613.3 Td (72.40) Tj ET
+BT /F1 9.0 Tf 340.0 613.3 Td (924) Tj ET
+BT /F1 9.0 Tf 402.0 613.3 Td (66,897.60) Tj ET
+BT /F1 9.0 Tf 50.0 599.3 Td (2) Tj ET
+BT /F1 9.0 Tf 78.0 599.3 Td (LED panel 600 x 600) Tj ET
+BT /F1 9.0 Tf 268.0 599.3 Td (64.00) Tj ET
+BT /F1 9.0 Tf 340.0 599.3 Td (83) Tj ET
+BT /F1 9.0 Tf 402.0 599.3 Td (5,312.00) Tj ET
+BT /F2 7.5 Tf 50.0 578.4 Td (TOTAL UNITS) Tj ET
+BT /F2 7.5 Tf 178.0 578.4 Td (ORDER VALUE) Tj ET
+BT /F1 9.0 Tf 50.0 567.3 Td () Tj ET
+BT /F1 9.0 Tf 50.0 567.3 Td (1,007 pcs) Tj ET
+BT /F1 9.0 Tf 178.0 567.3 Td () Tj ET
+BT /F1 9.0 Tf 178.0 567.3 Td (72,209.60) Tj ET
+BT /F1 8.0 Tf 50.0 546.3 Td (Delivery date: as agreed) Tj ET
+BT /F1 8.0 Tf 50.0 533.8 Td (Please confirm this order by return) Tj ET
+BT /F1 7.0 Tf 480.0 30.0 Td (Page 1 of 1) Tj ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000113 00000 n 
+0000000162 00000 n 
+0000000809 00000 n 
+trailer
+<<
+/Size 6
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+2964
+%%EOF

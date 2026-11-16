@@ -1,0 +1,577 @@
+{
+ "bundle_id": "ho-26",
+ "categories": [
+  "invoice_total",
+  "line_arithmetic"
+ ],
+ "discrepancies": [
+  {
+   "detail": "lines [0]",
+   "documents": [
+    "doc3"
+   ],
+   "field": "line_items",
+   "type": "line_arithmetic"
+  },
+  {
+   "detail": "264665.90 vs 240845.97",
+   "documents": [
+    "doc3"
+   ],
+   "field": "invoice_total",
+   "type": "invoice_total"
+  }
+ ],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "bill_of_lading",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLRTM685162"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-75602"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Los Angeles, USA"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Larkspur Trading LLC"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Dunmore Industrial Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Felixstowe, United Kingdom"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "MSCU7866462"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "SEGU3945083"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "111"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "12,726.9 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "12,488.8 kg"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "SEA WAYBILL\nB/L NO.    BLRTM685162  PO REF    PO-75602\nPOD    Los Angeles, USA\nSELLER  BUYER\nLarkspur Trading LLC  Dunmore Industrial Pte Ltd\n85 Dock Road  282 Station Lane\nSavannah 39214  Shanghai 87970\nPOL  Felixstowe, United Kingdom\nEQUIPMENT  MSCU7866462, SEGU3945083\nNotify Party: Larkspur Industrial Inc\nVessel / Voyage: MV Zephyr Trader / 377S\nPKGS  G.W.  N.W.\n  111    12,726.9 kg    12,488.8 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "purchase_order",
+   "family": "F4",
+   "fields": [
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-75602"
+    },
+    {
+     "page": 1,
+     "path": "order_date",
+     "value": "2026-08-30"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Larkspur Trading LLC"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Dunmore Industrial Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Nylon rope 12 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "13,280.40"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "420"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "31.62"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Solar cell 5 W"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "88,502.02"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "2,078"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "42.59"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Gear motor 24 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "162,371.95"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "1,495"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "108.61"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Polyester fabric roll"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "1,573.96"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "38"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "41.42"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "4,031"
+    },
+    {
+     "page": 1,
+     "path": "total_amount",
+     "value": "265,728.33"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "Purchase order\nOrder # PO-75602  Ordered 2026-08-30  Currency USD\nSupplier: Larkspur Trading LLC - 85 Dock Road, Savannah 39214\nShip to: Dunmore Industrial Pte Ltd - 282 Station Lane, Shanghai 87970\nItem  Total  Qty  Each\nNylon rope 12 mm  13,280.40  420  31.62\nSolar cell 5 W  88,502.02  2,078  42.59\nGear motor 24 V  162,371.95  1,495  108.61\nPolyester fabric roll  1,573.96  38  41.42\nUnits 4,031\nOrder value 265,728.33\nDelivery date: as agreed\nPlease confirm this order by return\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "commercial_invoice",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-3491"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-75602"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "2026-09-09"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Los Angeles, USA"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Larkspur Trading LLC"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Dunmore Industrial Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Felixstowe, United Kingdom"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "MSCU7866462"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "SEGU3945083"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Nylon rope 12 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "31.62"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "420"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "12,217.97"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Solar cell 5 W"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "42.59"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "2,078"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "88,502.02"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Gear motor 24 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "108.61"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "1,495"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "162,371.95"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Polyester fabric roll"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "41.42"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "38"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "1,573.96"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "4,031"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "111"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "12,726.9 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "12,488.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "240,845.97"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "COMMERCIAL INVOICE\nINVOICE NO.    INV-2026-3491  CUSTOMER PO    PO-75602\nDATE    2026-09-09  CCY    USD\nPOD    Los Angeles, USA\nSELLER  BUYER\nLarkspur Trading LLC  Dunmore Industrial Pte Ltd\n85 Dock Road  282 Station Lane\nSavannah 39214  Shanghai 87970\nPOL  Felixstowe, United Kingdom\nEQUIPMENT  MSCU7866462, SEGU3945083\nIncoterm: CFR\nITEM  GOODS  PRICE  UNITS  VALUE\n1  Nylon rope 12 mm  31.62  420  12,217.97\n2  Solar cell 5 W  42.59  2,078  88,502.02\n3  Gear motor 24 V  108.61  1,495  162,371.95\n4  Polyester fabric roll  41.42  38  1,573.96\nTOTAL UNITS  PKGS  G.W.  N.W.  TOTAL DUE\n  4,031    111    12,726.9 kg    12,488.8 kg    240,845.97\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "packing_list",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-1876"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-3491"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-75602"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Los Angeles, USA"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Larkspur Trading LLC"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Dunmore Industrial Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Felixstowe, United Kingdom"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "MSCU7866462"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "SEGU3945083"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Nylon rope 12 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "420"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "5"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "1,507.8"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "1,511.3"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Solar cell 5 W"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "2,078"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "42"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "6,400.2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "6,522.0"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Gear motor 24 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "1,495"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "60"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "4,574.7"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "4,676.7"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Polyester fabric roll"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "38"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].package_count",
+     "value": "4"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].net_weight",
+     "value": "6.1"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].gross_weight",
+     "value": "16.9"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "4,031 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "111"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "12,726.9 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "12,488.8 kg"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "PACKING LIST\nPL NO.    PL-1876  INVOICE NO.    INV-2026-3491\nCUSTOMER PO    PO-75602  POD    Los Angeles, USA\nSELLER  BUYER\nLarkspur Trading LLC  Dunmore Industrial Pte Ltd\n85 Dock Road  282 Station Lane\nSavannah 39214  Shanghai 87970\nPOL  Felixstowe, United Kingdom\nEQUIPMENT  MSCU7866462, SEGU3945083\nITEM  GOODS  UNITS  CTNS  N.W. (kg)  G.W. (kg)\n1  Nylon rope 12 mm  420  5  1,507.8  1,511.3\n2  Solar cell 5 W  2,078  42  6,400.2  6,522.0\n3  Gear motor 24 V  1,495  60  4,574.7  4,676.7\n4  Polyester fabric roll  38  4  6.1  16.9\nTOTAL UNITS  PKGS  G.W.  N.W.\n  4,031 pcs    111    12,726.9 kg    12,488.8 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc3: line 1 total does not equal quantity × unit price",
+  "doc3: invoice total differs from the sum of line totals"
+ ],
+ "split": "heldout",
+ "variations": []
+}

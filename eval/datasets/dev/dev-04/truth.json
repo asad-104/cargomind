@@ -1,0 +1,338 @@
+{
+ "bundle_id": "dev-04",
+ "categories": [
+  "clean"
+ ],
+ "discrepancies": [],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "bill_of_lading",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLRTM160966"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-11009"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Shenzhen, China"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Busan, South Korea"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "HLXU2312102"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "OOLU5173840"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Oakridge Imports LLC"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Oakridge Commerce Inc"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "6"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "861.4 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "846.5 kg"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "BILL OF LADING\nB/L No.: BLRTM160966\nShipper's Ref (PO): PO-11009\nPort of Loading: Shenzhen, China\nPort of Discharge: Busan, South Korea\nContainer No.: HLXU2312102, OOLU5173840\nShipper:\nOakridge Imports LLC\n283 Dock Road\nNingbo 80085\nConsignee:\nOakridge Commerce Inc\n80 Mill Street\nNingbo 47675\nNotify Party: Pinecrest Imports Co., Ltd\nVessel / Voyage: MV Coldharbour Express / 463S\nTotal Packages: 6\nGross Weight: 861.4 kg\nNet Weight: 846.5 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "commercial_invoice",
+   "family": "F2",
+   "fields": [
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Oakridge Imports LLC"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Oakridge Commerce Inc"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-2836"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-11009"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "2026-04-14"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "GBP"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Shenzhen, China"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Busan, South Korea"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "HLXU2312102"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "OOLU5173840"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Stainless sink 50 cm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "16"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "63.32"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "1,013.12"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Polyester fabric roll"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "250"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "216.60"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "54,150.00"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "266"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "6"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "861.4 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "846.5 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "55,163.12"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "Commercial Invoice\nExporter  Invoice Number  INV-2026-2836\nOakridge Imports LLC  Order Reference  PO-11009\n283 Dock Road  Date of Invoice  2026-04-14\nNingbo 80085  Currency Code  GBP\nImporter  Loading Port  Shenzhen, China\nOakridge Commerce Inc  Discharge Port  Busan, South Korea\n80 Mill Street\nNingbo 47675\nContainers  HLXU2312102, OOLU5173840\nIncoterm: CIF\nDescription of Goods  Quantity  Unit Price  Line Total\nStainless sink 50 cm  16  63.32  1,013.12\nPolyester fabric roll  250  216.60  54,150.00\nTotal Qty 266\nNo. of Packages 6\nGross Wt 861.4 kg\nNet Wt 846.5 kg\nTotal Amount 55,163.12\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "packing_list",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-7961"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-2836"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-11009"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Shenzhen, China"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Busan, South Korea"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "HLXU2312102"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "OOLU5173840"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Oakridge Imports LLC"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Oakridge Commerce Inc"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Stainless sink 50 cm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "16"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "1"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "32.4 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "31.5 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Polyester fabric roll"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "250"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "5"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "829.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "815.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "266"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "6"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "861.4 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "846.5 kg"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "PACKING LIST\nPacking List No.: PL-7961\nInvoice No.: INV-2026-2836\nPO Number: PO-11009\nPort of Loading: Shenzhen, China\nPort of Discharge: Busan, South Korea\nContainer No.: HLXU2312102, OOLU5173840\nShipper:\nOakridge Imports LLC\n283 Dock Road\nNingbo 80085\nConsignee:\nOakridge Commerce Inc\n80 Mill Street\nNingbo 47675\nDescription  Qty  Pkgs  Gross  Net\n--------------------------------------------------------------------------------------------\nStainless sink 50 cm  16  1  32.4 kg  31.5 kg\nPolyester fabric roll  250  5  829.0 kg  815.0 kg\nTotal Quantity: 266\nTotal Packages: 6\nGross Weight: 861.4 kg\nNet Weight: 846.5 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [],
+ "split": "dev",
+ "variations": []
+}

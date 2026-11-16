@@ -1,0 +1,361 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 3
+/Kids [ 4 0 R 6 0 R 8 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F3 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Roman
+/Encoding /WinAnsiEncoding
+>>
+/F4 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F5 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier
+/Encoding /WinAnsiEncoding
+>>
+/F6 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 5 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 2429
+>>
+stream
+BT /F4 14.5 Tf 180.0 750.0 Td (PURCHASE ORDER CONFIRMATION) Tj ET
+BT /F4 8.0 Tf 50.0 723.5 Td (ORDER NO.) Tj ET
+BT /F4 8.0 Tf 222.0 723.5 Td (ORDER DATE) Tj ET
+BT /F4 8.0 Tf 394.0 723.5 Td (CURRENCY) Tj ET
+BT /F3 9.5 Tf 50.0 711.7 Td () Tj ET
+BT /F3 9.5 Tf 50.0 711.7 Td (PO-69814) Tj ET
+BT /F3 9.5 Tf 222.0 711.7 Td () Tj ET
+BT /F3 9.5 Tf 222.0 711.7 Td (2026-08-20) Tj ET
+BT /F3 9.5 Tf 394.0 711.7 Td () Tj ET
+BT /F3 9.5 Tf 394.0 711.7 Td (USD) Tj ET
+BT /F4 9.5 Tf 50.0 694.0 Td (VENDOR) Tj ET
+BT /F4 9.5 Tf 308.0 694.0 Td (BUYER / SHIP TO) Tj ET
+BT /F3 9.5 Tf 50.0 679.3 Td (Umber Imports S.A.) Tj ET
+BT /F3 9.5 Tf 308.0 679.3 Td (Fairhaven Engineering Co., Ltd) Tj ET
+BT /F3 9.5 Tf 50.0 664.6 Td (249 Station Lane) Tj ET
+BT /F3 9.5 Tf 308.0 664.6 Td (395 Commerce Way) Tj ET
+BT /F3 9.5 Tf 50.0 649.9 Td (Los Angeles 63954) Tj ET
+BT /F3 9.5 Tf 308.0 649.9 Td (Antwerp 45917) Tj ET
+BT /F4 9.5 Tf 50.0 629.3 Td (QTY) Tj ET
+BT /F4 9.5 Tf 112.0 629.3 Td (DESCRIPTION) Tj ET
+BT /F4 9.5 Tf 302.0 629.3 Td (UNIT PRICE) Tj ET
+BT /F4 9.5 Tf 374.0 629.3 Td (AMOUNT) Tj ET
+BT /F3 9.5 Tf 50.0 614.5 Td (1,492) Tj ET
+BT /F3 9.5 Tf 112.0 614.5 Td (LED panel 600 x 600) Tj ET
+BT /F3 9.5 Tf 302.0 614.5 Td (191.92) Tj ET
+BT /F3 9.5 Tf 374.0 614.5 Td (286,344.64) Tj ET
+BT /F3 9.5 Tf 50.0 599.8 Td (158) Tj ET
+BT /F3 9.5 Tf 112.0 599.8 Td (Wooden pallet 1200 x 800) Tj ET
+BT /F3 9.5 Tf 302.0 599.8 Td (168.39) Tj ET
+BT /F3 9.5 Tf 374.0 599.8 Td (26,605.62) Tj ET
+BT /F3 9.5 Tf 50.0 585.1 Td (1,025) Tj ET
+BT /F3 9.5 Tf 112.0 585.1 Td (Nylon rope 12 mm) Tj ET
+BT /F3 9.5 Tf 302.0 585.1 Td (120.81) Tj ET
+BT /F3 9.5 Tf 374.0 585.1 Td (123,830.25) Tj ET
+BT /F3 9.5 Tf 50.0 570.4 Td (134) Tj ET
+BT /F3 9.5 Tf 112.0 570.4 Td (Rubber gasket 25 mm) Tj ET
+BT /F3 9.5 Tf 302.0 570.4 Td (107.57) Tj ET
+BT /F3 9.5 Tf 374.0 570.4 Td (14,414.38) Tj ET
+BT /F3 9.5 Tf 50.0 555.6 Td (2,367) Tj ET
+BT /F3 9.5 Tf 112.0 555.6 Td (Stainless sink 50 cm) Tj ET
+BT /F3 9.5 Tf 302.0 555.6 Td (242.86) Tj ET
+BT /F3 9.5 Tf 374.0 555.6 Td (574,849.62) Tj ET
+BT /F3 9.5 Tf 50.0 540.9 Td (33) Tj ET
+BT /F3 9.5 Tf 112.0 540.9 Td (Solar cell 5 W) Tj ET
+BT /F3 9.5 Tf 302.0 540.9 Td (151.35) Tj ET
+BT /F3 9.5 Tf 374.0 540.9 Td (4,994.55) Tj ET
+BT /F3 9.5 Tf 50.0 526.2 Td (194) Tj ET
+BT /F3 9.5 Tf 112.0 526.2 Td (Cable tie 200 mm) Tj ET
+BT /F3 9.5 Tf 302.0 526.2 Td (79.08) Tj ET
+BT /F3 9.5 Tf 374.0 526.2 Td (15,341.52) Tj ET
+BT /F3 7.5 Tf 480.0 30.0 Td (Page 1 of 3) Tj ET
+endstream
+endobj
+6 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F3 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Roman
+/Encoding /WinAnsiEncoding
+>>
+/F4 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F5 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier
+/Encoding /WinAnsiEncoding
+>>
+/F6 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 7 0 R
+>>
+endobj
+7 0 obj
+<<
+/Length 3469
+>>
+stream
+BT /F3 9.5 Tf 50.0 750.0 Td (ORDER NO. PO-69814 \(continued\)) Tj ET
+BT /F4 9.5 Tf 50.0 727.9 Td (QTY) Tj ET
+BT /F4 9.5 Tf 112.0 727.9 Td (DESCRIPTION) Tj ET
+BT /F4 9.5 Tf 302.0 727.9 Td (UNIT PRICE) Tj ET
+BT /F4 9.5 Tf 374.0 727.9 Td (AMOUNT) Tj ET
+BT /F3 9.5 Tf 50.0 713.2 Td (95) Tj ET
+BT /F3 9.5 Tf 112.0 713.2 Td (Garden hose 15 m) Tj ET
+BT /F3 9.5 Tf 302.0 713.2 Td (230.55) Tj ET
+BT /F3 9.5 Tf 374.0 713.2 Td (21,902.25) Tj ET
+BT /F3 9.5 Tf 50.0 698.5 Td (834) Tj ET
+BT /F3 9.5 Tf 112.0 698.5 Td (Rivet 4 x 10) Tj ET
+BT /F3 9.5 Tf 302.0 698.5 Td (231.03) Tj ET
+BT /F3 9.5 Tf 374.0 698.5 Td (192,679.02) Tj ET
+BT /F3 9.5 Tf 50.0 683.7 Td (1,232) Tj ET
+BT /F3 9.5 Tf 112.0 683.7 Td (Hinge assembly 40 mm) Tj ET
+BT /F3 9.5 Tf 302.0 683.7 Td (5.10) Tj ET
+BT /F3 9.5 Tf 374.0 683.7 Td (6,283.20) Tj ET
+BT /F3 9.5 Tf 50.0 669.0 Td (92) Tj ET
+BT /F3 9.5 Tf 112.0 669.0 Td (Glass jar 500 ml) Tj ET
+BT /F3 9.5 Tf 302.0 669.0 Td (63.18) Tj ET
+BT /F3 9.5 Tf 374.0 669.0 Td (5,812.56) Tj ET
+BT /F3 9.5 Tf 50.0 654.3 Td (2,216) Tj ET
+BT /F3 9.5 Tf 112.0 654.3 Td (Power adapter 12 V) Tj ET
+BT /F3 9.5 Tf 302.0 654.3 Td (139.11) Tj ET
+BT /F3 9.5 Tf 374.0 654.3 Td (308,267.76) Tj ET
+BT /F3 9.5 Tf 50.0 639.6 Td (1,361) Tj ET
+BT /F3 9.5 Tf 112.0 639.6 Td (Safety gloves, size L) Tj ET
+BT /F3 9.5 Tf 302.0 639.6 Td (11.38) Tj ET
+BT /F3 9.5 Tf 374.0 639.6 Td (15,488.18) Tj ET
+BT /F3 9.5 Tf 50.0 624.8 Td (108) Tj ET
+BT /F3 9.5 Tf 112.0 624.8 Td (Cotton T-shirt, navy) Tj ET
+BT /F3 9.5 Tf 302.0 624.8 Td (87.84) Tj ET
+BT /F3 9.5 Tf 374.0 624.8 Td (9,486.72) Tj ET
+BT /F3 9.5 Tf 50.0 610.1 Td (25) Tj ET
+BT /F3 9.5 Tf 112.0 610.1 Td (Hydraulic hose 1/2 in) Tj ET
+BT /F3 9.5 Tf 302.0 610.1 Td (42.82) Tj ET
+BT /F3 9.5 Tf 374.0 610.1 Td (1,070.50) Tj ET
+BT /F3 9.5 Tf 50.0 595.4 Td (1,495) Tj ET
+BT /F3 9.5 Tf 112.0 595.4 Td (Zinc washer 10 mm) Tj ET
+BT /F3 9.5 Tf 302.0 595.4 Td (203.00) Tj ET
+BT /F3 9.5 Tf 374.0 595.4 Td (303,485.00) Tj ET
+BT /F3 9.5 Tf 50.0 580.7 Td (2,043) Tj ET
+BT /F3 9.5 Tf 112.0 580.7 Td (Gear motor 24 V) Tj ET
+BT /F3 9.5 Tf 302.0 580.7 Td (110.81) Tj ET
+BT /F3 9.5 Tf 374.0 580.7 Td (226,384.83) Tj ET
+BT /F3 9.5 Tf 50.0 565.9 Td (1,585) Tj ET
+BT /F3 9.5 Tf 112.0 565.9 Td (Copper wire 2.5 mm2) Tj ET
+BT /F3 9.5 Tf 302.0 565.9 Td (200.82) Tj ET
+BT /F3 9.5 Tf 374.0 565.9 Td (318,299.70) Tj ET
+BT /F3 9.5 Tf 50.0 551.2 Td (848) Tj ET
+BT /F3 9.5 Tf 112.0 551.2 Td (Plastic crate 40 L) Tj ET
+BT /F3 9.5 Tf 302.0 551.2 Td (163.45) Tj ET
+BT /F3 9.5 Tf 374.0 551.2 Td (138,605.60) Tj ET
+BT /F3 9.5 Tf 50.0 536.5 Td (46) Tj ET
+BT /F3 9.5 Tf 112.0 536.5 Td (PVC pipe 32 mm) Tj ET
+BT /F3 9.5 Tf 302.0 536.5 Td (124.30) Tj ET
+BT /F3 9.5 Tf 374.0 536.5 Td (5,717.80) Tj ET
+BT /F3 9.5 Tf 50.0 521.8 Td (56) Tj ET
+BT /F3 9.5 Tf 112.0 521.8 Td (Ceramic mug 350 ml) Tj ET
+BT /F3 9.5 Tf 302.0 521.8 Td (110.79) Tj ET
+BT /F3 9.5 Tf 374.0 521.8 Td (6,204.24) Tj ET
+BT /F3 9.5 Tf 50.0 507.0 Td (2,101) Tj ET
+BT /F3 9.5 Tf 112.0 507.0 Td (Ball bearing 6204) Tj ET
+BT /F3 9.5 Tf 302.0 507.0 Td (20.09) Tj ET
+BT /F3 9.5 Tf 374.0 507.0 Td (42,209.09) Tj ET
+BT /F3 9.5 Tf 50.0 492.3 Td (54) Tj ET
+BT /F3 9.5 Tf 112.0 492.3 Td (Aluminium profile 2 m) Tj ET
+BT /F3 9.5 Tf 302.0 492.3 Td (75.90) Tj ET
+BT /F3 9.5 Tf 374.0 492.3 Td (4,098.60) Tj ET
+BT /F3 9.5 Tf 50.0 477.6 Td (57) Tj ET
+BT /F3 9.5 Tf 112.0 477.6 Td (Brass valve 3/4 in) Tj ET
+BT /F3 9.5 Tf 302.0 477.6 Td (226.69) Tj ET
+BT /F3 9.5 Tf 374.0 477.6 Td (12,921.33) Tj ET
+BT /F3 7.5 Tf 480.0 30.0 Td (Page 2 of 3) Tj ET
+endstream
+endobj
+8 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F3 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Roman
+/Encoding /WinAnsiEncoding
+>>
+/F4 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F5 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier
+/Encoding /WinAnsiEncoding
+>>
+/F6 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 9 0 R
+>>
+endobj
+9 0 obj
+<<
+/Length 1445
+>>
+stream
+BT /F3 9.5 Tf 50.0 750.0 Td (ORDER NO. PO-69814 \(continued\)) Tj ET
+BT /F4 9.5 Tf 50.0 727.9 Td (QTY) Tj ET
+BT /F4 9.5 Tf 112.0 727.9 Td (DESCRIPTION) Tj ET
+BT /F4 9.5 Tf 302.0 727.9 Td (UNIT PRICE) Tj ET
+BT /F4 9.5 Tf 374.0 727.9 Td (AMOUNT) Tj ET
+BT /F3 9.5 Tf 50.0 713.2 Td (27) Tj ET
+BT /F3 9.5 Tf 112.0 713.2 Td (Spring clip 30 mm) Tj ET
+BT /F3 9.5 Tf 302.0 713.2 Td (183.74) Tj ET
+BT /F3 9.5 Tf 374.0 713.2 Td (4,960.98) Tj ET
+BT /F3 9.5 Tf 50.0 698.5 Td (1,338) Tj ET
+BT /F3 9.5 Tf 112.0 698.5 Td (Steel hex bolt M8 x 40) Tj ET
+BT /F3 9.5 Tf 302.0 698.5 Td (199.43) Tj ET
+BT /F3 9.5 Tf 374.0 698.5 Td (266,837.34) Tj ET
+BT /F3 9.5 Tf 50.0 683.7 Td (2,022) Tj ET
+BT /F3 9.5 Tf 112.0 683.7 Td (Desk lamp, black) Tj ET
+BT /F3 9.5 Tf 302.0 683.7 Td (91.83) Tj ET
+BT /F3 9.5 Tf 374.0 683.7 Td (185,680.26) Tj ET
+BT /F3 9.5 Tf 50.0 669.0 Td (130) Tj ET
+BT /F3 9.5 Tf 112.0 669.0 Td (Polyester fabric roll) Tj ET
+BT /F3 9.5 Tf 302.0 669.0 Td (198.54) Tj ET
+BT /F3 9.5 Tf 374.0 669.0 Td (25,810.20) Tj ET
+BT /F4 8.0 Tf 50.0 646.9 Td (QUANTITY) Tj ET
+BT /F4 8.0 Tf 178.0 646.9 Td (TOTAL) Tj ET
+BT /F3 9.5 Tf 50.0 635.1 Td () Tj ET
+BT /F3 9.5 Tf 50.0 635.1 Td (23,168 pcs) Tj ET
+BT /F3 9.5 Tf 178.0 635.1 Td () Tj ET
+BT /F3 9.5 Tf 178.0 635.1 Td (3,148,585.74) Tj ET
+BT /F3 8.5 Tf 50.0 613.1 Td (Delivery date: as agreed) Tj ET
+BT /F3 8.5 Tf 50.0 599.8 Td (Please confirm this order by return) Tj ET
+BT /F3 7.5 Tf 480.0 30.0 Td (Page 3 of 3) Tj ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000125 00000 n 
+0000000174 00000 n 
+0000000821 00000 n 
+0000003302 00000 n 
+0000003949 00000 n 
+0000007470 00000 n 
+0000008117 00000 n 
+trailer
+<<
+/Size 10
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+9614
+%%EOF

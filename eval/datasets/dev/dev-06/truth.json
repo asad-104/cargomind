@@ -1,0 +1,802 @@
+{
+ "bundle_id": "dev-06",
+ "categories": [
+  "cross_doc_qty_weight_pkg",
+  "format_variation",
+  "invoice_total",
+  "line_arithmetic"
+ ],
+ "discrepancies": [
+  {
+   "detail": "2389.1 vs 2810.7",
+   "documents": [
+    "doc1",
+    "doc2"
+   ],
+   "field": "net_weight",
+   "type": "mismatch"
+  },
+  {
+   "detail": "2389.1 vs 2810.7",
+   "documents": [
+    "doc1",
+    "doc5"
+   ],
+   "field": "net_weight",
+   "type": "mismatch"
+  },
+  {
+   "detail": "lines [4]",
+   "documents": [
+    "doc1"
+   ],
+   "field": "line_items",
+   "type": "line_arithmetic"
+  },
+  {
+   "detail": "539890.96 vs 539790.96",
+   "documents": [
+    "doc1"
+   ],
+   "field": "invoice_total",
+   "type": "invoice_total"
+  }
+ ],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "commercial_invoice",
+   "family": "F2",
+   "fields": [
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Kestrel Industrial LLC"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Silverline Manufacturing GmbH"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-8795"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-61218"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "2026-03-22"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Singapore"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Rotterdam, Netherlands"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "HLXU2541454"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "HLXU7172180"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "TCNU8375251"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Copper wire 2.5 mm2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "1.189"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "84,40"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "100.351,60"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Safety gloves, size L"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "59"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "108,09"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "6.377,31"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Polyester fabric roll"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "2.289"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "144,16"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "329.982,24"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Rivet 4 x 10"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "94"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "36,85"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "3.463,90"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Aluminium profile 2 m"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "950"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].unit_price",
+     "value": "69,14"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].line_total",
+     "value": "70.280,81"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "Spring clip 30 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "118"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].unit_price",
+     "value": "249,45"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].line_total",
+     "value": "29.435,10"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "4.699"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "276"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "3.061,0 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "2.389,1 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "539.790,96"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "Commercial Invoice\nExporter  Invoice Number  INV-2026-8795\nKestrel Industrial LLC  Order Reference  PO-61218\n242 Canal Street  Date of Invoice  2026-03-22\nNingbo 55585  Currency Code  USD\nImporter  Loading Port  Singapore\nSilverline Manufacturing GmbH  Discharge Port  Rotterdam, Netherlands\n219 Commerce Way\nFelixstowe 98790\nContainers  HLXU2541454, HLXU7172180, TCNU8375251\nIncoterm: EXW\nDescription of Goods  Quantity  Unit Price  Line Total\nCopper wire 2.5 mm2  1.189  84,40  100.351,60\nSafety gloves, size L  59  108,09  6.377,31\nPolyester fabric roll  2.289  144,16  329.982,24\nRivet 4 x 10  94  36,85  3.463,90\nAluminium profile 2 m  950  69,14  70.280,81\nSpring clip 30 mm  118  249,45  29.435,10\nTotal Qty 4.699\nNo. of Packages 276\nGross Wt 3.061,0 kg\nNet Wt 2.389,1 kg\nTotal Amount 539.790,96\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "bill_of_lading",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLNGB962834"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-61218"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Singapore"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Rotterdam, Netherlands"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "HLXU2541454"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "HLXU7172180"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "TCNU8375251"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Kestrel Industrial LLC"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Silverline Manufacturing GmbH"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "276"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "3,061.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "2,810.7 kg"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "BILL OF LADING\nB/L No.: BLNGB962834\nShipper's Ref (PO): PO-61218\nPort of Loading: Singapore\nPort of Discharge: Rotterdam, Netherlands\nContainer No.: HLXU2541454, HLXU7172180, TCNU8375251\nShipper:\nKestrel Industrial LLC\n242 Canal Street\nNingbo 55585\nConsignee:\nSilverline Manufacturing GmbH\n219 Commerce Way\nFelixstowe 98790\nNotify Party: Pinecrest Logistics S.A.\nVessel / Voyage: MV Fairhaven Trader / 996N\nTotal Packages: 276\nGross Weight: 3,061.0 kg\nNet Weight: 2,810.7 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "purchase_order",
+   "family": "F2",
+   "fields": [
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Kestrel Industrial LLC"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Silverline Manufacturing GmbH"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-61218"
+    },
+    {
+     "page": 1,
+     "path": "order_date",
+     "value": "2026-03-06"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Copper wire 2.5 mm2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "1.189 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "84,40"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "100.351,60"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Safety gloves, size L"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "59 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "108,09"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "6.377,31"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Polyester fabric roll"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "2.289 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "144,16"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "329.982,24"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Rivet 4 x 10"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "94 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "36,85"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "3.463,90"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Aluminium profile 2 m"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "950 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].unit_price",
+     "value": "69,14"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].line_total",
+     "value": "65.683,00"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "Spring clip 30 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "118 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].unit_price",
+     "value": "249,45"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].line_total",
+     "value": "29.435,10"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "4.699 pcs"
+    },
+    {
+     "page": 1,
+     "path": "total_amount",
+     "value": "535.293,15"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "Purchase Order\nSupplier  Order Number  PO-61218\nKestrel Industrial LLC  Order Date  2026-03-06\n242 Canal Street  Currency Code  USD\nNingbo 55585\nBuyer\nSilverline Manufacturing GmbH\n219 Commerce Way\nFelixstowe 98790\nDescription of Goods  Quantity  Unit Price  Line Total\nCopper wire 2.5 mm2  1.189 pcs  84,40  100.351,60\nSafety gloves, size L  59 pcs  108,09  6.377,31\nPolyester fabric roll  2.289 pcs  144,16  329.982,24\nRivet 4 x 10  94 pcs  36,85  3.463,90\nAluminium profile 2 m  950 pcs  69,14  65.683,00\nSpring clip 30 mm  118 pcs  249,45  29.435,10\nTotal Qty 4.699 pcs\nTotal Amount 535.293,15\nDelivery date: as agreed\nPlease confirm this order by return\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "delivery_instruction",
+   "family": "F2",
+   "fields": [
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "SILVERLINE MANUFACTURING GMBH"
+    },
+    {
+     "page": 1,
+     "path": "reference_number",
+     "value": "DI-9538"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-61218"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Rotterdam, Netherlands"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "HLXU2541454"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "HLXU7172180"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "TCNU8375251"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "276"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "Delivery Instructions\nDeliver to  Instruction Ref  DI-9538\nSILVERLINE MANUFACTURING GMBH  Order Reference  PO-61218\n219 Commerce Way  Port  Rotterdam, Netherlands\nFelixstowe 98790\nContainers  HLXU2541454, HLXU7172180, TCNU8375251\nNo. of Packages 276\nRelease to the nominated haulier on presentation of this instruction.\nDelivery address: consignee warehouse, dock 4\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc5",
+   "doc_type": "packing_list",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-1532"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-8795"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-61218"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Singapore"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Rotterdam, Netherlands"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "HLXU2541454"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "HLXU7172180"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "TCNU8375251"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Kestrel Industrial LLC"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Silverline Manufacturing GmbH"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Copper wire 2.5 mm2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "1,189 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "24"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "906.4 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "868.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Safety gloves, size L"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "59 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "235.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "233.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Polyester fabric roll"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "2,289 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "229"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "709.7 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "526.5 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Rivet 4 x 10"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "94 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].package_count",
+     "value": "1"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].gross_weight",
+     "value": "316.3 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].net_weight",
+     "value": "314.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Aluminium profile 2 m"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "950 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].package_count",
+     "value": "10"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].gross_weight",
+     "value": "405.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].net_weight",
+     "value": "399.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "Spring clip 30 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "118 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].package_count",
+     "value": "10"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].gross_weight",
+     "value": "488.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].net_weight",
+     "value": "469.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "4,699 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "276"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "3,061.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "2,810.7 kg"
+    }
+   ],
+   "file": "doc5.pdf",
+   "page_texts": [
+    "PACKING LIST\nPacking List No.: PL-1532\nInvoice No.: INV-2026-8795\nPO Number: PO-61218\nPort of Loading: Singapore\nPort of Discharge: Rotterdam, Netherlands\nContainer No.: HLXU2541454, HLXU7172180, TCNU8375251\nShipper:\nKestrel Industrial LLC\n242 Canal Street\nNingbo 55585\nConsignee:\nSilverline Manufacturing GmbH\n219 Commerce Way\nFelixstowe 98790\nDescription  Qty  Pkgs  Gross  Net\n--------------------------------------------------------------------------------------------\nCopper wire 2.5 mm2  1,189 pcs  24  906.4 kg  868.0 kg\nSafety gloves, size L  59 pcs  2  235.0 kg  233.6 kg\nPolyester fabric roll  2,289 pcs  229  709.7 kg  526.5 kg\nRivet 4 x 10  94 pcs  1  316.3 kg  314.0 kg\nAluminium profile 2 m  950 pcs  10  405.0 kg  399.0 kg\nSpring clip 30 mm  118 pcs  10  488.6 kg  469.6 kg\nTotal Quantity: 4,699 pcs\nTotal Packages: 276\nGross Weight: 3,061.0 kg\nNet Weight: 2,810.7 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc1: 1.234,56 number convention",
+  "doc3: 1.234,56 number convention",
+  "doc4: party names in upper case",
+  "doc1: line 5 total does not equal quantity × unit price",
+  "doc1: invoice total differs from the sum of line totals",
+  "doc1: net_weight differs from the other documents"
+ ],
+ "split": "dev",
+ "variations": [
+  "number_convention",
+  "party_case"
+ ]
+}

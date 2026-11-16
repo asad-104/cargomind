@@ -1,0 +1,612 @@
+{
+ "bundle_id": "ho-17",
+ "categories": [
+  "container",
+  "net_exceeds_gross",
+  "reference_party"
+ ],
+ "discrepancies": [
+  {
+   "detail": "INV-2026-4156 vs INV-2026-9156",
+   "documents": [
+    "doc2",
+    "doc3"
+   ],
+   "field": "invoice_number",
+   "type": "mismatch"
+  },
+  {
+   "detail": "net 2548.5 > gross 2442.7",
+   "documents": [
+    "doc1"
+   ],
+   "field": "net_weight",
+   "type": "net_exceeds_gross"
+  },
+  {
+   "detail": "MAEU1598582",
+   "documents": [
+    "doc1"
+   ],
+   "field": "container_numbers",
+   "type": "container_check_digit"
+  },
+  {
+   "detail": "net 2548.5 > gross 2442.7",
+   "documents": [
+    "doc2"
+   ],
+   "field": "net_weight",
+   "type": "net_exceeds_gross"
+  },
+  {
+   "detail": "MAEU1598582",
+   "documents": [
+    "doc2"
+   ],
+   "field": "container_numbers",
+   "type": "container_check_digit"
+  },
+  {
+   "detail": "net 2548.5 > gross 2442.7",
+   "documents": [
+    "doc3"
+   ],
+   "field": "net_weight",
+   "type": "net_exceeds_gross"
+  },
+  {
+   "detail": "MAEU1598582",
+   "documents": [
+    "doc3"
+   ],
+   "field": "container_numbers",
+   "type": "container_check_digit"
+  }
+ ],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "bill_of_lading",
+   "family": "F4",
+   "fields": [
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLSIN373839"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-73868"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Shanghai, China"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Singapore"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "MAEU1598582"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Elstree Hardware B.V."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Westbrook Hardware B.V."
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "54"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "2,442.7 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "2,548.5 kg"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "Combined transport bill of lading\nWaybill # BLSIN373839  Your order PO-73868  Loaded at Shanghai, China\nDischarged at Singapore  Boxes MAEU1598582\nFrom: Elstree Hardware B.V. - 471 Riverside Drive, Shanghai 84255\nTo: Westbrook Hardware B.V. - 45 Canal Street, Singapore 33551\nNotify Party: Northgate Logistics GmbH\nVessel / Voyage: MV Ashgrove Express / 549S\nCartons 54\nGross mass 2,442.7 kg\nNet mass 2,548.5 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "packing_list",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-3894"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-4156"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-73868"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Shanghai, China"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Singapore"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "MAEU1598582"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Elstree Hardware B.V."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Westbrook Hardware B.V."
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Glass jar 500 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "148"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "6"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "262.0"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "265.0"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Cotton T-shirt, navy"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "387"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "33"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "1,540.3"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "1,619.5"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Ball bearing 6204"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "32"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "4"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "6.7"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "10.3"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Hydraulic hose 1/2 in"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "38"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].package_count",
+     "value": "2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].net_weight",
+     "value": "92.3"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].gross_weight",
+     "value": "94.1"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Rivet 4 x 10"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "88"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].package_count",
+     "value": "2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].net_weight",
+     "value": "172.5"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].gross_weight",
+     "value": "174.5"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "Aluminium profile 2 m"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "137"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].package_count",
+     "value": "6"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].net_weight",
+     "value": "163.0"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].gross_weight",
+     "value": "177.4"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].description",
+     "value": "Copper wire 2.5 mm2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].quantity",
+     "value": "66"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].package_count",
+     "value": "1"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].net_weight",
+     "value": "205.9"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].gross_weight",
+     "value": "207.7"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "896"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "54"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "2,442.7 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "2,548.5 kg"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "PACKING LIST\nPL NO.    PL-3894  INVOICE NO.    INV-2026-4156\nCUSTOMER PO    PO-73868  POL    Shanghai, China\nPOD    Singapore  EQUIPMENT    MAEU1598582\nSELLER  BUYER\nElstree Hardware B.V.  Westbrook Hardware B.V.\n471 Riverside Drive  45 Canal Street\nShanghai 84255  Singapore 33551\nITEM  GOODS  UNITS  CTNS  N.W. (kg)  G.W. (kg)\n1  Glass jar 500 ml  148  6  262.0  265.0\n2  Cotton T-shirt, navy  387  33  1,540.3  1,619.5\n3  Ball bearing 6204  32  4  6.7  10.3\n4  Hydraulic hose 1/2 in  38  2  92.3  94.1\n5  Rivet 4 x 10  88  2  172.5  174.5\n6  Aluminium profile 2 m  137  6  163.0  177.4\n7  Copper wire 2.5 mm2  66  1  205.9  207.7\nTOTAL UNITS  PKGS  G.W.  N.W.\n  896    54    2,442.7 kg    2,548.5 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "commercial_invoice",
+   "family": "F4",
+   "fields": [
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-9156"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-73868"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "2026-03-02"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "EUR"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Shanghai, China"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Singapore"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "MAEU1598582"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Elstree Hardware B.V."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Westbrook Hardware B.V."
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Glass jar 500 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "8,271.72"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "148"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "55.89"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Cotton T-shirt, navy"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "39,423.69"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "387"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "101.87"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Ball bearing 6204"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "2,835.52"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "32"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "88.61"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Hydraulic hose 1/2 in"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "4,193.30"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "38"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "110.35"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Rivet 4 x 10"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].line_total",
+     "value": "278.96"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "88"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].unit_price",
+     "value": "3.17"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "Aluminium profile 2 m"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].line_total",
+     "value": "11,140.84"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "137"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].unit_price",
+     "value": "81.32"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].description",
+     "value": "Copper wire 2.5 mm2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].line_total",
+     "value": "14,607.78"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].quantity",
+     "value": "66"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].unit_price",
+     "value": "221.33"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "896"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "54"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "2,442.7 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "2,548.5 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "80,751.81"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "Commercial invoice\nInv # INV-2026-9156  Your order PO-73868  Dated 2026-03-02  Currency EUR\nLoaded at Shanghai, China  Discharged at Singapore  Boxes MAEU1598582\nFrom: Elstree Hardware B.V. - 471 Riverside Drive, Shanghai 84255\nTo: Westbrook Hardware B.V. - 45 Canal Street, Singapore 33551\nIncoterm: DAP\nItem  Total  Qty  Each\nGlass jar 500 ml  8,271.72  148  55.89\nCotton T-shirt, navy  39,423.69  387  101.87\nBall bearing 6204  2,835.52  32  88.61\nHydraulic hose 1/2 in  4,193.30  38  110.35\nRivet 4 x 10  278.96  88  3.17\nAluminium profile 2 m  11,140.84  137  81.32\nCopper wire 2.5 mm2  14,607.78  66  221.33\nUnits 896\nCartons 54\nGross mass 2,442.7 kg\nNet mass 2,548.5 kg\nAmount payable 80,751.81\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc1, doc2, doc3: gross and net weights swapped (net > gross)",
+  "container MAEU1598582: invalid check digit on every document",
+  "doc3: invoice_number differs from the other documents"
+ ],
+ "split": "heldout",
+ "variations": []
+}

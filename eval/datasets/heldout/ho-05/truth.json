@@ -1,0 +1,671 @@
+{
+ "bundle_id": "ho-05",
+ "categories": [
+  "currency",
+  "line_arithmetic"
+ ],
+ "discrepancies": [
+  {
+   "detail": "EUR vs USD",
+   "documents": [
+    "doc4",
+    "doc5"
+   ],
+   "field": "currency",
+   "type": "mismatch"
+  },
+  {
+   "detail": "lines [1]",
+   "documents": [
+    "doc5"
+   ],
+   "field": "line_items",
+   "type": "line_arithmetic"
+  }
+ ],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "delivery_instruction",
+   "family": "F4",
+   "fields": [
+    {
+     "page": 1,
+     "path": "reference_number",
+     "value": "DI-2831"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-46921"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Ningbo, China"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "SEGU4420470"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Northgate Commerce Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "213"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "Delivery instruction\nRef # DI-2831  Your order PO-46921  At port Ningbo, China  Boxes SEGU4420470\nDeliver to: Northgate Commerce Pte Ltd - 461 Dock Road, Shenzhen 4897\nCartons 213\nRelease to the nominated haulier on presentation of this instruction.\nDelivery address: consignee warehouse, dock 4\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "bill_of_lading",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLNGB566124"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-46921"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Ningbo, China"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "SEGU4420470"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Fairhaven Distribution LLC"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Northgate Commerce Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Felixstowe, United Kingdom"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "213"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "10,333.1 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "10,044.9 kg"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "SEA WAYBILL\nB/L NO.    BLNGB566124  PO REF    PO-46921\nPOD    Ningbo, China  EQUIPMENT    SEGU4420470\nSELLER  BUYER\nFairhaven Distribution LLC  Northgate Commerce Pte Ltd\n87 Station Lane  461 Dock Road\nBusan 9332  Shenzhen 4897\nPOL  Felixstowe, United Kingdom\nNotify Party: Quayside Logistics Inc\nVessel / Voyage: MV Westbrook Trader / 844N\nPKGS  G.W.  N.W.\n  213    10,333.1 kg    10,044.9 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "packing_list",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-8428"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-1726"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-46921"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Ningbo, China"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "SEGU4420470"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Fairhaven Distribution LLC"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Northgate Commerce Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Felixstowe, United Kingdom"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Glass jar 500 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "224"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "10"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "584.6"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "605.6"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Zinc washer 10 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "951"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "48"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "2,957.6"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "3,024.8"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "PVC pipe 32 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "157"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "14"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "566.8"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "585.0"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Hinge assembly 40 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "179"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].package_count",
+     "value": "18"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].net_weight",
+     "value": "281.0"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].gross_weight",
+     "value": "315.2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Ball bearing 6204"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "1,465"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].package_count",
+     "value": "123"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].net_weight",
+     "value": "5,654.9"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].gross_weight",
+     "value": "5,802.5"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "2,976"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "213"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "10,333.1 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "10,044.9 kg"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "PACKING LIST\nPL NO.    PL-8428  INVOICE NO.    INV-2026-1726\nCUSTOMER PO    PO-46921  POD    Ningbo, China\nEQUIPMENT    SEGU4420470\nSELLER  BUYER\nFairhaven Distribution LLC  Northgate Commerce Pte Ltd\n87 Station Lane  461 Dock Road\nBusan 9332  Shenzhen 4897\nPOL  Felixstowe, United Kingdom\nITEM  GOODS  UNITS  CTNS  N.W. (kg)  G.W. (kg)\n1  Glass jar 500 ml  224  10  584.6  605.6\n2  Zinc washer 10 mm  951  48  2,957.6  3,024.8\n3  PVC pipe 32 mm  157  14  566.8  585.0\n4  Hinge assembly 40 mm  179  18  281.0  315.2\n5  Ball bearing 6204  1,465  123  5,654.9  5,802.5\nTOTAL UNITS  PKGS  G.W.  N.W.\n  2,976    213    10,333.1 kg    10,044.9 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "purchase_order",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-46921"
+    },
+    {
+     "page": 1,
+     "path": "order_date",
+     "value": "2026-04-02"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "EUR"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Fairhaven Distribution LLC"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Northgate Commerce Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Glass jar 500 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "22.67"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "224"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "5,078.08"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Zinc washer 10 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "45.16"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "951"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "42,947.16"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "PVC pipe 32 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "113.20"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "157"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "17,772.40"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Hinge assembly 40 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "246.92"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "179"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "44,198.68"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Ball bearing 6204"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].unit_price",
+     "value": "46.99"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "1,465"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].line_total",
+     "value": "68,840.35"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "2,976 pcs"
+    },
+    {
+     "page": 1,
+     "path": "total_amount",
+     "value": "178,836.67"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "PURCHASE ORDER\nPO NO.    PO-46921  ORDER DATE    2026-04-02\nCCY    EUR\nVENDOR  SHIP TO\nFairhaven Distribution LLC  Northgate Commerce Pte Ltd\n87 Station Lane  461 Dock Road\nBusan 9332  Shenzhen 4897\nITEM  GOODS  PRICE  UNITS  VALUE\n1  Glass jar 500 ml  22.67  224  5,078.08\n2  Zinc washer 10 mm  45.16  951  42,947.16\n3  PVC pipe 32 mm  113.20  157  17,772.40\n4  Hinge assembly 40 mm  246.92  179  44,198.68\n5  Ball bearing 6204  46.99  1,465  68,840.35\nTOTAL UNITS  ORDER VALUE\n  2,976 pcs    178,836.67\nDelivery date: as agreed\nPlease confirm this order by return\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc5",
+   "doc_type": "commercial_invoice",
+   "family": "F4",
+   "fields": [
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-1726"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-46921"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "2026-04-18"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Felixstowe, United Kingdom"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Ningbo, China"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "SEGU4420470"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Fairhaven Distribution LLC"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Northgate Commerce Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Glass jar 500 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "5,078.08"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "224"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "22.67"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Zinc washer 10 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "45,094.52"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "951"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "45.16"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "PVC pipe 32 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "17,772.40"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "157"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "113.20"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Hinge assembly 40 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "44,198.68"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "179"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "246.92"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Ball bearing 6204"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].line_total",
+     "value": "68,840.35"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "1,465"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].unit_price",
+     "value": "46.99"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "2,976"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "213"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "10,333.1 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "10,044.9 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "180,984.03"
+    }
+   ],
+   "file": "doc5.pdf",
+   "page_texts": [
+    "Commercial invoice\nInv # INV-2026-1726  Your order PO-46921  Dated 2026-04-18  Currency USD\nLoaded at Felixstowe, United Kingdom  Discharged at Ningbo, China  Boxes SEGU4420470\nFrom: Fairhaven Distribution LLC - 87 Station Lane, Busan 9332\nTo: Northgate Commerce Pte Ltd - 461 Dock Road, Shenzhen 4897\nIncoterm: EXW\nItem  Total  Qty  Each\nGlass jar 500 ml  5,078.08  224  22.67\nZinc washer 10 mm  45,094.52  951  45.16\nPVC pipe 32 mm  17,772.40  157  113.20\nHinge assembly 40 mm  44,198.68  179  246.92\nBall bearing 6204  68,840.35  1,465  46.99\nUnits 2,976\nCartons 213\nGross mass 10,333.1 kg\nNet mass 10,044.9 kg\nAmount payable 180,984.03\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc5: line 2 total does not equal quantity × unit price",
+  "doc4: currency EUR differs from the invoice"
+ ],
+ "split": "heldout",
+ "variations": []
+}

@@ -1,0 +1,141 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 1
+/Kids [ 4 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F3 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Roman
+/Encoding /WinAnsiEncoding
+>>
+/F4 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F5 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier
+/Encoding /WinAnsiEncoding
+>>
+/F6 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 5 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 2437
+>>
+stream
+0.60 w 45.0 586.4 m 565.0 586.4 l S
+BT /F4 15.0 Tf 50.0 750.0 Td (Purchase Order) Tj ET
+BT /F4 10.0 Tf 50.0 722.1 Td (Supplier) Tj ET
+BT /F3 10.0 Tf 330.0 722.1 Td (Order Number) Tj ET
+BT /F3 10.0 Tf 440.0 722.1 Td (PO-49344) Tj ET
+BT /F3 10.0 Tf 50.0 706.6 Td (Yarrow Components S.A.) Tj ET
+BT /F3 10.0 Tf 330.0 706.6 Td (Order Date) Tj ET
+BT /F3 10.0 Tf 440.0 706.6 Td (2026-01-11) Tj ET
+BT /F3 10.0 Tf 50.0 691.1 Td (34 Canal Street) Tj ET
+BT /F3 10.0 Tf 330.0 691.1 Td (Currency Code) Tj ET
+BT /F3 10.0 Tf 440.0 691.1 Td (EUR) Tj ET
+BT /F3 10.0 Tf 50.0 675.6 Td (Los Angeles 73159) Tj ET
+BT /F4 10.0 Tf 50.0 660.1 Td (Buyer) Tj ET
+BT /F3 10.0 Tf 50.0 644.6 Td (Redfern Supply Inc) Tj ET
+BT /F3 10.0 Tf 50.0 629.1 Td (342 Commerce Way) Tj ET
+BT /F3 10.0 Tf 50.0 613.6 Td (Hamburg 83853) Tj ET
+BT /F4 10.0 Tf 50.0 590.4 Td (Description of Goods) Tj ET
+BT /F4 10.0 Tf 240.0 590.4 Td (Quantity) Tj ET
+BT /F4 10.0 Tf 302.0 590.4 Td (Unit Price) Tj ET
+BT /F4 10.0 Tf 374.0 590.4 Td (Line Total) Tj ET
+BT /F3 10.0 Tf 50.0 574.9 Td (Nylon rope 12 mm) Tj ET
+BT /F3 10.0 Tf 240.0 574.9 Td (86) Tj ET
+BT /F3 10.0 Tf 302.0 574.9 Td (203.41) Tj ET
+BT /F3 10.0 Tf 374.0 574.9 Td (17,493.26) Tj ET
+BT /F3 10.0 Tf 50.0 559.4 Td (Brass valve 3/4 in) Tj ET
+BT /F3 10.0 Tf 240.0 559.4 Td (233) Tj ET
+BT /F3 10.0 Tf 302.0 559.4 Td (124.56) Tj ET
+BT /F3 10.0 Tf 374.0 559.4 Td (29,022.48) Tj ET
+BT /F3 10.0 Tf 50.0 543.9 Td (Polyester fabric roll) Tj ET
+BT /F3 10.0 Tf 240.0 543.9 Td (591) Tj ET
+BT /F3 10.0 Tf 302.0 543.9 Td (37.09) Tj ET
+BT /F3 10.0 Tf 374.0 543.9 Td (21,920.19) Tj ET
+BT /F3 10.0 Tf 50.0 528.4 Td (Hinge assembly 40 mm) Tj ET
+BT /F3 10.0 Tf 240.0 528.4 Td (191) Tj ET
+BT /F3 10.0 Tf 302.0 528.4 Td (58.23) Tj ET
+BT /F3 10.0 Tf 374.0 528.4 Td (11,121.93) Tj ET
+BT /F3 10.0 Tf 50.0 512.9 Td (Power adapter 12 V) Tj ET
+BT /F3 10.0 Tf 240.0 512.9 Td (97) Tj ET
+BT /F3 10.0 Tf 302.0 512.9 Td (163.10) Tj ET
+BT /F3 10.0 Tf 374.0 512.9 Td (15,820.70) Tj ET
+BT /F3 10.0 Tf 50.0 497.4 Td (Glass jar 500 ml) Tj ET
+BT /F3 10.0 Tf 240.0 497.4 Td (190) Tj ET
+BT /F3 10.0 Tf 302.0 497.4 Td (75.65) Tj ET
+BT /F3 10.0 Tf 374.0 497.4 Td (14,373.50) Tj ET
+BT /F3 10.0 Tf 330.0 474.1 Td (Total Qty 1,388) Tj ET
+BT /F3 10.0 Tf 330.0 458.6 Td (Total Amount 109,752.06) Tj ET
+BT /F3 9.0 Tf 50.0 435.4 Td (Delivery date: as agreed) Tj ET
+BT /F3 9.0 Tf 50.0 421.4 Td (Please confirm this order by return) Tj ET
+BT /F3 8.0 Tf 480.0 30.0 Td (Page 1 of 1) Tj ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000113 00000 n 
+0000000162 00000 n 
+0000000809 00000 n 
+trailer
+<<
+/Size 6
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+3298
+%%EOF

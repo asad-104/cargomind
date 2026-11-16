@@ -1,0 +1,646 @@
+{
+ "bundle_id": "dev-11",
+ "categories": [
+  "currency",
+  "invoice_total"
+ ],
+ "discrepancies": [
+  {
+   "detail": "GBP vs USD",
+   "documents": [
+    "doc1",
+    "doc3"
+   ],
+   "field": "currency",
+   "type": "mismatch"
+  },
+  {
+   "detail": "161627.15 vs 176173.59",
+   "documents": [
+    "doc1"
+   ],
+   "field": "invoice_total",
+   "type": "invoice_total"
+  }
+ ],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "commercial_invoice",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-4065"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-74315"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "2026-02-06"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "GBP"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Hamburg, Germany"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Rotterdam, Netherlands"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "TCNU8554679"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MSCU5119832"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "CSQU7427187"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Larkspur Imports GmbH"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Harlow Components S.A."
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Ball bearing 6204"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "108 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "180.31"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "19,473.48"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Hydraulic hose 1/2 in"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "223 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "176.65"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "39,392.95"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Spring clip 30 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "134 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "169.64"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "22,731.76"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Desk lamp, black"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "528 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "151.57"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "80,028.96"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "993 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "57"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "2,574.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "2,456.5 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "176,173.59"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "COMMERCIAL INVOICE\nInvoice No.: INV-2026-4065\nPO Number: PO-74315\nInvoice Date: 2026-02-06\nCurrency: GBP\nPort of Loading: Hamburg, Germany\nPort of Discharge: Rotterdam, Netherlands\nContainer No.: TCNU8554679, MSCU5119832, CSQU7427187\nShipper:\nLarkspur Imports GmbH\n10 Quay Street\nChennai 6870\nConsignee:\nHarlow Components S.A.\n7 Market Square\nHamburg 74972\nIncoterm: DAP\nNo.  Description  Qty  Unit Price  Amount\n--------------------------------------------------------------------------------------------\n1  Ball bearing 6204  108 pcs  180.31  19,473.48\n2  Hydraulic hose 1/2 in  223 pcs  176.65  39,392.95\n3  Spring clip 30 mm  134 pcs  169.64  22,731.76\n4  Desk lamp, black  528 pcs  151.57  80,028.96\nTotal Quantity: 993 pcs\nTotal Packages: 57\nGross Weight: 2,574.6 kg\nNet Weight: 2,456.5 kg\nInvoice Total: 176,173.59\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "packing_list",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-9336"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-4065"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-74315"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Hamburg, Germany"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Rotterdam, Netherlands"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "TCNU8554679"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MSCU5119832"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "CSQU7427187"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Larkspur Imports GmbH"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Harlow Components S.A."
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Ball bearing 6204"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "108 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "5"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "432.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "426.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Hydraulic hose 1/2 in"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "223 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "5"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "811.1 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "800.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Spring clip 30 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "134 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "3"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "114.7 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "109.9 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Desk lamp, black"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "528 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].package_count",
+     "value": "44"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].gross_weight",
+     "value": "1,216.2 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].net_weight",
+     "value": "1,119.4 kg"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "993 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "57"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "2,574.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "2,456.5 kg"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "PACKING LIST\nPacking List No.: PL-9336\nInvoice No.: INV-2026-4065\nPO Number: PO-74315\nPort of Loading: Hamburg, Germany\nPort of Discharge: Rotterdam, Netherlands\nContainer No.: TCNU8554679, MSCU5119832, CSQU7427187\nShipper:\nLarkspur Imports GmbH\n10 Quay Street\nChennai 6870\nConsignee:\nHarlow Components S.A.\n7 Market Square\nHamburg 74972\nDescription  Qty  Pkgs  Gross  Net\n--------------------------------------------------------------------------------------------\nBall bearing 6204  108 pcs  5  432.6 kg  426.6 kg\nHydraulic hose 1/2 in  223 pcs  5  811.1 kg  800.6 kg\nSpring clip 30 mm  134 pcs  3  114.7 kg  109.9 kg\nDesk lamp, black  528 pcs  44  1,216.2 kg  1,119.4 kg\nTotal Quantity: 993 pcs\nTotal Packages: 57\nGross Weight: 2,574.6 kg\nNet Weight: 2,456.5 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "purchase_order",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-74315"
+    },
+    {
+     "page": 1,
+     "path": "order_date",
+     "value": "2026-01-07"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Larkspur Imports GmbH"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Harlow Components S.A."
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Ball bearing 6204"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "108"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "180.31"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "19,473.48"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Hydraulic hose 1/2 in"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "223"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "176.65"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "39,392.95"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Spring clip 30 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "134"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "169.64"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "22,731.76"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Desk lamp, black"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "528"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "151.57"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "80,028.96"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "993"
+    },
+    {
+     "page": 1,
+     "path": "total_amount",
+     "value": "161,627.15"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "PURCHASE ORDER\nPO Number: PO-74315\nOrder Date: 2026-01-07\nCurrency: USD\nVendor:\nLarkspur Imports GmbH\n10 Quay Street\nChennai 6870\nShip To:\nHarlow Components S.A.\n7 Market Square\nHamburg 74972\nNo.  Description  Qty  Unit Price  Amount\n--------------------------------------------------------------------------------------------\n1  Ball bearing 6204  108  180.31  19,473.48\n2  Hydraulic hose 1/2 in  223  176.65  39,392.95\n3  Spring clip 30 mm  134  169.64  22,731.76\n4  Desk lamp, black  528  151.57  80,028.96\nTotal Quantity: 993\nOrder Total: 161,627.15\nDelivery date: as agreed\nPlease confirm this order by return\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "delivery_instruction",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "reference_number",
+     "value": "DI-5416"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-74315"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Rotterdam, Netherlands"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "TCNU8554679"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MSCU5119832"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "CSQU7427187"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Harlow Components S.A."
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "57"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "DELIVERY INSTRUCTION\nReference: DI-5416\nPO Number: PO-74315\nDischarge Port: Rotterdam, Netherlands\nContainer No.: TCNU8554679, MSCU5119832, CSQU7427187\nDeliver To:\nHarlow Components S.A.\n7 Market Square\nHamburg 74972\nTotal Packages: 57\nRelease to the nominated haulier on presentation of this instruction.\nDelivery address: consignee warehouse, dock 4\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc5",
+   "doc_type": "bill_of_lading",
+   "family": "F2",
+   "fields": [
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Larkspur Imports GmbH"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Harlow Components S.A."
+    },
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLSHA556660"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-74315"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Hamburg, Germany"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Rotterdam, Netherlands"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "TCNU8554679"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MSCU5119832"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "CSQU7427187"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "57"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "2,574.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "2,456.5 kg"
+    }
+   ],
+   "file": "doc5.pdf",
+   "page_texts": [
+    "Bill of Lading\nExporter  B/L Number  BLSHA556660\nLarkspur Imports GmbH  Order Reference  PO-74315\n10 Quay Street  Loading Port  Hamburg, Germany\nChennai 6870  Discharge Port  Rotterdam, Netherlands\nImporter\nHarlow Components S.A.\n7 Market Square\nHamburg 74972\nContainers  TCNU8554679, MSCU5119832, CSQU7427187\nNotify Party: Oakridge Engineering GmbH\nVessel / Voyage: MV Larkspur Express / 823W\nNo. of Packages 57\nGross Wt 2,574.6 kg\nNet Wt 2,456.5 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc1: invoice total differs from the sum of line totals",
+  "doc3: currency USD differs from the invoice"
+ ],
+ "split": "dev",
+ "variations": []
+}

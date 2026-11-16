@@ -1,0 +1,163 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 1
+/Kids [ 4 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F3 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Roman
+/Encoding /WinAnsiEncoding
+>>
+/F4 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F5 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier
+/Encoding /WinAnsiEncoding
+>>
+/F6 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 5 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 3142
+>>
+stream
+0.60 w 45.0 733.9 m 565.0 733.9 l S
+0.60 w 45.0 719.9 m 565.0 719.9 l S
+0.60 w 45.0 706.0 m 565.0 706.0 l S
+0.60 w 45.0 692.0 m 565.0 692.0 l S
+0.60 w 45.0 676.1 m 565.0 676.1 l S
+0.60 w 45.0 582.8 m 565.0 582.8 l S
+BT /F2 14.0 Tf 50.0 750.0 Td (COMMERCIAL INVOICE) Tj ET
+BT /F2 7.5 Tf 50.0 724.9 Td (INVOICE NO.) Tj ET
+BT /F1 9.0 Tf 50.0 724.9 Td () Tj ET
+BT /F1 9.0 Tf 120.0 724.9 Td (INV-2026-2122) Tj ET
+BT /F2 7.5 Tf 308.0 724.9 Td (CUSTOMER PO) Tj ET
+BT /F1 9.0 Tf 308.0 724.9 Td () Tj ET
+BT /F1 9.0 Tf 378.0 724.9 Td (PO-45884) Tj ET
+BT /F2 7.5 Tf 50.0 710.9 Td (DATE) Tj ET
+BT /F1 9.0 Tf 50.0 710.9 Td () Tj ET
+BT /F1 9.0 Tf 120.0 710.9 Td (15/09/2026) Tj ET
+BT /F2 7.5 Tf 308.0 710.9 Td (CCY) Tj ET
+BT /F1 9.0 Tf 308.0 710.9 Td () Tj ET
+BT /F1 9.0 Tf 378.0 710.9 Td (USD) Tj ET
+BT /F2 7.5 Tf 50.0 697.0 Td (POL) Tj ET
+BT /F1 9.0 Tf 50.0 697.0 Td () Tj ET
+BT /F1 9.0 Tf 120.0 697.0 Td (Gdansk, Poland) Tj ET
+BT /F2 7.5 Tf 308.0 697.0 Td (POD) Tj ET
+BT /F1 9.0 Tf 308.0 697.0 Td () Tj ET
+BT /F1 9.0 Tf 378.0 697.0 Td (Singapore) Tj ET
+BT /F2 7.5 Tf 50.0 683.0 Td (EQUIPMENT) Tj ET
+BT /F1 9.0 Tf 50.0 683.0 Td () Tj ET
+BT /F1 9.0 Tf 120.0 683.0 Td (HLXU9955667) Tj ET
+BT /F2 9.0 Tf 50.0 660.7 Td (BUYER) Tj ET
+BT /F1 9.0 Tf 50.0 646.8 Td (Zephyr Supply Pte Ltd) Tj ET
+BT /F1 9.0 Tf 50.0 632.8 Td (404 Mill Street) Tj ET
+BT /F1 9.0 Tf 50.0 618.9 Td (Ho Chi Minh City 71293) Tj ET
+BT /F1 8.0 Tf 50.0 599.3 Td (Incoterm: CFR) Tj ET
+BT /F2 9.0 Tf 50.0 586.8 Td (ITEM) Tj ET
+BT /F2 9.0 Tf 78.0 586.8 Td (GOODS) Tj ET
+BT /F2 9.0 Tf 268.0 586.8 Td (PRICE) Tj ET
+BT /F2 9.0 Tf 340.0 586.8 Td (UNITS) Tj ET
+BT /F2 9.0 Tf 402.0 586.8 Td (VALUE) Tj ET
+BT /F1 9.0 Tf 50.0 572.8 Td (1) Tj ET
+BT /F1 9.0 Tf 78.0 572.8 Td (Aluminium profile 2 m) Tj ET
+BT /F1 9.0 Tf 268.0 572.8 Td (80.12) Tj ET
+BT /F1 9.0 Tf 340.0 572.8 Td (125) Tj ET
+BT /F1 9.0 Tf 402.0 572.8 Td (10,015.00) Tj ET
+BT /F1 9.0 Tf 50.0 558.9 Td (2) Tj ET
+BT /F1 9.0 Tf 78.0 558.9 Td (PVC pipe 32 mm) Tj ET
+BT /F1 9.0 Tf 268.0 558.9 Td (61.53) Tj ET
+BT /F1 9.0 Tf 340.0 558.9 Td (1,346) Tj ET
+BT /F1 9.0 Tf 402.0 558.9 Td (82,819.38) Tj ET
+BT /F1 9.0 Tf 50.0 544.9 Td (3) Tj ET
+BT /F1 9.0 Tf 78.0 544.9 Td (Ceramic mug 350 ml) Tj ET
+BT /F1 9.0 Tf 268.0 544.9 Td (109.95) Tj ET
+BT /F1 9.0 Tf 340.0 544.9 Td (15) Tj ET
+BT /F1 9.0 Tf 402.0 544.9 Td (1,649.25) Tj ET
+BT /F2 7.5 Tf 50.0 524.0 Td (TOTAL UNITS) Tj ET
+BT /F2 7.5 Tf 178.0 524.0 Td (PKGS) Tj ET
+BT /F2 7.5 Tf 306.0 524.0 Td (G.W.) Tj ET
+BT /F2 7.5 Tf 434.0 524.0 Td (N.W.) Tj ET
+BT /F2 7.5 Tf 562.0 524.0 Td (TOTAL DUE) Tj ET
+BT /F1 9.0 Tf 50.0 512.8 Td () Tj ET
+BT /F1 9.0 Tf 50.0 512.8 Td (1,486 pcs) Tj ET
+BT /F1 9.0 Tf 178.0 512.8 Td () Tj ET
+BT /F1 9.0 Tf 178.0 512.8 Td (35) Tj ET
+BT /F1 9.0 Tf 306.0 512.8 Td () Tj ET
+BT /F1 9.0 Tf 306.0 512.8 Td (2,233.4 kg) Tj ET
+BT /F1 9.0 Tf 434.0 512.8 Td () Tj ET
+BT /F1 9.0 Tf 434.0 512.8 Td (2,273.6 kg) Tj ET
+BT /F1 9.0 Tf 562.0 512.8 Td () Tj ET
+BT /F1 9.0 Tf 562.0 512.8 Td (94,483.63) Tj ET
+BT /F1 8.0 Tf 50.0 491.9 Td (Payment terms: 30 days net) Tj ET
+BT /F1 8.0 Tf 50.0 479.4 Td (Bank: Synthetic Bank, account on file) Tj ET
+BT /F1 7.0 Tf 480.0 30.0 Td (Page 1 of 1) Tj ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000113 00000 n 
+0000000162 00000 n 
+0000000809 00000 n 
+trailer
+<<
+/Size 6
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+4003
+%%EOF

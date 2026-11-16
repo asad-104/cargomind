@@ -1,0 +1,703 @@
+{
+ "bundle_id": "ho-01",
+ "categories": [
+  "cross_doc_qty_weight_pkg",
+  "missing_value"
+ ],
+ "discrepancies": [
+  {
+   "detail": "214 vs 208",
+   "documents": [
+    "doc1",
+    "doc3"
+   ],
+   "field": "package_count",
+   "type": "mismatch"
+  },
+  {
+   "detail": "214 vs 208",
+   "documents": [
+    "doc2",
+    "doc3"
+   ],
+   "field": "package_count",
+   "type": "mismatch"
+  },
+  {
+   "detail": "present on one document only",
+   "documents": [
+    "doc2",
+    "doc3"
+   ],
+   "field": "shipper",
+   "type": "missing_value"
+  },
+  {
+   "detail": "208 vs 214",
+   "documents": [
+    "doc3",
+    "doc4"
+   ],
+   "field": "package_count",
+   "type": "mismatch"
+  },
+  {
+   "detail": "present on one document only",
+   "documents": [
+    "doc3",
+    "doc4"
+   ],
+   "field": "shipper",
+   "type": "missing_value"
+  },
+  {
+   "detail": "present on one document only",
+   "documents": [
+    "doc3",
+    "doc5"
+   ],
+   "field": "shipper",
+   "type": "missing_value"
+  }
+ ],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "delivery_instruction",
+   "family": "F4",
+   "fields": [
+    {
+     "page": 1,
+     "path": "reference_number",
+     "value": "DI-8954"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-74861"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Hamburg, Germany"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "MAEU9602304"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Marrow Imports LLC"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "214"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "Delivery instruction\nRef # DI-8954  Your order PO-74861  At port Hamburg, Germany  Boxes MAEU9602304\nDeliver to: Marrow Imports LLC - 236 Canal Street, Los Angeles 28650\nCartons 214\nRelease to the nominated haulier on presentation of this instruction.\nDelivery address: consignee warehouse, dock 4\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "packing_list",
+   "family": "F4",
+   "fields": [
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-5931"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-7549"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-74861"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Singapore"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Hamburg, Germany"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "MAEU9602304"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Marrow Imports S.r.l."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Marrow Imports LLC"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Plastic crate 40 L"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "1,530.9 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "1,438.5 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "77"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "1,918 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Wooden pallet 1200 x 800"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "564.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "542.2 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "8"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "159 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Spring clip 30 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "160.4 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "158.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "4"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "79 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Nylon rope 12 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].gross_weight",
+     "value": "1,917.3 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].net_weight",
+     "value": "1,825.3 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].package_count",
+     "value": "115"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "1,148 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Cable tie 200 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].gross_weight",
+     "value": "275.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].net_weight",
+     "value": "269.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].package_count",
+     "value": "10"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "118 pcs"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "3,422 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "214"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "4,448.2 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "4,233.0 kg"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "Packing slip\nPL # PL-5931  Inv # INV-2026-7549  Your order PO-74861  Loaded at Singapore\nDischarged at Hamburg, Germany  Boxes MAEU9602304\nFrom: Marrow Imports S.r.l. - 26 Industrial Park Ave, Shenzhen 68602\nTo: Marrow Imports LLC - 236 Canal Street, Los Angeles 28650\nItem  Gross  Net  Pkgs  Qty\nPlastic crate 40 L  1,530.9 kg  1,438.5 kg  77  1,918 pcs\nWooden pallet 1200 x 800  564.6 kg  542.2 kg  8  159 pcs\nSpring clip 30 mm  160.4 kg  158.0 kg  4  79 pcs\nNylon rope 12 mm  1,917.3 kg  1,825.3 kg  115  1,148 pcs\nCable tie 200 mm  275.0 kg  269.0 kg  10  118 pcs\nUnits 3,422 pcs\nCartons 214\nGross mass 4,448.2 kg\nNet mass 4,233.0 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "commercial_invoice",
+   "family": "F5",
+   "fields": [
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-7549"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-74861"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "2026-10-28"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Singapore"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Hamburg, Germany"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "MAEU9602304"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Marrow Imports LLC"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "1,918"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Plastic crate 40 L"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "76.31"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "146,362.58"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "159"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Wooden pallet 1200 x 800"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "15.87"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "2,523.33"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "79"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Spring clip 30 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "130.37"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "10,299.23"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "1,148"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Nylon rope 12 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "168.30"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "193,208.40"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "118"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Cable tie 200 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].unit_price",
+     "value": "162.91"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].line_total",
+     "value": "19,223.38"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "3,422"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "208"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "4,448.2 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "4,233.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "371,616.92"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "COMMERCIAL INVOICE / ORIGINAL\nINVOICE REF  ORDER REF  ISSUE DATE\n  INV-2026-7549    PO-74861    2026-10-28\nCURRENCY  PORT OF LOADING  PORT OF DISCHARGE\n  USD    Singapore    Hamburg, Germany\nCONTAINER(S)\n  MAEU9602304\nCONSIGNEE\nMarrow Imports LLC\n236 Canal Street\nLos Angeles 28650\nIncoterm: CIF\nQTY  DESCRIPTION  UNIT PRICE  AMOUNT\n1,918  Plastic crate 40 L  76.31  146,362.58\n159  Wooden pallet 1200 x 800  15.87  2,523.33\n79  Spring clip 30 mm  130.37  10,299.23\n1,148  Nylon rope 12 mm  168.30  193,208.40\n118  Cable tie 200 mm  162.91  19,223.38\nQUANTITY  PACKAGES  GROSS  NET  TOTAL\n  3,422    208    4,448.2 kg    4,233.0 kg    371,616.92\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "bill_of_lading",
+   "family": "F4",
+   "fields": [
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLHAM819900"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-74861"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Singapore"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Hamburg, Germany"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "MAEU9602304"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Marrow Imports S.r.l."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Marrow Imports LLC"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "214"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "4,448.2 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "4,233.0 kg"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "Combined transport bill of lading\nWaybill # BLHAM819900  Your order PO-74861  Loaded at Singapore\nDischarged at Hamburg, Germany  Boxes MAEU9602304\nFrom: Marrow Imports S.r.l. - 26 Industrial Park Ave, Shenzhen 68602\nTo: Marrow Imports LLC - 236 Canal Street, Los Angeles 28650\nNotify Party: Juniper Imports Inc\nVessel / Voyage: MV Pinecrest Spirit / 211S\nCartons 214\nGross mass 4,448.2 kg\nNet mass 4,233.0 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc5",
+   "doc_type": "purchase_order",
+   "family": "F4",
+   "fields": [
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-74861"
+    },
+    {
+     "page": 1,
+     "path": "order_date",
+     "value": "2026-10-07"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Marrow Imports S.r.l."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Marrow Imports LLC"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Plastic crate 40 L"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "146,362.58"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "1,918"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "76.31"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Wooden pallet 1200 x 800"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "2,523.33"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "159"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "15.87"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Spring clip 30 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "10,299.23"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "79"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "130.37"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Nylon rope 12 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "193,208.40"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "1,148"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "168.30"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Cable tie 200 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].line_total",
+     "value": "19,223.38"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "118"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].unit_price",
+     "value": "162.91"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "3,422"
+    },
+    {
+     "page": 1,
+     "path": "total_amount",
+     "value": "371,616.92"
+    }
+   ],
+   "file": "doc5.pdf",
+   "page_texts": [
+    "Purchase order\nOrder # PO-74861  Ordered 2026-10-07  Currency USD\nSupplier: Marrow Imports S.r.l. - 26 Industrial Park Ave, Shenzhen 68602\nShip to: Marrow Imports LLC - 236 Canal Street, Los Angeles 28650\nItem  Total  Qty  Each\nPlastic crate 40 L  146,362.58  1,918  76.31\nWooden pallet 1200 x 800  2,523.33  159  15.87\nSpring clip 30 mm  10,299.23  79  130.37\nNylon rope 12 mm  193,208.40  1,148  168.30\nCable tie 200 mm  19,223.38  118  162.91\nUnits 3,422\nOrder value 371,616.92\nDelivery date: as agreed\nPlease confirm this order by return\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc3: shipper not printed",
+  "doc3: package_count differs from the other documents"
+ ],
+ "split": "heldout",
+ "variations": []
+}

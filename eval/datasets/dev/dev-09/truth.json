@@ -1,0 +1,566 @@
+{
+ "bundle_id": "dev-09",
+ "categories": [
+  "container",
+  "format_variation",
+  "missing_value"
+ ],
+ "discrepancies": [
+  {
+   "detail": "present on one document only",
+   "documents": [
+    "doc1",
+    "doc2"
+   ],
+   "field": "consignee",
+   "type": "missing_value"
+  },
+  {
+   "detail": "present on one document only",
+   "documents": [
+    "doc1",
+    "doc3"
+   ],
+   "field": "consignee",
+   "type": "missing_value"
+  },
+  {
+   "detail": "present on one document only",
+   "documents": [
+    "doc1",
+    "doc4"
+   ],
+   "field": "consignee",
+   "type": "missing_value"
+  },
+  {
+   "detail": "OOLU2807778",
+   "documents": [
+    "doc1"
+   ],
+   "field": "container_numbers",
+   "type": "container_check_digit"
+  },
+  {
+   "detail": "OOLU2807778",
+   "documents": [
+    "doc2"
+   ],
+   "field": "container_numbers",
+   "type": "container_check_digit"
+  },
+  {
+   "detail": "OOLU2807778",
+   "documents": [
+    "doc3"
+   ],
+   "field": "container_numbers",
+   "type": "container_check_digit"
+  },
+  {
+   "detail": "OOLU2807778",
+   "documents": [
+    "doc4"
+   ],
+   "field": "container_numbers",
+   "type": "container_check_digit"
+  }
+ ],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "delivery_instruction",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "reference_number",
+     "value": "DI-8313"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-90273"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Singapore"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "OOLU2807778"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "41"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "DELIVERY INSTRUCTION\nReference: DI-8313\nPO Number: PO-90273\nDischarge Port: Singapore\nContainer No.: OOLU2807778\nTotal Packages: 41\nRelease to the nominated haulier on presentation of this instruction.\nDelivery address: consignee warehouse, dock 4\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "commercial_invoice",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-4942"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-90273"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "14.05.2026"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Savannah, USA"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Singapore"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "OOLU2807778"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Harlow Imports Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Larkspur Industrial Inc"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Power adapter 12 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "161 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "92.96"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "14,966.56"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Ball bearing 6204"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "141 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "136.54"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "19,252.14"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Gear motor 24 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "541 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "213.07"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "115,270.87"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Nylon rope 12 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "138 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "37.33"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "5,151.54"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "LED panel 600 x 600"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "21 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].unit_price",
+     "value": "154.18"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].line_total",
+     "value": "3,237.78"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "1,002 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "41"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "2,091.4 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "2,032.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "157,878.89"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "COMMERCIAL INVOICE\nInvoice No.: INV-2026-4942\nPO Number: PO-90273\nInvoice Date: 14.05.2026\nCurrency: USD\nPort of Loading: Savannah, USA\nPort of Discharge: Singapore\nContainer No.: OOLU2807778\nShipper:\nHarlow Imports Co., Ltd\n452 Canal Street\nGdansk 54933\nConsignee:\nLarkspur Industrial Inc\n332 Quay Street\nNingbo 61879\nIncoterm: CFR\nNo.  Description  Qty  Unit Price  Amount\n--------------------------------------------------------------------------------------------\n1  Power adapter 12 V  161 pcs  92.96  14,966.56\n2  Ball bearing 6204  141 pcs  136.54  19,252.14\n3  Gear motor 24 V  541 pcs  213.07  115,270.87\n4  Nylon rope 12 mm  138 pcs  37.33  5,151.54\n5  LED panel 600 x 600  21 pcs  154.18  3,237.78\nTotal Quantity: 1,002 pcs\nTotal Packages: 41\nGross Weight: 2,091.4 kg\nNet Weight: 2,032.8 kg\nInvoice Total: 157,878.89\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "bill_of_lading",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLSHA150949"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-90273"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Savannah, USA"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Singapore"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "OOLU2807778"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "HARLOW IMPORTS CO., LTD"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "LARKSPUR INDUSTRIAL INC"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "41"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "2,091.4 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "2,032.8 kg"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "BILL OF LADING\nB/L No.: BLSHA150949\nShipper's Ref (PO): PO-90273\nPort of Loading: Savannah, USA\nPort of Discharge: Singapore\nContainer No.: OOLU2807778\nShipper:\nHARLOW IMPORTS CO., LTD\n452 Canal Street\nGdansk 54933\nConsignee:\nLARKSPUR INDUSTRIAL INC\n332 Quay Street\nNingbo 61879\nNotify Party: Westbrook Supply GmbH\nVessel / Voyage: MV Glenrock Star / 610N\nTotal Packages: 41\nGross Weight: 2,091.4 kg\nNet Weight: 2,032.8 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "packing_list",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-2396"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-4942"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-90273"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Savannah, USA"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Singapore"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "OOLU2807778"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Harlow Imports Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Larkspur Industrial Inc"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Power adapter 12 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "161"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "411.7 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "407.3 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Ball bearing 6204"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "141"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "524.9 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "520.3 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Gear motor 24 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "541"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "22"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "743.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "730.4 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Nylon rope 12 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "138"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].package_count",
+     "value": "14"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].gross_weight",
+     "value": "330.3 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].net_weight",
+     "value": "296.7 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "LED panel 600 x 600"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "21"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].package_count",
+     "value": "1"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].gross_weight",
+     "value": "80.9 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].net_weight",
+     "value": "78.1 kg"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "1,002"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "41"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "2,091.4 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "2,032.8 kg"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "PACKING LIST\nPacking List No.: PL-2396\nInvoice No.: INV-2026-4942\nPO Number: PO-90273\nPort of Loading: Savannah, USA\nPort of Discharge: Singapore\nContainer No.: OOLU2807778\nShipper:\nHarlow Imports Co., Ltd\n452 Canal Street\nGdansk 54933\nConsignee:\nLarkspur Industrial Inc\n332 Quay Street\nNingbo 61879\nDescription  Qty  Pkgs  Gross  Net\n--------------------------------------------------------------------------------------------\nPower adapter 12 V  161  2  411.7 kg  407.3 kg\nBall bearing 6204  141  2  524.9 kg  520.3 kg\nGear motor 24 V  541  22  743.6 kg  730.4 kg\nNylon rope 12 mm  138  14  330.3 kg  296.7 kg\nLED panel 600 x 600  21  1  80.9 kg  78.1 kg\nTotal Quantity: 1,002\nTotal Packages: 41\nGross Weight: 2,091.4 kg\nNet Weight: 2,032.8 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc2: date format dmy_dot",
+  "doc3: party names in upper case",
+  "doc1: consignee not printed",
+  "container OOLU2807778: invalid check digit on every document"
+ ],
+ "split": "dev",
+ "variations": [
+  "date_formats",
+  "party_case"
+ ]
+}

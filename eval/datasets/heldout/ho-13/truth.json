@@ -1,0 +1,473 @@
+{
+ "bundle_id": "ho-13",
+ "categories": [
+  "cross_doc_qty_weight_pkg",
+  "currency"
+ ],
+ "discrepancies": [
+  {
+   "detail": "41 vs 43",
+   "documents": [
+    "doc1",
+    "doc4"
+   ],
+   "field": "package_count",
+   "type": "mismatch"
+  },
+  {
+   "detail": "EUR vs USD",
+   "documents": [
+    "doc2",
+    "doc4"
+   ],
+   "field": "currency",
+   "type": "mismatch"
+  },
+  {
+   "detail": "41 vs 43",
+   "documents": [
+    "doc3",
+    "doc4"
+   ],
+   "field": "package_count",
+   "type": "mismatch"
+  }
+ ],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "bill_of_lading",
+   "family": "F5",
+   "fields": [
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLRTM236364"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-44736"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Hamburg, Germany"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Chennai, India"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Ashgrove Imports Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Silverline Commerce LLC"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "TGHU4814044"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "SEGU3337170"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "HLXU8951435"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "41"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "3,160.3 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "3,107.8 kg"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "BILL OF LADING - NON-NEGOTIABLE COPY\nB/L NUMBER  PO NO.  PORT OF LOADING\n  BLRTM236364    PO-44736    Hamburg, Germany\nPORT OF DISCHARGE\n  Chennai, India\nSHIPPER / EXPORTER  CONSIGNEE\nAshgrove Imports Co., Ltd  Silverline Commerce LLC\n348 Canal Street  34 Industrial Park Ave\nLos Angeles 15415  Busan 34560\nCONTAINER(S)  TGHU4814044, SEGU3337170, HLXU8951435\nNotify Party: Tidewater Trading Pte Ltd\nVessel / Voyage: MV Redfern Trader / 789S\nPACKAGES  GROSS  NET\n  41    3,160.3 kg    3,107.8 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "purchase_order",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-44736"
+    },
+    {
+     "page": 1,
+     "path": "order_date",
+     "value": "2026-06-30"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "EUR"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Ashgrove Imports Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Silverline Commerce LLC"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Glass jar 500 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "72.40"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "924"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "66,897.60"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "LED panel 600 x 600"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "64.00"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "83"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "5,312.00"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "1,007 pcs"
+    },
+    {
+     "page": 1,
+     "path": "total_amount",
+     "value": "72,209.60"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "PURCHASE ORDER\nPO NO.    PO-44736  ORDER DATE    2026-06-30\nCCY    EUR\nVENDOR  SHIP TO\nAshgrove Imports Co., Ltd  Silverline Commerce LLC\n348 Canal Street  34 Industrial Park Ave\nLos Angeles 15415  Busan 34560\nITEM  GOODS  PRICE  UNITS  VALUE\n1  Glass jar 500 ml  72.40  924  66,897.60\n2  LED panel 600 x 600  64.00  83  5,312.00\nTOTAL UNITS  ORDER VALUE\n  1,007 pcs    72,209.60\nDelivery date: as agreed\nPlease confirm this order by return\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "packing_list",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-6885"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-2495"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-44736"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Hamburg, Germany"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Chennai, India"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Ashgrove Imports Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Silverline Commerce LLC"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "TGHU4814044"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "SEGU3337170"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "HLXU8951435"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Glass jar 500 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "924"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "37"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "2,947.6"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "2,995.7"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "LED panel 600 x 600"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "83"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "4"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "160.2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "164.6"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "1,007 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "41"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "3,160.3 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "3,107.8 kg"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "PACKING LIST\nPL NO.    PL-6885  INVOICE NO.    INV-2026-2495\nCUSTOMER PO    PO-44736  POL    Hamburg, Germany\nPOD    Chennai, India\nSELLER  BUYER\nAshgrove Imports Co., Ltd  Silverline Commerce LLC\n348 Canal Street  34 Industrial Park Ave\nLos Angeles 15415  Busan 34560\nEQUIPMENT  TGHU4814044, SEGU3337170, HLXU8951435\nITEM  GOODS  UNITS  CTNS  N.W. (kg)  G.W. (kg)\n1  Glass jar 500 ml  924  37  2,947.6  2,995.7\n2  LED panel 600 x 600  83  4  160.2  164.6\nTOTAL UNITS  PKGS  G.W.  N.W.\n  1,007 pcs    41    3,160.3 kg    3,107.8 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "commercial_invoice",
+   "family": "F5",
+   "fields": [
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-2495"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-44736"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "2026-07-25"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Hamburg, Germany"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Chennai, India"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Ashgrove Imports Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Silverline Commerce LLC"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "TGHU4814044"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "SEGU3337170"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "HLXU8951435"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "924"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Glass jar 500 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "72.40"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "66,897.60"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "83"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "LED panel 600 x 600"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "64.00"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "5,312.00"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "1,007 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "43"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "3,160.3 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "3,107.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "72,209.60"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "COMMERCIAL INVOICE / ORIGINAL\nINVOICE REF  ORDER REF  ISSUE DATE\n  INV-2026-2495    PO-44736    2026-07-25\nCURRENCY  PORT OF LOADING  PORT OF DISCHARGE\n  USD    Hamburg, Germany    Chennai, India\nSHIPPER / EXPORTER  CONSIGNEE\nAshgrove Imports Co., Ltd  Silverline Commerce LLC\n348 Canal Street  34 Industrial Park Ave\nLos Angeles 15415  Busan 34560\nCONTAINER(S)  TGHU4814044, SEGU3337170, HLXU8951435\nIncoterm: FOB\nQTY  DESCRIPTION  UNIT PRICE  AMOUNT\n924  Glass jar 500 ml  72.40  66,897.60\n83  LED panel 600 x 600  64.00  5,312.00\nQUANTITY  PACKAGES  GROSS  NET  TOTAL\n  1,007 pcs    43    3,160.3 kg    3,107.8 kg    72,209.60\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc4: package_count differs from the other documents",
+  "doc2: currency EUR differs from the invoice"
+ ],
+ "split": "heldout",
+ "variations": []
+}

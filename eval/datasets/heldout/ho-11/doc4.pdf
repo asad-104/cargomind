@@ -1,0 +1,151 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 1
+/Kids [ 4 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F3 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Roman
+/Encoding /WinAnsiEncoding
+>>
+/F4 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F5 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier
+/Encoding /WinAnsiEncoding
+>>
+/F6 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 5 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 2820
+>>
+stream
+BT /F4 14.5 Tf 180.0 750.0 Td (PURCHASE ORDER CONFIRMATION) Tj ET
+BT /F4 8.0 Tf 50.0 723.5 Td (ORDER NO.) Tj ET
+BT /F4 8.0 Tf 222.0 723.5 Td (ORDER DATE) Tj ET
+BT /F4 8.0 Tf 394.0 723.5 Td (CURRENCY) Tj ET
+BT /F3 9.5 Tf 50.0 711.7 Td () Tj ET
+BT /F3 9.5 Tf 50.0 711.7 Td (PO-19193) Tj ET
+BT /F3 9.5 Tf 222.0 711.7 Td () Tj ET
+BT /F3 9.5 Tf 222.0 711.7 Td (2026-03-01) Tj ET
+BT /F3 9.5 Tf 394.0 711.7 Td () Tj ET
+BT /F3 9.5 Tf 394.0 711.7 Td (USD) Tj ET
+BT /F4 9.5 Tf 50.0 694.0 Td (VENDOR) Tj ET
+BT /F4 9.5 Tf 308.0 694.0 Td (BUYER / SHIP TO) Tj ET
+BT /F3 9.5 Tf 50.0 679.3 Td (Redfern Manufacturing S.r.l.) Tj ET
+BT /F3 9.5 Tf 308.0 679.3 Td (Valemont Engineering Co., Ltd) Tj ET
+BT /F3 9.5 Tf 50.0 664.6 Td (90 Quay Street) Tj ET
+BT /F3 9.5 Tf 308.0 664.6 Td (212 Harbour Road) Tj ET
+BT /F3 9.5 Tf 50.0 649.9 Td (Shanghai 5199) Tj ET
+BT /F3 9.5 Tf 308.0 649.9 Td (Busan 53770) Tj ET
+BT /F4 9.5 Tf 50.0 629.3 Td (QTY) Tj ET
+BT /F4 9.5 Tf 112.0 629.3 Td (DESCRIPTION) Tj ET
+BT /F4 9.5 Tf 302.0 629.3 Td (UNIT PRICE) Tj ET
+BT /F4 9.5 Tf 374.0 629.3 Td (AMOUNT) Tj ET
+BT /F3 9.5 Tf 50.0 614.5 Td (1,544) Tj ET
+BT /F3 9.5 Tf 112.0 614.5 Td (Polyester fabric roll) Tj ET
+BT /F3 9.5 Tf 302.0 614.5 Td (228.76) Tj ET
+BT /F3 9.5 Tf 374.0 614.5 Td (353,205.44) Tj ET
+BT /F3 9.5 Tf 50.0 599.8 Td (514) Tj ET
+BT /F3 9.5 Tf 112.0 599.8 Td (Desk lamp, black) Tj ET
+BT /F3 9.5 Tf 302.0 599.8 Td (20.17) Tj ET
+BT /F3 9.5 Tf 374.0 599.8 Td (10,367.38) Tj ET
+BT /F3 9.5 Tf 50.0 585.1 Td (136) Tj ET
+BT /F3 9.5 Tf 112.0 585.1 Td (Garden hose 15 m) Tj ET
+BT /F3 9.5 Tf 302.0 585.1 Td (25.99) Tj ET
+BT /F3 9.5 Tf 374.0 585.1 Td (3,534.64) Tj ET
+BT /F3 9.5 Tf 50.0 570.4 Td (362) Tj ET
+BT /F3 9.5 Tf 112.0 570.4 Td (Copper wire 2.5 mm2) Tj ET
+BT /F3 9.5 Tf 302.0 570.4 Td (133.45) Tj ET
+BT /F3 9.5 Tf 374.0 570.4 Td (48,308.90) Tj ET
+BT /F3 9.5 Tf 50.0 555.6 Td (2,146) Tj ET
+BT /F3 9.5 Tf 112.0 555.6 Td (Rivet 4 x 10) Tj ET
+BT /F3 9.5 Tf 302.0 555.6 Td (209.54) Tj ET
+BT /F3 9.5 Tf 374.0 555.6 Td (449,672.84) Tj ET
+BT /F3 9.5 Tf 50.0 540.9 Td (100) Tj ET
+BT /F3 9.5 Tf 112.0 540.9 Td (Wooden pallet 1200 x 800) Tj ET
+BT /F3 9.5 Tf 302.0 540.9 Td (150.11) Tj ET
+BT /F3 9.5 Tf 374.0 540.9 Td (15,011.00) Tj ET
+BT /F3 9.5 Tf 50.0 526.2 Td (1,324) Tj ET
+BT /F3 9.5 Tf 112.0 526.2 Td (Ceramic mug 350 ml) Tj ET
+BT /F3 9.5 Tf 302.0 526.2 Td (139.48) Tj ET
+BT /F3 9.5 Tf 374.0 526.2 Td (184,671.52) Tj ET
+BT /F4 8.0 Tf 50.0 504.1 Td (QUANTITY) Tj ET
+BT /F4 8.0 Tf 178.0 504.1 Td (TOTAL) Tj ET
+BT /F3 9.5 Tf 50.0 492.3 Td () Tj ET
+BT /F3 9.5 Tf 50.0 492.3 Td (6,126 pcs) Tj ET
+BT /F3 9.5 Tf 178.0 492.3 Td () Tj ET
+BT /F3 9.5 Tf 178.0 492.3 Td (1,064,771.72) Tj ET
+BT /F3 8.5 Tf 50.0 470.2 Td (Delivery date: as agreed) Tj ET
+BT /F3 8.5 Tf 50.0 457.0 Td (Please confirm this order by return) Tj ET
+BT /F3 7.5 Tf 480.0 30.0 Td (Page 1 of 1) Tj ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000113 00000 n 
+0000000162 00000 n 
+0000000809 00000 n 
+trailer
+<<
+/Size 6
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+3681
+%%EOF

@@ -1,0 +1,825 @@
+{
+ "bundle_id": "ho-24",
+ "categories": [
+  "container",
+  "currency"
+ ],
+ "discrepancies": [
+  {
+   "detail": "GBP vs USD",
+   "documents": [
+    "doc1",
+    "doc2"
+   ],
+   "field": "currency",
+   "type": "mismatch"
+  },
+  {
+   "detail": "SEGU1195634",
+   "documents": [
+    "doc2"
+   ],
+   "field": "container_numbers",
+   "type": "container_check_digit"
+  },
+  {
+   "detail": "SEGU1195634",
+   "documents": [
+    "doc3"
+   ],
+   "field": "container_numbers",
+   "type": "container_check_digit"
+  },
+  {
+   "detail": "SEGU1195634",
+   "documents": [
+    "doc4"
+   ],
+   "field": "container_numbers",
+   "type": "container_check_digit"
+  },
+  {
+   "detail": "SEGU1195634",
+   "documents": [
+    "doc5"
+   ],
+   "field": "container_numbers",
+   "type": "container_check_digit"
+  }
+ ],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "purchase_order",
+   "family": "F5",
+   "fields": [
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-52370"
+    },
+    {
+     "page": 1,
+     "path": "order_date",
+     "value": "2026-02-28"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "GBP"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Harlow Engineering Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Harlow Supply Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "2,179"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Ceramic mug 350 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "78.99"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "172,119.21"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "35"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Nylon rope 12 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "35.62"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "1,246.70"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "903"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Zinc washer 10 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "207.64"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "187,498.92"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "228"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Power adapter 12 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "123.86"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "28,240.08"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "787"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Wooden pallet 1200 x 800"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].unit_price",
+     "value": "26.79"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].line_total",
+     "value": "21,083.73"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "2,221"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "Stainless sink 50 cm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].unit_price",
+     "value": "30.53"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].line_total",
+     "value": "67,807.13"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].quantity",
+     "value": "69"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].description",
+     "value": "Gear motor 24 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].unit_price",
+     "value": "125.35"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].line_total",
+     "value": "8,649.15"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "6,422"
+    },
+    {
+     "page": 1,
+     "path": "total_amount",
+     "value": "486,644.92"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "PURCHASE ORDER CONFIRMATION\nORDER NO.  ORDER DATE  CURRENCY\n  PO-52370    2026-02-28    GBP\nVENDOR  BUYER / SHIP TO\nHarlow Engineering Co., Ltd  Harlow Supply Co., Ltd\n299 Industrial Park Ave  80 Quay Street\nBusan 3767  Ningbo 76277\nQTY  DESCRIPTION  UNIT PRICE  AMOUNT\n2,179  Ceramic mug 350 ml  78.99  172,119.21\n35  Nylon rope 12 mm  35.62  1,246.70\n903  Zinc washer 10 mm  207.64  187,498.92\n228  Power adapter 12 V  123.86  28,240.08\n787  Wooden pallet 1200 x 800  26.79  21,083.73\n2,221  Stainless sink 50 cm  30.53  67,807.13\n69  Gear motor 24 V  125.35  8,649.15\nQUANTITY  TOTAL\n  6,422    486,644.92\nDelivery date: as agreed\nPlease confirm this order by return\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "commercial_invoice",
+   "family": "F4",
+   "fields": [
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-7704"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-52370"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "2026-03-22"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Busan, South Korea"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Singapore"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "SEGU1195634"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Harlow Engineering Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Harlow Supply Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Ceramic mug 350 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "172,119.21"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "2,179 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "78.99"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Nylon rope 12 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "1,246.70"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "35 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "35.62"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Zinc washer 10 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "187,498.92"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "903 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "207.64"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Power adapter 12 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "28,240.08"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "228 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "123.86"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Wooden pallet 1200 x 800"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].line_total",
+     "value": "21,083.73"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "787 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].unit_price",
+     "value": "26.79"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "Stainless sink 50 cm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].line_total",
+     "value": "67,807.13"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "2,221 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].unit_price",
+     "value": "30.53"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].description",
+     "value": "Gear motor 24 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].line_total",
+     "value": "8,649.15"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].quantity",
+     "value": "69 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].unit_price",
+     "value": "125.35"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "6,422 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "198"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "17,943.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "17,623.5 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "486,644.92"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "Commercial invoice\nInv # INV-2026-7704  Your order PO-52370  Dated 2026-03-22  Currency USD\nLoaded at Busan, South Korea  Discharged at Singapore  Boxes SEGU1195634\nFrom: Harlow Engineering Co., Ltd - 299 Industrial Park Ave, Busan 3767\nTo: Harlow Supply Co., Ltd - 80 Quay Street, Ningbo 76277\nIncoterm: CIF\nItem  Total  Qty  Each\nCeramic mug 350 ml  172,119.21  2,179 pcs  78.99\nNylon rope 12 mm  1,246.70  35 pcs  35.62\nZinc washer 10 mm  187,498.92  903 pcs  207.64\nPower adapter 12 V  28,240.08  228 pcs  123.86\nWooden pallet 1200 x 800  21,083.73  787 pcs  26.79\nStainless sink 50 cm  67,807.13  2,221 pcs  30.53\nGear motor 24 V  8,649.15  69 pcs  125.35\nUnits 6,422 pcs\nCartons 198\nGross mass 17,943.8 kg\nNet mass 17,623.5 kg\nAmount payable 486,644.92\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "delivery_instruction",
+   "family": "F5",
+   "fields": [
+    {
+     "page": 1,
+     "path": "reference_number",
+     "value": "DI-8448"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-52370"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Singapore"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "SEGU1195634"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Harlow Supply Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "198"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "DELIVERY INSTRUCTIONS\nINSTRUCTION NO.  ORDER REF  PORT\n  DI-8448    PO-52370    Singapore\nCONTAINER(S)\n  SEGU1195634\nDELIVER TO\nHarlow Supply Co., Ltd\n80 Quay Street\nNingbo 76277\nPACKAGES\n  198\nRelease to the nominated haulier on presentation of this instruction.\nDelivery address: consignee warehouse, dock 4\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "packing_list",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-5308"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-7704"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-52370"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Busan, South Korea"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Singapore"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "SEGU1195634"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Harlow Engineering Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Harlow Supply Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Ceramic mug 350 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "2,179"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "22"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "8,062.3"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "8,086.5"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Nylon rope 12 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "35"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "113.8"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "116.4"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Zinc washer 10 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "903"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "38"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "496.6"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "606.8"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Power adapter 12 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "228"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].package_count",
+     "value": "12"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].net_weight",
+     "value": "111.7"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].gross_weight",
+     "value": "141.7"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Wooden pallet 1200 x 800"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "787"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].package_count",
+     "value": "33"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].net_weight",
+     "value": "196.8"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].gross_weight",
+     "value": "259.5"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "Stainless sink 50 cm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "2,221"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].package_count",
+     "value": "89"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].net_weight",
+     "value": "8,373.2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].gross_weight",
+     "value": "8,462.2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].description",
+     "value": "Gear motor 24 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].quantity",
+     "value": "69"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].package_count",
+     "value": "2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].net_weight",
+     "value": "269.1"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].gross_weight",
+     "value": "270.7"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "6,422 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "198"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "17,943.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "17,623.5 kg"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "PACKING LIST\nPL NO.    PL-5308  INVOICE NO.    INV-2026-7704\nCUSTOMER PO    PO-52370  POL    Busan, South Korea\nPOD    Singapore  EQUIPMENT    SEGU1195634\nSELLER  BUYER\nHarlow Engineering Co., Ltd  Harlow Supply Co., Ltd\n299 Industrial Park Ave  80 Quay Street\nBusan 3767  Ningbo 76277\nITEM  GOODS  UNITS  CTNS  N.W. (kg)  G.W. (kg)\n1  Ceramic mug 350 ml  2,179  22  8,062.3  8,086.5\n2  Nylon rope 12 mm  35  2  113.8  116.4\n3  Zinc washer 10 mm  903  38  496.6  606.8\n4  Power adapter 12 V  228  12  111.7  141.7\n5  Wooden pallet 1200 x 800  787  33  196.8  259.5\n6  Stainless sink 50 cm  2,221  89  8,373.2  8,462.2\n7  Gear motor 24 V  69  2  269.1  270.7\nTOTAL UNITS  PKGS  G.W.  N.W.\n  6,422 pcs    198    17,943.8 kg    17,623.5 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc5",
+   "doc_type": "bill_of_lading",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLSIN337624"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-52370"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Busan, South Korea"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Singapore"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "SEGU1195634"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Harlow Engineering Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Harlow Supply Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "198"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "17,943.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "17,623.5 kg"
+    }
+   ],
+   "file": "doc5.pdf",
+   "page_texts": [
+    "SEA WAYBILL\nB/L NO.    BLSIN337624  PO REF    PO-52370\nPOL    Busan, South Korea  POD    Singapore\nEQUIPMENT    SEGU1195634\nSELLER  BUYER\nHarlow Engineering Co., Ltd  Harlow Supply Co., Ltd\n299 Industrial Park Ave  80 Quay Street\nBusan 3767  Ningbo 76277\nNotify Party: Larkspur Components Pte Ltd\nVessel / Voyage: MV Fairhaven Express / 646S\nPKGS  G.W.  N.W.\n  198    17,943.8 kg    17,623.5 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc1: currency GBP differs from the invoice",
+  "container SEGU1195634: invalid check digit on every document"
+ ],
+ "split": "heldout",
+ "variations": []
+}

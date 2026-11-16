@@ -1,0 +1,479 @@
+{
+ "bundle_id": "dev-03",
+ "categories": [
+  "near_miss"
+ ],
+ "discrepancies": [],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "delivery_instruction",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "reference_number",
+     "value": "DI-1997"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-41591"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Ningbo, China"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "SEGU2330905"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MSCU1813927"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Tidewater Trading Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "100"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "DELIVERY INSTRUCTION\nReference: DI-1997\nPO Number: PO-41591\nDischarge Port: Ningbo, China\nContainer No.: SEGU2330905, MSCU1813927\nDeliver To:\nTidewater Trading Co., Ltd\n206 Market Square\nHo Chi Minh City 22151\nTotal Packages: 100\nRelease to the nominated haulier on presentation of this instruction.\nDelivery address: consignee warehouse, dock 4\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "bill_of_lading",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLHAM284818"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-41591"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Los Angeles, USA"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Ningbo, China"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "SEGU2330905"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MSCU1813927"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Brightwater Supply S.A."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Tidewater Trading Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "100"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "2,665.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "2,569.7 kg"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "BILL OF LADING\nB/L No.: BLHAM284818\nShipper's Ref (PO): PO-41591\nPort of Loading: Los Angeles, USA\nPort of Discharge: Ningbo, China\nContainer No.: SEGU2330905, MSCU1813927\nShipper:\nBrightwater Supply S.A.\n104 Harbour Road\nChennai 77747\nConsignee:\nTidewater Trading Co., Ltd\n206 Market Square\nHo Chi Minh City 22151\nNotify Party: Quayside Commerce Pte Ltd\nVessel / Voyage: MV Coldharbour Spirit / 752N\nTotal Packages: 100\nGross Weight: 2,665.6 kg\nNet Weight: 2,569.7 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "commercial_invoice",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-3302"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-41591"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "2026-08-18"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "EUR"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Los Angeles, USA"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Ningbo, China"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "SEGU2330905"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MSCU1813927"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Brightwater Supply S.A."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Tidewater Trading Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Rubber gasket 25 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "1,729"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "151.38"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "261,736.02"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Glass jar 500 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "64"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "91.97"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "5,886.08"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Wooden pallet 1200 x 800"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "154"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "167.65"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "25,818.10"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Garden hose 15 m"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "39"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "145.61"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "5,678.79"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "1,986"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "100"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "2,660.3 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "2,569.7 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "299,118.98"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "COMMERCIAL INVOICE\nInvoice No.: INV-2026-3302\nPO Number: PO-41591\nInvoice Date: 2026-08-18\nCurrency: EUR\nPort of Loading: Los Angeles, USA\nPort of Discharge: Ningbo, China\nContainer No.: SEGU2330905, MSCU1813927\nShipper:\nBrightwater Supply S.A.\n104 Harbour Road\nChennai 77747\nConsignee:\nTidewater Trading Co., Ltd\n206 Market Square\nHo Chi Minh City 22151\nIncoterm: EXW\nNo.  Description  Qty  Unit Price  Amount\n--------------------------------------------------------------------------------------------\n1  Rubber gasket 25 mm  1,729  151.38  261,736.02\n2  Glass jar 500 ml  64  91.97  5,886.08\n3  Wooden pallet 1200 x 800  154  167.65  25,818.10\n4  Garden hose 15 m  39  145.61  5,678.79\nTotal Quantity: 1,986\nTotal Packages: 100\nGross Weight: 2,660.3 kg\nNet Weight: 2,569.7 kg\nInvoice Total: 299,118.98\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "packing_list",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-7123"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-3302"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-41591"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Los Angeles, USA"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Ningbo, China"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "SEGU2330905"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MSCU1813927"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Brightwater Supply S.A."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Tidewater Trading Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Rubber gasket 25 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "1,729"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "87"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "1,980.1 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "1,919.2 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Glass jar 500 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "64"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "3"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "81.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "72.3 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Wooden pallet 1200 x 800"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "154"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "8"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "577.5 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "557.5 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Garden hose 15 m"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "39"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].package_count",
+     "value": "2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].gross_weight",
+     "value": "21.7 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].net_weight",
+     "value": "20.7 kg"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "1,986"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "100"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "2,660.3 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "2,569.7 kg"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "PACKING LIST\nPacking List No.: PL-7123\nInvoice No.: INV-2026-3302\nPO Number: PO-41591\nPort of Loading: Los Angeles, USA\nPort of Discharge: Ningbo, China\nContainer No.: SEGU2330905, MSCU1813927\nShipper:\nBrightwater Supply S.A.\n104 Harbour Road\nChennai 77747\nConsignee:\nTidewater Trading Co., Ltd\n206 Market Square\nHo Chi Minh City 22151\nDescription  Qty  Pkgs  Gross  Net\n--------------------------------------------------------------------------------------------\nRubber gasket 25 mm  1,729  87  1,980.1 kg  1,919.2 kg\nGlass jar 500 ml  64  3  81.0 kg  72.3 kg\nWooden pallet 1200 x 800  154  8  577.5 kg  557.5 kg\nGarden hose 15 m  39  2  21.7 kg  20.7 kg\nTotal Quantity: 1,986\nTotal Packages: 100\nGross Weight: 2,660.3 kg\nNet Weight: 2,569.7 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc2: gross weight differs by ≤ 0.35% (within tolerance)",
+  "doc3: invoice total off by 0.01 (within tolerance)"
+ ],
+ "split": "dev",
+ "variations": []
+}

@@ -1,0 +1,593 @@
+{
+ "bundle_id": "ho-21",
+ "categories": [
+  "currency",
+  "invoice_total"
+ ],
+ "discrepancies": [
+  {
+   "detail": "EUR vs USD",
+   "documents": [
+    "doc1",
+    "doc3"
+   ],
+   "field": "currency",
+   "type": "mismatch"
+  },
+  {
+   "detail": "718676.24 vs 632435.09",
+   "documents": [
+    "doc1"
+   ],
+   "field": "invoice_total",
+   "type": "invoice_total"
+  }
+ ],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "commercial_invoice",
+   "family": "F5",
+   "fields": [
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-1863"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-98518"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "2026-04-26"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "EUR"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Gdansk, Poland"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Rotterdam, Netherlands"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Marrow Supply S.A."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Redfern Logistics GmbH"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "SEGU2448879"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MSCU0365957"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "SEGU4410949"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "1,840"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Steel hex bolt M8 x 40"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "141.61"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "260,562.40"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "731"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Glass jar 500 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "65.27"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "47,712.37"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "2,282"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Plastic crate 40 L"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "172.08"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "392,686.56"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "73"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Gear motor 24 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "242.67"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "17,714.91"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "4,926"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "105"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "14,626.4 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "14,400.2 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "632,435.09"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "COMMERCIAL INVOICE / ORIGINAL\nINVOICE REF  ORDER REF  ISSUE DATE\n  INV-2026-1863    PO-98518    2026-04-26\nCURRENCY  PORT OF LOADING  PORT OF DISCHARGE\n  EUR    Gdansk, Poland    Rotterdam, Netherlands\nSHIPPER / EXPORTER  CONSIGNEE\nMarrow Supply S.A.  Redfern Logistics GmbH\n335 Mill Street  337 Station Lane\nSavannah 77051  Busan 58290\nCONTAINER(S)  SEGU2448879, MSCU0365957, SEGU4410949\nIncoterm: EXW\nQTY  DESCRIPTION  UNIT PRICE  AMOUNT\n1,840  Steel hex bolt M8 x 40  141.61  260,562.40\n731  Glass jar 500 ml  65.27  47,712.37\n2,282  Plastic crate 40 L  172.08  392,686.56\n73  Gear motor 24 V  242.67  17,714.91\nQUANTITY  PACKAGES  GROSS  NET  TOTAL\n  4,926    105    14,626.4 kg    14,400.2 kg    632,435.09\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "packing_list",
+   "family": "F4",
+   "fields": [
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-4172"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-1863"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-98518"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Gdansk, Poland"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Rotterdam, Netherlands"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "SEGU2448879"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MSCU0365957"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "SEGU4410949"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Marrow Supply S.A."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Redfern Logistics GmbH"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Steel hex bolt M8 x 40"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "5,982.5 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "5,961.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "19"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "1,840"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Glass jar 500 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "2,190.1 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "2,127.2 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "37"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "731"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Plastic crate 40 L"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "6,431.7 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "6,298.3 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "46"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "2,282"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Gear motor 24 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].gross_weight",
+     "value": "22.1 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].net_weight",
+     "value": "13.1 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].package_count",
+     "value": "3"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "73"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "4,926"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "105"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "14,626.4 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "14,400.2 kg"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "Packing slip\nPL # PL-4172  Inv # INV-2026-1863  Your order PO-98518  Loaded at Gdansk, Poland\nDischarged at Rotterdam, Netherlands  Boxes SEGU2448879, MSCU0365957, SEGU4410949\nFrom: Marrow Supply S.A. - 335 Mill Street, Savannah 77051\nTo: Redfern Logistics GmbH - 337 Station Lane, Busan 58290\nItem  Gross  Net  Pkgs  Qty\nSteel hex bolt M8 x 40  5,982.5 kg  5,961.6 kg  19  1,840\nGlass jar 500 ml  2,190.1 kg  2,127.2 kg  37  731\nPlastic crate 40 L  6,431.7 kg  6,298.3 kg  46  2,282\nGear motor 24 V  22.1 kg  13.1 kg  3  73\nUnits 4,926\nCartons 105\nGross mass 14,626.4 kg\nNet mass 14,400.2 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "purchase_order",
+   "family": "F4",
+   "fields": [
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-98518"
+    },
+    {
+     "page": 1,
+     "path": "order_date",
+     "value": "2026-03-24"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Marrow Supply S.A."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Redfern Logistics GmbH"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Steel hex bolt M8 x 40"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "260,562.40"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "1,840 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "141.61"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Glass jar 500 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "47,712.37"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "731 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "65.27"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Plastic crate 40 L"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "392,686.56"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "2,282 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "172.08"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Gear motor 24 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "17,714.91"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "73 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "242.67"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "4,926 pcs"
+    },
+    {
+     "page": 1,
+     "path": "total_amount",
+     "value": "718,676.24"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "Purchase order\nOrder # PO-98518  Ordered 2026-03-24  Currency USD\nSupplier: Marrow Supply S.A. - 335 Mill Street, Savannah 77051\nShip to: Redfern Logistics GmbH - 337 Station Lane, Busan 58290\nItem  Total  Qty  Each\nSteel hex bolt M8 x 40  260,562.40  1,840 pcs  141.61\nGlass jar 500 ml  47,712.37  731 pcs  65.27\nPlastic crate 40 L  392,686.56  2,282 pcs  172.08\nGear motor 24 V  17,714.91  73 pcs  242.67\nUnits 4,926 pcs\nOrder value 718,676.24\nDelivery date: as agreed\nPlease confirm this order by return\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "bill_of_lading",
+   "family": "F5",
+   "fields": [
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLSIN461662"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-98518"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Gdansk, Poland"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Rotterdam, Netherlands"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Marrow Supply S.A."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Redfern Logistics GmbH"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "SEGU2448879"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MSCU0365957"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "SEGU4410949"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "105"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "14,626.4 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "14,400.2 kg"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "BILL OF LADING - NON-NEGOTIABLE COPY\nB/L NUMBER  PO NO.  PORT OF LOADING\n  BLSIN461662    PO-98518    Gdansk, Poland\nPORT OF DISCHARGE\n  Rotterdam, Netherlands\nSHIPPER / EXPORTER  CONSIGNEE\nMarrow Supply S.A.  Redfern Logistics GmbH\n335 Mill Street  337 Station Lane\nSavannah 77051  Busan 58290\nCONTAINER(S)  SEGU2448879, MSCU0365957, SEGU4410949\nNotify Party: Juniper Logistics Pte Ltd\nVessel / Voyage: MV Tidewater Star / 615N\nPACKAGES  GROSS  NET\n  105    14,626.4 kg    14,400.2 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc1: invoice total differs from the sum of line totals",
+  "doc3: currency USD differs from the invoice"
+ ],
+ "split": "heldout",
+ "variations": []
+}

@@ -1,0 +1,148 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 1
+/Kids [ 4 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F3 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Roman
+/Encoding /WinAnsiEncoding
+>>
+/F4 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F5 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier
+/Encoding /WinAnsiEncoding
+>>
+/F6 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 5 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 2561
+>>
+stream
+0.60 w 45.0 733.9 m 565.0 733.9 l S
+0.60 w 45.0 719.9 m 565.0 719.9 l S
+0.60 w 45.0 704.0 m 565.0 704.0 l S
+0.60 w 45.0 623.2 m 565.0 623.2 l S
+BT /F2 14.0 Tf 50.0 750.0 Td (PURCHASE ORDER) Tj ET
+BT /F2 7.5 Tf 50.0 724.9 Td (PO NO.) Tj ET
+BT /F1 9.0 Tf 50.0 724.9 Td () Tj ET
+BT /F1 9.0 Tf 120.0 724.9 Td (PO-84366) Tj ET
+BT /F2 7.5 Tf 308.0 724.9 Td (ORDER DATE) Tj ET
+BT /F1 9.0 Tf 308.0 724.9 Td () Tj ET
+BT /F1 9.0 Tf 378.0 724.9 Td (2026-03-09) Tj ET
+BT /F2 7.5 Tf 50.0 710.9 Td (CCY) Tj ET
+BT /F1 9.0 Tf 50.0 710.9 Td () Tj ET
+BT /F1 9.0 Tf 120.0 710.9 Td (USD) Tj ET
+BT /F2 9.0 Tf 50.0 688.6 Td (VENDOR) Tj ET
+BT /F2 9.0 Tf 308.0 688.6 Td (SHIP TO) Tj ET
+BT /F1 9.0 Tf 50.0 674.7 Td (Westbrook Logistics Co., Ltd) Tj ET
+BT /F1 9.0 Tf 308.0 674.7 Td (Dunmore Manufacturing S.r.l.) Tj ET
+BT /F1 9.0 Tf 50.0 660.7 Td (270 Mill Street) Tj ET
+BT /F1 9.0 Tf 308.0 660.7 Td (308 Dock Road) Tj ET
+BT /F1 9.0 Tf 50.0 646.8 Td (Hamburg 98356) Tj ET
+BT /F1 9.0 Tf 308.0 646.8 Td (Shenzhen 42451) Tj ET
+BT /F2 9.0 Tf 50.0 627.2 Td (ITEM) Tj ET
+BT /F2 9.0 Tf 78.0 627.2 Td (GOODS) Tj ET
+BT /F2 9.0 Tf 268.0 627.2 Td (PRICE) Tj ET
+BT /F2 9.0 Tf 340.0 627.2 Td (UNITS) Tj ET
+BT /F2 9.0 Tf 402.0 627.2 Td (VALUE) Tj ET
+BT /F1 9.0 Tf 50.0 613.3 Td (1) Tj ET
+BT /F1 9.0 Tf 78.0 613.3 Td (Aluminium profile 2 m) Tj ET
+BT /F1 9.0 Tf 268.0 613.3 Td (3.72) Tj ET
+BT /F1 9.0 Tf 340.0 613.3 Td (45) Tj ET
+BT /F1 9.0 Tf 402.0 613.3 Td (167.40) Tj ET
+BT /F1 9.0 Tf 50.0 599.3 Td (2) Tj ET
+BT /F1 9.0 Tf 78.0 599.3 Td (Safety gloves, size L) Tj ET
+BT /F1 9.0 Tf 268.0 599.3 Td (95.91) Tj ET
+BT /F1 9.0 Tf 340.0 599.3 Td (101) Tj ET
+BT /F1 9.0 Tf 402.0 599.3 Td (9,686.91) Tj ET
+BT /F1 9.0 Tf 50.0 585.4 Td (3) Tj ET
+BT /F1 9.0 Tf 78.0 585.4 Td (Steel hex bolt M8 x 40) Tj ET
+BT /F1 9.0 Tf 268.0 585.4 Td (75.55) Tj ET
+BT /F1 9.0 Tf 340.0 585.4 Td (1,819) Tj ET
+BT /F1 9.0 Tf 402.0 585.4 Td (137,425.45) Tj ET
+BT /F1 9.0 Tf 50.0 571.4 Td (4) Tj ET
+BT /F1 9.0 Tf 78.0 571.4 Td (Cotton T-shirt, navy) Tj ET
+BT /F1 9.0 Tf 268.0 571.4 Td (79.93) Tj ET
+BT /F1 9.0 Tf 340.0 571.4 Td (156) Tj ET
+BT /F1 9.0 Tf 402.0 571.4 Td (12,469.08) Tj ET
+BT /F2 7.5 Tf 50.0 550.5 Td (TOTAL UNITS) Tj ET
+BT /F2 7.5 Tf 178.0 550.5 Td (ORDER VALUE) Tj ET
+BT /F1 9.0 Tf 50.0 539.4 Td () Tj ET
+BT /F1 9.0 Tf 50.0 539.4 Td (2,121 pcs) Tj ET
+BT /F1 9.0 Tf 178.0 539.4 Td () Tj ET
+BT /F1 9.0 Tf 178.0 539.4 Td (159,748.84) Tj ET
+BT /F1 8.0 Tf 50.0 518.4 Td (Delivery date: as agreed) Tj ET
+BT /F1 8.0 Tf 50.0 505.9 Td (Please confirm this order by return) Tj ET
+BT /F1 7.0 Tf 480.0 30.0 Td (Page 1 of 1) Tj ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000113 00000 n 
+0000000162 00000 n 
+0000000809 00000 n 
+trailer
+<<
+/Size 6
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+3422
+%%EOF

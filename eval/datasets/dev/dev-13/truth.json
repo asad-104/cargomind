@@ -1,0 +1,458 @@
+{
+ "bundle_id": "dev-13",
+ "categories": [
+  "net_exceeds_gross",
+  "reference_party"
+ ],
+ "discrepancies": [
+  {
+   "detail": "brightwater textiles pte ltd vs northgate engineering s.a.",
+   "documents": [
+    "doc1",
+    "doc2"
+   ],
+   "field": "shipper",
+   "type": "mismatch"
+  },
+  {
+   "detail": "northgate engineering s.a. vs brightwater textiles pte ltd",
+   "documents": [
+    "doc2",
+    "doc3"
+   ],
+   "field": "shipper",
+   "type": "mismatch"
+  },
+  {
+   "detail": "net 2041.4 > gross 1926.3",
+   "documents": [
+    "doc1"
+   ],
+   "field": "net_weight",
+   "type": "net_exceeds_gross"
+  },
+  {
+   "detail": "net 2041.4 > gross 1926.3",
+   "documents": [
+    "doc2"
+   ],
+   "field": "net_weight",
+   "type": "net_exceeds_gross"
+  },
+  {
+   "detail": "net 2041.4 > gross 1926.3",
+   "documents": [
+    "doc3"
+   ],
+   "field": "net_weight",
+   "type": "net_exceeds_gross"
+  }
+ ],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "packing_list",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-2988"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-8276"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-51851"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Gdansk, Poland"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Ningbo, China"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "CSQU4338511"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Brightwater Textiles Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Harlow Textiles Ltd"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Zinc washer 10 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "413"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "9"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "921.9 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "900.3 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Polyester fabric roll"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "503"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "51"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "805.7 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "739.4 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Ceramic mug 350 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "199"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "17"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "313.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "286.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "1,115"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "77"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "1,926.3 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "2,041.4 kg"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "PACKING LIST\nPacking List No.: PL-2988\nInvoice No.: INV-2026-8276\nPO Number: PO-51851\nPort of Loading: Gdansk, Poland\nPort of Discharge: Ningbo, China\nContainer No.: CSQU4338511\nShipper:\nBrightwater Textiles Pte Ltd\n193 Station Lane\nSavannah 67530\nConsignee:\nHarlow Textiles Ltd\n397 Station Lane\nShanghai 61659\nDescription  Qty  Pkgs  Gross  Net\n--------------------------------------------------------------------------------------------\nZinc washer 10 mm  413  9  921.9 kg  900.3 kg\nPolyester fabric roll  503  51  805.7 kg  739.4 kg\nCeramic mug 350 ml  199  17  313.8 kg  286.6 kg\nTotal Quantity: 1,115\nTotal Packages: 77\nGross Weight: 1,926.3 kg\nNet Weight: 2,041.4 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "commercial_invoice",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-8276"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-51851"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "2026-10-31"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Gdansk, Poland"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Ningbo, China"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "CSQU4338511"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Northgate Engineering S.A."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Harlow Textiles Ltd"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Zinc washer 10 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "413 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "23.91"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "9,874.83"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Polyester fabric roll"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "503 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "61.03"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "30,698.09"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Ceramic mug 350 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "199 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "61.73"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "12,284.27"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "1,115 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "77"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "1,926.3 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "2,041.4 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "52,857.19"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "COMMERCIAL INVOICE\nInvoice No.: INV-2026-8276\nPO Number: PO-51851\nInvoice Date: 2026-10-31\nCurrency: USD\nPort of Loading: Gdansk, Poland\nPort of Discharge: Ningbo, China\nContainer No.: CSQU4338511\nShipper:\nNorthgate Engineering S.A.\n314 Mill Street\nHamburg 51256\nConsignee:\nHarlow Textiles Ltd\n397 Station Lane\nShanghai 61659\nIncoterm: CIF\nNo.  Description  Qty  Unit Price  Amount\n--------------------------------------------------------------------------------------------\n1  Zinc washer 10 mm  413 pcs  23.91  9,874.83\n2  Polyester fabric roll  503 pcs  61.03  30,698.09\n3  Ceramic mug 350 ml  199 pcs  61.73  12,284.27\nTotal Quantity: 1,115 pcs\nTotal Packages: 77\nGross Weight: 1,926.3 kg\nNet Weight: 2,041.4 kg\nInvoice Total: 52,857.19\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "bill_of_lading",
+   "family": "F2",
+   "fields": [
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Brightwater Textiles Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Harlow Textiles Ltd"
+    },
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLRTM938926"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-51851"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Gdansk, Poland"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Ningbo, China"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "CSQU4338511"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "77"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "1,926.3 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "2,041.4 kg"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "Bill of Lading\nExporter  B/L Number  BLRTM938926\nBrightwater Textiles Pte Ltd  Order Reference  PO-51851\n193 Station Lane  Loading Port  Gdansk, Poland\nSavannah 67530  Discharge Port  Ningbo, China\nImporter  Containers  CSQU4338511\nHarlow Textiles Ltd\n397 Station Lane\nShanghai 61659\nNotify Party: Umber Industrial GmbH\nVessel / Voyage: MV Redfern Star / 395E\nNo. of Packages 77\nGross Wt 1,926.3 kg\nNet Wt 2,041.4 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "delivery_instruction",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "reference_number",
+     "value": "DI-7171"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-51851"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Ningbo, China"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "CSQU4338511"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Harlow Textiles Ltd"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "77"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "DELIVERY INSTRUCTION\nReference: DI-7171\nPO Number: PO-51851\nDischarge Port: Ningbo, China\nContainer No.: CSQU4338511\nDeliver To:\nHarlow Textiles Ltd\n397 Station Lane\nShanghai 61659\nTotal Packages: 77\nRelease to the nominated haulier on presentation of this instruction.\nDelivery address: consignee warehouse, dock 4\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc1, doc2, doc3: gross and net weights swapped (net > gross)",
+  "doc2: shipper differs from the other documents"
+ ],
+ "split": "dev",
+ "variations": []
+}

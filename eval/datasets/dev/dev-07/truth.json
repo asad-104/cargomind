@@ -1,0 +1,767 @@
+{
+ "bundle_id": "dev-07",
+ "categories": [
+  "clean",
+  "format_variation",
+  "scanned_pages"
+ ],
+ "discrepancies": [],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "bill_of_lading",
+   "family": "F2",
+   "fields": [
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Marrow Trading GmbH"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Oakridge Components Inc"
+    },
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLSIN317337"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-10781"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "CMAU8191510"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Ho Chi Minh City, Vietnam"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Felixstowe, United Kingdom"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "116"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "9,863.5 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "9,726.0 kg"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "Bill of Lading\nExporter  B/L Number  BLSIN317337\nMarrow Trading GmbH  Order Reference  PO-10781\n325 Riverside Drive  Containers  CMAU8191510\nShanghai 82242\nImporter\nOakridge Components Inc\n353 Market Square\nHo Chi Minh City 48117\nLoading Port  Ho Chi Minh City, Vietnam\nDischarge Port  Felixstowe, United Kingdom\nNotify Party: Tidewater Imports S.r.l.\nVessel / Voyage: MV Ivory Coast Star / 300N\nNo. of Packages 116\nGross Wt 9,863.5 kg\nNet Wt 9,726.0 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "packing_list",
+   "family": "F2",
+   "fields": [
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Marrow Trading GmbH"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Oakridge Components Inc"
+    },
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-3638"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-2512"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-10781"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "CMAU8191510"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Ho Chi Minh City, Vietnam"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Felixstowe, United Kingdom"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Steel hex bolt M8 x 40"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "5"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "124"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "494.7 lb"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "512.4 lb"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Power adapter 12 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "16"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "1,518"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "12,047.8 lb"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "12,114.8 lb"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "LED panel 600 x 600"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "8"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "93"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "725.8 lb"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "768.1 lb"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Hinge assembly 40 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].package_count",
+     "value": "19"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "181"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].net_weight",
+     "value": "1,476.4 lb"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].gross_weight",
+     "value": "1,501.6 lb"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Plastic crate 40 L"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].package_count",
+     "value": "15"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "146"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].net_weight",
+     "value": "563.3 lb"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].gross_weight",
+     "value": "655.9 lb"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "Desk lamp, black"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].package_count",
+     "value": "53"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "1,046"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].net_weight",
+     "value": "6,134.1 lb"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].gross_weight",
+     "value": "6,192.6 lb"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "3,108"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "116"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "21,745.3 lb"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "21,442.2 lb"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "Packing List\nExporter  Packing List Number  PL-3638\nMarrow Trading GmbH  Invoice Number  INV-2026-2512\n325 Riverside Drive  Order Reference  PO-10781\nShanghai 82242  Containers  CMAU8191510\nImporter\nOakridge Components Inc\n353 Market Square\nHo Chi Minh City 48117\nLoading Port  Ho Chi Minh City, Vietnam\nDischarge Port  Felixstowe, United Kingdom\nDescription of Goods  Cartons  Quantity  Net Wt  Gross Wt\nSteel hex bolt M8 x 40  5  124  494.7 lb  512.4 lb\nPower adapter 12 V  16  1,518  12,047.8 lb  12,114.8 lb\nLED panel 600 x 600  8  93  725.8 lb  768.1 lb\nHinge assembly 40 mm  19  181  1,476.4 lb  1,501.6 lb\nPlastic crate 40 L  15  146  563.3 lb  655.9 lb\nDesk lamp, black  53  1,046  6,134.1 lb  6,192.6 lb\nTotal Qty 3,108\nNo. of Packages 116\nGross Wt 21,745.3 lb\nNet Wt 21,442.2 lb\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "commercial_invoice",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-2512"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-10781"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "2026-02-05"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "EUR"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Ho Chi Minh City, Vietnam"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Felixstowe, United Kingdom"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "CMAU 819151 0"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Marrow Trading GmbH"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Oakridge Components Inc"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Steel hex bolt M8 x 40"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "124 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "129.71"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "16,084.04"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Power adapter 12 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "1,518 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "4.42"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "6,709.56"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "LED panel 600 x 600"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "93 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "210.44"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "19,570.92"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Hinge assembly 40 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "181 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "45.00"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "8,145.00"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Plastic crate 40 L"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "146 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].unit_price",
+     "value": "118.43"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].line_total",
+     "value": "17,290.78"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "Desk lamp, black"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "1,046 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].unit_price",
+     "value": "229.39"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].line_total",
+     "value": "239,941.94"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "3,108 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "116"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "9,863.5 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "9,726.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "307,742.24"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "COMMERCIAL INVOICE\nInvoice No.: INV-2026-2512\nPO Number: PO-10781\nInvoice Date: 2026-02-05\nCurrency: EUR\nPort of Loading: Ho Chi Minh City, Vietnam\nPort of Discharge: Felixstowe, United Kingdom\nContainer No.: CMAU 819151 0\nShipper:\nMarrow Trading GmbH\n325 Riverside Drive\nShanghai 82242\nConsignee:\nOakridge Components Inc\n353 Market Square\nHo Chi Minh City 48117\nIncoterm: CFR\nNo.  Description  Qty  Unit Price  Amount\n--------------------------------------------------------------------------------------------\n1  Steel hex bolt M8 x 40  124 pcs  129.71  16,084.04\n2  Power adapter 12 V  1,518 pcs  4.42  6,709.56\n3  LED panel 600 x 600  93 pcs  210.44  19,570.92\n4  Hinge assembly 40 mm  181 pcs  45.00  8,145.00\n5  Plastic crate 40 L  146 pcs  118.43  17,290.78\n6  Desk lamp, black  1,046 pcs  229.39  239,941.94\nTotal Quantity: 3,108 pcs\nTotal Packages: 116\nGross Weight: 9,863.5 kg\nNet Weight: 9,726.0 kg\nInvoice Total: 307,742.24\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "delivery_instruction",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "reference_number",
+     "value": "DI-2031"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-10781"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Felixstowe, United Kingdom"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "CMAU-819151-0"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Oakridge Components Inc"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "116"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "DELIVERY INSTRUCTION\nReference: DI-2031\nPO Number: PO-10781\nDischarge Port: Felixstowe, United Kingdom\nContainer No.: CMAU-819151-0\nDeliver To:\nOakridge Components Inc\n353 Market Square\nHo Chi Minh City 48117\nTotal Packages: 116\nRelease to the nominated haulier on presentation of this instruction.\nDelivery address: consignee warehouse, dock 4\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc5",
+   "doc_type": "purchase_order",
+   "family": "F2",
+   "fields": [
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Marrow Trading GmbH"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Oakridge Components Inc"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-10781"
+    },
+    {
+     "page": 1,
+     "path": "order_date",
+     "value": "2026-01-10"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "EUR"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Steel hex bolt M8 x 40"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "124 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "129.71"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "16,084.04"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Power adapter 12 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "1,518 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "4.42"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "6,709.56"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "LED panel 600 x 600"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "93 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "210.44"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "19,570.92"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Hinge assembly 40 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "181 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "45.00"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "8,145.00"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Plastic crate 40 L"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "146 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].unit_price",
+     "value": "118.43"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].line_total",
+     "value": "17,290.78"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "Desk lamp, black"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "1,046 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].unit_price",
+     "value": "229.39"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].line_total",
+     "value": "239,941.94"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "3,108 pcs"
+    },
+    {
+     "page": 1,
+     "path": "total_amount",
+     "value": "307,742.24"
+    }
+   ],
+   "file": "doc5.pdf",
+   "page_texts": [
+    "Purchase Order\nSupplier  Order Number  PO-10781\nMarrow Trading GmbH  Order Date  2026-01-10\n325 Riverside Drive  Currency Code  EUR\nShanghai 82242\nBuyer\nOakridge Components Inc\n353 Market Square\nHo Chi Minh City 48117\nDescription of Goods  Quantity  Unit Price  Line Total\nSteel hex bolt M8 x 40  124 pcs  129.71  16,084.04\nPower adapter 12 V  1,518 pcs  4.42  6,709.56\nLED panel 600 x 600  93 pcs  210.44  19,570.92\nHinge assembly 40 mm  181 pcs  45.00  8,145.00\nPlastic crate 40 L  146 pcs  118.43  17,290.78\nDesk lamp, black  1,046 pcs  229.39  239,941.94\nTotal Qty 3,108 pcs\nTotal Amount 307,742.24\nDelivery date: as agreed\nPlease confirm this order by return\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc6",
+   "doc_type": "supporting_certificate",
+   "family": "F2",
+   "fields": [
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Marrow Trading GmbH"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Oakridge Components Inc"
+    },
+    {
+     "page": 1,
+     "path": "certificate_number",
+     "value": "CO-2026-9731"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-10781"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Ho Chi Minh City, Vietnam"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Felixstowe, United Kingdom"
+    }
+   ],
+   "file": "doc6.pdf",
+   "page_texts": [
+    "Certificate of Origin\nExporter  Certificate Number  CO-2026-9731\nMarrow Trading GmbH  Order Reference  PO-10781\n325 Riverside Drive\nShanghai 82242\nImporter\nOakridge Components Inc\n353 Market Square\nHo Chi Minh City 48117\nLoaded at  Ho Chi Minh City, Vietnam\nDischarge Port  Felixstowe, United Kingdom\nWe hereby certify that the particulars given in this certificate are correct.\nIssuing authority: Regional Chamber of Commerce\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": true
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc3: container numbers spaced",
+  "doc4: container numbers spaced",
+  "doc2: weights in lb",
+  "doc6: scanned (image only, no text layer)"
+ ],
+ "split": "dev",
+ "variations": [
+  "container_format",
+  "lb_weights"
+ ]
+}

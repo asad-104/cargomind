@@ -1,0 +1,123 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 1
+/Kids [ 4 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F3 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Roman
+/Encoding /WinAnsiEncoding
+>>
+/F4 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F5 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier
+/Encoding /WinAnsiEncoding
+>>
+/F6 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 5 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 1633
+>>
+stream
+BT /F6 13.5 Tf 50.0 750.0 Td (Purchase order) Tj ET
+BT /F5 8.5 Tf 50.0 726.3 Td (Order # PO-87518) Tj ET
+BT /F5 8.5 Tf 152.3 726.3 Td (Ordered 2026-04-09) Tj ET
+BT /F5 8.5 Tf 265.2 726.3 Td (Currency EUR) Tj ET
+BT /F5 8.5 Tf 50.0 707.8 Td (Supplier: Zephyr Components B.V. - 122 Canal Street, Ho Chi Minh City 22120) Tj ET
+BT /F5 8.5 Tf 50.0 694.7 Td (Ship to: Yarrow Commerce GmbH - 149 Mill Street, Shenzhen 25706) Tj ET
+BT /F6 8.5 Tf 50.0 676.2 Td (Item) Tj ET
+BT /F6 8.5 Tf 240.0 676.2 Td (Total) Tj ET
+BT /F6 8.5 Tf 324.0 676.2 Td (Qty) Tj ET
+BT /F6 8.5 Tf 386.0 676.2 Td (Each) Tj ET
+BT /F5 8.5 Tf 50.0 663.0 Td (Cotton T-shirt, navy) Tj ET
+BT /F5 8.5 Tf 240.0 663.0 Td (70,731.56) Tj ET
+BT /F5 8.5 Tf 324.0 663.0 Td (1,003) Tj ET
+BT /F5 8.5 Tf 386.0 663.0 Td (70.52) Tj ET
+BT /F5 8.5 Tf 50.0 649.9 Td (Stainless sink 50 cm) Tj ET
+BT /F5 8.5 Tf 240.0 649.9 Td (2,575.33) Tj ET
+BT /F5 8.5 Tf 324.0 649.9 Td (17) Tj ET
+BT /F5 8.5 Tf 386.0 649.9 Td (151.49) Tj ET
+BT /F5 8.5 Tf 50.0 636.7 Td (Nylon rope 12 mm) Tj ET
+BT /F5 8.5 Tf 240.0 636.7 Td (52,283.27) Tj ET
+BT /F5 8.5 Tf 324.0 636.7 Td (2,021) Tj ET
+BT /F5 8.5 Tf 386.0 636.7 Td (25.87) Tj ET
+BT /F5 8.5 Tf 50.0 623.5 Td (Rubber gasket 25 mm) Tj ET
+BT /F5 8.5 Tf 240.0 623.5 Td (145,504.32) Tj ET
+BT /F5 8.5 Tf 324.0 623.5 Td (1,248) Tj ET
+BT /F5 8.5 Tf 386.0 623.5 Td (116.59) Tj ET
+BT /F5 8.5 Tf 330.0 603.8 Td (Units 4,289) Tj ET
+BT /F5 8.5 Tf 330.0 590.6 Td (Order value 271,094.48) Tj ET
+BT /F5 7.5 Tf 50.0 570.8 Td (Delivery date: as agreed) Tj ET
+BT /F5 7.5 Tf 50.0 559.0 Td (Please confirm this order by return) Tj ET
+BT /F5 6.5 Tf 480.0 30.0 Td (Page 1 of 1) Tj ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000113 00000 n 
+0000000162 00000 n 
+0000000809 00000 n 
+trailer
+<<
+/Size 6
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+2494
+%%EOF

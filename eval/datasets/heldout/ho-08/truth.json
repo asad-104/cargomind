@@ -1,0 +1,654 @@
+{
+ "bundle_id": "ho-08",
+ "categories": [
+  "invoice_total",
+  "missing_value",
+  "net_exceeds_gross"
+ ],
+ "discrepancies": [
+  {
+   "detail": "present on one document only",
+   "documents": [
+    "doc1",
+    "doc2"
+   ],
+   "field": "po_number",
+   "type": "missing_value"
+  },
+  {
+   "detail": "present on one document only",
+   "documents": [
+    "doc2",
+    "doc3"
+   ],
+   "field": "po_number",
+   "type": "missing_value"
+  },
+  {
+   "detail": "present on one document only",
+   "documents": [
+    "doc2",
+    "doc4"
+   ],
+   "field": "po_number",
+   "type": "missing_value"
+  },
+  {
+   "detail": "present on one document only",
+   "documents": [
+    "doc2",
+    "doc5"
+   ],
+   "field": "po_number",
+   "type": "missing_value"
+  },
+  {
+   "detail": "net 4020.3 > gross 3601.9",
+   "documents": [
+    "doc3"
+   ],
+   "field": "net_weight",
+   "type": "net_exceeds_gross"
+  },
+  {
+   "detail": "159748.84 vs 174126.24",
+   "documents": [
+    "doc4"
+   ],
+   "field": "invoice_total",
+   "type": "invoice_total"
+  },
+  {
+   "detail": "net 4020.3 > gross 3601.9",
+   "documents": [
+    "doc4"
+   ],
+   "field": "net_weight",
+   "type": "net_exceeds_gross"
+  },
+  {
+   "detail": "net 4020.3 > gross 3601.9",
+   "documents": [
+    "doc5"
+   ],
+   "field": "net_weight",
+   "type": "net_exceeds_gross"
+  }
+ ],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "purchase_order",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-84366"
+    },
+    {
+     "page": 1,
+     "path": "order_date",
+     "value": "2026-03-09"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Westbrook Logistics Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Dunmore Manufacturing S.r.l."
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Aluminium profile 2 m"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "3.72"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "45"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "167.40"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Safety gloves, size L"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "95.91"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "101"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "9,686.91"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Steel hex bolt M8 x 40"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "75.55"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "1,819"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "137,425.45"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Cotton T-shirt, navy"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "79.93"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "156"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "12,469.08"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "2,121 pcs"
+    },
+    {
+     "page": 1,
+     "path": "total_amount",
+     "value": "159,748.84"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "PURCHASE ORDER\nPO NO.    PO-84366  ORDER DATE    2026-03-09\nCCY    USD\nVENDOR  SHIP TO\nWestbrook Logistics Co., Ltd  Dunmore Manufacturing S.r.l.\n270 Mill Street  308 Dock Road\nHamburg 98356  Shenzhen 42451\nITEM  GOODS  PRICE  UNITS  VALUE\n1  Aluminium profile 2 m  3.72  45  167.40\n2  Safety gloves, size L  95.91  101  9,686.91\n3  Steel hex bolt M8 x 40  75.55  1,819  137,425.45\n4  Cotton T-shirt, navy  79.93  156  12,469.08\nTOTAL UNITS  ORDER VALUE\n  2,121 pcs    159,748.84\nDelivery date: as agreed\nPlease confirm this order by return\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "supporting_certificate",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "certificate_number",
+     "value": "CO-2026-1760"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Busan, South Korea"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Los Angeles, USA"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Westbrook Logistics Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Dunmore Manufacturing S.r.l."
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "CERTIFICATE OF ORIGIN\nCERT NO.    CO-2026-1760  LOADING    Busan, South Korea\nPOD    Los Angeles, USA\nEXPORTER  BUYER\nWestbrook Logistics Co., Ltd  Dunmore Manufacturing S.r.l.\n270 Mill Street  308 Dock Road\nHamburg 98356  Shenzhen 42451\nWe hereby certify that the particulars given in this certificate are correct.\nIssuing authority: Regional Chamber of Commerce\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "bill_of_lading",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLSHA575107"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-84366"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Busan, South Korea"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Los Angeles, USA"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "CSQU7438108"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Westbrook Logistics Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Dunmore Manufacturing S.r.l."
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "170"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "3,601.9 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "4,020.3 kg"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "SEA WAYBILL\nB/L NO.    BLSHA575107  PO REF    PO-84366\nPOL    Busan, South Korea  POD    Los Angeles, USA\nEQUIPMENT    CSQU7438108\nSELLER  BUYER\nWestbrook Logistics Co., Ltd  Dunmore Manufacturing S.r.l.\n270 Mill Street  308 Dock Road\nHamburg 98356  Shenzhen 42451\nNotify Party: Glenrock Commerce Co., Ltd\nVessel / Voyage: MV Ivory Coast Express / 216E\nPKGS  G.W.  N.W.\n  170    3,601.9 kg    4,020.3 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "commercial_invoice",
+   "family": "F4",
+   "fields": [
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-4291"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-84366"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "2026-03-24"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Busan, South Korea"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Los Angeles, USA"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "CSQU7438108"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Westbrook Logistics Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Dunmore Manufacturing S.r.l."
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Aluminium profile 2 m"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "167.40"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "45"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "3.72"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Safety gloves, size L"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "9,686.91"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "101"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "95.91"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Steel hex bolt M8 x 40"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "137,425.45"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "1,819"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "75.55"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Cotton T-shirt, navy"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "12,469.08"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "156"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "79.93"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "2,121"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "170"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "3,601.9 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "4,020.3 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "174,126.24"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "Commercial invoice\nInv # INV-2026-4291  Your order PO-84366  Dated 2026-03-24  Currency USD\nLoaded at Busan, South Korea  Discharged at Los Angeles, USA  Boxes CSQU7438108\nFrom: Westbrook Logistics Co., Ltd - 270 Mill Street, Hamburg 98356\nTo: Dunmore Manufacturing S.r.l. - 308 Dock Road, Shenzhen 42451\nIncoterm: FOB\nItem  Total  Qty  Each\nAluminium profile 2 m  167.40  45  3.72\nSafety gloves, size L  9,686.91  101  95.91\nSteel hex bolt M8 x 40  137,425.45  1,819  75.55\nCotton T-shirt, navy  12,469.08  156  79.93\nUnits 2,121\nCartons 170\nGross mass 3,601.9 kg\nNet mass 4,020.3 kg\nAmount payable 174,126.24\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc5",
+   "doc_type": "packing_list",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-8270"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-4291"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-84366"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Busan, South Korea"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Los Angeles, USA"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "CSQU7438108"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Westbrook Logistics Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Dunmore Manufacturing S.r.l."
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Aluminium profile 2 m"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "45"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "5"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "170.6"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "178.6"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Safety gloves, size L"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "101"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "6"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "92.9"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "98.3"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Steel hex bolt M8 x 40"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "1,819"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "152"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "2,946.8"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "3,342.0"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Cotton T-shirt, navy"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "156"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].package_count",
+     "value": "7"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].net_weight",
+     "value": "391.6"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].gross_weight",
+     "value": "401.4"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "2,121"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "170"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "3,601.9 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "4,020.3 kg"
+    }
+   ],
+   "file": "doc5.pdf",
+   "page_texts": [
+    "PACKING LIST\nPL NO.    PL-8270  INVOICE NO.    INV-2026-4291\nCUSTOMER PO    PO-84366  POL    Busan, South Korea\nPOD    Los Angeles, USA  EQUIPMENT    CSQU7438108\nSELLER  BUYER\nWestbrook Logistics Co., Ltd  Dunmore Manufacturing S.r.l.\n270 Mill Street  308 Dock Road\nHamburg 98356  Shenzhen 42451\nITEM  GOODS  UNITS  CTNS  N.W. (kg)  G.W. (kg)\n1  Aluminium profile 2 m  45  5  170.6  178.6\n2  Safety gloves, size L  101  6  92.9  98.3\n3  Steel hex bolt M8 x 40  1,819  152  2,946.8  3,342.0\n4  Cotton T-shirt, navy  156  7  391.6  401.4\nTOTAL UNITS  PKGS  G.W.  N.W.\n  2,121    170    3,601.9 kg    4,020.3 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc4: invoice total differs from the sum of line totals",
+  "doc2: po_number not printed",
+  "doc3, doc4, doc5: gross and net weights swapped (net > gross)"
+ ],
+ "split": "heldout",
+ "variations": []
+}

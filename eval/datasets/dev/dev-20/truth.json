@@ -1,0 +1,781 @@
+{
+ "bundle_id": "dev-20",
+ "categories": [
+  "currency",
+  "reference_party",
+  "scanned_pages"
+ ],
+ "discrepancies": [
+  {
+   "detail": "valemont manufacturing pte ltd vs redfern supply inc",
+   "documents": [
+    "doc1",
+    "doc2"
+   ],
+   "field": "consignee",
+   "type": "mismatch"
+  },
+  {
+   "detail": "valemont manufacturing pte ltd vs redfern supply inc",
+   "documents": [
+    "doc1",
+    "doc3"
+   ],
+   "field": "consignee",
+   "type": "mismatch"
+  },
+  {
+   "detail": "valemont manufacturing pte ltd vs redfern supply inc",
+   "documents": [
+    "doc1",
+    "doc4"
+   ],
+   "field": "consignee",
+   "type": "mismatch"
+  },
+  {
+   "detail": "valemont manufacturing pte ltd vs redfern supply inc",
+   "documents": [
+    "doc1",
+    "doc5"
+   ],
+   "field": "consignee",
+   "type": "mismatch"
+  },
+  {
+   "detail": "EUR vs GBP",
+   "documents": [
+    "doc2",
+    "doc5"
+   ],
+   "field": "currency",
+   "type": "mismatch"
+  }
+ ],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "supporting_certificate",
+   "family": "F2",
+   "fields": [
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Yarrow Components S.A."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Valemont Manufacturing Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "certificate_number",
+     "value": "CO-2026-7912"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-49344"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Busan, South Korea"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Felixstowe, United Kingdom"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "Certificate of Origin\nExporter  Certificate Number  CO-2026-7912\nYarrow Components S.A.  Order Reference  PO-49344\n34 Canal Street  Loaded at  Busan, South Korea\nLos Angeles 73159\nImporter\nValemont Manufacturing Pte Ltd\n322 Market Square\nShenzhen 60974\nDischarge Port  Felixstowe, United Kingdom\nWe hereby certify that the particulars given in this certificate are correct.\nIssuing authority: Regional Chamber of Commerce\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "purchase_order",
+   "family": "F2",
+   "fields": [
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Yarrow Components S.A."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Redfern Supply Inc"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-49344"
+    },
+    {
+     "page": 1,
+     "path": "order_date",
+     "value": "2026-01-11"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "EUR"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Nylon rope 12 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "86"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "203.41"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "17,493.26"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Brass valve 3/4 in"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "233"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "124.56"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "29,022.48"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Polyester fabric roll"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "591"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "37.09"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "21,920.19"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Hinge assembly 40 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "191"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "58.23"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "11,121.93"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Power adapter 12 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "97"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].unit_price",
+     "value": "163.10"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].line_total",
+     "value": "15,820.70"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "Glass jar 500 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "190"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].unit_price",
+     "value": "75.65"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].line_total",
+     "value": "14,373.50"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "1,388"
+    },
+    {
+     "page": 1,
+     "path": "total_amount",
+     "value": "109,752.06"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "Purchase Order\nSupplier  Order Number  PO-49344\nYarrow Components S.A.  Order Date  2026-01-11\n34 Canal Street  Currency Code  EUR\nLos Angeles 73159\nBuyer\nRedfern Supply Inc\n342 Commerce Way\nHamburg 83853\nDescription of Goods  Quantity  Unit Price  Line Total\nNylon rope 12 mm  86  203.41  17,493.26\nBrass valve 3/4 in  233  124.56  29,022.48\nPolyester fabric roll  591  37.09  21,920.19\nHinge assembly 40 mm  191  58.23  11,121.93\nPower adapter 12 V  97  163.10  15,820.70\nGlass jar 500 ml  190  75.65  14,373.50\nTotal Qty 1,388\nTotal Amount 109,752.06\nDelivery date: as agreed\nPlease confirm this order by return\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "bill_of_lading",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLSHA126591"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-49344"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Busan, South Korea"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Felixstowe, United Kingdom"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "GESU0032105"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MSCU7713859"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Yarrow Components S.A."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Redfern Supply Inc"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "38"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "4,062.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "4,013.9 kg"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "BILL OF LADING\nB/L No.: BLSHA126591\nShipper's Ref (PO): PO-49344\nPort of Loading: Busan, South Korea\nPort of Discharge: Felixstowe, United Kingdom\nContainer No.: GESU0032105, MSCU7713859\nShipper:\nYarrow Components S.A.\n34 Canal Street\nLos Angeles 73159\nConsignee:\nRedfern Supply Inc\n342 Commerce Way\nHamburg 83853\nNotify Party: Corvane Commerce Pte Ltd\nVessel / Voyage: MV Redfern Trader / 451E\nTotal Packages: 38\nGross Weight: 4,062.8 kg\nNet Weight: 4,013.9 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "packing_list",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-4961"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-1077"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-49344"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Busan, South Korea"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Felixstowe, United Kingdom"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "GESU0032105"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MSCU7713859"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Yarrow Components S.A."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Redfern Supply Inc"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Nylon rope 12 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "86 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "1"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "19.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "17.2 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Brass valve 3/4 in"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "233 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "10"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "925.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "918.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Polyester fabric roll"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "591 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "6"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "2,331.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "2,322.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Hinge assembly 40 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "191 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].package_count",
+     "value": "8"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].gross_weight",
+     "value": "480.4 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].net_weight",
+     "value": "466.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Power adapter 12 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "97 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].package_count",
+     "value": "5"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].gross_weight",
+     "value": "72.5 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].net_weight",
+     "value": "64.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "Glass jar 500 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "190 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].package_count",
+     "value": "8"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].gross_weight",
+     "value": "234.1 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].net_weight",
+     "value": "226.1 kg"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "1,388 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "38"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "4,062.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "4,013.9 kg"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "PACKING LIST\nPacking List No.: PL-4961\nInvoice No.: INV-2026-1077\nPO Number: PO-49344\nPort of Loading: Busan, South Korea\nPort of Discharge: Felixstowe, United Kingdom\nContainer No.: GESU0032105, MSCU7713859\nShipper:\nYarrow Components S.A.\n34 Canal Street\nLos Angeles 73159\nConsignee:\nRedfern Supply Inc\n342 Commerce Way\nHamburg 83853\nDescription  Qty  Pkgs  Gross  Net\n--------------------------------------------------------------------------------------------\nNylon rope 12 mm  86 pcs  1  19.8 kg  17.2 kg\nBrass valve 3/4 in  233 pcs  10  925.0 kg  918.0 kg\nPolyester fabric roll  591 pcs  6  2,331.0 kg  2,322.6 kg\nHinge assembly 40 mm  191 pcs  8  480.4 kg  466.0 kg\nPower adapter 12 V  97 pcs  5  72.5 kg  64.0 kg\nGlass jar 500 ml  190 pcs  8  234.1 kg  226.1 kg\nTotal Quantity: 1,388 pcs\nTotal Packages: 38\nGross Weight: 4,062.8 kg\nNet Weight: 4,013.9 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc5",
+   "doc_type": "commercial_invoice",
+   "family": "F2",
+   "fields": [
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Yarrow Components S.A."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Redfern Supply Inc"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-1077"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-49344"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "2026-02-12"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "GBP"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Busan, South Korea"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Felixstowe, United Kingdom"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "GESU0032105"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MSCU7713859"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Nylon rope 12 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "86"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "203.41"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "17,493.26"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Brass valve 3/4 in"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "233"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "124.56"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "29,022.48"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Polyester fabric roll"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "591"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "37.09"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "21,920.19"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Hinge assembly 40 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "191"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "58.23"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "11,121.93"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Power adapter 12 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "97"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].unit_price",
+     "value": "163.10"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].line_total",
+     "value": "15,820.70"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "Glass jar 500 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "190"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].unit_price",
+     "value": "75.65"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].line_total",
+     "value": "14,373.50"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "1,388"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "38"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "4,062.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "4,013.9 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "109,752.06"
+    }
+   ],
+   "file": "doc5.pdf",
+   "page_texts": [
+    "Commercial Invoice\nExporter  Invoice Number  INV-2026-1077\nYarrow Components S.A.  Order Reference  PO-49344\n34 Canal Street  Date of Invoice  2026-02-12\nLos Angeles 73159  Currency Code  GBP\nImporter  Loading Port  Busan, South Korea\nRedfern Supply Inc\n342 Commerce Way\nHamburg 83853\nDischarge Port  Felixstowe, United Kingdom\nContainers  GESU0032105, MSCU7713859\nIncoterm: EXW\nDescription of Goods  Quantity  Unit Price  Line Total\nNylon rope 12 mm  86  203.41  17,493.26\nBrass valve 3/4 in  233  124.56  29,022.48\nPolyester fabric roll  591  37.09  21,920.19\nHinge assembly 40 mm  191  58.23  11,121.93\nPower adapter 12 V  97  163.10  15,820.70\nGlass jar 500 ml  190  75.65  14,373.50\nTotal Qty 1,388\nNo. of Packages 38\nGross Wt 4,062.8 kg\nNet Wt 4,013.9 kg\nTotal Amount 109,752.06\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": true
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc2: currency EUR differs from the invoice",
+  "doc1: consignee differs from the other documents",
+  "doc5: scanned (image only, no text layer)"
+ ],
+ "split": "dev",
+ "variations": []
+}

@@ -1,0 +1,127 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 1
+/Kids [ 4 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F3 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Roman
+/Encoding /WinAnsiEncoding
+>>
+/F4 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F5 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier
+/Encoding /WinAnsiEncoding
+>>
+/F6 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 5 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 1816
+>>
+stream
+BT /F6 13.5 Tf 50.0 750.0 Td (Purchase order) Tj ET
+BT /F5 8.5 Tf 50.0 726.3 Td (Order # PO-74861) Tj ET
+BT /F5 8.5 Tf 152.3 726.3 Td (Ordered 2026-10-07) Tj ET
+BT /F5 8.5 Tf 265.2 726.3 Td (Currency USD) Tj ET
+BT /F5 8.5 Tf 50.0 707.8 Td (Supplier: Marrow Imports S.r.l. - 26 Industrial Park Ave, Shenzhen 68602) Tj ET
+BT /F5 8.5 Tf 50.0 694.7 Td (Ship to: Marrow Imports LLC - 236 Canal Street, Los Angeles 28650) Tj ET
+BT /F6 8.5 Tf 50.0 676.2 Td (Item) Tj ET
+BT /F6 8.5 Tf 240.0 676.2 Td (Total) Tj ET
+BT /F6 8.5 Tf 324.0 676.2 Td (Qty) Tj ET
+BT /F6 8.5 Tf 386.0 676.2 Td (Each) Tj ET
+BT /F5 8.5 Tf 50.0 663.0 Td (Plastic crate 40 L) Tj ET
+BT /F5 8.5 Tf 240.0 663.0 Td (146,362.58) Tj ET
+BT /F5 8.5 Tf 324.0 663.0 Td (1,918) Tj ET
+BT /F5 8.5 Tf 386.0 663.0 Td (76.31) Tj ET
+BT /F5 8.5 Tf 50.0 649.9 Td (Wooden pallet 1200 x 800) Tj ET
+BT /F5 8.5 Tf 240.0 649.9 Td (2,523.33) Tj ET
+BT /F5 8.5 Tf 324.0 649.9 Td (159) Tj ET
+BT /F5 8.5 Tf 386.0 649.9 Td (15.87) Tj ET
+BT /F5 8.5 Tf 50.0 636.7 Td (Spring clip 30 mm) Tj ET
+BT /F5 8.5 Tf 240.0 636.7 Td (10,299.23) Tj ET
+BT /F5 8.5 Tf 324.0 636.7 Td (79) Tj ET
+BT /F5 8.5 Tf 386.0 636.7 Td (130.37) Tj ET
+BT /F5 8.5 Tf 50.0 623.5 Td (Nylon rope 12 mm) Tj ET
+BT /F5 8.5 Tf 240.0 623.5 Td (193,208.40) Tj ET
+BT /F5 8.5 Tf 324.0 623.5 Td (1,148) Tj ET
+BT /F5 8.5 Tf 386.0 623.5 Td (168.30) Tj ET
+BT /F5 8.5 Tf 50.0 610.3 Td (Cable tie 200 mm) Tj ET
+BT /F5 8.5 Tf 240.0 610.3 Td (19,223.38) Tj ET
+BT /F5 8.5 Tf 324.0 610.3 Td (118) Tj ET
+BT /F5 8.5 Tf 386.0 610.3 Td (162.91) Tj ET
+BT /F5 8.5 Tf 330.0 590.6 Td (Units 3,422) Tj ET
+BT /F5 8.5 Tf 330.0 577.4 Td (Order value 371,616.92) Tj ET
+BT /F5 7.5 Tf 50.0 557.6 Td (Delivery date: as agreed) Tj ET
+BT /F5 7.5 Tf 50.0 545.8 Td (Please confirm this order by return) Tj ET
+BT /F5 6.5 Tf 480.0 30.0 Td (Page 1 of 1) Tj ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000113 00000 n 
+0000000162 00000 n 
+0000000809 00000 n 
+trailer
+<<
+/Size 6
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+2677
+%%EOF

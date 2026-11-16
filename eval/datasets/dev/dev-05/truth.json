@@ -1,0 +1,599 @@
+{
+ "bundle_id": "dev-05",
+ "categories": [
+  "missing_value",
+  "net_exceeds_gross"
+ ],
+ "discrepancies": [
+  {
+   "detail": "present on one document only",
+   "documents": [
+    "doc1",
+    "doc2"
+   ],
+   "field": "po_number",
+   "type": "missing_value"
+  },
+  {
+   "detail": "present on one document only",
+   "documents": [
+    "doc1",
+    "doc3"
+   ],
+   "field": "po_number",
+   "type": "missing_value"
+  },
+  {
+   "detail": "present on one document only",
+   "documents": [
+    "doc1",
+    "doc4"
+   ],
+   "field": "po_number",
+   "type": "missing_value"
+  },
+  {
+   "detail": "present on one document only",
+   "documents": [
+    "doc1",
+    "doc5"
+   ],
+   "field": "po_number",
+   "type": "missing_value"
+  },
+  {
+   "detail": "net 1513.7 > gross 1450.0",
+   "documents": [
+    "doc1"
+   ],
+   "field": "net_weight",
+   "type": "net_exceeds_gross"
+  },
+  {
+   "detail": "net 1513.7 > gross 1450.0",
+   "documents": [
+    "doc2"
+   ],
+   "field": "net_weight",
+   "type": "net_exceeds_gross"
+  },
+  {
+   "detail": "net 1513.7 > gross 1450.0",
+   "documents": [
+    "doc5"
+   ],
+   "field": "net_weight",
+   "type": "net_exceeds_gross"
+  }
+ ],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "bill_of_lading",
+   "family": "F2",
+   "fields": [
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Redfern Commerce LLC"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Ashgrove Engineering Inc"
+    },
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLNGB157728"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Shenzhen, China"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Ho Chi Minh City, Vietnam"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "HLXU8138940"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MAEU1273115"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "MAEU2584512"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "31"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "1,450.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "1,513.7 kg"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "Bill of Lading\nExporter  B/L Number  BLNGB157728\nRedfern Commerce LLC  Loading Port  Shenzhen, China\n6 Dock Road\nValencia 55544\nImporter\nAshgrove Engineering Inc\n16 Commerce Way\nValencia 6484\nDischarge Port  Ho Chi Minh City, Vietnam\nContainers  HLXU8138940, MAEU1273115, MAEU2584512\nNotify Party: Umber Logistics S.r.l.\nVessel / Voyage: MV Corvane Trader / 807N\nNo. of Packages 31\nGross Wt 1,450.0 kg\nNet Wt 1,513.7 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "packing_list",
+   "family": "F2",
+   "fields": [
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Redfern Commerce LLC"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Ashgrove Engineering Inc"
+    },
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-8739"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-1792"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-59047"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Shenzhen, China"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Ho Chi Minh City, Vietnam"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "HLXU8138940"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MAEU1273115"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "MAEU2584512"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Ball bearing 6204"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "45 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "65.7 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "68.1 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Plastic crate 40 L"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "19"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "379 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "1,315.1 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "1,368.3 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "LED panel 600 x 600"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "9"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "87 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "59.2 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "65.5 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Solar cell 5 W"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].package_count",
+     "value": "1"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "100 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].net_weight",
+     "value": "10.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].gross_weight",
+     "value": "11.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "611 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "31"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "1,450.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "1,513.7 kg"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "Packing List\nExporter  Packing List Number  PL-8739\nRedfern Commerce LLC  Invoice Number  INV-2026-1792\n6 Dock Road  Order Reference  PO-59047\nValencia 55544  Loading Port  Shenzhen, China\nImporter\nAshgrove Engineering Inc\n16 Commerce Way\nValencia 6484\nDischarge Port  Ho Chi Minh City, Vietnam\nContainers  HLXU8138940, MAEU1273115, MAEU2584512\nDescription of Goods  Cartons  Quantity  Net Wt  Gross Wt\nBall bearing 6204  2  45 pcs  65.7 kg  68.1 kg\nPlastic crate 40 L  19  379 pcs  1,315.1 kg  1,368.3 kg\nLED panel 600 x 600  9  87 pcs  59.2 kg  65.5 kg\nSolar cell 5 W  1  100 pcs  10.0 kg  11.8 kg\nTotal Qty 611 pcs\nNo. of Packages 31\nGross Wt 1,450.0 kg\nNet Wt 1,513.7 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "supporting_certificate",
+   "family": "F2",
+   "fields": [
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Redfern Commerce LLC"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Ashgrove Engineering Inc"
+    },
+    {
+     "page": 1,
+     "path": "certificate_number",
+     "value": "CO-2026-6457"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-59047"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Shenzhen, China"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Ho Chi Minh City, Vietnam"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "Certificate of Origin\nExporter  Certificate Number  CO-2026-6457\nRedfern Commerce LLC  Order Reference  PO-59047\n6 Dock Road  Loaded at  Shenzhen, China\nValencia 55544\nImporter\nAshgrove Engineering Inc\n16 Commerce Way\nValencia 6484\nDischarge Port  Ho Chi Minh City, Vietnam\nWe hereby certify that the particulars given in this certificate are correct.\nIssuing authority: Regional Chamber of Commerce\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "delivery_instruction",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "reference_number",
+     "value": "DI-8293"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-59047"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Ho Chi Minh City, Vietnam"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "HLXU8138940"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MAEU1273115"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "MAEU2584512"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Ashgrove Engineering Inc"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "31"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "DELIVERY INSTRUCTION\nReference: DI-8293\nPO Number: PO-59047\nDischarge Port: Ho Chi Minh City, Vietnam\nContainer No.: HLXU8138940, MAEU1273115, MAEU2584512\nDeliver To:\nAshgrove Engineering Inc\n16 Commerce Way\nValencia 6484\nTotal Packages: 31\nRelease to the nominated haulier on presentation of this instruction.\nDelivery address: consignee warehouse, dock 4\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc5",
+   "doc_type": "commercial_invoice",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-1792"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-59047"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "2026-05-30"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "EUR"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Shenzhen, China"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Ho Chi Minh City, Vietnam"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "HLXU8138940"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MAEU1273115"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "MAEU2584512"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Redfern Commerce LLC"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Ashgrove Engineering Inc"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Ball bearing 6204"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "45"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "39.27"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "1,767.15"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Plastic crate 40 L"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "379"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "176.99"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "67,079.21"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "LED panel 600 x 600"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "87"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "200.71"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "17,461.77"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Solar cell 5 W"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "100"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "161.24"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "16,124.00"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "611"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "31"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "1,450.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "1,513.7 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "102,432.13"
+    }
+   ],
+   "file": "doc5.pdf",
+   "page_texts": [
+    "COMMERCIAL INVOICE\nInvoice No.: INV-2026-1792\nPO Number: PO-59047\nInvoice Date: 2026-05-30\nCurrency: EUR\nPort of Loading: Shenzhen, China\nPort of Discharge: Ho Chi Minh City, Vietnam\nContainer No.: HLXU8138940, MAEU1273115, MAEU2584512\nShipper:\nRedfern Commerce LLC\n6 Dock Road\nValencia 55544\nConsignee:\nAshgrove Engineering Inc\n16 Commerce Way\nValencia 6484\nIncoterm: DAP\nNo.  Description  Qty  Unit Price  Amount\n--------------------------------------------------------------------------------------------\n1  Ball bearing 6204  45  39.27  1,767.15\n2  Plastic crate 40 L  379  176.99  67,079.21\n3  LED panel 600 x 600  87  200.71  17,461.77\n4  Solar cell 5 W  100  161.24  16,124.00\nTotal Quantity: 611\nTotal Packages: 31\nGross Weight: 1,450.0 kg\nNet Weight: 1,513.7 kg\nInvoice Total: 102,432.13\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc1: po_number not printed",
+  "doc1, doc2, doc5: gross and net weights swapped (net > gross)"
+ ],
+ "split": "dev",
+ "variations": []
+}

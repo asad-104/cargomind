@@ -1,0 +1,420 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 3
+/Kids [ 4 0 R 6 0 R 8 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F3 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Roman
+/Encoding /WinAnsiEncoding
+>>
+/F4 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F5 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier
+/Encoding /WinAnsiEncoding
+>>
+/F6 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 5 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 3425
+>>
+stream
+0.60 w 45.0 733.9 m 565.0 733.9 l S
+0.60 w 45.0 719.9 m 565.0 719.9 l S
+0.60 w 45.0 706.0 m 565.0 706.0 l S
+0.60 w 45.0 690.0 m 565.0 690.0 l S
+0.60 w 45.0 580.0 m 565.0 580.0 l S
+BT /F2 14.0 Tf 50.0 750.0 Td (COMMERCIAL INVOICE) Tj ET
+BT /F2 7.5 Tf 50.0 724.9 Td (INVOICE NO.) Tj ET
+BT /F1 9.0 Tf 50.0 724.9 Td () Tj ET
+BT /F1 9.0 Tf 120.0 724.9 Td (INV-2026-7746) Tj ET
+BT /F2 7.5 Tf 308.0 724.9 Td (CUSTOMER PO) Tj ET
+BT /F1 9.0 Tf 308.0 724.9 Td () Tj ET
+BT /F1 9.0 Tf 378.0 724.9 Td (PO-34358) Tj ET
+BT /F2 7.5 Tf 50.0 710.9 Td (DATE) Tj ET
+BT /F1 9.0 Tf 50.0 710.9 Td () Tj ET
+BT /F1 9.0 Tf 120.0 710.9 Td (May 28, 2026) Tj ET
+BT /F2 7.5 Tf 308.0 710.9 Td (CCY) Tj ET
+BT /F1 9.0 Tf 308.0 710.9 Td () Tj ET
+BT /F1 9.0 Tf 378.0 710.9 Td (EUR) Tj ET
+BT /F2 7.5 Tf 50.0 697.0 Td (POL) Tj ET
+BT /F1 9.0 Tf 50.0 697.0 Td () Tj ET
+BT /F1 9.0 Tf 120.0 697.0 Td (Valencia, Spain) Tj ET
+BT /F2 7.5 Tf 308.0 697.0 Td (POD) Tj ET
+BT /F1 9.0 Tf 308.0 697.0 Td () Tj ET
+BT /F1 9.0 Tf 378.0 697.0 Td (Los Angeles, USA) Tj ET
+BT /F2 9.0 Tf 50.0 674.7 Td (SELLER) Tj ET
+BT /F2 9.0 Tf 308.0 674.7 Td (BUYER) Tj ET
+BT /F1 9.0 Tf 50.0 660.7 Td (Silverline Supply GmbH) Tj ET
+BT /F1 9.0 Tf 308.0 660.7 Td (Pinecrest Manufacturing GmbH) Tj ET
+BT /F1 9.0 Tf 50.0 646.8 Td (375 Riverside Drive) Tj ET
+BT /F1 9.0 Tf 308.0 646.8 Td (116 Quay Street) Tj ET
+BT /F1 9.0 Tf 50.0 632.8 Td (Shenzhen 33987) Tj ET
+BT /F1 9.0 Tf 308.0 632.8 Td (Los Angeles 26726) Tj ET
+BT /F1 9.0 Tf 50.0 613.3 Td (EQUIPMENT) Tj ET
+BT /F1 9.0 Tf 170.0 613.3 Td (TGHU8876487, TCNU1887976) Tj ET
+BT /F1 8.0 Tf 50.0 596.5 Td (Incoterm: CIF) Tj ET
+BT /F2 9.0 Tf 50.0 584.0 Td (ITEM) Tj ET
+BT /F2 9.0 Tf 78.0 584.0 Td (GOODS) Tj ET
+BT /F2 9.0 Tf 268.0 584.0 Td (PRICE) Tj ET
+BT /F2 9.0 Tf 340.0 584.0 Td (UNITS) Tj ET
+BT /F2 9.0 Tf 402.0 584.0 Td (VALUE) Tj ET
+BT /F1 9.0 Tf 50.0 570.0 Td (1) Tj ET
+BT /F1 9.0 Tf 78.0 570.0 Td (Gear motor 24 V) Tj ET
+BT /F1 9.0 Tf 268.0 570.0 Td (178.78) Tj ET
+BT /F1 9.0 Tf 340.0 570.0 Td (185) Tj ET
+BT /F1 9.0 Tf 402.0 570.0 Td (33,074.30) Tj ET
+BT /F1 9.0 Tf 50.0 556.1 Td (2) Tj ET
+BT /F1 9.0 Tf 78.0 556.1 Td (Garden hose 15 m) Tj ET
+BT /F1 9.0 Tf 268.0 556.1 Td (35.65) Tj ET
+BT /F1 9.0 Tf 340.0 556.1 Td (153) Tj ET
+BT /F1 9.0 Tf 402.0 556.1 Td (5,454.45) Tj ET
+BT /F1 9.0 Tf 50.0 542.1 Td (3) Tj ET
+BT /F1 9.0 Tf 78.0 542.1 Td (Desk lamp, black) Tj ET
+BT /F1 9.0 Tf 268.0 542.1 Td (28.42) Tj ET
+BT /F1 9.0 Tf 340.0 542.1 Td (2,058) Tj ET
+BT /F1 9.0 Tf 402.0 542.1 Td (58,488.36) Tj ET
+BT /F1 9.0 Tf 50.0 528.2 Td (4) Tj ET
+BT /F1 9.0 Tf 78.0 528.2 Td (Rubber gasket 25 mm) Tj ET
+BT /F1 9.0 Tf 268.0 528.2 Td (220.98) Tj ET
+BT /F1 9.0 Tf 340.0 528.2 Td (589) Tj ET
+BT /F1 9.0 Tf 402.0 528.2 Td (130,157.22) Tj ET
+BT /F1 9.0 Tf 50.0 514.2 Td (5) Tj ET
+BT /F1 9.0 Tf 78.0 514.2 Td (Nylon rope 12 mm) Tj ET
+BT /F1 9.0 Tf 268.0 514.2 Td (71.54) Tj ET
+BT /F1 9.0 Tf 340.0 514.2 Td (159) Tj ET
+BT /F1 9.0 Tf 402.0 514.2 Td (11,374.86) Tj ET
+BT /F1 9.0 Tf 50.0 500.3 Td (6) Tj ET
+BT /F1 9.0 Tf 78.0 500.3 Td (Brass valve 3/4 in) Tj ET
+BT /F1 9.0 Tf 268.0 500.3 Td (70.20) Tj ET
+BT /F1 9.0 Tf 340.0 500.3 Td (1,369) Tj ET
+BT /F1 9.0 Tf 402.0 500.3 Td (96,103.80) Tj ET
+BT /F1 9.0 Tf 50.0 486.3 Td (7) Tj ET
+BT /F1 9.0 Tf 78.0 486.3 Td (LED panel 600 x 600) Tj ET
+BT /F1 9.0 Tf 268.0 486.3 Td (120.67) Tj ET
+BT /F1 9.0 Tf 340.0 486.3 Td (13) Tj ET
+BT /F1 9.0 Tf 402.0 486.3 Td (1,568.71) Tj ET
+BT /F1 7.0 Tf 480.0 30.0 Td (Page 1 of 3) Tj ET
+endstream
+endobj
+6 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F3 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Roman
+/Encoding /WinAnsiEncoding
+>>
+/F4 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F5 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier
+/Encoding /WinAnsiEncoding
+>>
+/F6 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 7 0 R
+>>
+endobj
+7 0 obj
+<<
+/Length 4466
+>>
+stream
+0.60 w 45.0 725.1 m 565.0 725.1 l S
+BT /F1 9.0 Tf 50.0 750.0 Td (INVOICE NO. INV-2026-7746 \(continued\)) Tj ET
+BT /F2 9.0 Tf 50.0 729.1 Td (ITEM) Tj ET
+BT /F2 9.0 Tf 78.0 729.1 Td (GOODS) Tj ET
+BT /F2 9.0 Tf 268.0 729.1 Td (PRICE) Tj ET
+BT /F2 9.0 Tf 340.0 729.1 Td (UNITS) Tj ET
+BT /F2 9.0 Tf 402.0 729.1 Td (VALUE) Tj ET
+BT /F1 9.0 Tf 50.0 715.1 Td (8) Tj ET
+BT /F1 9.0 Tf 78.0 715.1 Td (Ceramic mug 350 ml) Tj ET
+BT /F1 9.0 Tf 268.0 715.1 Td (99.94) Tj ET
+BT /F1 9.0 Tf 340.0 715.1 Td (92) Tj ET
+BT /F1 9.0 Tf 402.0 715.1 Td (9,194.48) Tj ET
+BT /F1 9.0 Tf 50.0 701.2 Td (9) Tj ET
+BT /F1 9.0 Tf 78.0 701.2 Td (PVC pipe 32 mm) Tj ET
+BT /F1 9.0 Tf 268.0 701.2 Td (148.00) Tj ET
+BT /F1 9.0 Tf 340.0 701.2 Td (1,753) Tj ET
+BT /F1 9.0 Tf 402.0 701.2 Td (259,444.00) Tj ET
+BT /F1 9.0 Tf 50.0 687.2 Td (10) Tj ET
+BT /F1 9.0 Tf 78.0 687.2 Td (Zinc washer 10 mm) Tj ET
+BT /F1 9.0 Tf 268.0 687.2 Td (51.41) Tj ET
+BT /F1 9.0 Tf 340.0 687.2 Td (64) Tj ET
+BT /F1 9.0 Tf 402.0 687.2 Td (3,290.24) Tj ET
+BT /F1 9.0 Tf 50.0 673.3 Td (11) Tj ET
+BT /F1 9.0 Tf 78.0 673.3 Td (Hydraulic hose 1/2 in) Tj ET
+BT /F1 9.0 Tf 268.0 673.3 Td (62.13) Tj ET
+BT /F1 9.0 Tf 340.0 673.3 Td (54) Tj ET
+BT /F1 9.0 Tf 402.0 673.3 Td (3,355.02) Tj ET
+BT /F1 9.0 Tf 50.0 659.3 Td (12) Tj ET
+BT /F1 9.0 Tf 78.0 659.3 Td (Safety gloves, size L) Tj ET
+BT /F1 9.0 Tf 268.0 659.3 Td (235.64) Tj ET
+BT /F1 9.0 Tf 340.0 659.3 Td (102) Tj ET
+BT /F1 9.0 Tf 402.0 659.3 Td (24,035.28) Tj ET
+BT /F1 9.0 Tf 50.0 645.4 Td (13) Tj ET
+BT /F1 9.0 Tf 78.0 645.4 Td (Hinge assembly 40 mm) Tj ET
+BT /F1 9.0 Tf 268.0 645.4 Td (92.30) Tj ET
+BT /F1 9.0 Tf 340.0 645.4 Td (1,237) Tj ET
+BT /F1 9.0 Tf 402.0 645.4 Td (114,175.10) Tj ET
+BT /F1 9.0 Tf 50.0 631.4 Td (14) Tj ET
+BT /F1 9.0 Tf 78.0 631.4 Td (Cotton T-shirt, navy) Tj ET
+BT /F1 9.0 Tf 268.0 631.4 Td (187.51) Tj ET
+BT /F1 9.0 Tf 340.0 631.4 Td (1,291) Tj ET
+BT /F1 9.0 Tf 402.0 631.4 Td (242,075.41) Tj ET
+BT /F1 9.0 Tf 50.0 617.5 Td (15) Tj ET
+BT /F1 9.0 Tf 78.0 617.5 Td (Aluminium profile 2 m) Tj ET
+BT /F1 9.0 Tf 268.0 617.5 Td (168.88) Tj ET
+BT /F1 9.0 Tf 340.0 617.5 Td (2,050) Tj ET
+BT /F1 9.0 Tf 402.0 617.5 Td (346,204.00) Tj ET
+BT /F1 9.0 Tf 50.0 603.5 Td (16) Tj ET
+BT /F1 9.0 Tf 78.0 603.5 Td (Stainless sink 50 cm) Tj ET
+BT /F1 9.0 Tf 268.0 603.5 Td (91.04) Tj ET
+BT /F1 9.0 Tf 340.0 603.5 Td (1,208) Tj ET
+BT /F1 9.0 Tf 402.0 603.5 Td (109,976.32) Tj ET
+BT /F1 9.0 Tf 50.0 589.6 Td (17) Tj ET
+BT /F1 9.0 Tf 78.0 589.6 Td (Spring clip 30 mm) Tj ET
+BT /F1 9.0 Tf 268.0 589.6 Td (225.42) Tj ET
+BT /F1 9.0 Tf 340.0 589.6 Td (1,201) Tj ET
+BT /F1 9.0 Tf 402.0 589.6 Td (270,729.42) Tj ET
+BT /F1 9.0 Tf 50.0 575.6 Td (18) Tj ET
+BT /F1 9.0 Tf 78.0 575.6 Td (Steel hex bolt M8 x 40) Tj ET
+BT /F1 9.0 Tf 268.0 575.6 Td (118.19) Tj ET
+BT /F1 9.0 Tf 340.0 575.6 Td (170) Tj ET
+BT /F1 9.0 Tf 402.0 575.6 Td (20,092.30) Tj ET
+BT /F1 9.0 Tf 50.0 561.7 Td (19) Tj ET
+BT /F1 9.0 Tf 78.0 561.7 Td (Polyester fabric roll) Tj ET
+BT /F1 9.0 Tf 268.0 561.7 Td (174.07) Tj ET
+BT /F1 9.0 Tf 340.0 561.7 Td (2,228) Tj ET
+BT /F1 9.0 Tf 402.0 561.7 Td (387,827.96) Tj ET
+BT /F1 9.0 Tf 50.0 547.7 Td (20) Tj ET
+BT /F1 9.0 Tf 78.0 547.7 Td (Rivet 4 x 10) Tj ET
+BT /F1 9.0 Tf 268.0 547.7 Td (41.75) Tj ET
+BT /F1 9.0 Tf 340.0 547.7 Td (161) Tj ET
+BT /F1 9.0 Tf 402.0 547.7 Td (6,721.75) Tj ET
+BT /F1 9.0 Tf 50.0 533.8 Td (21) Tj ET
+BT /F1 9.0 Tf 78.0 533.8 Td (Ball bearing 6204) Tj ET
+BT /F1 9.0 Tf 268.0 533.8 Td (204.75) Tj ET
+BT /F1 9.0 Tf 340.0 533.8 Td (2,107) Tj ET
+BT /F1 9.0 Tf 402.0 533.8 Td (431,408.25) Tj ET
+BT /F1 9.0 Tf 50.0 519.8 Td (22) Tj ET
+BT /F1 9.0 Tf 78.0 519.8 Td (Copper wire 2.5 mm2) Tj ET
+BT /F1 9.0 Tf 268.0 519.8 Td (168.53) Tj ET
+BT /F1 9.0 Tf 340.0 519.8 Td (606) Tj ET
+BT /F1 9.0 Tf 402.0 519.8 Td (102,129.18) Tj ET
+BT /F1 9.0 Tf 50.0 505.9 Td (23) Tj ET
+BT /F1 9.0 Tf 78.0 505.9 Td (Cable tie 200 mm) Tj ET
+BT /F1 9.0 Tf 268.0 505.9 Td (144.56) Tj ET
+BT /F1 9.0 Tf 340.0 505.9 Td (1,159) Tj ET
+BT /F1 9.0 Tf 402.0 505.9 Td (167,545.04) Tj ET
+BT /F1 9.0 Tf 50.0 491.9 Td (24) Tj ET
+BT /F1 9.0 Tf 78.0 491.9 Td (Wooden pallet 1200 x 800) Tj ET
+BT /F1 9.0 Tf 268.0 491.9 Td (220.28) Tj ET
+BT /F1 9.0 Tf 340.0 491.9 Td (49) Tj ET
+BT /F1 9.0 Tf 402.0 491.9 Td (10,793.72) Tj ET
+BT /F1 9.0 Tf 50.0 478.0 Td (25) Tj ET
+BT /F1 9.0 Tf 78.0 478.0 Td (Glass jar 500 ml) Tj ET
+BT /F1 9.0 Tf 268.0 478.0 Td (127.90) Tj ET
+BT /F1 9.0 Tf 340.0 478.0 Td (1,762) Tj ET
+BT /F1 9.0 Tf 402.0 478.0 Td (225,359.80) Tj ET
+BT /F1 7.0 Tf 480.0 30.0 Td (Page 2 of 3) Tj ET
+endstream
+endobj
+8 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F3 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Roman
+/Encoding /WinAnsiEncoding
+>>
+/F4 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F5 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier
+/Encoding /WinAnsiEncoding
+>>
+/F6 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 9 0 R
+>>
+endobj
+9 0 obj
+<<
+/Length 1823
+>>
+stream
+0.60 w 45.0 725.1 m 565.0 725.1 l S
+BT /F1 9.0 Tf 50.0 750.0 Td (INVOICE NO. INV-2026-7746 \(continued\)) Tj ET
+BT /F2 9.0 Tf 50.0 729.1 Td (ITEM) Tj ET
+BT /F2 9.0 Tf 78.0 729.1 Td (GOODS) Tj ET
+BT /F2 9.0 Tf 268.0 729.1 Td (PRICE) Tj ET
+BT /F2 9.0 Tf 340.0 729.1 Td (UNITS) Tj ET
+BT /F2 9.0 Tf 402.0 729.1 Td (VALUE) Tj ET
+BT /F1 9.0 Tf 50.0 715.1 Td (26) Tj ET
+BT /F1 9.0 Tf 78.0 715.1 Td (Power adapter 12 V) Tj ET
+BT /F1 9.0 Tf 268.0 715.1 Td (17.23) Tj ET
+BT /F1 9.0 Tf 340.0 715.1 Td (429) Tj ET
+BT /F1 9.0 Tf 402.0 715.1 Td (7,391.67) Tj ET
+BT /F1 9.0 Tf 50.0 701.2 Td (27) Tj ET
+BT /F1 9.0 Tf 78.0 701.2 Td (Plastic crate 40 L) Tj ET
+BT /F1 9.0 Tf 268.0 701.2 Td (62.73) Tj ET
+BT /F1 9.0 Tf 340.0 701.2 Td (45) Tj ET
+BT /F1 9.0 Tf 402.0 701.2 Td (2,822.85) Tj ET
+BT /F1 9.0 Tf 50.0 687.2 Td (28) Tj ET
+BT /F1 9.0 Tf 78.0 687.2 Td (Solar cell 5 W) Tj ET
+BT /F1 9.0 Tf 268.0 687.2 Td (11.53) Tj ET
+BT /F1 9.0 Tf 340.0 687.2 Td (110) Tj ET
+BT /F1 9.0 Tf 402.0 687.2 Td (1,268.30) Tj ET
+BT /F2 7.5 Tf 50.0 666.3 Td (TOTAL UNITS) Tj ET
+BT /F2 7.5 Tf 178.0 666.3 Td (PKGS) Tj ET
+BT /F2 7.5 Tf 306.0 666.3 Td (G.W.) Tj ET
+BT /F2 7.5 Tf 434.0 666.3 Td (N.W.) Tj ET
+BT /F2 7.5 Tf 562.0 666.3 Td (TOTAL DUE) Tj ET
+BT /F1 9.0 Tf 50.0 655.1 Td () Tj ET
+BT /F1 9.0 Tf 50.0 655.1 Td (22,404 pcs) Tj ET
+BT /F1 9.0 Tf 178.0 655.1 Td () Tj ET
+BT /F1 9.0 Tf 178.0 655.1 Td (1,205) Tj ET
+BT /F1 9.0 Tf 306.0 655.1 Td () Tj ET
+BT /F1 9.0 Tf 306.0 655.1 Td (47,413.5 kg) Tj ET
+BT /F1 9.0 Tf 434.0 655.1 Td () Tj ET
+BT /F1 9.0 Tf 434.0 655.1 Td (45,304.7 kg) Tj ET
+BT /F1 9.0 Tf 562.0 655.1 Td () Tj ET
+BT /F1 9.0 Tf 562.0 655.1 Td (3,082,061.79) Tj ET
+BT /F1 8.0 Tf 50.0 634.2 Td (Payment terms: 30 days net) Tj ET
+BT /F1 8.0 Tf 50.0 621.7 Td (Bank: Synthetic Bank, account on file) Tj ET
+BT /F1 7.0 Tf 480.0 30.0 Td (Page 3 of 3) Tj ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000125 00000 n 
+0000000174 00000 n 
+0000000821 00000 n 
+0000004298 00000 n 
+0000004945 00000 n 
+0000009463 00000 n 
+0000010110 00000 n 
+trailer
+<<
+/Size 10
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+11985
+%%EOF

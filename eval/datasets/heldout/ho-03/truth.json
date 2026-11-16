@@ -1,0 +1,420 @@
+{
+ "bundle_id": "ho-03",
+ "categories": [
+  "clean",
+  "format_variation"
+ ],
+ "discrepancies": [],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "packing_list",
+   "family": "F5",
+   "fields": [
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-6302"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-1683"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-33974"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Hamburg, Germany"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Chennai, India"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "CMAU9725630"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Larkspur Commerce S.r.l."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Marrow Components Inc"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "40"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Polyester fabric roll"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "1.986"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "2.022,0"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "1.986,0"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "143"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Rivet 4 x 10"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "1.705"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "5.689,8"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "5.575,4"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Cable tie 200 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "168"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "39,5"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "35,3"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "3.859 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "185"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "7.751,3 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "7.596,7 kg"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "PACKING LIST / WEIGHT NOTE\nREF  INVOICE REF  ORDER REF\n  PL-6302    INV-2026-1683    PO-33974\nPORT OF LOADING  PORT OF DISCHARGE  CONTAINER(S)\n  Hamburg, Germany    Chennai, India    CMAU9725630\nSHIPPER / EXPORTER  CONSIGNEE\nLarkspur Commerce S.r.l.  Marrow Components Inc\n116 Station Lane  296 Station Lane\nChennai 47920  Busan 48033\nPACKAGES  DESCRIPTION  QTY  GROSS (kg)  NET (kg)\n40  Polyester fabric roll  1.986  2.022,0  1.986,0\n143  Rivet 4 x 10  1.705  5.689,8  5.575,4\n2  Cable tie 200 mm  168  39,5  35,3\nQUANTITY  PACKAGES  GROSS  NET\n  3.859 pcs    185    7.751,3 kg    7.596,7 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "commercial_invoice",
+   "family": "F5",
+   "fields": [
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-1683"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-33974"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "2026-04-30"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Hamburg, Germany"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Chennai, India"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "CMAU9725630"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Larkspur Commerce S.r.l."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Marrow Components Inc"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "1,986"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Polyester fabric roll"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "218.73"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "434,397.78"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "1,705"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Rivet 4 x 10"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "58.00"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "98,890.00"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "168"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Cable tie 200 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "182.19"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "30,607.92"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "3,859 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "185"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "7,751.3 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "7,596.7 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "563,895.70"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "COMMERCIAL INVOICE / ORIGINAL\nINVOICE REF  ORDER REF  ISSUE DATE\n  INV-2026-1683    PO-33974    2026-04-30\nCURRENCY  PORT OF LOADING  PORT OF DISCHARGE\n  USD    Hamburg, Germany    Chennai, India\nCONTAINER(S)\n  CMAU9725630\nSHIPPER / EXPORTER  CONSIGNEE\nLarkspur Commerce S.r.l.  Marrow Components Inc\n116 Station Lane  296 Station Lane\nChennai 47920  Busan 48033\nIncoterm: EXW\nQTY  DESCRIPTION  UNIT PRICE  AMOUNT\n1,986  Polyester fabric roll  218.73  434,397.78\n1,705  Rivet 4 x 10  58.00  98,890.00\n168  Cable tie 200 mm  182.19  30,607.92\nQUANTITY  PACKAGES  GROSS  NET  TOTAL\n  3,859 pcs    185    7,751.3 kg    7,596.7 kg    563,895.70\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "supporting_certificate",
+   "family": "F4",
+   "fields": [
+    {
+     "page": 1,
+     "path": "certificate_number",
+     "value": "CO-2026-6913"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-33974"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Hamburg, Germany"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Chennai, India"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Larkspur Commerce S.r.l."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Marrow Components Inc"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "Certificate of conformity\nCert # CO-2026-6913  Your order PO-33974  Loaded at Hamburg, Germany\nDischarged at Chennai, India\nExporter: Larkspur Commerce S.r.l. - 116 Station Lane, Chennai 47920\nTo: Marrow Components Inc - 296 Station Lane, Busan 48033\nWe hereby certify that the particulars given in this certificate are correct.\nIssuing authority: Regional Chamber of Commerce\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "bill_of_lading",
+   "family": "F5",
+   "fields": [
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLSHA913605"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-33974"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Hamburg, Germany"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Chennai, India"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "CMAU 972563 0"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Larkspur Commerce S.r.l."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Marrow Components Inc"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "185"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "17,088.7 lb"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "16,747.9 lb"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "BILL OF LADING - NON-NEGOTIABLE COPY\nB/L NUMBER  PO NO.  PORT OF LOADING\n  BLSHA913605    PO-33974    Hamburg, Germany\nPORT OF DISCHARGE  CONTAINER(S)\n  Chennai, India    CMAU 972563 0\nSHIPPER / EXPORTER  CONSIGNEE\nLarkspur Commerce S.r.l.  Marrow Components Inc\n116 Station Lane  296 Station Lane\nChennai 47920  Busan 48033\nNotify Party: Umber Supply GmbH\nVessel / Voyage: MV Pinecrest Trader / 615N\nPACKAGES  GROSS  NET\n  185    17,088.7 lb    16,747.9 lb\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc4: container numbers spaced",
+  "doc4: weights in lb",
+  "doc1: 1.234,56 number convention"
+ ],
+ "split": "heldout",
+ "variations": [
+  "container_format",
+  "lb_weights",
+  "number_convention"
+ ]
+}

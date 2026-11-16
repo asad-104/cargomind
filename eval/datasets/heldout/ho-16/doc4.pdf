@@ -1,0 +1,160 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 1
+/Kids [ 4 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F3 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Roman
+/Encoding /WinAnsiEncoding
+>>
+/F4 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Times-Bold
+/Encoding /WinAnsiEncoding
+>>
+/F5 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier
+/Encoding /WinAnsiEncoding
+>>
+/F6 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 5 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 3234
+>>
+stream
+BT /F4 14.5 Tf 180.0 750.0 Td (COMMERCIAL INVOICE / ORIGINAL) Tj ET
+BT /F4 8.0 Tf 50.0 723.5 Td (INVOICE REF) Tj ET
+BT /F4 8.0 Tf 222.0 723.5 Td (ORDER REF) Tj ET
+BT /F4 8.0 Tf 394.0 723.5 Td (ISSUE DATE) Tj ET
+BT /F3 9.5 Tf 50.0 711.7 Td () Tj ET
+BT /F3 9.5 Tf 50.0 711.7 Td (INV-2026-6997) Tj ET
+BT /F3 9.5 Tf 222.0 711.7 Td () Tj ET
+BT /F3 9.5 Tf 222.0 711.7 Td (PO-35140) Tj ET
+BT /F3 9.5 Tf 394.0 711.7 Td () Tj ET
+BT /F3 9.5 Tf 394.0 711.7 Td (2026-01-26) Tj ET
+BT /F4 8.0 Tf 50.0 694.0 Td (CURRENCY) Tj ET
+BT /F4 8.0 Tf 222.0 694.0 Td (PORT OF LOADING) Tj ET
+BT /F4 8.0 Tf 394.0 694.0 Td (PORT OF DISCHARGE) Tj ET
+BT /F3 9.5 Tf 50.0 682.3 Td () Tj ET
+BT /F3 9.5 Tf 50.0 682.3 Td (USD) Tj ET
+BT /F3 9.5 Tf 222.0 682.3 Td () Tj ET
+BT /F3 9.5 Tf 222.0 682.3 Td (Chennai, India) Tj ET
+BT /F3 9.5 Tf 394.0 682.3 Td () Tj ET
+BT /F3 9.5 Tf 394.0 682.3 Td (Antwerp, Belgium) Tj ET
+BT /F4 9.5 Tf 50.0 664.6 Td (SHIPPER / EXPORTER) Tj ET
+BT /F4 9.5 Tf 308.0 664.6 Td (CONSIGNEE) Tj ET
+BT /F3 9.5 Tf 50.0 649.9 Td (Pinecrest Engineering B.V.) Tj ET
+BT /F3 9.5 Tf 308.0 649.9 Td (Coldharbour Trading GmbH) Tj ET
+BT /F3 9.5 Tf 50.0 635.1 Td (299 Industrial Park Ave) Tj ET
+BT /F3 9.5 Tf 308.0 635.1 Td (89 Dock Road) Tj ET
+BT /F3 9.5 Tf 50.0 620.4 Td (Rotterdam 95635) Tj ET
+BT /F3 9.5 Tf 308.0 620.4 Td (Shenzhen 1129) Tj ET
+BT /F3 9.5 Tf 50.0 599.8 Td (CONTAINER\(S\)) Tj ET
+BT /F3 9.5 Tf 170.0 599.8 Td (TGHU4986660, MSCU6587524) Tj ET
+BT /F3 8.5 Tf 50.0 582.1 Td (Incoterm: DAP) Tj ET
+BT /F4 9.5 Tf 50.0 568.9 Td (QTY) Tj ET
+BT /F4 9.5 Tf 112.0 568.9 Td (DESCRIPTION) Tj ET
+BT /F4 9.5 Tf 302.0 568.9 Td (UNIT PRICE) Tj ET
+BT /F4 9.5 Tf 374.0 568.9 Td (AMOUNT) Tj ET
+BT /F3 9.5 Tf 50.0 554.2 Td (2,275) Tj ET
+BT /F3 9.5 Tf 112.0 554.2 Td (Gear motor 24 V) Tj ET
+BT /F3 9.5 Tf 302.0 554.2 Td (186.61) Tj ET
+BT /F3 9.5 Tf 374.0 554.2 Td (424,537.75) Tj ET
+BT /F3 9.5 Tf 50.0 539.4 Td (1,034) Tj ET
+BT /F3 9.5 Tf 112.0 539.4 Td (Copper wire 2.5 mm2) Tj ET
+BT /F3 9.5 Tf 302.0 539.4 Td (35.86) Tj ET
+BT /F3 9.5 Tf 374.0 539.4 Td (37,079.24) Tj ET
+BT /F3 9.5 Tf 50.0 524.7 Td (167) Tj ET
+BT /F3 9.5 Tf 112.0 524.7 Td (Brass valve 3/4 in) Tj ET
+BT /F3 9.5 Tf 302.0 524.7 Td (205.84) Tj ET
+BT /F3 9.5 Tf 374.0 524.7 Td (34,375.28) Tj ET
+BT /F3 9.5 Tf 50.0 510.0 Td (1,679) Tj ET
+BT /F3 9.5 Tf 112.0 510.0 Td (Zinc washer 10 mm) Tj ET
+BT /F3 9.5 Tf 302.0 510.0 Td (22.22) Tj ET
+BT /F3 9.5 Tf 374.0 510.0 Td (37,307.38) Tj ET
+BT /F4 8.0 Tf 50.0 487.9 Td (QUANTITY) Tj ET
+BT /F4 8.0 Tf 178.0 487.9 Td (PACKAGES) Tj ET
+BT /F4 8.0 Tf 306.0 487.9 Td (GROSS) Tj ET
+BT /F4 8.0 Tf 434.0 487.9 Td (NET) Tj ET
+BT /F4 8.0 Tf 562.0 487.9 Td (TOTAL) Tj ET
+BT /F3 9.5 Tf 50.0 476.1 Td () Tj ET
+BT /F3 9.5 Tf 50.0 476.1 Td (5,155) Tj ET
+BT /F3 9.5 Tf 178.0 476.1 Td () Tj ET
+BT /F3 9.5 Tf 178.0 476.1 Td (197) Tj ET
+BT /F3 9.5 Tf 306.0 476.1 Td () Tj ET
+BT /F3 9.5 Tf 306.0 476.1 Td (14,545.6 kg) Tj ET
+BT /F3 9.5 Tf 434.0 476.1 Td () Tj ET
+BT /F3 9.5 Tf 434.0 476.1 Td (14,176.9 kg) Tj ET
+BT /F3 9.5 Tf 562.0 476.1 Td () Tj ET
+BT /F3 9.5 Tf 562.0 476.1 Td (532,699.65) Tj ET
+BT /F3 8.5 Tf 50.0 454.0 Td (Payment terms: 30 days net) Tj ET
+BT /F3 8.5 Tf 50.0 440.8 Td (Bank: Synthetic Bank, account on file) Tj ET
+BT /F3 7.5 Tf 480.0 30.0 Td (Page 1 of 1) Tj ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000113 00000 n 
+0000000162 00000 n 
+0000000809 00000 n 
+trailer
+<<
+/Size 6
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+4095
+%%EOF

@@ -1,0 +1,511 @@
+{
+ "bundle_id": "ho-10",
+ "categories": [
+  "currency",
+  "missing_value"
+ ],
+ "discrepancies": [
+  {
+   "detail": "present on one document only",
+   "documents": [
+    "doc2",
+    "doc3"
+   ],
+   "field": "gross_weight",
+   "type": "missing_value"
+  },
+  {
+   "detail": "present on one document only",
+   "documents": [
+    "doc3",
+    "doc4"
+   ],
+   "field": "gross_weight",
+   "type": "missing_value"
+  },
+  {
+   "detail": "EUR vs USD",
+   "documents": [
+    "doc4",
+    "doc5"
+   ],
+   "field": "currency",
+   "type": "mismatch"
+  }
+ ],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "supporting_certificate",
+   "family": "F4",
+   "fields": [
+    {
+     "page": 1,
+     "path": "certificate_number",
+     "value": "CO-2026-7219"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-51529"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Felixstowe, United Kingdom"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Chennai, India"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Northgate Manufacturing B.V."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Larkspur Components Pte Ltd"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "Certificate of conformity\nCert # CO-2026-7219  Your order PO-51529  Loaded at Felixstowe, United Kingdom\nDischarged at Chennai, India\nExporter: Northgate Manufacturing B.V. - 296 Mill Street, Los Angeles 44204\nTo: Larkspur Components Pte Ltd - 125 Riverside Drive, Savannah 40098\nWe hereby certify that the particulars given in this certificate are correct.\nIssuing authority: Regional Chamber of Commerce\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "packing_list",
+   "family": "F5",
+   "fields": [
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-6035"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-5680"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-51529"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Chennai, India"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Northgate Manufacturing B.V."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Larkspur Components Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Felixstowe, United Kingdom"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "CSQU7591971"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MSCU1182694"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "HLXU1415003"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "156"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Garden hose 15 m"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "1,872"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "6,636.2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "6,215.0"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "55"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Desk lamp, black"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "544"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "838.8"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "739.8"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "2,416"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "211"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "7,475.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "6,954.8 kg"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "PACKING LIST / WEIGHT NOTE\nREF  INVOICE REF  ORDER REF\n  PL-6035    INV-2026-5680    PO-51529\nPORT OF DISCHARGE\n  Chennai, India\nSHIPPER / EXPORTER  CONSIGNEE\nNorthgate Manufacturing B.V.  Larkspur Components Pte Ltd\n296 Mill Street  125 Riverside Drive\nLos Angeles 44204  Savannah 40098\nPORT OF LOADING  Felixstowe, United Kingdom\nCONTAINER(S)  CSQU7591971, MSCU1182694, HLXU1415003\nPACKAGES  DESCRIPTION  QTY  GROSS (kg)  NET (kg)\n156  Garden hose 15 m  1,872  6,636.2  6,215.0\n55  Desk lamp, black  544  838.8  739.8\nQUANTITY  PACKAGES  GROSS  NET\n  2,416    211    7,475.0 kg    6,954.8 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "bill_of_lading",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLSHA259853"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-51529"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Chennai, India"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Northgate Manufacturing B.V."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Larkspur Components Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Felixstowe, United Kingdom"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "CSQU7591971"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MSCU1182694"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "HLXU1415003"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "211"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "6,954.8 kg"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "SEA WAYBILL\nB/L NO.    BLSHA259853  PO REF    PO-51529\nPOD    Chennai, India\nSELLER  BUYER\nNorthgate Manufacturing B.V.  Larkspur Components Pte Ltd\n296 Mill Street  125 Riverside Drive\nLos Angeles 44204  Savannah 40098\nPOL  Felixstowe, United Kingdom\nEQUIPMENT  CSQU7591971, MSCU1182694, HLXU1415003\nNotify Party: Juniper Supply B.V.\nVessel / Voyage: MV Glenrock Trader / 315W\nPKGS  N.W.\n  211    6,954.8 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "commercial_invoice",
+   "family": "F4",
+   "fields": [
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-5680"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-51529"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "2026-05-16"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "EUR"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Felixstowe, United Kingdom"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Chennai, India"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "CSQU7591971"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MSCU1182694"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[2]",
+     "value": "HLXU1415003"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Northgate Manufacturing B.V."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Larkspur Components Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Garden hose 15 m"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "236,620.80"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "1,872"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "126.40"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Desk lamp, black"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "103,316.48"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "544"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "189.92"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "2,416"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "211"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "7,475.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "6,954.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "339,937.28"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "Commercial invoice\nInv # INV-2026-5680  Your order PO-51529  Dated 2026-05-16  Currency EUR\nLoaded at Felixstowe, United Kingdom  Discharged at Chennai, India\nBoxes CSQU7591971, MSCU1182694, HLXU1415003\nFrom: Northgate Manufacturing B.V. - 296 Mill Street, Los Angeles 44204\nTo: Larkspur Components Pte Ltd - 125 Riverside Drive, Savannah 40098\nIncoterm: CIF\nItem  Total  Qty  Each\nGarden hose 15 m  236,620.80  1,872  126.40\nDesk lamp, black  103,316.48  544  189.92\nUnits 2,416\nCartons 211\nGross mass 7,475.0 kg\nNet mass 6,954.8 kg\nAmount payable 339,937.28\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc5",
+   "doc_type": "purchase_order",
+   "family": "F4",
+   "fields": [
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-51529"
+    },
+    {
+     "page": 1,
+     "path": "order_date",
+     "value": "2026-04-24"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Northgate Manufacturing B.V."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Larkspur Components Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Garden hose 15 m"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "236,620.80"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "1,872"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "126.40"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Desk lamp, black"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "103,316.48"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "544"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "189.92"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "2,416"
+    },
+    {
+     "page": 1,
+     "path": "total_amount",
+     "value": "339,937.28"
+    }
+   ],
+   "file": "doc5.pdf",
+   "page_texts": [
+    "Purchase order\nOrder # PO-51529  Ordered 2026-04-24  Currency USD\nSupplier: Northgate Manufacturing B.V. - 296 Mill Street, Los Angeles 44204\nShip to: Larkspur Components Pte Ltd - 125 Riverside Drive, Savannah 40098\nItem  Total  Qty  Each\nGarden hose 15 m  236,620.80  1,872  126.40\nDesk lamp, black  103,316.48  544  189.92\nUnits 2,416\nOrder value 339,937.28\nDelivery date: as agreed\nPlease confirm this order by return\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc3: gross_weight not printed",
+  "doc5: currency USD differs from the invoice"
+ ],
+ "split": "heldout",
+ "variations": []
+}

@@ -1,0 +1,1178 @@
+{
+ "bundle_id": "dev-15",
+ "categories": [
+  "format_variation",
+  "invoice_total",
+  "line_arithmetic"
+ ],
+ "discrepancies": [
+  {
+   "detail": "lines [0]",
+   "documents": [
+    "doc2"
+   ],
+   "field": "line_items",
+   "type": "line_arithmetic"
+  },
+  {
+   "detail": "746931.23 vs 709584.67",
+   "documents": [
+    "doc2"
+   ],
+   "field": "invoice_total",
+   "type": "invoice_total"
+  }
+ ],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "bill_of_lading",
+   "family": "F2",
+   "fields": [
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Aster Commerce S.r.l."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Ivory Coast Imports LLC"
+    },
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLSIN167364"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-28576"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Ho Chi Minh City, Vietnam"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Felixstowe, United Kingdom"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "TGHU3220095"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MSCU0991821"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "591"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "18935.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "18284.4 kg"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "Bill of Lading\nExporter  B/L Number  BLSIN167364\nAster Commerce S.r.l.  Order Reference  PO-28576\n133 Riverside Drive\nShenzhen 23893\nImporter\nIvory Coast Imports LLC\n26 Quay Street\nSavannah 74013\nLoading Port  Ho Chi Minh City, Vietnam\nDischarge Port  Felixstowe, United Kingdom\nContainers  TGHU3220095, MSCU0991821\nNotify Party: Valemont Textiles GmbH\nVessel / Voyage: MV Coldharbour Trader / 907S\nNo. of Packages 591\nGross Wt 18935.0 kg\nNet Wt 18284.4 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "commercial_invoice",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-6631"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-28576"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "2026-07-23"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Ho Chi Minh City, Vietnam"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Felixstowe, United Kingdom"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "TGHU3220095"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MSCU0991821"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Aster Commerce S.r.l."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Ivory Coast Imports LLC"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Solar cell 5 W"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "17 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "37.29"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "614.91"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Ceramic mug 350 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "1,458 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "122.90"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "179,188.20"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Cotton T-shirt, navy"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "42 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "58.07"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "2,438.94"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Desk lamp, black"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "13 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "117.29"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "1,524.77"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Wooden pallet 1200 x 800"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "125 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].unit_price",
+     "value": "171.57"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].line_total",
+     "value": "21,446.25"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "Hydraulic hose 1/2 in"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "1,075 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].unit_price",
+     "value": "25.03"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].line_total",
+     "value": "26,907.25"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].description",
+     "value": "Power adapter 12 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].quantity",
+     "value": "2,383 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].unit_price",
+     "value": "10.94"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].line_total",
+     "value": "26,070.02"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].description",
+     "value": "Gear motor 24 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].quantity",
+     "value": "1,177 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].unit_price",
+     "value": "224.59"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].line_total",
+     "value": "264,342.43"
+    },
+    {
+     "page": 1,
+     "path": "line_items[8].description",
+     "value": "Brass valve 3/4 in"
+    },
+    {
+     "page": 1,
+     "path": "line_items[8].quantity",
+     "value": "106 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[8].unit_price",
+     "value": "244.81"
+    },
+    {
+     "page": 1,
+     "path": "line_items[8].line_total",
+     "value": "25,949.86"
+    },
+    {
+     "page": 2,
+     "path": "invoice_number",
+     "value": "INV-2026-6631"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].description",
+     "value": "Zinc washer 10 mm"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].quantity",
+     "value": "1,803 pcs"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].unit_price",
+     "value": "86.60"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].line_total",
+     "value": "156,139.80"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].description",
+     "value": "Cable tie 200 mm"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].quantity",
+     "value": "200 pcs"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].unit_price",
+     "value": "48.37"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].line_total",
+     "value": "9,674.00"
+    },
+    {
+     "page": 2,
+     "path": "line_items[2].description",
+     "value": "Steel hex bolt M8 x 40"
+    },
+    {
+     "page": 2,
+     "path": "line_items[2].quantity",
+     "value": "191 pcs"
+    },
+    {
+     "page": 2,
+     "path": "line_items[2].unit_price",
+     "value": "140.80"
+    },
+    {
+     "page": 2,
+     "path": "line_items[2].line_total",
+     "value": "26,892.80"
+    },
+    {
+     "page": 2,
+     "path": "line_items[3].description",
+     "value": "Stainless sink 50 cm"
+    },
+    {
+     "page": 2,
+     "path": "line_items[3].quantity",
+     "value": "50 pcs"
+    },
+    {
+     "page": 2,
+     "path": "line_items[3].unit_price",
+     "value": "114.84"
+    },
+    {
+     "page": 2,
+     "path": "line_items[3].line_total",
+     "value": "5,742.00"
+    },
+    {
+     "page": 2,
+     "path": "total_quantity",
+     "value": "8,640 pcs"
+    },
+    {
+     "page": 2,
+     "path": "package_count",
+     "value": "591"
+    },
+    {
+     "page": 2,
+     "path": "gross_weight",
+     "value": "18,935.0 kg"
+    },
+    {
+     "page": 2,
+     "path": "net_weight",
+     "value": "18,284.4 kg"
+    },
+    {
+     "page": 2,
+     "path": "invoice_total",
+     "value": "709,584.67"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "COMMERCIAL INVOICE\nInvoice No.: INV-2026-6631\nPO Number: PO-28576\nInvoice Date: 2026-07-23\nCurrency: USD\nPort of Loading: Ho Chi Minh City, Vietnam\nPort of Discharge: Felixstowe, United Kingdom\nContainer No.: TGHU3220095, MSCU0991821\nShipper:\nAster Commerce S.r.l.\n133 Riverside Drive\nShenzhen 23893\nConsignee:\nIvory Coast Imports LLC\n26 Quay Street\nSavannah 74013\nIncoterm: DAP\nNo.  Description  Qty  Unit Price  Amount\n--------------------------------------------------------------------------------------------\n1  Solar cell 5 W  17 pcs  37.29  614.91\n2  Ceramic mug 350 ml  1,458 pcs  122.90  179,188.20\n3  Cotton T-shirt, navy  42 pcs  58.07  2,438.94\n4  Desk lamp, black  13 pcs  117.29  1,524.77\n5  Wooden pallet 1200 x 800  125 pcs  171.57  21,446.25\n6  Hydraulic hose 1/2 in  1,075 pcs  25.03  26,907.25\n7  Power adapter 12 V  2,383 pcs  10.94  26,070.02\n8  Gear motor 24 V  1,177 pcs  224.59  264,342.43\n9  Brass valve 3/4 in  106 pcs  244.81  25,949.86\nPage 1 of 2",
+    "Invoice No.: INV-2026-6631 (continued)\nNo.  Description  Qty  Unit Price  Amount\n--------------------------------------------------------------------------------------------\n10  Zinc washer 10 mm  1,803 pcs  86.60  156,139.80\n11  Cable tie 200 mm  200 pcs  48.37  9,674.00\n12  Steel hex bolt M8 x 40  191 pcs  140.80  26,892.80\n13  Stainless sink 50 cm  50 pcs  114.84  5,742.00\nTotal Quantity: 8,640 pcs\nTotal Packages: 591\nGross Weight: 18,935.0 kg\nNet Weight: 18,284.4 kg\nInvoice Total: 709,584.67\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 2 of 2"
+   ],
+   "pages": 2,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "purchase_order",
+   "family": "F2",
+   "fields": [
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Aster Commerce S.r.l."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Ivory Coast Imports LLC"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-28576"
+    },
+    {
+     "page": 1,
+     "path": "order_date",
+     "value": "2026-06-13"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Solar cell 5 W"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "17"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "37.29"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "633.93"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Ceramic mug 350 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "1,458"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "122.90"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "179,188.20"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Cotton T-shirt, navy"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "42"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "58.07"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "2,438.94"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Desk lamp, black"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "13"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "117.29"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "1,524.77"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Wooden pallet 1200 x 800"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "125"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].unit_price",
+     "value": "171.57"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].line_total",
+     "value": "21,446.25"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "Hydraulic hose 1/2 in"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "1,075"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].unit_price",
+     "value": "25.03"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].line_total",
+     "value": "26,907.25"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].description",
+     "value": "Power adapter 12 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].quantity",
+     "value": "2,383"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].unit_price",
+     "value": "10.94"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].line_total",
+     "value": "26,070.02"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].description",
+     "value": "Gear motor 24 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].quantity",
+     "value": "1,177"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].unit_price",
+     "value": "224.59"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].line_total",
+     "value": "264,342.43"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].description",
+     "value": "Brass valve 3/4 in"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].quantity",
+     "value": "106"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].unit_price",
+     "value": "244.81"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].line_total",
+     "value": "25,949.86"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].description",
+     "value": "Zinc washer 10 mm"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].quantity",
+     "value": "1,803"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].unit_price",
+     "value": "86.60"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].line_total",
+     "value": "156,139.80"
+    },
+    {
+     "page": 2,
+     "path": "line_items[2].description",
+     "value": "Cable tie 200 mm"
+    },
+    {
+     "page": 2,
+     "path": "line_items[2].quantity",
+     "value": "200"
+    },
+    {
+     "page": 2,
+     "path": "line_items[2].unit_price",
+     "value": "48.37"
+    },
+    {
+     "page": 2,
+     "path": "line_items[2].line_total",
+     "value": "9,674.00"
+    },
+    {
+     "page": 2,
+     "path": "line_items[3].description",
+     "value": "Steel hex bolt M8 x 40"
+    },
+    {
+     "page": 2,
+     "path": "line_items[3].quantity",
+     "value": "191"
+    },
+    {
+     "page": 2,
+     "path": "line_items[3].unit_price",
+     "value": "140.80"
+    },
+    {
+     "page": 2,
+     "path": "line_items[3].line_total",
+     "value": "26,892.80"
+    },
+    {
+     "page": 2,
+     "path": "line_items[4].description",
+     "value": "Stainless sink 50 cm"
+    },
+    {
+     "page": 2,
+     "path": "line_items[4].quantity",
+     "value": "50"
+    },
+    {
+     "page": 2,
+     "path": "line_items[4].unit_price",
+     "value": "114.84"
+    },
+    {
+     "page": 2,
+     "path": "line_items[4].line_total",
+     "value": "5,742.00"
+    },
+    {
+     "page": 2,
+     "path": "total_quantity",
+     "value": "8,640"
+    },
+    {
+     "page": 2,
+     "path": "total_amount",
+     "value": "746,950.25"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "Purchase Order\nSupplier  Order Number  PO-28576\nAster Commerce S.r.l.  Order Date  2026-06-13\n133 Riverside Drive  Currency Code  USD\nShenzhen 23893\nBuyer\nIvory Coast Imports LLC\n26 Quay Street\nSavannah 74013\nDescription of Goods  Quantity  Unit Price  Line Total\nSolar cell 5 W  17  37.29  633.93\nCeramic mug 350 ml  1,458  122.90  179,188.20\nCotton T-shirt, navy  42  58.07  2,438.94\nDesk lamp, black  13  117.29  1,524.77\nWooden pallet 1200 x 800  125  171.57  21,446.25\nHydraulic hose 1/2 in  1,075  25.03  26,907.25\nPower adapter 12 V  2,383  10.94  26,070.02\nGear motor 24 V  1,177  224.59  264,342.43\nPage 1 of 2",
+    "Description of Goods  Quantity  Unit Price  Line Total\nBrass valve 3/4 in  106  244.81  25,949.86\nZinc washer 10 mm  1,803  86.60  156,139.80\nCable tie 200 mm  200  48.37  9,674.00\nSteel hex bolt M8 x 40  191  140.80  26,892.80\nStainless sink 50 cm  50  114.84  5,742.00\nTotal Qty 8,640\nTotal Amount 746,950.25\nDelivery date: as agreed\nPlease confirm this order by return\nPage 2 of 2"
+   ],
+   "pages": 2,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "packing_list",
+   "family": "F2",
+   "fields": [
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "ASTER COMMERCE S.R.L."
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "IVORY COAST IMPORTS LLC."
+    },
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-2434"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-6631"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-28576"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Ho Chi Minh City, Vietnam"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Felixstowe, United Kingdom"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "TGHU3220095"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MSCU0991821"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Solar cell 5 W"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "17 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "46.4 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "49.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Ceramic mug 350 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "30"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "1,458 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "4,767.7 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "4,857.7 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Cotton T-shirt, navy"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "5"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "42 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "139.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "152.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Desk lamp, black"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].package_count",
+     "value": "1"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "13 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].net_weight",
+     "value": "38.5 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].gross_weight",
+     "value": "39.2 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Wooden pallet 1200 x 800"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].package_count",
+     "value": "11"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "125 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].net_weight",
+     "value": "345.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].gross_weight",
+     "value": "363.7 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "Hydraulic hose 1/2 in"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].package_count",
+     "value": "108"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "1,075 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].net_weight",
+     "value": "4,181.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].gross_weight",
+     "value": "4,387.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].description",
+     "value": "Power adapter 12 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].package_count",
+     "value": "239"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].quantity",
+     "value": "2,383 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].net_weight",
+     "value": "905.5 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[6].gross_weight",
+     "value": "1,025.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].description",
+     "value": "Gear motor 24 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].package_count",
+     "value": "12"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].quantity",
+     "value": "1,177 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].net_weight",
+     "value": "1,541.9 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[7].gross_weight",
+     "value": "1,577.9 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].description",
+     "value": "Brass valve 3/4 in"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].package_count",
+     "value": "9"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].quantity",
+     "value": "106 pcs"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].net_weight",
+     "value": "407.0 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[0].gross_weight",
+     "value": "411.5 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].description",
+     "value": "Zinc washer 10 mm"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].package_count",
+     "value": "151"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].quantity",
+     "value": "1,803 pcs"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].net_weight",
+     "value": "4,850.1 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[1].gross_weight",
+     "value": "4,970.9 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[2].description",
+     "value": "Cable tie 200 mm"
+    },
+    {
+     "page": 2,
+     "path": "line_items[2].package_count",
+     "value": "2"
+    },
+    {
+     "page": 2,
+     "path": "line_items[2].quantity",
+     "value": "200 pcs"
+    },
+    {
+     "page": 2,
+     "path": "line_items[2].net_weight",
+     "value": "666.0 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[2].gross_weight",
+     "value": "670.0 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[3].description",
+     "value": "Steel hex bolt M8 x 40"
+    },
+    {
+     "page": 2,
+     "path": "line_items[3].package_count",
+     "value": "16"
+    },
+    {
+     "page": 2,
+     "path": "line_items[3].quantity",
+     "value": "191 pcs"
+    },
+    {
+     "page": 2,
+     "path": "line_items[3].net_weight",
+     "value": "244.5 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[3].gross_weight",
+     "value": "276.5 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[4].description",
+     "value": "Stainless sink 50 cm"
+    },
+    {
+     "page": 2,
+     "path": "line_items[4].package_count",
+     "value": "5"
+    },
+    {
+     "page": 2,
+     "path": "line_items[4].quantity",
+     "value": "50 pcs"
+    },
+    {
+     "page": 2,
+     "path": "line_items[4].net_weight",
+     "value": "151.0 kg"
+    },
+    {
+     "page": 2,
+     "path": "line_items[4].gross_weight",
+     "value": "154.0 kg"
+    },
+    {
+     "page": 2,
+     "path": "total_quantity",
+     "value": "8,640 pcs"
+    },
+    {
+     "page": 2,
+     "path": "package_count",
+     "value": "591"
+    },
+    {
+     "page": 2,
+     "path": "gross_weight",
+     "value": "18,935.0 kg"
+    },
+    {
+     "page": 2,
+     "path": "net_weight",
+     "value": "18,284.4 kg"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "Packing List\nExporter  Packing List Number  PL-2434\nASTER COMMERCE S.R.L.  Invoice Number  INV-2026-6631\n133 Riverside Drive  Order Reference  PO-28576\nShenzhen 23893\nImporter\nIVORY COAST IMPORTS LLC.\n26 Quay Street\nSavannah 74013\nLoading Port  Ho Chi Minh City, Vietnam\nDischarge Port  Felixstowe, United Kingdom\nContainers  TGHU3220095, MSCU0991821\nDescription of Goods  Cartons  Quantity  Net Wt  Gross Wt\nSolar cell 5 W  2  17 pcs  46.4 kg  49.6 kg\nCeramic mug 350 ml  30  1,458 pcs  4,767.7 kg  4,857.7 kg\nCotton T-shirt, navy  5  42 pcs  139.0 kg  152.0 kg\nDesk lamp, black  1  13 pcs  38.5 kg  39.2 kg\nWooden pallet 1200 x 800  11  125 pcs  345.0 kg  363.7 kg\nHydraulic hose 1/2 in  108  1,075 pcs  4,181.8 kg  4,387.0 kg\nPower adapter 12 V  239  2,383 pcs  905.5 kg  1,025.0 kg\nGear motor 24 V  12  1,177 pcs  1,541.9 kg  1,577.9 kg\nPage 1 of 2",
+    "Description of Goods  Cartons  Quantity  Net Wt  Gross Wt\nBrass valve 3/4 in  9  106 pcs  407.0 kg  411.5 kg\nZinc washer 10 mm  151  1,803 pcs  4,850.1 kg  4,970.9 kg\nCable tie 200 mm  2  200 pcs  666.0 kg  670.0 kg\nSteel hex bolt M8 x 40  16  191 pcs  244.5 kg  276.5 kg\nStainless sink 50 cm  5  50 pcs  151.0 kg  154.0 kg\nTotal Qty 8,640 pcs\nNo. of Packages 591\nGross Wt 18,935.0 kg\nNet Wt 18,284.4 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 2 of 2"
+   ],
+   "pages": 2,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc1: no thousands separators",
+  "doc4: party names in upper case",
+  "line items span pages",
+  "doc2: line 1 total does not equal quantity × unit price",
+  "doc2: invoice total differs from the sum of line totals"
+ ],
+ "split": "dev",
+ "variations": [
+  "no_grouping",
+  "party_case",
+  "spanning"
+ ]
+}

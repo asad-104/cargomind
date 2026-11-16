@@ -1,0 +1,612 @@
+{
+ "bundle_id": "dev-02",
+ "categories": [
+  "container",
+  "invoice_total",
+  "missing_value"
+ ],
+ "discrepancies": [
+  {
+   "detail": "MAEU6850544, TCNU0703354 vs GESU6288162, MAEU6850544",
+   "documents": [
+    "doc1",
+    "doc3"
+   ],
+   "field": "container_numbers",
+   "type": "mismatch"
+  },
+  {
+   "detail": "present on one document only",
+   "documents": [
+    "doc1",
+    "doc5"
+   ],
+   "field": "consignee",
+   "type": "missing_value"
+  },
+  {
+   "detail": "present on one document only",
+   "documents": [
+    "doc2",
+    "doc5"
+   ],
+   "field": "consignee",
+   "type": "missing_value"
+  },
+  {
+   "detail": "GESU6288162, MAEU6850544 vs MAEU6850544, TCNU0703354",
+   "documents": [
+    "doc3",
+    "doc4"
+   ],
+   "field": "container_numbers",
+   "type": "mismatch"
+  },
+  {
+   "detail": "GESU6288162, MAEU6850544 vs MAEU6850544, TCNU0703354",
+   "documents": [
+    "doc3",
+    "doc5"
+   ],
+   "field": "container_numbers",
+   "type": "mismatch"
+  },
+  {
+   "detail": "present on one document only",
+   "documents": [
+    "doc3",
+    "doc5"
+   ],
+   "field": "consignee",
+   "type": "missing_value"
+  },
+  {
+   "detail": "present on one document only",
+   "documents": [
+    "doc4",
+    "doc5"
+   ],
+   "field": "consignee",
+   "type": "missing_value"
+  },
+  {
+   "detail": "371655.63 vs 371555.63",
+   "documents": [
+    "doc3"
+   ],
+   "field": "invoice_total",
+   "type": "invoice_total"
+  }
+ ],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "delivery_instruction",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "reference_number",
+     "value": "DI-5829"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-83628"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Rotterdam, Netherlands"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "TCNU0703354"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MAEU6850544"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Dunmore Supply LLC"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "158"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "DELIVERY INSTRUCTION\nReference: DI-5829\nPO Number: PO-83628\nDischarge Port: Rotterdam, Netherlands\nContainer No.: TCNU0703354, MAEU6850544\nDeliver To:\nDunmore Supply LLC\n397 Dock Road\nHamburg 35864\nTotal Packages: 158\nRelease to the nominated haulier on presentation of this instruction.\nDelivery address: consignee warehouse, dock 4\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "purchase_order",
+   "family": "F2",
+   "fields": [
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Glenrock Trading Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Dunmore Supply LLC"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-83628"
+    },
+    {
+     "page": 1,
+     "path": "order_date",
+     "value": "2026-06-11"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Ceramic mug 350 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "1,290"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "206.55"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "266,449.50"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "PVC pipe 32 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "181"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "86.49"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "15,654.69"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Polyester fabric roll"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "2,376"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "37.69"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "89,551.44"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "3,847"
+    },
+    {
+     "page": 1,
+     "path": "total_amount",
+     "value": "371,655.63"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "Purchase Order\nSupplier  Order Number  PO-83628\nGlenrock Trading Co., Ltd  Order Date  2026-06-11\n41 Mill Street  Currency Code  USD\nRotterdam 15271\nBuyer\nDunmore Supply LLC\n397 Dock Road\nHamburg 35864\nDescription of Goods  Quantity  Unit Price  Line Total\nCeramic mug 350 ml  1,290  206.55  266,449.50\nPVC pipe 32 mm  181  86.49  15,654.69\nPolyester fabric roll  2,376  37.69  89,551.44\nTotal Qty 3,847\nTotal Amount 371,655.63\nDelivery date: as agreed\nPlease confirm this order by return\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "commercial_invoice",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-8345"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-83628"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "2026-06-24"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Chennai, India"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Rotterdam, Netherlands"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "GESU6288162"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MAEU6850544"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Glenrock Trading Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Dunmore Supply LLC"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Ceramic mug 350 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "1,290 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "206.55"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "266,449.50"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "PVC pipe 32 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "181 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "86.49"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "15,654.69"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Polyester fabric roll"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "2,376 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "37.69"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "89,551.44"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "3,847 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "158"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "6,588.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "6,370.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "371,555.63"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "COMMERCIAL INVOICE\nInvoice No.: INV-2026-8345\nPO Number: PO-83628\nInvoice Date: 2026-06-24\nCurrency: USD\nPort of Loading: Chennai, India\nPort of Discharge: Rotterdam, Netherlands\nContainer No.: GESU6288162, MAEU6850544\nShipper:\nGlenrock Trading Co., Ltd\n41 Mill Street\nRotterdam 15271\nConsignee:\nDunmore Supply LLC\n397 Dock Road\nHamburg 35864\nIncoterm: DAP\nNo.  Description  Qty  Unit Price  Amount\n--------------------------------------------------------------------------------------------\n1  Ceramic mug 350 ml  1,290 pcs  206.55  266,449.50\n2  PVC pipe 32 mm  181 pcs  86.49  15,654.69\n3  Polyester fabric roll  2,376 pcs  37.69  89,551.44\nTotal Quantity: 3,847 pcs\nTotal Packages: 158\nGross Weight: 6,588.8 kg\nNet Weight: 6,370.8 kg\nInvoice Total: 371,555.63\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "packing_list",
+   "family": "F2",
+   "fields": [
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Glenrock Trading Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Dunmore Supply LLC"
+    },
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-5444"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-8345"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-83628"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Chennai, India"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Rotterdam, Netherlands"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "TCNU0703354"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MAEU6850544"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Ceramic mug 350 ml"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "54"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "1,290 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "180.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "234.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "PVC pipe 32 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "8"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "181 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "392.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "403.2 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Polyester fabric roll"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "96"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "2,376 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "5,797.4 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "5,951.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "3,847 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "158"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "6,588.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "6,370.8 kg"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "Packing List\nExporter  Packing List Number  PL-5444\nGlenrock Trading Co., Ltd  Invoice Number  INV-2026-8345\n41 Mill Street  Order Reference  PO-83628\nRotterdam 15271  Loading Port  Chennai, India\nImporter  Discharge Port  Rotterdam, Netherlands\nDunmore Supply LLC\n397 Dock Road\nHamburg 35864\nContainers  TCNU0703354, MAEU6850544\nDescription of Goods  Cartons  Quantity  Net Wt  Gross Wt\nCeramic mug 350 ml  54  1,290 pcs  180.6 kg  234.6 kg\nPVC pipe 32 mm  8  181 pcs  392.8 kg  403.2 kg\nPolyester fabric roll  96  2,376 pcs  5,797.4 kg  5,951.0 kg\nTotal Qty 3,847 pcs\nNo. of Packages 158\nGross Wt 6,588.8 kg\nNet Wt 6,370.8 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc5",
+   "doc_type": "bill_of_lading",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLHAM190817"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-83628"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Chennai, India"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Rotterdam, Netherlands"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "TCNU0703354"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MAEU6850544"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Glenrock Trading Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "158"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "6,588.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "6,370.8 kg"
+    }
+   ],
+   "file": "doc5.pdf",
+   "page_texts": [
+    "BILL OF LADING\nB/L No.: BLHAM190817\nShipper's Ref (PO): PO-83628\nPort of Loading: Chennai, India\nPort of Discharge: Rotterdam, Netherlands\nContainer No.: TCNU0703354, MAEU6850544\nShipper:\nGlenrock Trading Co., Ltd\n41 Mill Street\nRotterdam 15271\nNotify Party: Glenrock Textiles Pte Ltd\nVessel / Voyage: MV Bellwood Spirit / 588N\nTotal Packages: 158\nGross Weight: 6,588.8 kg\nNet Weight: 6,370.8 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc3: invoice total differs from the sum of line totals",
+  "doc5: consignee not printed",
+  "doc3: container GESU6288162 differs from the other documents"
+ ],
+ "split": "dev",
+ "variations": []
+}

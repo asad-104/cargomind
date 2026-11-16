@@ -1,0 +1,557 @@
+{
+ "bundle_id": "dev-17",
+ "categories": [
+  "line_arithmetic",
+  "net_exceeds_gross",
+  "reference_party"
+ ],
+ "discrepancies": [
+  {
+   "detail": "redfern manufacturing ltd vs elstree supply gmbh",
+   "documents": [
+    "doc1",
+    "doc2"
+   ],
+   "field": "consignee",
+   "type": "mismatch"
+  },
+  {
+   "detail": "redfern manufacturing ltd vs elstree supply gmbh",
+   "documents": [
+    "doc1",
+    "doc3"
+   ],
+   "field": "consignee",
+   "type": "mismatch"
+  },
+  {
+   "detail": "redfern manufacturing ltd vs elstree supply gmbh",
+   "documents": [
+    "doc1",
+    "doc4"
+   ],
+   "field": "consignee",
+   "type": "mismatch"
+  },
+  {
+   "detail": "net 17045.2 > gross 16601.8",
+   "documents": [
+    "doc2"
+   ],
+   "field": "net_weight",
+   "type": "net_exceeds_gross"
+  },
+  {
+   "detail": "lines [0]",
+   "documents": [
+    "doc3"
+   ],
+   "field": "line_items",
+   "type": "line_arithmetic"
+  },
+  {
+   "detail": "net 17045.2 > gross 16601.8",
+   "documents": [
+    "doc3"
+   ],
+   "field": "net_weight",
+   "type": "net_exceeds_gross"
+  },
+  {
+   "detail": "net 17045.2 > gross 16601.8",
+   "documents": [
+    "doc4"
+   ],
+   "field": "net_weight",
+   "type": "net_exceeds_gross"
+  }
+ ],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "purchase_order",
+   "family": "F2",
+   "fields": [
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Juniper Components GmbH"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Redfern Manufacturing Ltd"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-91534"
+    },
+    {
+     "page": 1,
+     "path": "order_date",
+     "value": "2026-04-21"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "EUR"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Safety gloves, size L"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "2,297"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "65.96"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "151,510.12"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Stainless sink 50 cm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "153"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "95.90"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "14,672.70"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Cable tie 200 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "2,354"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "164.42"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "387,044.68"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "4,804"
+    },
+    {
+     "page": 1,
+     "path": "total_amount",
+     "value": "553,227.50"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "Purchase Order\nSupplier  Order Number  PO-91534\nJuniper Components GmbH  Order Date  2026-04-21\n196 Dock Road  Currency Code  EUR\nShenzhen 86778\nBuyer\nRedfern Manufacturing Ltd\n389 Commerce Way\nAntwerp 80814\nDescription of Goods  Quantity  Unit Price  Line Total\nSafety gloves, size L  2,297  65.96  151,510.12\nStainless sink 50 cm  153  95.90  14,672.70\nCable tie 200 mm  2,354  164.42  387,044.68\nTotal Qty 4,804\nTotal Amount 553,227.50\nDelivery date: as agreed\nPlease confirm this order by return\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "bill_of_lading",
+   "family": "F1",
+   "fields": [
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLHAM188952"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-91534"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Felixstowe, United Kingdom"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Shanghai, China"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "TCNU1598778"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "OOLU6046496"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Juniper Components GmbH"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Elstree Supply GmbH"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "198"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "16,601.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "17,045.2 kg"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "BILL OF LADING\nB/L No.: BLHAM188952\nShipper's Ref (PO): PO-91534\nPort of Loading: Felixstowe, United Kingdom\nPort of Discharge: Shanghai, China\nContainer No.: TCNU1598778, OOLU6046496\nShipper:\nJuniper Components GmbH\n196 Dock Road\nShenzhen 86778\nConsignee:\nElstree Supply GmbH\n115 Dock Road\nAntwerp 11321\nNotify Party: Coldharbour Textiles Co., Ltd\nVessel / Voyage: MV Harlow Spirit / 204S\nTotal Packages: 198\nGross Weight: 16,601.8 kg\nNet Weight: 17,045.2 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "commercial_invoice",
+   "family": "F2",
+   "fields": [
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Juniper Components GmbH"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Elstree Supply GmbH"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-8445"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-91534"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "2026-05-22"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "EUR"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Shanghai, China"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Felixstowe, United Kingdom"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "TCNU1598778"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "OOLU6046496"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Safety gloves, size L"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "2,297"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "65.96"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "145,449.72"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Stainless sink 50 cm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "153"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "95.90"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "14,672.70"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Cable tie 200 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "2,354"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "164.42"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "387,044.68"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "4,804"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "198"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "16,601.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "17,045.2 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "547,167.10"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "Commercial Invoice\nExporter  Invoice Number  INV-2026-8445\nJuniper Components GmbH  Order Reference  PO-91534\n196 Dock Road  Date of Invoice  2026-05-22\nShenzhen 86778  Currency Code  EUR\nImporter  Discharge Port  Shanghai, China\nElstree Supply GmbH\n115 Dock Road\nAntwerp 11321\nLoading Port  Felixstowe, United Kingdom\nContainers  TCNU1598778, OOLU6046496\nIncoterm: CIF\nDescription of Goods  Quantity  Unit Price  Line Total\nSafety gloves, size L  2,297  65.96  145,449.72\nStainless sink 50 cm  153  95.90  14,672.70\nCable tie 200 mm  2,354  164.42  387,044.68\nTotal Qty 4,804\nNo. of Packages 198\nGross Wt 16,601.8 kg\nNet Wt 17,045.2 kg\nTotal Amount 547,167.10\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "packing_list",
+   "family": "F2",
+   "fields": [
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Juniper Components GmbH"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Elstree Supply GmbH"
+    },
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-9316"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-8445"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-91534"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Shanghai, China"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Felixstowe, United Kingdom"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "TCNU1598778"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "OOLU6046496"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Safety gloves, size L"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "92"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "2,297 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "7,740.9 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "7,998.5 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Stainless sink 50 cm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "7"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "153 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "410.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "427.5 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Cable tie 200 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "99"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "2,354 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "8,450.9 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "8,619.2 kg"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "4,804 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "198"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "16,601.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "17,045.2 kg"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "Packing List\nExporter  Packing List Number  PL-9316\nJuniper Components GmbH  Invoice Number  INV-2026-8445\n196 Dock Road  Order Reference  PO-91534\nShenzhen 86778  Discharge Port  Shanghai, China\nImporter\nElstree Supply GmbH\n115 Dock Road\nAntwerp 11321\nLoading Port  Felixstowe, United Kingdom\nContainers  TCNU1598778, OOLU6046496\nDescription of Goods  Cartons  Quantity  Net Wt  Gross Wt\nSafety gloves, size L  92  2,297 pcs  7,740.9 kg  7,998.5 kg\nStainless sink 50 cm  7  153 pcs  410.0 kg  427.5 kg\nCable tie 200 mm  99  2,354 pcs  8,450.9 kg  8,619.2 kg\nTotal Qty 4,804 pcs\nNo. of Packages 198\nGross Wt 16,601.8 kg\nNet Wt 17,045.2 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc3: line 1 total does not equal quantity × unit price",
+  "doc2, doc3, doc4: gross and net weights swapped (net > gross)",
+  "doc1: consignee differs from the other documents"
+ ],
+ "split": "dev",
+ "variations": []
+}

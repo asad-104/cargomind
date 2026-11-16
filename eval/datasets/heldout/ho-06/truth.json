@@ -1,0 +1,666 @@
+{
+ "bundle_id": "ho-06",
+ "categories": [
+  "cross_doc_qty_weight_pkg",
+  "line_arithmetic",
+  "reference_party"
+ ],
+ "discrepancies": [
+  {
+   "detail": "larkspur manufacturing ltd vs westbrook trading gmbh",
+   "documents": [
+    "doc1",
+    "doc2"
+   ],
+   "field": "consignee",
+   "type": "mismatch"
+  },
+  {
+   "detail": "westbrook trading gmbh vs larkspur manufacturing ltd",
+   "documents": [
+    "doc2",
+    "doc3"
+   ],
+   "field": "consignee",
+   "type": "mismatch"
+  },
+  {
+   "detail": "7091.8 vs 6666.3",
+   "documents": [
+    "doc2",
+    "doc4"
+   ],
+   "field": "net_weight",
+   "type": "mismatch"
+  },
+  {
+   "detail": "westbrook trading gmbh vs larkspur manufacturing ltd",
+   "documents": [
+    "doc2",
+    "doc4"
+   ],
+   "field": "consignee",
+   "type": "mismatch"
+  },
+  {
+   "detail": "7091.8 vs 6666.3",
+   "documents": [
+    "doc3",
+    "doc4"
+   ],
+   "field": "net_weight",
+   "type": "mismatch"
+  },
+  {
+   "detail": "lines [1]",
+   "documents": [
+    "doc2"
+   ],
+   "field": "line_items",
+   "type": "line_arithmetic"
+  }
+ ],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "purchase_order",
+   "family": "F4",
+   "fields": [
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-71030"
+    },
+    {
+     "page": 1,
+     "path": "order_date",
+     "value": "2026-08-21"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Harlow Engineering Inc"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Larkspur Manufacturing Ltd"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Spring clip 30 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "34,421.09"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "233"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "147.73"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Ball bearing 6204"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "9,527.70"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "182"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "52.35"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Rubber gasket 25 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "387,482.28"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "1,884"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "205.67"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "PVC pipe 32 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "36,690.67"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "1,667"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "22.01"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Plastic crate 40 L"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].line_total",
+     "value": "13,537.88"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "76"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].unit_price",
+     "value": "178.13"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "4,042"
+    },
+    {
+     "page": 1,
+     "path": "total_amount",
+     "value": "481,659.62"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "Purchase order\nOrder # PO-71030  Ordered 2026-08-21  Currency USD\nSupplier: Harlow Engineering Inc - 111 Industrial Park Ave, Singapore 72922\nShip to: Larkspur Manufacturing Ltd - 311 Market Square, Savannah 10121\nItem  Total  Qty  Each\nSpring clip 30 mm  34,421.09  233  147.73\nBall bearing 6204  9,527.70  182  52.35\nRubber gasket 25 mm  387,482.28  1,884  205.67\nPVC pipe 32 mm  36,690.67  1,667  22.01\nPlastic crate 40 L  13,537.88  76  178.13\nUnits 4,042\nOrder value 481,659.62\nDelivery date: as agreed\nPlease confirm this order by return\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "commercial_invoice",
+   "family": "F4",
+   "fields": [
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-6320"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-71030"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "2026-09-22"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Shanghai, China"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Ho Chi Minh City, Vietnam"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "OOLU9899851"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Harlow Engineering Inc"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Westbrook Trading GmbH"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Spring clip 30 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "34,421.09"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "233 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "147.73"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Ball bearing 6204"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "10,127.70"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "182 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "52.35"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Rubber gasket 25 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "387,482.28"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "1,884 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "205.67"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "PVC pipe 32 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "36,690.67"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "1,667 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "22.01"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Plastic crate 40 L"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].line_total",
+     "value": "13,537.88"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "76 pcs"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].unit_price",
+     "value": "178.13"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "4,042 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "200"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "7,400.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "7,091.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "482,259.62"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "Commercial invoice\nInv # INV-2026-6320  Your order PO-71030  Dated 2026-09-22  Currency USD\nLoaded at Shanghai, China  Discharged at Ho Chi Minh City, Vietnam  Boxes OOLU9899851\nFrom: Harlow Engineering Inc - 111 Industrial Park Ave, Singapore 72922\nTo: Westbrook Trading GmbH - 64 Mill Street, Shanghai 32341\nIncoterm: FOB\nItem  Total  Qty  Each\nSpring clip 30 mm  34,421.09  233 pcs  147.73\nBall bearing 6204  10,127.70  182 pcs  52.35\nRubber gasket 25 mm  387,482.28  1,884 pcs  205.67\nPVC pipe 32 mm  36,690.67  1,667 pcs  22.01\nPlastic crate 40 L  13,537.88  76 pcs  178.13\nUnits 4,042 pcs\nCartons 200\nGross mass 7,400.8 kg\nNet mass 7,091.8 kg\nAmount payable 482,259.62\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "bill_of_lading",
+   "family": "F5",
+   "fields": [
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLSIN269963"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-71030"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Shanghai, China"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "OOLU9899851"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Harlow Engineering Inc"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Larkspur Manufacturing Ltd"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Ho Chi Minh City, Vietnam"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "200"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "7,400.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "7,091.8 kg"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "BILL OF LADING - NON-NEGOTIABLE COPY\nB/L NUMBER  PO NO.  PORT OF LOADING\n  BLSIN269963    PO-71030    Shanghai, China\nCONTAINER(S)\n  OOLU9899851\nSHIPPER / EXPORTER  CONSIGNEE\nHarlow Engineering Inc  Larkspur Manufacturing Ltd\n111 Industrial Park Ave  311 Market Square\nSingapore 72922  Savannah 10121\nPORT OF DISCHARGE  Ho Chi Minh City, Vietnam\nNotify Party: Brightwater Trading GmbH\nVessel / Voyage: MV Ivory Coast Trader / 388E\nPACKAGES  GROSS  NET\n  200    7,400.8 kg    7,091.8 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "packing_list",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-2459"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-6320"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-71030"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Shanghai, China"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "OOLU9899851"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Harlow Engineering Inc"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Larkspur Manufacturing Ltd"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Ho Chi Minh City, Vietnam"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Spring clip 30 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "233"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "10"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "664.0"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "685.0"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Ball bearing 6204"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "182"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "8"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "693.4"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "709.4"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Rubber gasket 25 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "1,884"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "157"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "1,657.9"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "1,909.1"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "PVC pipe 32 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "1,667"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].package_count",
+     "value": "17"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].net_weight",
+     "value": "3,834.1"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].gross_weight",
+     "value": "3,847.7"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Plastic crate 40 L"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "76"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].package_count",
+     "value": "8"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].net_weight",
+     "value": "242.4"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].gross_weight",
+     "value": "249.6"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "4,042"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "200"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "7,400.8 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "6,666.3 kg"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "PACKING LIST\nPL NO.    PL-2459  INVOICE NO.    INV-2026-6320\nCUSTOMER PO    PO-71030  POL    Shanghai, China\nEQUIPMENT    OOLU9899851\nSELLER  BUYER\nHarlow Engineering Inc  Larkspur Manufacturing Ltd\n111 Industrial Park Ave  311 Market Square\nSingapore 72922  Savannah 10121\nPOD  Ho Chi Minh City, Vietnam\nITEM  GOODS  UNITS  CTNS  N.W. (kg)  G.W. (kg)\n1  Spring clip 30 mm  233  10  664.0  685.0\n2  Ball bearing 6204  182  8  693.4  709.4\n3  Rubber gasket 25 mm  1,884  157  1,657.9  1,909.1\n4  PVC pipe 32 mm  1,667  17  3,834.1  3,847.7\n5  Plastic crate 40 L  76  8  242.4  249.6\nTOTAL UNITS  PKGS  G.W.  N.W.\n  4,042    200    7,400.8 kg    6,666.3 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc2: line 2 total does not equal quantity × unit price",
+  "doc4: net_weight differs from the other documents",
+  "doc2: consignee differs from the other documents"
+ ],
+ "split": "heldout",
+ "variations": []
+}

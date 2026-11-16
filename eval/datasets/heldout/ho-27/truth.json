@@ -1,0 +1,490 @@
+{
+ "bundle_id": "ho-27",
+ "categories": [
+  "container",
+  "reference_party"
+ ],
+ "discrepancies": [
+  {
+   "detail": "HLXU5687273 vs CSQU7378694",
+   "documents": [
+    "doc1",
+    "doc3"
+   ],
+   "field": "container_numbers",
+   "type": "mismatch"
+  },
+  {
+   "detail": "INV-2026-6381 vs INV-2826-6381",
+   "documents": [
+    "doc1",
+    "doc3"
+   ],
+   "field": "invoice_number",
+   "type": "mismatch"
+  },
+  {
+   "detail": "HLXU5687273 vs CSQU7378694",
+   "documents": [
+    "doc2",
+    "doc3"
+   ],
+   "field": "container_numbers",
+   "type": "mismatch"
+  }
+ ],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "packing_list",
+   "family": "F4",
+   "fields": [
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-1057"
+    },
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-6381"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-40933"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Ningbo, China"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Antwerp, Belgium"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "HLXU5687273"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Northgate Supply Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Quayside Commerce Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Rubber gasket 25 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "1,118.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "1,031.2 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "38"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "889"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Spring clip 30 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "1,246.4 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "1,228.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "23"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "2,274"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Safety gloves, size L"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "322.4 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "312.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "4"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "85"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Rivet 4 x 10"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].gross_weight",
+     "value": "1,308.6 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].net_weight",
+     "value": "1,168.2 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].package_count",
+     "value": "54"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "1,062"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Aluminium profile 2 m"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].gross_weight",
+     "value": "544.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].net_weight",
+     "value": "536.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].package_count",
+     "value": "4"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "200"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "4,510"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "123"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "4,540.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "4,275.4 kg"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "Packing slip\nPL # PL-1057  Inv # INV-2026-6381  Your order PO-40933  Loaded at Ningbo, China\nDischarged at Antwerp, Belgium  Boxes HLXU5687273\nFrom: Northgate Supply Pte Ltd - 149 Canal Street, Hamburg 52926\nTo: Quayside Commerce Co., Ltd - 212 Quay Street, Singapore 4729\nItem  Gross  Net  Pkgs  Qty\nRubber gasket 25 mm  1,118.6 kg  1,031.2 kg  38  889\nSpring clip 30 mm  1,246.4 kg  1,228.0 kg  23  2,274\nSafety gloves, size L  322.4 kg  312.0 kg  4  85\nRivet 4 x 10  1,308.6 kg  1,168.2 kg  54  1,062\nAluminium profile 2 m  544.0 kg  536.0 kg  4  200\nUnits 4,510\nCartons 123\nGross mass 4,540.0 kg\nNet mass 4,275.4 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "bill_of_lading",
+   "family": "F5",
+   "fields": [
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLNGB688020"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-40933"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Ningbo, China"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Antwerp, Belgium"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "HLXU5687273"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Northgate Supply Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Quayside Commerce Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "123"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "4,540.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "4,275.4 kg"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "BILL OF LADING - NON-NEGOTIABLE COPY\nB/L NUMBER  PO NO.  PORT OF LOADING\n  BLNGB688020    PO-40933    Ningbo, China\nPORT OF DISCHARGE  CONTAINER(S)\n  Antwerp, Belgium    HLXU5687273\nSHIPPER / EXPORTER  CONSIGNEE\nNorthgate Supply Pte Ltd  Quayside Commerce Co., Ltd\n149 Canal Street  212 Quay Street\nHamburg 52926  Singapore 4729\nNotify Party: Glenrock Industrial S.A.\nVessel / Voyage: MV Redfern Express / 928N\nPACKAGES  GROSS  NET\n  123    4,540.0 kg    4,275.4 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "commercial_invoice",
+   "family": "F5",
+   "fields": [
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2826-6381"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-40933"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "2026-04-27"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "EUR"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Ningbo, China"
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Antwerp, Belgium"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "CSQU7378694"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Northgate Supply Pte Ltd"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Quayside Commerce Co., Ltd"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "889"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Rubber gasket 25 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "77.08"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "68,524.12"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "2,274"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Spring clip 30 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "139.81"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "317,927.94"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "85"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Safety gloves, size L"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "15.38"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "1,307.30"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "1,062"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Rivet 4 x 10"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "161.53"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "171,544.86"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "200"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Aluminium profile 2 m"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].unit_price",
+     "value": "116.76"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].line_total",
+     "value": "23,352.00"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "4,510 pcs"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "123"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "4,540.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "4,275.4 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "582,656.22"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "COMMERCIAL INVOICE / ORIGINAL\nINVOICE REF  ORDER REF  ISSUE DATE\n  INV-2826-6381    PO-40933    2026-04-27\nCURRENCY  PORT OF LOADING  PORT OF DISCHARGE\n  EUR    Ningbo, China    Antwerp, Belgium\nCONTAINER(S)\n  CSQU7378694\nSHIPPER / EXPORTER  CONSIGNEE\nNorthgate Supply Pte Ltd  Quayside Commerce Co., Ltd\n149 Canal Street  212 Quay Street\nHamburg 52926  Singapore 4729\nIncoterm: FOB\nQTY  DESCRIPTION  UNIT PRICE  AMOUNT\n889  Rubber gasket 25 mm  77.08  68,524.12\n2,274  Spring clip 30 mm  139.81  317,927.94\n85  Safety gloves, size L  15.38  1,307.30\n1,062  Rivet 4 x 10  161.53  171,544.86\n200  Aluminium profile 2 m  116.76  23,352.00\nQUANTITY  PACKAGES  GROSS  NET  TOTAL\n  4,510 pcs    123    4,540.0 kg    4,275.4 kg    582,656.22\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc3: container CSQU7378694 differs from the other documents",
+  "doc3: invoice_number differs from the other documents"
+ ],
+ "split": "heldout",
+ "variations": []
+}

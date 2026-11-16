@@ -1,0 +1,642 @@
+{
+ "bundle_id": "ho-29",
+ "categories": [
+  "missing_value",
+  "net_exceeds_gross"
+ ],
+ "discrepancies": [
+  {
+   "detail": "present on one document only",
+   "documents": [
+    "doc2",
+    "doc5"
+   ],
+   "field": "invoice_number",
+   "type": "missing_value"
+  },
+  {
+   "detail": "net 7343.0 > gross 7184.1",
+   "documents": [
+    "doc1"
+   ],
+   "field": "net_weight",
+   "type": "net_exceeds_gross"
+  },
+  {
+   "detail": "net 7343.0 > gross 7184.1",
+   "documents": [
+    "doc2"
+   ],
+   "field": "net_weight",
+   "type": "net_exceeds_gross"
+  },
+  {
+   "detail": "net 7343.0 > gross 7184.1",
+   "documents": [
+    "doc5"
+   ],
+   "field": "net_weight",
+   "type": "net_exceeds_gross"
+  }
+ ],
+ "documents": [
+  {
+   "doc_id": "doc1",
+   "doc_type": "bill_of_lading",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "bl_number",
+     "value": "BLSIN869646"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-46106"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Shanghai, China"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Pinecrest Manufacturing LLC"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Harlow Components B.V."
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Felixstowe, United Kingdom"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "HLXU6537560"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MSCU8665647"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "74"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "7,184.1 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "7,343.0 kg"
+    }
+   ],
+   "file": "doc1.pdf",
+   "page_texts": [
+    "SEA WAYBILL\nB/L NO.    BLSIN869646  PO REF    PO-46106\nPOL    Shanghai, China\nSELLER  BUYER\nPinecrest Manufacturing LLC  Harlow Components B.V.\n122 Industrial Park Ave  373 Mill Street\nHo Chi Minh City 89005  Singapore 82072\nPOD  Felixstowe, United Kingdom\nEQUIPMENT  HLXU6537560, MSCU8665647\nNotify Party: Bellwood Supply B.V.\nVessel / Voyage: MV Juniper Trader / 737W\nPKGS  G.W.  N.W.\n  74    7,184.1 kg    7,343.0 kg\nFreight: prepaid\nShipped on board in apparent good order\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc2",
+   "doc_type": "packing_list",
+   "family": "F5",
+   "fields": [
+    {
+     "page": 1,
+     "path": "packing_list_number",
+     "value": "PL-6923"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-46106"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Shanghai, China"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Pinecrest Manufacturing LLC"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Harlow Components B.V."
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Felixstowe, United Kingdom"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "HLXU6537560"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MSCU8665647"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].package_count",
+     "value": "29"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Copper wire 2.5 mm2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "1,437"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].gross_weight",
+     "value": "4,857.5"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].net_weight",
+     "value": "4,814.0"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].package_count",
+     "value": "1"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Power adapter 12 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "52"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].gross_weight",
+     "value": "124.6"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].net_weight",
+     "value": "121.7"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].package_count",
+     "value": "25"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Solar cell 5 W"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "245"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].gross_weight",
+     "value": "861.2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].net_weight",
+     "value": "798.7"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].package_count",
+     "value": "6"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Rubber gasket 25 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "138"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].gross_weight",
+     "value": "560.3"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].net_weight",
+     "value": "542.3"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].package_count",
+     "value": "3"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Garden hose 15 m"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "132"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].gross_weight",
+     "value": "455.8"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].net_weight",
+     "value": "452.8"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].package_count",
+     "value": "10"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "Steel hex bolt M8 x 40"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "191"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].gross_weight",
+     "value": "483.6"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].net_weight",
+     "value": "454.6"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "2,195"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "74"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "7,184.1 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "7,343.0 kg"
+    }
+   ],
+   "file": "doc2.pdf",
+   "page_texts": [
+    "PACKING LIST / WEIGHT NOTE\nREF  ORDER REF  PORT OF LOADING\n  PL-6923    PO-46106    Shanghai, China\nSHIPPER / EXPORTER  CONSIGNEE\nPinecrest Manufacturing LLC  Harlow Components B.V.\n122 Industrial Park Ave  373 Mill Street\nHo Chi Minh City 89005  Singapore 82072\nPORT OF DISCHARGE  Felixstowe, United Kingdom\nCONTAINER(S)  HLXU6537560, MSCU8665647\nPACKAGES  DESCRIPTION  QTY  GROSS (kg)  NET (kg)\n29  Copper wire 2.5 mm2  1,437  4,857.5  4,814.0\n1  Power adapter 12 V  52  124.6  121.7\n25  Solar cell 5 W  245  861.2  798.7\n6  Rubber gasket 25 mm  138  560.3  542.3\n3  Garden hose 15 m  132  455.8  452.8\n10  Steel hex bolt M8 x 40  191  483.6  454.6\nQUANTITY  PACKAGES  GROSS  NET\n  2,195    74    7,184.1 kg    7,343.0 kg\nMarks & numbers: as per carton labels\nDimensions: see carton labels\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc3",
+   "doc_type": "delivery_instruction",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "reference_number",
+     "value": "DI-9514"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-46106"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Harlow Components B.V."
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Felixstowe, United Kingdom"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "HLXU6537560"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MSCU8665647"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "74"
+    }
+   ],
+   "file": "doc3.pdf",
+   "page_texts": [
+    "DELIVERY ORDER\nDI NO.    DI-9514  CUSTOMER PO    PO-46106\nDELIVER TO\nHarlow Components B.V.\n373 Mill Street\nSingapore 82072\nPOD  Felixstowe, United Kingdom\nEQUIPMENT  HLXU6537560, MSCU8665647\nPKGS\n  74\nRelease to the nominated haulier on presentation of this instruction.\nDelivery address: consignee warehouse, dock 4\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc4",
+   "doc_type": "supporting_certificate",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "certificate_number",
+     "value": "CO-2026-3568"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-46106"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Shanghai, China"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Pinecrest Manufacturing LLC"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Harlow Components B.V."
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Felixstowe, United Kingdom"
+    }
+   ],
+   "file": "doc4.pdf",
+   "page_texts": [
+    "CERTIFICATE OF ORIGIN\nCERT NO.    CO-2026-3568  CUSTOMER PO    PO-46106\nLOADING    Shanghai, China\nEXPORTER  BUYER\nPinecrest Manufacturing LLC  Harlow Components B.V.\n122 Industrial Park Ave  373 Mill Street\nHo Chi Minh City 89005  Singapore 82072\nPOD  Felixstowe, United Kingdom\nWe hereby certify that the particulars given in this certificate are correct.\nIssuing authority: Regional Chamber of Commerce\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  },
+  {
+   "doc_id": "doc5",
+   "doc_type": "commercial_invoice",
+   "family": "F3",
+   "fields": [
+    {
+     "page": 1,
+     "path": "invoice_number",
+     "value": "INV-2026-7509"
+    },
+    {
+     "page": 1,
+     "path": "po_number",
+     "value": "PO-46106"
+    },
+    {
+     "page": 1,
+     "path": "invoice_date",
+     "value": "2026-03-06"
+    },
+    {
+     "page": 1,
+     "path": "currency",
+     "value": "USD"
+    },
+    {
+     "page": 1,
+     "path": "origin",
+     "value": "Shanghai, China"
+    },
+    {
+     "page": 1,
+     "path": "shipper",
+     "value": "Pinecrest Manufacturing LLC"
+    },
+    {
+     "page": 1,
+     "path": "consignee",
+     "value": "Harlow Components B.V."
+    },
+    {
+     "page": 1,
+     "path": "destination",
+     "value": "Felixstowe, United Kingdom"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[0]",
+     "value": "HLXU6537560"
+    },
+    {
+     "page": 1,
+     "path": "container_numbers[1]",
+     "value": "MSCU8665647"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].description",
+     "value": "Copper wire 2.5 mm2"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].unit_price",
+     "value": "98.87"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].quantity",
+     "value": "1,437"
+    },
+    {
+     "page": 1,
+     "path": "line_items[0].line_total",
+     "value": "142,076.19"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].description",
+     "value": "Power adapter 12 V"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].unit_price",
+     "value": "234.74"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].quantity",
+     "value": "52"
+    },
+    {
+     "page": 1,
+     "path": "line_items[1].line_total",
+     "value": "12,206.48"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].description",
+     "value": "Solar cell 5 W"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].unit_price",
+     "value": "224.78"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].quantity",
+     "value": "245"
+    },
+    {
+     "page": 1,
+     "path": "line_items[2].line_total",
+     "value": "55,071.10"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].description",
+     "value": "Rubber gasket 25 mm"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].unit_price",
+     "value": "113.70"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].quantity",
+     "value": "138"
+    },
+    {
+     "page": 1,
+     "path": "line_items[3].line_total",
+     "value": "15,690.60"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].description",
+     "value": "Garden hose 15 m"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].unit_price",
+     "value": "192.78"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].quantity",
+     "value": "132"
+    },
+    {
+     "page": 1,
+     "path": "line_items[4].line_total",
+     "value": "25,446.96"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].description",
+     "value": "Steel hex bolt M8 x 40"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].unit_price",
+     "value": "11.80"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].quantity",
+     "value": "191"
+    },
+    {
+     "page": 1,
+     "path": "line_items[5].line_total",
+     "value": "2,253.80"
+    },
+    {
+     "page": 1,
+     "path": "total_quantity",
+     "value": "2,195"
+    },
+    {
+     "page": 1,
+     "path": "package_count",
+     "value": "74"
+    },
+    {
+     "page": 1,
+     "path": "gross_weight",
+     "value": "7,184.1 kg"
+    },
+    {
+     "page": 1,
+     "path": "net_weight",
+     "value": "7,343.0 kg"
+    },
+    {
+     "page": 1,
+     "path": "invoice_total",
+     "value": "252,745.13"
+    }
+   ],
+   "file": "doc5.pdf",
+   "page_texts": [
+    "COMMERCIAL INVOICE\nINVOICE NO.    INV-2026-7509  CUSTOMER PO    PO-46106\nDATE    2026-03-06  CCY    USD\nPOL    Shanghai, China\nSELLER  BUYER\nPinecrest Manufacturing LLC  Harlow Components B.V.\n122 Industrial Park Ave  373 Mill Street\nHo Chi Minh City 89005  Singapore 82072\nPOD  Felixstowe, United Kingdom\nEQUIPMENT  HLXU6537560, MSCU8665647\nIncoterm: EXW\nITEM  GOODS  PRICE  UNITS  VALUE\n1  Copper wire 2.5 mm2  98.87  1,437  142,076.19\n2  Power adapter 12 V  234.74  52  12,206.48\n3  Solar cell 5 W  224.78  245  55,071.10\n4  Rubber gasket 25 mm  113.70  138  15,690.60\n5  Garden hose 15 m  192.78  132  25,446.96\n6  Steel hex bolt M8 x 40  11.80  191  2,253.80\nTOTAL UNITS  PKGS  G.W.  N.W.  TOTAL DUE\n  2,195    74    7,184.1 kg    7,343.0 kg    252,745.13\nPayment terms: 30 days net\nBank: Synthetic Bank, account on file\nPage 1 of 1"
+   ],
+   "pages": 1,
+   "scanned": false
+  }
+ ],
+ "generator_version": "gen-v1",
+ "injection": null,
+ "planted": [
+  "doc2: invoice_number not printed",
+  "doc1, doc2, doc5: gross and net weights swapped (net > gross)"
+ ],
+ "split": "heldout",
+ "variations": []
+}
