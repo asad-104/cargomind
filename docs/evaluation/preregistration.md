@@ -3,10 +3,22 @@
 > **DRAFT. Not frozen.** This document will be frozen in Phase 4: committed and tagged before any held-out run. No results exist yet. Every number below is either a design choice or a labelled estimate.
 >
 > Draft update 2026-11-16 (before freezing): the provider is the Gemini API free tier (ADR 0026). The arms name their models. Request counts and run days are re-estimated from the feasibility test of 2026-11-16 (`docs/evaluation/feasibility-2026-11-16.md`), which is not an evaluation result.
+>
+> Draft update 2026-11-17 (Phase 4a, before freezing; no model was called):
+> - The dataset is generated and its manifest hash is fixed (§4).
+> - The oracle check passes on every dev bundle (§3).
+> - Arm inputs are stated precisely, and the primary comparison is named (§5).
+> - The Gemma stopping rule is added (§5).
+> - The CI-width guess is replaced by a simulation (§9).
+> - Request and day estimates come from the runner's `--estimate` (§10).
 
 ## 1. Question and hypothesis
 
-**Question:** Does the full CargoMind workflow (AI extraction inside a deterministic validation and reconciliation pipeline) detect planted shipment-document discrepancies better than a deterministic, model-free baseline that uses the same text input?
+**Question:** Does the full CargoMind workflow (AI extraction inside a deterministic validation and reconciliation pipeline) detect planted shipment-document discrepancies better than a deterministic, model-free baseline?
+
+**The primary comparison is "production workflow vs best deterministic alternative":**
+- Arm A runs the workflow exactly as the product does, including its production page routes, so scanned pages go to the model as images (ADR 0027).
+- Arm B is the strongest deterministic alternative available offline. It reads the same text layer, or the same Tesseract text for pages without one (B cannot read images), followed by identical normalization, validation and reconciliation.
 
 **H1:** On the held-out set, discrepancy-detection F1 of the full workflow (A) is higher than that of the deterministic baseline (B).
 
@@ -28,9 +40,26 @@
    - Each prediction is mapped to a key with a fixed table that maps a source to `(discrepancy_type, canonical_field)`. The table is frozen with this document. Each discrepancy type has exactly one owner, so one discrepancy cannot produce two predictions from different stages:
      - **Within-document validation rule IDs** (ADR 0010): `INV-LINE-001`, `INV-TOT-001`, `DOC-WGT-001`, `CNTR-FMT-001`.
      - **Reconciliation fields** (ADR 0011), which own every cross-document check: gross/net weight, package count, total quantity, currency, container numbers, PO and other references, shipper/consignee, origin/destination.
+   - **The table as implemented** (`eval/keys.py`, frozen with this document):
+
+     | Source | Key type | Canonical field | Documents |
+     |---|---|---|---|
+     | `INV-LINE-001` | `line_arithmetic` | `line_items` | the invoice |
+     | `INV-TOT-001` | `invoice_total` | `invoice_total` | the invoice |
+     | `DOC-WGT-001` | `net_exceeds_gross` | `net_weight` | the document |
+     | `CNTR-FMT-001` | `container_check_digit` | `container_numbers` | the document |
+     | Reconciliation, Mismatch | `mismatch` | the reconciliation field | the pair |
+     | Reconciliation, Missing value | `missing_value` | the reconciliation field | the pair |
+
+     A prediction is an exception whose source still holds (it is not marked source-changed).
 3. Identical predicted keys within a bundle are collapsed before matching (set semantics).
 4. **TP:** predicted key equals a ground-truth key. **FP:** predicted key not in the ground truth. **FN:** ground-truth key not predicted.
 5. A prediction that has the right field but the wrong document set, or the right documents but the wrong type, counts as one FP plus one FN. There is no partial credit in the primary metric.
+6. **Oracle check (done 2026-11-17).** Ground-truth field values were fed straight into the production normalization, validation, reconciliation and exception generation, and mapped with the table above. Results:
+   - dev: F1 = 1.0 on all 20 bundles (70 TP, 0 FP, 0 FN), with no false positive on clean or near-miss bundles;
+   - held-out: 30 of 30 bundles pass, run in counts-only mode.
+
+   This shows that the generator, the field maps and the mapping table agree. No fix was needed (`eval/oracle.py`, `tests/test_eval_oracle.py`).
 
 ## 4. Dataset design
 
@@ -55,13 +84,29 @@
   - The generator writes `manifest.json` with the SHA-256 of every file and its ground truth, the generator commit, the seed and the split assignment, plus an overall hash.
   - The manifest is committed before any model run on held-out.
   - Held-out files are not opened or inspected during prompt development.
+- **Generated (2026-11-17)** by `eval/generator` at commit `0433ad0` (clean tree), seed `20261117`.
+  - Manifest: `eval/datasets/manifest.json`, overall SHA-256 `9ca07a78cd65bfee2b885da8cf93bd0c7c5d7c00a5fffb952ac39a639725950d`.
+
+    | Split | Bundles | Documents | Pages | Scanned pages | Ground-truth keys |
+    |---|---|---|---|---|---|
+    | Dev | 20 | 92 | 101 | 5 | 70 |
+    | Held-out | 30 | 128 | 141 | 10 | 93 |
+
+  - Every category appears in both splits:
+    - clean: 4 dev / 6 held-out;
+    - near-miss: 3 / 4. Near-miss bundles have no keys, so they are scored through FP;
+    - each error category: 4 / 6 bundles. Error bundles carry 2–3 categories, giving 2–9 keys per bundle;
+    - format variation: 6 / 9; prompt injection: 3 / 4; scanned pages: 4 / 6.
+  - **Template families:** five per document type, differing in label wording, layout style, font and table column order. Dev uses F1–F2 only, held-out F3–F5 only. The prompt-injection wording also differs between splits.
+  - **Ground truth** is computed from the generator's own typed values, never by running pipeline code. The generator checks itself: clean and near-miss bundles have no key, and every error category produced a key of its type.
+  - Category 13 (scanned pages) is no longer conditional. The OCR question was resolved by ADR 0026 and ADR 0027.
 
 ## 5. Arms
 
 | Arm | Description | Model calls |
 |---|---|---|
 | **A** Full workflow, primary model | Page-scoped AI extraction with bounded retry using the primary model (`gemini-3.5-flash-lite`, the version verified live and recorded at freeze), then normalization, deterministic validation and reconciliation. Pages without a text layer use the route frozen at freeze (route b, page image, is the app default per ADR 0027; route a, Tesseract text, is the alternative) | Yes (primary only; the evaluation never falls back) |
-| **B** Deterministic baseline | Same text input as A (text layer, or the same cached Tesseract text), then regex/keyword field extraction, then the identical normalization, validation and reconciliation | None |
+| **B** Deterministic baseline | Text layer, or the same cached Tesseract text as A for pages without one (B cannot read images); document type from the production rule classifier (inconclusive → other/unknown); regex/keyword field extraction written from dev families only (`eval/baseline.py`, 92 patterns, effort in `docs/evaluation/baseline-effort.md`); then the identical normalization, validation and reconciliation | None |
 
 **Primary comparison (unchanged): A vs B on held-out F1.**
 
@@ -73,17 +118,25 @@
 
 G is compared with A descriptively (paired bootstrap); it has no decision rule. No arm mixes models: the evaluation runner never falls back, and it refuses to mix model versions within a run.
 
+**G page route.** G uses text routes by default (text layer, or Tesseract text for scanned pages). It uses page images only if, during the 4b dev runs, Gemma's image answers are schema-valid, counting validity on first attempt and after allowed repair separately. The route chosen is frozen at 4c.
+
+**Gemma stopping rule (pre-planned; applied during the 4b dev runs).** Arm G is dropped, or restricted to text routes, if either:
+- the share of Gemma requests that still end in HTTP 5xx after the gateway's retries exceeds **20%**; or
+- G's projected wall time for the held-out pass exceeds **48 hours**.
+
+The decision and the numbers behind it are logged as a pre-planned decision, not a deviation.
+
 ## 6. Ablations (secondary, descriptive)
 
 | Arm | Change from A | Extra calls |
 |---|---|---|
 | **A−V** No deterministic validation | Within-document validation rules (ADR 0010) disabled; reconciliation, which owns all cross-document checks, still runs. Computed from A's cached extraction | None |
 | **A−R** No bounded retry | Only first attempts used; pages invalid on the first attempt count as `extraction_failed`. Computed from A's cached first attempts | None |
-| **A−P** Whole-document prompts | One extraction prompt per document instead of per page | Yes |
+| **A−P** Whole-document prompts | One extraction prompt per document instead of per page: all page texts in one data block, or all page images for scanned documents (`extract-whole-v1`, `extract-whole-image-v1`). Each value is cited on the first page whose text contains its excerpt; line items are re-indexed per page | Yes |
 
 ## 7. Secondary arm: LLM as checker (C)
 
-- **Input:** A's cached, normalized extracted fields for the whole bundle (JSON, no raw document text), plus the discrepancy taxonomy.
+- **Input:** A's cached, normalized extracted fields for the whole bundle (JSON with page, field path, normalized value and uncertain flag; no raw document text), plus the discrepancy taxonomy. The tolerances and the reconciliation field map are stated in the prompt (`checker-v1`). The payload carries the bundle's synthetic reference ID, which encodes no discrepancy information.
 - **Task:** the model returns a schema-constrained list of discrepancies `(type, canonical_field, document_ids, explanation)`.
 - **No deterministic rules or reconciliation run in C.** This tests the "validation is code, never the LLM" design directly.
 - Model: the primary model, as in A.
@@ -105,28 +158,34 @@ G is compared with A descriptively (paired bootstrap); it has no decision rule. 
 
 - **Paired bootstrap** by bundle: 10,000 resamples with a fixed, recorded seed. Each resample draws 30 held-out bundle IDs with replacement, recomputes pooled F1 for every arm on the same draw, and records the differences. The CI is the 95% percentile interval.
 - **Wilson** 95% intervals for proportions (per-category recall, schema-valid rate, etc.). Because fields cluster within bundles, the bundle bootstrap interval is reported alongside Wilson for field-level rates.
-- **Expected CI width (rough estimate, not a result):** with 30 held-out bundles and about 3–4 planted discrepancies per non-clean bundle (≈ 70–110 ground-truth keys), the 95% CI half-width for a single arm's F1 might be roughly ±0.05 to ±0.12. This guess **will be replaced by a simulation on the generator in Phase 4, before freezing**: synthetic predictions at several assumed error rates, run through the same bootstrap.
+- **Expected CI width (simulation, not a result; `docs/evaluation/ci-width-simulation.md`).** Predictions were simulated over the real held-out structure (30 bundles, 93 keys, 1,568 candidate checks; counts only) at assumed per-key miss rates (0.05–0.30) and per-check FP rates (0.002–0.02). Each simulated dataset went through the same paired bundle bootstrap: 200 simulations per setting, 2,000 resamples each, seed 4242.
+  - **Single-arm F1:** expected 95% half-width about **±0.03 to ±0.08**; 90th percentile up to ±0.10.
+  - **F1(A) − F1(B):** expected half-width about **±0.05 to ±0.09**, with the two arms' errors assumed independent (conservative).
+  - A true gap of about 0.12 F1 had a CI entirely above 0 in 94% of simulations; a gap of about 0.03 in 22%.
 - Only the primary comparison has a decision rule. All other results are reported as estimates with intervals, without significance claims.
 
 ## 10. Caching, reproducibility and run protocol
 
 - **Cache key:** SHA-256 of document bytes, page (or `whole` for A−P), provider, model, model version, prompt version, schema version and attempt index. Temperature is `MODEL_TEMPERATURE` (0). Cache entries are never edited by hand.
 - **Runner:** resumable and throttled (ADR 0006). Before any run it prints the estimated calls, tokens and time, then waits for approval.
-- **Planning estimate (an estimate, not a result):** based on ≈ 50 bundles × ≈ 5 documents × ≈ 1.5 pages ≈ 375 pages (≈ 150 dev, ≈ 225 held-out) and on per-page usage measured in the feasibility test (input ≈ 350–450 tokens per text page and ≈ 1,250 per image page; output ≈ 400–1,200 tokens; 0 retries in 12 primary calls; 5 of 8 Gemma requests failed with 500/503 and were retried).
+- **Planning estimate (from `python -m eval.runner --estimate`, 2026-11-17; an estimate, not a result).**
+  - Every request each arm would send was built locally from the generated dataset and sized with the gateway's own input-token estimator: text at about 4 characters per token plus 20%; images by the tile rule, which overestimated by 42% in the feasibility test.
+  - Classification: every generated document, including the scans read through Tesseract, was classified by the rule classifier, so no classification calls are expected.
+  - "+retries" adds 10% for extraction, and 2 retries per bundle for C.
 
-  | Arm | Model | Requests per full pass (dev + held-out) | Daily limit | Minimum days |
+  | Arm | Model | Dev pass: requests (+retries) | Held-out pass: requests (+retries) | Held-out input tokens |
   |---|---|---|---|---|
-  | A | primary Flash Lite | ≈ 375–415 (pages + ≤ 10% retries) | 500 RPD | shared with A−P and C below |
-  | A−P | primary Flash Lite | ≈ 250–275 (documents) | 500 RPD | shared |
-  | C | primary Flash Lite | ≈ 50–150 (bundles) | 500 RPD | shared |
-  | **Primary total** | | **≈ 675–840 per pass** (dev ≈ 270–340, held-out ≈ 405–500) | 500 RPD | **≥ 2 days per pass** |
-  | G | Gemma 4 31B | ≈ 375–415 successful, up to ≈ 1,000 sent with 500/503 retries | 14,400 RPD (30 RPM, 16K input TPM) | ≈ 1 day; wall time may be many hours because of backoff (feasibility latency 65–104 s per call) |
-  | B, A−V, A−R | none | 0 (computed from cache) | — | — |
+  | A | primary `gemini-3.5-flash-lite` | 101 (112) | 141 (156) | ≈ 74,300 |
+  | A−P | primary | 92 (102) | 128 (141) | ≈ 74,100 |
+  | C | primary | 20 (60) | 30 (90) | ≈ 165,000 (approximate payload size) |
+  | **Primary total** | | **213 (274)** | **299 (387)** | ≈ 313,000 |
+  | G | Gemma 4 31B `gemma-4-31b-it` | 101 (112) | 141 (156) | ≈ 65,200 |
+  | B, A−V, A−R | none | 0 | 0 | — |
 
-  - With two dev passes plus the single held-out pass, the primary model needs ≈ 1,215–1,520 requests, so **≥ 3–4 days** at 500 requests per day.
-  - The held-out pass alone (≈ 405–500 primary requests) may cross one daily reset. The runner then pauses until midnight Pacific and resumes from the cache. That is not a re-run, and no other model is used.
-  - TPM is not binding for the primary (250K input tokens per minute); RPM (15) is. For Gemma, RPM (30) binds before TPM (16K ≈ 35 text pages per minute).
-  - All counts are replaced by the runner's own printed estimate before each approved run.
+  - **Daily limits:** a held-out pass fits within one day of the primary's 500 RPD, even at the upper bound (387). RPM and TPM give a lower bound of about 20 minutes of wall time for the primary.
+  - **Gemma:** about 5 minutes of wall time at its limits, before server-error backoff. In the feasibility test, latency was 65–104 s per call with 500/503 retries, which would mean several hours (see the stopping rule in §5).
+  - **Plan:** two dev passes plus the single held-out pass need ≈ 725–935 primary requests, so **at least 2 days** at 500 RPD; Gemma needs ≈ 343–380 requests, 1 day.
+  - All counts are re-estimated by the runner before each approved run.
 - **Dev runs:** may be repeated during development (each approved).
 - **Freeze checklist** (all committed and tagged before held-out):
   - manifest hash
@@ -140,6 +199,8 @@ G is compared with A descriptively (paired bootstrap); it has no decision rule. 
   - model name and version
   - bootstrap seed
   - simulation-based CI width
+  - arm G page route and the outcome of the Gemma stopping rule (from the 4b dev runs)
+  - dataset manifest commit (`0433ad0` generator, seed `20261117`)
 - **Held-out run:** one run of all arms. A crash mid-run is resumed from cache and is not a re-run. Any post-run bug fix is logged as a deviation, and both the original and corrected results are reported.
 
 ## 11. Threats to validity (to report with results)
