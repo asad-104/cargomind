@@ -127,7 +127,24 @@ class ExceptionOut(BaseModel):
     created_at: datetime
 
 
+class ModelUsageOut(BaseModel):
+    model: str
+    role: str
+    requests_today: int
+    requests_per_day_limit: int
+    requests_last_minute: int
+    requests_per_minute_limit: int
+    input_tokens_last_minute: int
+    input_tokens_per_minute_limit: int
+    input_tokens_today: int
+    output_tokens_today: int
+    thought_tokens_today: int
+    cache_hits_today: int
+    resets_at: datetime
+
+
 class UsageOut(BaseModel):
+    models_today: list[ModelUsageOut] = []
     period_start: datetime
     period_end: datetime
     requests: int

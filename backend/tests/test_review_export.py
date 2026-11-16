@@ -32,7 +32,7 @@ from cargomind.logging_config import configure_logging
 from cargomind.services.export import CSV_COLUMNS, ShipmentExport, csv_cell, schema_text
 from cargomind.services.fields import value_kind
 from tests.conftest import assert_error_shape, create_shipment, upload, wait_for
-from tests.helpers.fake_model import HonestFake, ocr_from
+from tests.helpers.fake_model import FakeOcr, HonestFake
 from tests.helpers.files import make_png, malformed_pdf
 
 # `e2e` is a pytest fixture reused from the 3a end-to-end tests.
@@ -371,7 +371,8 @@ def test_failed_page_retried_on_reprocess_flags_source_change(e2e: Any) -> None:
 
 def test_document_pages_stored_and_reused(e2e: Any, db_session: Session) -> None:
     text_ = "\n".join(lading_pages()[0])
-    client, fake = e2e(ocr=ocr_from([text_]))
+    ocr = FakeOcr([text_])
+    client, _ = e2e(ocr=ocr)
     sid = create_shipment(client)
     doc_id = upload(client, sid, make_png(), "scan.png", "image/png").json()["id"]
     wait_for(lambda: client.get(f"/api/v1/documents/{doc_id}").json()["status"] == "processed")
@@ -380,9 +381,9 @@ def test_document_pages_stored_and_reused(e2e: Any, db_session: Session) -> None
     ).all()
     assert page.source.value == "ocr" and page.text == text_ and len(page.text_sha256) == 64
     reprocess(client, doc_id)
-    assert [c.kind for c in fake.calls].count("ocr") == 1  # stored text reused
+    assert ocr.calls == 1  # stored text reused
     reprocess(client, doc_id, force_ocr=True)
-    assert [c.kind for c in fake.calls].count("ocr") == 2  # repeated only when forced
+    assert ocr.calls == 2  # repeated only when forced
     pdf_sid = create_shipment(client, "pdf")
     (pl,) = _upload_all(client, pdf_sid, [packing_pages()])
     db_session.expire_all()

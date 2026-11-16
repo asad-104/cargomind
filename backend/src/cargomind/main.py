@@ -11,8 +11,10 @@ from sqlalchemy import inspect
 
 import cargomind
 from cargomind.adapters.model.base import ModelAdapter
+from cargomind.adapters.model.gemini import GeminiAdapter
 from cargomind.adapters.model.mistral import MistralAdapter
 from cargomind.adapters.storage.local import LocalStorage
+from cargomind.adapters.text.tesseract import OcrEngine
 from cargomind.api.errors import install_error_handlers
 from cargomind.api.middleware import (
     JsonCORSMiddleware,
@@ -29,7 +31,7 @@ from cargomind.services import queue
 from cargomind.services.container import Container, WorkerStatus
 from cargomind.services.job_outcomes import Handler
 from cargomind.services.model_gateway import ModelGateway, tokens_used_this_month
-from cargomind.services.processing import MODEL_UNCONFIGURED, PipelineHandler
+from cargomind.services.processing import MODEL_UNCONFIGURED, OCR_UNAVAILABLE, PipelineHandler
 from cargomind.worker.runner import Worker
 
 logger = logging.getLogger(__name__)
@@ -39,20 +41,36 @@ class DatabaseNotMigratedError(RuntimeError):
     pass
 
 
-def build_gateway(container: Container, adapter: ModelAdapter | None) -> ModelGateway | None:
-    """A gateway only when a model is usable: an injected adapter, or a configured provider."""
-    settings = container.settings
-    if adapter is None:
-        if not settings.model_configured or settings.mistral_api_key is None:
-            return None
-        adapter = MistralAdapter(
+def build_adapter(settings: Settings) -> ModelAdapter | None:
+    """The configured provider's adapter, or None if it is not configured (ADR 0026)."""
+    if not settings.model_configured:
+        return None
+    if settings.ai_provider == "gemini" and settings.gemini_api_key is not None:
+        return GeminiAdapter(
+            base_url=settings.gemini_base_url,
+            api_key=settings.gemini_api_key.get_secret_value(),
+            model_id=settings.gemini_primary_model,
+            timeout_seconds=settings.model_timeout_seconds,
+            thinking_level=settings.gemini_thinking_level,
+            thinking_budget=settings.gemini_thinking_budget,
+        )
+    if settings.ai_provider == "mistral" and settings.mistral_api_key is not None:
+        return MistralAdapter(  # dormant, unverified (ADR 0005 superseded)
             base_url=settings.model_base_url,
             api_key=settings.mistral_api_key.get_secret_value(),
             model_id=settings.model_version,
             ocr_model_id=settings.ocr_model_version or None,
             timeout_seconds=settings.model_timeout_seconds,
         )
-    return ModelGateway(adapter, settings, container.session_factory)
+    return None
+
+
+def build_gateway(container: Container, adapter: ModelAdapter | None) -> ModelGateway | None:
+    """A gateway only when a model is usable: an injected adapter, or a configured provider."""
+    adapter = adapter or build_adapter(container.settings)
+    if adapter is None:
+        return None
+    return ModelGateway(adapter, container.settings, container.session_factory)
 
 
 def create_app(
@@ -62,8 +80,9 @@ def create_app(
     limiter: SlidingWindowLimiter | None = None,
     configure_logs: bool = True,
     model_adapter: ModelAdapter | None = None,
+    ocr_engine: OcrEngine | None = None,
 ) -> FastAPI:
-    """Build the app. `model_adapter` (tests) overrides the configured provider."""
+    """Build the app. `model_adapter` and `ocr_engine` (tests) override the defaults."""
     settings = settings or get_settings()
     if configure_logs:
         configure_logging(settings.log_level, settings.secret_values())
@@ -77,7 +96,8 @@ def create_app(
         storage=storage,
     )
     gateway = build_gateway(container, model_adapter)
-    job_handler = handler or PipelineHandler(container, lambda: gateway)
+    pipeline = PipelineHandler(container, lambda: gateway, ocr_engine=ocr_engine)
+    job_handler = handler or pipeline
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
@@ -89,8 +109,12 @@ def create_app(
             requeued: list[str] = []
             if gateway is not None:
                 requeued += queue.requeue_paused(session, MODEL_UNCONFIGURED)
+                # A person updated the verified version (CLAUDE.md "Model IDs"): retry.
+                requeued += queue.requeue_paused(session, "model_version_changed")
                 if tokens_used_this_month(session, utcnow()) < settings.model_monthly_token_budget:
                     requeued += queue.requeue_paused(session, "budget_exhausted")
+            if pipeline.ocr.available():
+                requeued += queue.requeue_paused(session, OCR_UNAVAILABLE)
         log_event(
             logger,
             "startup",

@@ -1,7 +1,7 @@
 """Application settings, read from the environment (and `.env`) only.
 
-The API key is optional in Phase 2, typed as SecretStr, and never logged or
-shown in repr.
+API keys are optional (jobs pause until configured), typed as SecretStr, and
+never logged or shown in repr.
 """
 
 from __future__ import annotations
@@ -16,6 +16,8 @@ from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 _DATED = re.compile(r"\d{4}")
+#: Moving aliases are never allowed as model IDs (CLAUDE.md "Model IDs").
+_MOVING = re.compile(r"(^|[-_.:/])(latest|preview|exp|experimental)($|[-_.:/0-9])", re.IGNORECASE)
 
 
 class Settings(BaseSettings):
@@ -56,20 +58,56 @@ class Settings(BaseSettings):
     worker_enabled: bool = True
     worker_poll_seconds: float = Field(default=1.0, gt=0)
 
-    # --- Model provider (ADR 0005). Unset model/key → jobs pause "model_unconfigured". ---
-    model_provider: Literal["mistral"] = "mistral"
-    #: Family label recorded on every field, e.g. "mistral-small".
-    model_name: str = ""
-    #: Pinned dated model ID sent to the API, e.g. "mistral-small-2506" (never "-latest").
-    model_version: str = ""
-    model_base_url: str = "https://api.mistral.ai"
-    mistral_api_key: SecretStr | None = None
+    # --- AI provider (ADR 0026). Unconfigured → jobs pause "model_unconfigured". ---
+    ai_provider: Literal["gemini", "mistral"] = "gemini"
+    gemini_api_key: SecretStr | None = None
+    gemini_base_url: str = "https://generativelanguage.googleapis.com"
+    #: Stable model IDs (never latest/preview/exp). Confirmed live with GET /v1beta/models.
+    gemini_primary_model: str = ""
+    gemini_fallback_model: str = ""
+    gemini_second_arm_model: str = ""
+    #: API-returned modelVersion verified live per model; a different value pauses the job
+    #: with model_version_changed (CLAUDE.md, ADR 0026). MODEL_VERIFIED_VERSION in CLAUDE.md.
+    gemini_primary_verified_version: str = ""
+    gemini_fallback_verified_version: str = ""
+    gemini_second_arm_verified_version: str = ""
+    #: thinkingConfig: level MINIMAL by default; a budget, if set, is sent instead.
+    gemini_thinking_level: Literal["MINIMAL", "LOW", "MEDIUM", "HIGH", ""] = "MINIMAL"
+    gemini_thinking_budget: int | None = Field(default=None, ge=0)
+    #: Free-tier limits from the AI Studio console, 2026-11-13 (per model, per project).
+    gemini_primary_rpm: int = Field(default=15, gt=0)
+    gemini_primary_tpm: int = Field(default=250_000, gt=0)
+    gemini_primary_rpd: int = Field(default=500, gt=0)
+    gemini_fallback_rpm: int = Field(default=15, gt=0)
+    gemini_fallback_tpm: int = Field(default=250_000, gt=0)
+    gemini_fallback_rpd: int = Field(default=500, gt=0)
+    gemini_second_arm_rpm: int = Field(default=30, gt=0)
+    gemini_second_arm_tpm: int = Field(default=16_000, gt=0)
+    gemini_second_arm_rpd: int = Field(default=14_400, gt=0)
+
+    # --- Shared model settings ---
     model_timeout_seconds: float = Field(default=60.0, gt=0)
     model_temperature: float = Field(default=0.0, ge=0)
     model_max_output_tokens: int = Field(default=2048, gt=0)
+    #: Overall pacing floor across models (requests per second), on top of per-model RPM.
     model_rate_limit_rps: float = Field(default=1.0, gt=0)
+    #: Overall monthly guard across all models (provider-reported tokens).
     model_monthly_token_budget: int = Field(default=20_000_000, ge=0)
-    #: OCR model (ADR 0007, Proposed): label and pinned dated ID.
+
+    # --- Pages without a text layer (ADR 0026) ---
+    page_image_route: Literal["tesseract", "image"] = "tesseract"
+    render_dpi: int = Field(default=150, ge=72, le=400)
+    #: Cap on a rendered page image (separate from the upload pixel limit).
+    render_max_pixels: int = Field(default=25_000_000, gt=0)
+    tesseract_command: str = "tesseract"
+    tesseract_language: str = "eng"
+    tesseract_timeout_seconds: float = Field(default=60.0, gt=0)
+
+    # --- Dormant Mistral adapter (unverified; ADR 0005 superseded) ---
+    model_name: str = ""
+    model_version: str = ""
+    model_base_url: str = "https://api.mistral.ai"
+    mistral_api_key: SecretStr | None = None
     ocr_model_name: str = ""
     ocr_model_version: str = ""
 
@@ -125,13 +163,35 @@ class Settings(BaseSettings):
             )
         return value
 
+    @field_validator(
+        "gemini_primary_model",
+        "gemini_fallback_model",
+        "gemini_second_arm_model",
+        "gemini_primary_verified_version",
+        "gemini_fallback_verified_version",
+        "gemini_second_arm_verified_version",
+    )
+    @classmethod
+    def _stable_model_id(cls, value: str) -> str:
+        value = value.strip()
+        if value and _MOVING.search(value):
+            raise ValueError(
+                "use the provider's stable model ID; IDs containing latest, preview, exp or "
+                "other moving aliases are not allowed"
+            )
+        return value
+
     @property
     def model_configured(self) -> bool:
+        if self.ai_provider == "gemini":
+            key = self.gemini_api_key.get_secret_value() if self.gemini_api_key else ""
+            return bool(key and self.gemini_primary_model and self.gemini_primary_verified_version)
         key = self.mistral_api_key.get_secret_value() if self.mistral_api_key else ""
         return bool(key and self.model_name and self.model_version)
 
     @property
     def ocr_configured(self) -> bool:
+        """Dormant Mistral OCR only; Gemini pages use Tesseract or page images."""
         return self.model_configured and bool(self.ocr_model_name and self.ocr_model_version)
 
     @property
@@ -149,10 +209,9 @@ class Settings(BaseSettings):
     def secret_values(self) -> list[str]:
         """Secret strings that must never appear in logs or responses."""
         secrets: list[str] = []
-        if self.mistral_api_key is not None:
-            raw = self.mistral_api_key.get_secret_value()
-            if raw:
-                secrets.append(raw)
+        for key in (self.gemini_api_key, self.mistral_api_key):
+            if key is not None and key.get_secret_value():
+                secrets.append(key.get_secret_value())
         return secrets
 
 

@@ -127,3 +127,17 @@ def test_rlimit_as_hard_limit_applied_on_linux() -> None:  # ADR 0016
     assert result.result is not None
     assert result.result["hard"] == memory_mb * 1024 * 1024
     assert result.result["soft"] == memory_mb * 1024 * 1024
+
+
+@pytest.mark.slow
+def test_large_output_is_drained_not_deadlocked() -> None:
+    # Regression: output larger than the pipe buffer used to block the child until timeout.
+    result = run_sandboxed(
+        f"{TARGETS}:large_output",
+        {"size": 3_000_000},
+        timeout_seconds=15,
+        memory_mb=512,
+        extra_pythonpath=[TESTS_ROOT],
+    )
+    assert result.status == "ok"
+    assert result.result is not None and len(result.result["blob"]) == 3_000_000

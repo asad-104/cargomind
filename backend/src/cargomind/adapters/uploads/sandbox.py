@@ -16,10 +16,11 @@ import json
 import os
 import subprocess
 import sys
+import threading
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Literal
+from typing import IO, Any, Literal
 
 import cargomind
 
@@ -61,6 +62,40 @@ def _rss_bytes(pid: int) -> int | None:
     return int(out) * 1024 if out.isdigit() else None
 
 
+MAX_OUTPUT_BYTES = 64 * 1024 * 1024
+MAX_STDERR_BYTES = 1024 * 1024
+
+
+class _Drain:
+    """Reads a pipe in a daemon thread, keeping at most `limit` bytes."""
+
+    def __init__(self, stream: IO[bytes], limit: int) -> None:
+        self._stream = stream
+        self._limit = limit
+        self._chunks: list[bytes] = []
+        self._size = 0
+        self.overflow = False
+        self._thread = threading.Thread(target=self._run, daemon=True)
+        self._thread.start()
+
+    def _run(self) -> None:
+        try:
+            while chunk := self._stream.read(65536):
+                if self._size + len(chunk) > self._limit:
+                    self.overflow = True
+                    continue  # keep reading so the child is never blocked on write
+                self._chunks.append(chunk)
+                self._size += len(chunk)
+        finally:
+            self._stream.close()
+
+    def join(self) -> None:
+        self._thread.join(timeout=10)
+
+    def data(self) -> bytes:
+        return b"".join(self._chunks)
+
+
 def run_sandboxed(
     func_ref: str,
     payload: dict[str, Any],
@@ -94,6 +129,12 @@ def run_sandboxed(
         close_fds=True,
     )
     assert proc.stdin is not None  # noqa: S101 - narrowing
+    assert proc.stdout is not None  # noqa: S101 - narrowing
+    assert proc.stderr is not None  # noqa: S101 - narrowing
+    # Drain both pipes concurrently: a child writing more than the pipe buffer (e.g. a
+    # rendered page) would otherwise block until the timeout.
+    out = _Drain(proc.stdout, MAX_OUTPUT_BYTES)
+    err = _Drain(proc.stderr, MAX_STDERR_BYTES)
     proc.stdin.write(json.dumps(payload).encode())
     proc.stdin.close()
 
@@ -103,6 +144,9 @@ def run_sandboxed(
     while proc.poll() is None:
         if time.monotonic() >= deadline:
             killed_by = "timeout"
+            break
+        if out.overflow:
+            killed_by = "output_too_large"
             break
         rss = _rss_bytes(proc.pid)
         if rss is not None:
@@ -115,19 +159,20 @@ def run_sandboxed(
     if killed_by is not None:
         proc.kill()
         proc.wait()
-        assert proc.stdout is not None  # noqa: S101 - narrowing
-        assert proc.stderr is not None  # noqa: S101 - narrowing
-        proc.stdout.close()
-        proc.stderr.close()
-        status: SandboxStatus = "timeout" if killed_by == "timeout" else "memory_exceeded"
+        out.join()
+        err.join()
+        status: SandboxStatus = (
+            "timeout"
+            if killed_by == "timeout"
+            else "crashed"
+            if killed_by == "output_too_large"
+            else "memory_exceeded"
+        )
         return SandboxResult(status, None, proc.returncode, peak or None, killed_by)
 
-    assert proc.stdout is not None  # noqa: S101 - narrowing
-    assert proc.stderr is not None  # noqa: S101 - narrowing
-    stdout = proc.stdout.read()
-    proc.stdout.close()
-    proc.stderr.read()
-    proc.stderr.close()
+    out.join()
+    err.join()
+    stdout = out.data()
     returncode = proc.returncode
     if returncode == MEMORY_EXIT_CODE:
         return SandboxResult("memory_exceeded", None, returncode, peak or None, "child_watchdog")

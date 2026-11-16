@@ -426,13 +426,49 @@ class ModelCall(Base):
         enum_type(ModelCallStatus, "model_call_status"), nullable=False
     )
     error_code: Mapped[str | None] = mapped_column(String(64))
+    schema_version: Mapped[str | None] = mapped_column(String(32))
+    #: Thinking tokens as reported by the provider (Gemini thoughtsTokenCount).
+    thought_tokens: Mapped[int | None] = mapped_column(Integer)
+    finish_reason: Mapped[str | None] = mapped_column(String(32))
     created_at: Mapped[datetime] = mapped_column(
         UTCDateTime(), default=utcnow, nullable=False, index=True
     )
 
     __table_args__ = (
+        CheckConstraint("thought_tokens IS NULL OR thought_tokens >= 0", name="thought_tokens_nn"),
+        Index("ix_model_calls_model_created", "model", "created_at"),
         CheckConstraint("input_tokens IS NULL OR input_tokens >= 0", name="input_tokens_nn"),
         CheckConstraint("output_tokens IS NULL OR output_tokens >= 0", name="output_tokens_nn"),
         CheckConstraint("latency_ms >= 0", name="latency_non_negative"),
         CheckConstraint("page IS NULL OR page >= 1", name="page_positive"),
     )
+
+
+class ResponseCache(Base):
+    """Local cache of model outputs (AC-79, pre-registration §10). Never logged or exported.
+
+    Keyed by document SHA-256, page, provider, model ID, verified model version, prompt
+    version, schema version and attempt; `cache_key` is the SHA-256 of those parts.
+    """
+
+    __tablename__ = "response_cache"
+
+    id: Mapped[str] = _id_column()
+    cache_key: Mapped[str] = mapped_column(String(64), nullable=False, unique=True)
+    document_sha256: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    page: Mapped[int | None] = mapped_column(Integer)
+    provider: Mapped[str] = mapped_column(String(32), nullable=False)
+    model: Mapped[str] = mapped_column(String(100), nullable=False)
+    model_version: Mapped[str] = mapped_column(String(100), nullable=False)
+    prompt_version: Mapped[str] = mapped_column(String(32), nullable=False)
+    schema_version: Mapped[str] = mapped_column(String(32), nullable=False)
+    attempt: Mapped[int] = mapped_column(Integer, nullable=False)
+    content: Mapped[str] = mapped_column(Text, nullable=False)
+    input_tokens: Mapped[int | None] = mapped_column(Integer)
+    output_tokens: Mapped[int | None] = mapped_column(Integer)
+    thought_tokens: Mapped[int | None] = mapped_column(Integer)
+    finish_reason: Mapped[str | None] = mapped_column(String(32))
+    api_model_version: Mapped[str | None] = mapped_column(String(100))
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, nullable=False)
+
+    __table_args__ = (CheckConstraint("attempt >= 1", name="attempt_positive"),)

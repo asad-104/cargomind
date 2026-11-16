@@ -59,8 +59,8 @@ warn_unreachable = true
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
-# Dev-only test dependency without bundled types; stubs are not installed.
-module = ["jsonschema", "jsonschema.*"]
+# Dependencies without bundled types (jsonschema: dev only; pypdfium2: runtime).
+module = ["jsonschema", "jsonschema.*", "pypdfium2", "pypdfium2.*"]
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]

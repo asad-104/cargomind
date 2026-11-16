@@ -28,3 +28,7 @@ def report_rlimit(payload: dict[str, Any]) -> dict[str, Any]:
 
     soft, hard = resource.getrlimit(resource.RLIMIT_AS)
     return {"soft": soft, "hard": hard}
+
+
+def large_output(payload: dict[str, Any]) -> dict[str, Any]:
+    return {"blob": "x" * int(payload["size"])}

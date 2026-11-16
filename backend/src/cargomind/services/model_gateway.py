@@ -1,48 +1,68 @@
-"""Every model call goes through the gateway (ADR 0006, 0014, 0024; AC-14 to AC-16, AC-70).
+"""Every model call goes through the gateway (ADR 0006, 0014, 0024, 0026; AC-14 to AC-16,
+AC-70, AC-76 to AC-82).
 
-Per attempt: monthly-budget check → rate limiter → adapter → one ModelCall row
-(provider-reported usage, latency, status, error code; never prompt text,
-response text or document content).
+Per model attempt:
+1. response cache (a hit sends nothing and uses no quota; recorded as `cache_hit`)
+2. monthly token budget (overall guard)
+3. per-model RPM / input TPM / RPD from `model_calls` (wait, or daily exhausted)
+4. pacing limiter → adapter → one ModelCall row (provider-reported usage, thought
+   tokens, latency, finish reason, status, error code; never prompt or response text)
+5. returned model version checked against the verified version
 
-- HTTP 429: exponential backoff with full jitter, honouring Retry-After; after the
-  last retry the job pauses with `rate_limited` and a resume time.
-- Provider quota: pause `provider_quota` (resume at Retry-After or next month).
-- Monthly budget would be exceeded: pause `budget_exhausted` until next month (UTC).
-- Auth errors: pause `provider_auth` (no automatic resume).
-- Timeouts, server errors, bad requests, invalid responses: `AttemptFailed`; the
-  caller counts it against the page budget.
+Outcomes:
+- 429 per-minute: backoff with full jitter, honouring Retry-After/RetryInfo; then pause
+  `rate_limited` with a resume time.
+- Daily quota: the app falls back to the fallback model if configured; otherwise (and
+  always in evaluation mode) pause `daily_quota_exhausted` until midnight Pacific.
+- Monthly budget: pause `budget_exhausted` until next month (UTC).
+- Auth / free-tier verification / billing: pause with a visible reason, no resume time.
+- 5xx and timeouts: exponential backoff up to the cap, then `AttemptFailed`.
+- Safety block or 400 invalid request: `NonRetryable` (the page fails with the reason).
+- Model version differs from the verified version: pause `model_version_changed`.
 """
 
 from __future__ import annotations
 
+import hashlib
+import json
 import logging
 import random
 import time
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, datetime, timedelta
+from typing import Literal
 
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session, sessionmaker
 
 from cargomind.adapters.model.base import (
     AuthError,
+    BadRequestError,
+    BillingRequiredError,
     ChatRequest,
     ChatResult,
+    DailyQuotaExceededError,
     ModelAdapter,
     ModelError,
     OcrResult,
     ProviderTimeoutError,
     QuotaExceededError,
     RateLimitedError,
+    SafetyBlockedError,
+    ServerError,
+    VerificationRequiredError,
 )
 from cargomind.config import Settings
 from cargomind.db.enums import ModelCallStatus
-from cargomind.db.models import ModelCall
+from cargomind.db.models import ModelCall, ResponseCache
 from cargomind.logging_config import log_event
+from cargomind.services import quota
 from cargomind.services.ratelimit import RateLimiter
 
 logger = logging.getLogger(__name__)
+
+Mode = Literal["app", "evaluation"]
 
 
 class PauseJob(Exception):  # noqa: N818 - control-flow signal, not an error
@@ -58,12 +78,34 @@ class AttemptFailed(Exception):  # noqa: N818 - control-flow signal
         self.error_code = error_code
 
 
+class NonRetryable(Exception):  # noqa: N818 - control-flow signal: fail the page now
+    def __init__(self, error_code: str, detail: str) -> None:
+        super().__init__(error_code)
+        self.error_code = error_code
+        self.detail = detail
+
+
+class _DailyExhausted(Exception):  # noqa: N818 - internal
+    def __init__(self, reset_at: datetime) -> None:
+        super().__init__("daily quota exhausted")
+        self.reset_at = reset_at
+
+
 @dataclass(frozen=True)
 class CallContext:
     job_id: str | None
     document_id: str | None
     page: int | None
     prompt_version: str
+    schema_version: str | None = None
+    #: With a document hash the response cache is used (AC-79).
+    document_sha256: str | None = None
+    attempt: int = 1
+    mode: Mode = "app"
+    #: Fixed model for an evaluation arm; never combined with fallback.
+    model_id: str | None = None
+    #: False: skip the cache lookup (a fresh call replaces the cached entry).
+    use_cache: bool = True
 
 
 def next_month_start(now: datetime) -> datetime:
@@ -82,17 +124,32 @@ def tokens_used_this_month(session: Session, now: datetime) -> int:
         select(
             func.coalesce(func.sum(ModelCall.input_tokens), 0)
             + func.coalesce(func.sum(ModelCall.output_tokens), 0)
+            + func.coalesce(func.sum(ModelCall.thought_tokens), 0)
         ).where(ModelCall.created_at >= month_start(now))
     )
     return int(used or 0)
 
 
-def estimate_input_tokens(messages: list[dict[str, str]]) -> int:
-    """Rough pre-call estimate (≈4 characters per token) used only for the budget check.
+def estimate_input_tokens(request: ChatRequest) -> int:
+    """Rough pre-call estimate (≈4 characters per token; 258 tokens per 768 px tile is
+    the documented image cost, approximated here as 1,548 tokens per page image) used only
+    for budget and TPM reservation. Recorded usage always comes from the provider."""
+    text = sum(len(m.get("content", "")) for m in request.messages) // 4 + 1
+    return text + 1548 * len(request.images)
 
-    Recorded usage always comes from the provider's response, never from this estimate.
-    """
-    return sum(len(m.get("content", "")) for m in messages) // 4 + 1
+
+def cache_key(provider: str, model: str, verified_version: str, ctx: CallContext) -> str:
+    parts = {
+        "document_sha256": ctx.document_sha256,
+        "page": ctx.page,
+        "provider": provider,
+        "model": model,
+        "model_version": verified_version,
+        "prompt_version": ctx.prompt_version,
+        "schema_version": ctx.schema_version,
+        "attempt": ctx.attempt,
+    }
+    return hashlib.sha256(json.dumps(parts, sort_keys=True).encode()).hexdigest()
 
 
 class ModelGateway:
@@ -117,27 +174,131 @@ class ModelGateway:
         self._sleep = sleep
         self._rng = rng or random.Random()  # noqa: S311 - jitter, not security
 
+    # --- model selection ---
+
+    @property
+    def primary_model(self) -> str:
+        return self.settings.gemini_primary_model or self.adapter.model_id
+
+    def candidates(self, ctx: CallContext) -> list[str]:
+        if ctx.mode == "evaluation":
+            return [ctx.model_id or self.primary_model]  # never falls back
+        if ctx.model_id:
+            return [ctx.model_id]
+        fallback = self.settings.gemini_fallback_model
+        primary = self.primary_model
+        return [primary] + ([fallback] if fallback and fallback != primary else [])
+
+    def verified_version(self, model: str) -> str:
+        role = quota.role_of(self.settings, model)
+        if role == "primary" and model != self.primary_model:
+            return ""
+        return str(getattr(self.settings, f"gemini_{role}_verified_version"))
+
     # --- public API ---
 
     def chat(self, request: ChatRequest, ctx: CallContext) -> ChatResult:
-        projected = estimate_input_tokens(request.messages) + request.max_output_tokens
-        result = self._with_retries(
-            lambda: self.adapter.chat_json(request), ctx, projected, self.adapter.model_id
-        )
-        assert isinstance(result, ChatResult)  # noqa: S101
-        return result
+        reset_at: datetime | None = None
+        for model in self.candidates(ctx):
+            try:
+                return self._chat_model(request, ctx, model)
+            except _DailyExhausted as exhausted:
+                reset_at = exhausted.reset_at
+                log_event(
+                    logger,
+                    "model_daily_quota_exhausted",
+                    logging.WARNING,
+                    model=model,
+                    mode=ctx.mode,
+                )
+        raise PauseJob("daily_quota_exhausted", reset_at)
 
     def ocr(
         self, content: bytes, media_type: str, pages: list[int] | None, ctx: CallContext
     ) -> OcrResult:
-        model_id = self.adapter.ocr_model_id or "unconfigured"
-        result = self._with_retries(
-            lambda: self.adapter.ocr(content, media_type, pages), ctx, 0, model_id
-        )
-        assert isinstance(result, OcrResult)  # noqa: S101
-        return result
+        """Dormant Mistral OCR path only (Gemini has no OCR endpoint)."""
+        return self.adapter.ocr(content, media_type, pages)
 
     # --- internals ---
+
+    def _cached(self, key: str, model: str, ctx: CallContext) -> ChatResult | None:
+        with self._session_factory() as session:
+            row = session.scalar(select(ResponseCache).where(ResponseCache.cache_key == key))
+            if row is None:
+                return None
+            result = ChatResult(
+                row.content,
+                row.input_tokens,
+                row.output_tokens,
+                row.api_model_version,
+                row.finish_reason,
+                row.thought_tokens,
+                model,
+                cache_hit=True,
+            )
+        self._record(ctx, model, ModelCallStatus.cache_hit, 0, None, None, row.api_model_version)
+        return result
+
+    def _store(
+        self, key: str, model: str, verified: str, ctx: CallContext, result: ChatResult
+    ) -> None:
+        with self._session_factory() as session:
+            session.execute(delete(ResponseCache).where(ResponseCache.cache_key == key))
+            session.add(
+                ResponseCache(
+                    cache_key=key,
+                    document_sha256=ctx.document_sha256 or "",
+                    page=ctx.page,
+                    provider=self.adapter.provider,
+                    model=model,
+                    model_version=verified,
+                    prompt_version=ctx.prompt_version,
+                    schema_version=ctx.schema_version or "",
+                    attempt=ctx.attempt,
+                    content=result.content,
+                    input_tokens=result.input_tokens,
+                    output_tokens=result.output_tokens,
+                    thought_tokens=result.thought_tokens,
+                    finish_reason=result.finish_reason,
+                    api_model_version=result.provider_model,
+                    created_at=self._now(),
+                )
+            )
+            session.commit()
+
+    def _record(
+        self,
+        ctx: CallContext,
+        model: str,
+        status: ModelCallStatus,
+        latency_ms: int,
+        error_code: str | None,
+        result: ChatResult | None,
+        returned_version: str | None = None,
+    ) -> None:
+        version = returned_version or (result.provider_model if result else None) or "unknown"
+        with self._session_factory() as session:
+            session.add(
+                ModelCall(
+                    job_id=ctx.job_id,
+                    document_id=ctx.document_id,
+                    page=ctx.page,
+                    provider=self.adapter.provider,
+                    model=model,
+                    model_version=version[:100],
+                    prompt_version=ctx.prompt_version,
+                    schema_version=ctx.schema_version,
+                    input_tokens=result.input_tokens if result else None,
+                    output_tokens=result.output_tokens if result else None,
+                    thought_tokens=result.thought_tokens if result else None,
+                    finish_reason=(result.finish_reason or None) if result else None,
+                    latency_ms=max(latency_ms, 0),
+                    status=status,
+                    error_code=error_code,
+                    created_at=self._now(),
+                )
+            )
+            session.commit()
 
     def _check_budget(self, projected: int) -> None:
         now = self._now()
@@ -154,37 +315,19 @@ class ModelGateway:
             )
             raise PauseJob("budget_exhausted", next_month_start(now))
 
-    def _record(
-        self,
-        ctx: CallContext,
-        model_id: str,
-        status: ModelCallStatus,
-        latency_ms: int,
-        error_code: str | None,
-        result: object | None,
-    ) -> None:
-        input_tokens = output_tokens = None
-        if isinstance(result, ChatResult):
-            input_tokens, output_tokens = result.input_tokens, result.output_tokens
-        with self._session_factory() as session:
-            session.add(
-                ModelCall(
-                    job_id=ctx.job_id,
-                    document_id=ctx.document_id,
-                    page=ctx.page,
-                    provider=self.adapter.provider,
-                    model=self.settings.model_name or model_id,
-                    model_version=model_id,
-                    prompt_version=ctx.prompt_version,
-                    input_tokens=input_tokens,
-                    output_tokens=output_tokens,
-                    latency_ms=max(latency_ms, 0),
-                    status=status,
-                    error_code=error_code,
-                    created_at=self._now(),
-                )
-            )
-            session.commit()
+    def _wait_for_quota(self, model: str, estimate: int) -> None:
+        for _ in range(100):
+            now = self._now()
+            with self._session_factory() as session:
+                decision = quota.check(session, self.settings, model, estimate, now)
+            if decision.allowed:
+                return
+            if decision.daily_exhausted:
+                raise _DailyExhausted(decision.reset_at or quota.next_reset(now))
+            if decision.wait_seconds <= 0:
+                raise NonRetryable("request_too_large", decision.reason or "quota")
+            self._sleep(decision.wait_seconds)
+        raise PauseJob("rate_limited", self._now() + timedelta(seconds=60))
 
     def _backoff(self, attempt: int, retry_after: float | None) -> float:
         cap = self.settings.model_backoff_cap_seconds
@@ -192,55 +335,86 @@ class ModelGateway:
         jittered = self._rng.uniform(0, exp)  # full jitter
         return min(max(retry_after, jittered), cap) if retry_after is not None else jittered
 
-    def _with_retries(
-        self, call: Callable[[], object], ctx: CallContext, projected: int, model_id: str
-    ) -> object:
-        retries = 0
+    def _chat_model(self, request: ChatRequest, ctx: CallContext, model: str) -> ChatResult:
+        verified = self.verified_version(model)
+        key = None
+        if ctx.document_sha256:
+            key = cache_key(self.adapter.provider, model, verified, ctx)
+            hit = self._cached(key, model, ctx) if ctx.use_cache else None
+            if hit is not None:
+                return hit
+        request = replace(request, model_id=model)
+        estimate = estimate_input_tokens(request)
+        rate_retries = transient_retries = 0
         while True:
-            self._check_budget(projected)
+            self._check_budget(estimate + request.max_output_tokens)
+            self._wait_for_quota(model, estimate)
             self._limiter.acquire()
             started = self._monotonic()
             try:
-                result = call()
-            except RateLimitedError as exc:
-                latency = int((self._monotonic() - started) * 1000)
-                self._record(ctx, model_id, ModelCallStatus.rate_limited, latency, exc.code, None)
-                if retries >= self.settings.model_max_rate_limit_retries:
-                    wait = exc.retry_after or self._backoff(retries, None)
-                    raise PauseJob("rate_limited", self._now() + timedelta(seconds=wait)) from exc
-                delay = self._backoff(retries, exc.retry_after)
-                retries += 1
-                log_event(
-                    logger,
-                    "model_rate_limited",
-                    logging.WARNING,
-                    retry=retries,
-                    delay_s=round(delay, 3),
-                )
-                self._sleep(delay)
-                continue
-            except QuotaExceededError as exc:
-                latency = int((self._monotonic() - started) * 1000)
-                self._record(ctx, model_id, ModelCallStatus.failed, latency, exc.code, None)
-                resume = (
-                    self._now() + timedelta(seconds=exc.retry_after)
-                    if exc.retry_after
-                    else next_month_start(self._now())
-                )
-                raise PauseJob("provider_quota", resume) from exc
-            except AuthError as exc:
-                latency = int((self._monotonic() - started) * 1000)
-                self._record(ctx, model_id, ModelCallStatus.failed, latency, exc.code, None)
-                raise PauseJob("provider_auth", None) from exc
+                result = self.adapter.chat_json(request)
             except ModelError as exc:
                 latency = int((self._monotonic() - started) * 1000)
                 status = (
-                    ModelCallStatus.timeout
+                    ModelCallStatus.rate_limited
+                    if isinstance(exc, RateLimitedError | DailyQuotaExceededError)
+                    else ModelCallStatus.timeout
                     if isinstance(exc, ProviderTimeoutError)
                     else ModelCallStatus.failed
                 )
-                self._record(ctx, model_id, status, latency, exc.code, None)
+                self._record(ctx, model, status, latency, exc.code, None)
+                if isinstance(exc, DailyQuotaExceededError):
+                    raise _DailyExhausted(quota.next_reset(self._now())) from exc
+                if isinstance(exc, RateLimitedError):
+                    if rate_retries >= self.settings.model_max_rate_limit_retries:
+                        wait = exc.retry_after or self._backoff(rate_retries, None)
+                        raise PauseJob(
+                            "rate_limited", self._now() + timedelta(seconds=wait)
+                        ) from exc
+                    delay = self._backoff(rate_retries, exc.retry_after)
+                    rate_retries += 1
+                    log_event(
+                        logger,
+                        "model_rate_limited",
+                        logging.WARNING,
+                        retry=rate_retries,
+                        delay_s=round(delay, 3),
+                    )
+                    self._sleep(delay)
+                    continue
+                if isinstance(exc, QuotaExceededError):
+                    resume = (
+                        self._now() + timedelta(seconds=exc.retry_after)
+                        if exc.retry_after
+                        else next_month_start(self._now())
+                    )
+                    raise PauseJob("provider_quota", resume) from exc
+                if isinstance(exc, VerificationRequiredError):
+                    raise PauseJob("free_tier_verification_required", None) from exc
+                if isinstance(exc, BillingRequiredError):
+                    raise PauseJob("billing_required", None) from exc
+                if isinstance(exc, AuthError):
+                    raise PauseJob("provider_auth", None) from exc
+                if isinstance(exc, SafetyBlockedError | BadRequestError):
+                    raise NonRetryable(exc.code, str(exc)[:200]) from exc
+                if (
+                    isinstance(exc, ServerError | ProviderTimeoutError)
+                    and transient_retries < self.settings.model_max_rate_limit_retries
+                ):
+                    self._sleep(self._backoff(transient_retries, exc.retry_after))
+                    transient_retries += 1
+                    continue
                 raise AttemptFailed(exc.code) from exc
             latency = int((self._monotonic() - started) * 1000)
-            self._record(ctx, model_id, ModelCallStatus.succeeded, latency, None, result)
+            returned = result.provider_model
+            if verified and returned != verified:
+                self._record(
+                    ctx, model, ModelCallStatus.succeeded, latency, "model_version_changed", result
+                )
+                log_event(logger, "model_version_changed", logging.ERROR, model=model)
+                raise PauseJob("model_version_changed", None)
+            self._record(ctx, model, ModelCallStatus.succeeded, latency, None, result)
+            result = replace(result, model_id=model)
+            if key is not None:
+                self._store(key, model, verified, ctx, result)
             return result

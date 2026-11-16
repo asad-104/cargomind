@@ -121,8 +121,12 @@ class ModelCallStatus(StrEnum):
     failed = "failed"
     rate_limited = "rate_limited"
     timeout = "timeout"
+    #: Served from the local response cache: no request sent, no quota used (AC-79).
+    cache_hit = "cache_hit"
 
 
 class PageTextSource(StrEnum):
     text_layer = "text_layer"
     ocr = "ocr"
+    #: No independent page text (route b without OCR, or OCR failed); stored text is "".
+    unavailable = "unavailable"

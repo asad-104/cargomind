@@ -142,3 +142,25 @@ def ocr_from(pages: list[str]) -> Callable[[bytes, str, list[int] | None], OcrRe
         return OcrResult([OcrPage(i, pages[i]) for i in indices], len(indices), "fake-ocr-2601")
 
     return responder
+
+
+class FakeOcr:
+    """Deterministic OCR engine for tests: returns the given page texts in call order."""
+
+    name = "fake-ocr"
+
+    def __init__(self, texts: list[str] | None = None, available: bool = True) -> None:
+        self.texts = texts or [""]
+        self._available = available
+        self.calls = 0
+
+    def available(self) -> bool:
+        return self._available
+
+    def version(self) -> str:
+        return "fake-ocr 1.0"
+
+    def image_to_text(self, data: bytes) -> str:
+        text = self.texts[min(self.calls, len(self.texts) - 1)]
+        self.calls += 1
+        return text

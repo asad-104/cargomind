@@ -18,11 +18,13 @@ from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
 from cargomind.adapters.model.base import ModelAdapter
+from cargomind.adapters.text.tesseract import OcrEngine
 from cargomind.api.middleware import SlidingWindowLimiter
 from cargomind.config import Settings
 from cargomind.db.session import make_engine, make_session_factory
 from cargomind.main import create_app
 from cargomind.worker.handlers import Handler
+from tests.helpers.fake_model import FakeOcr
 
 BACKEND = Path(__file__).resolve().parents[1]
 
@@ -99,13 +101,16 @@ def client_factory(make_settings: SettingsFactory) -> Iterator[ClientFactory]:
         raise_server_exceptions: bool = True,
         configure_app: Callable[[FastAPI], None] | None = None,
         model_adapter: ModelAdapter | None = None,
+        ocr_engine: OcrEngine | None = None,
     ) -> TestClient:
+        # Deterministic OCR by default; real-Tesseract tests pass TesseractOcr explicitly.
         app = create_app(
             settings or make_settings(),
             handler=handler,
             limiter=limiter,
             configure_logs=False,
             model_adapter=model_adapter,
+            ocr_engine=ocr_engine or FakeOcr(),
         )
         if configure_app is not None:
             configure_app(app)

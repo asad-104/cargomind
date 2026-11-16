@@ -12,12 +12,23 @@ from typing import Any, Protocol
 
 
 @dataclass(frozen=True)
+class ImagePart:
+    """One page image sent with an extraction request (page-scoped, ADR 0026)."""
+
+    mime_type: str
+    data: bytes
+
+
+@dataclass(frozen=True)
 class ChatRequest:
     messages: list[dict[str, str]]
     schema_name: str
     json_schema: dict[str, Any]
     temperature: float
     max_output_tokens: int
+    images: tuple[ImagePart, ...] = ()
+    #: Model to call; the gateway sets it (primary, fallback or a fixed evaluation model).
+    model_id: str | None = None
 
 
 @dataclass(frozen=True)
@@ -25,8 +36,13 @@ class ChatResult:
     content: str
     input_tokens: int | None  # as reported by the provider; None if not reported
     output_tokens: int | None
+    #: API-returned model version (Gemini `modelVersion`), if reported.
     provider_model: str | None = None
     finish_reason: str | None = None
+    thought_tokens: int | None = None
+    #: Model ID the gateway called (set by the gateway, recorded on every field).
+    model_id: str | None = None
+    cache_hit: bool = False
 
 
 @dataclass(frozen=True)
@@ -80,9 +96,35 @@ class InvalidResponseError(ModelError):
     code = "invalid_response"
 
 
+class DailyQuotaExceededError(ModelError):
+    """Provider daily quota exhausted (Gemini 429 quota_exceeded / per-day quota)."""
+
+    code = "daily_quota_exhausted"
+
+
+class SafetyBlockedError(ModelError):
+    """The provider blocked the prompt or the response (safety, recitation, prohibited)."""
+
+    code = "safety_blocked"
+
+
+class VerificationRequiredError(ModelError):
+    """FREE_TIER_VERIFICATION_REQUIRED: the project must be verified before free use."""
+
+    code = "free_tier_verification_required"
+
+
+class BillingRequiredError(ModelError):
+    """Payment or billing required. Never resolved by enabling a paid tier."""
+
+    code = "billing_required"
+
+
 class ModelAdapter(Protocol):
     provider: str
+    #: Default model ID when a request does not name one.
     model_id: str
+    #: Dormant Mistral OCR model; None for providers without an OCR endpoint (Gemini).
     ocr_model_id: str | None
 
     def chat_json(self, request: ChatRequest) -> ChatResult: ...

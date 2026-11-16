@@ -217,13 +217,20 @@ def test_settings_require_dated_model_version(version: str) -> None:
 
 
 def test_model_configured_requires_key_name_and_version() -> None:
-    base: dict[str, Any] = {
+    mistral: dict[str, Any] = {
         "_env_file": None,
+        "ai_provider": "mistral",
         "model_name": "mistral-small",
         "model_version": "mistral-small-2506",
     }
-    assert not Settings(**base).model_configured
-    assert Settings(**base, mistral_api_key="k").model_configured
+    assert not Settings(**mistral).model_configured
+    assert Settings(**mistral, mistral_api_key="k").model_configured
+    gemini: dict[str, Any] = {"_env_file": None, "gemini_primary_model": "gemini-3.5-flash-lite"}
+    assert not Settings(**gemini, gemini_api_key="k").model_configured  # no verified version
+    assert Settings(
+        **gemini, gemini_api_key="k", gemini_primary_verified_version="v1"
+    ).model_configured
+    assert not Settings(**gemini, gemini_primary_verified_version="v1").model_configured
     assert not Settings(_env_file=None, mistral_api_key="k").model_configured
 
 
@@ -304,7 +311,8 @@ def test_success_records_provider_usage_and_no_content(gateway_env: Any) -> None
     (call,) = _calls(factory)
     assert (call.input_tokens, call.output_tokens) == (321, 12)
     assert call.status == ModelCallStatus.succeeded and call.prompt_version == "extract-v1"
-    assert call.model_version == fake.model_id and call.provider == "fake"
+    assert call.model == fake.model_id and call.provider == "fake"
+    assert call.model_version == "unknown"  # no API-returned version in this fake reply
     dumped = json.dumps({c.name: str(getattr(call, c.name)) for c in ModelCall.__table__.columns})
     assert text not in dumped and reply_marker not in dumped
 

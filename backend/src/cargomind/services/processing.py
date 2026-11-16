@@ -1,29 +1,46 @@
-"""Pipeline job handler (replaces the Phase 2 handler).
+"""Pipeline job handler.
 
-Flow per document: text (PDF text layer in the sandbox; OCR via the model gateway
-for pages without one) → rule classification (model only if inconclusive) →
-page-scoped extraction with bounded retries (ADR 0008, 0014) → finalize
-(normalize, validate, reconcile, exceptions).
+Flow per document:
+1. Page text: the PDF text layer (pypdf, sandboxed). Pages without one are rendered
+   one at a time (pypdfium2, sandboxed; image uploads are used as-is) and read with
+   Tesseract when it is available. Stored in `document_pages` (text_layer | ocr |
+   unavailable) and reused on later runs unless `force_ocr` (AC-72, AC-80).
+2. Rule classification; the model only when inconclusive.
+3. Page-scoped extraction with bounded retries (ADR 0008, 0014):
+   - route (a) "tesseract": OCR text through the text prompt
+   - route (b) "image": the page image is sent; excerpts are verified against OCR
+     text when available, otherwise values are uncertain ("not independently
+     verifiable"), never verified against the model's own output
+4. Finalize: normalize, validate, reconcile, exceptions.
 
 - No model configured and the document needs one → pause `model_unconfigured`.
-  Nothing is written (AC-18).
-- Gateway pauses (rate limit, quota, budget, auth) → job pauses; pages already
-  completed are kept and skipped on resume.
-- A page whose budget runs out → `extraction_failed` exception (Medium, AC-69); no
-  value is guessed.
+- Tesseract needed but missing → pause `ocr_unavailable`.
+- Gateway pauses (rate limit, daily quota, budget, auth, verification, billing,
+  model version change) → the job pauses; completed pages are kept and skipped.
+- Safety block or invalid request → that page fails with the reason, no retry.
+- A page whose budget runs out → `extraction_failed` exception (Medium, AC-69).
+Nothing is ever guessed or filled in (AC-18).
 """
 
 from __future__ import annotations
 
+import base64
 import logging
 import secrets
 from collections.abc import Callable
+from dataclasses import dataclass, replace
 from datetime import datetime
 from pathlib import Path
 
 from sqlalchemy import func, select
 
-from cargomind.adapters.model.base import ChatRequest
+from cargomind.adapters.model.base import ChatRequest, ImagePart
+from cargomind.adapters.text.tesseract import (
+    OcrEngine,
+    OcrFailedError,
+    OcrUnavailableError,
+    TesseractOcr,
+)
 from cargomind.adapters.uploads.sandbox import run_sandboxed
 from cargomind.db.enums import (
     ClassificationMethod,
@@ -39,11 +56,17 @@ from cargomind.pipeline import exceptions as exc_rules
 from cargomind.pipeline.classification import RULES_VERSION as CLS_RULES_VERSION
 from cargomind.pipeline.classification import classify
 from cargomind.pipeline.output import parse_output
-from cargomind.pipeline.prompts import classification_v1, extraction_v1
+from cargomind.pipeline.prompts import (
+    classification_image_v1,
+    classification_v1,
+    extraction_image_v1,
+    extraction_v1,
+)
 from cargomind.pipeline.prompts.data_block import DelimiterCollisionError
 from cargomind.pipeline.reconciliation import ReconciliationConfig
 from cargomind.pipeline.schemas import (
     PAGE_SCHEMAS,
+    SCHEMA_VERSION,
     ClassificationAnswer,
     json_schema,
     schema_name,
@@ -53,12 +76,19 @@ from cargomind.pipeline.validation import ValidationConfig
 from cargomind.services import audit, results
 from cargomind.services.container import Container
 from cargomind.services.job_outcomes import Failed, JobContext, Outcome, Paused, Succeeded
-from cargomind.services.model_gateway import AttemptFailed, CallContext, ModelGateway, PauseJob
+from cargomind.services.model_gateway import (
+    AttemptFailed,
+    CallContext,
+    ModelGateway,
+    NonRetryable,
+    PauseJob,
+)
 from cargomind.services.versions import PIPELINE_VERSION
 
 logger = logging.getLogger(__name__)
 
 MODEL_UNCONFIGURED = "model_unconfigured"
+OCR_UNAVAILABLE = "ocr_unavailable"
 MEDIA_TYPES = {
     DetectedFileType.pdf: "application/pdf",
     DetectedFileType.png: "image/png",
@@ -85,18 +115,31 @@ class _Fail(Exception):  # noqa: N818 - internal control flow: fail the job
         self.error_code = error_code
 
 
+@dataclass
+class _Doc:
+    id: str
+    sha256: str
+    path: Path
+    detected: DetectedFileType
+
+
 class PipelineHandler:
     def __init__(
         self,
         container: Container,
         gateway_factory: GatewayFactory,
         nonce: Callable[[], str] = lambda: secrets.token_hex(16),
+        ocr_engine: OcrEngine | None = None,
     ) -> None:
         self.container = container
         self.gateway_factory = gateway_factory
         self.nonce = nonce
-        self._since: datetime | None = None
         s = container.settings
+        self.ocr: OcrEngine = ocr_engine or TesseractOcr(
+            s.tesseract_command, s.tesseract_language, s.tesseract_timeout_seconds
+        )
+        self._since: datetime | None = None
+        self._images: dict[int, ImagePart] = {}
         self.policy = budget_rules.BudgetPolicy(
             s.budget_classification_calls_per_document,
             s.budget_attempts_per_page,
@@ -116,66 +159,53 @@ class PipelineHandler:
             return Paused(pause.reason, None)
         except _Fail as fail:
             return Failed(fail.error_code)
+        finally:
+            self._images = {}
 
     # --- steps ---
 
     def _run(self, ctx: JobContext) -> Outcome:
         with self.container.session() as session:
-            doc = session.get(Document, ctx.document_id)
+            row = session.get(Document, ctx.document_id)
             job = session.get(ProcessingJob, ctx.job_id)
-            if doc is None or job is None:
+            if row is None or job is None:
                 return Failed("document_missing")
-            stored_name, detected = doc.stored_name, doc.detected_type
+            doc = _Doc(
+                row.id,
+                row.sha256,
+                self.container.storage.path_for(row.stored_name),
+                row.detected_type,
+            )
             force_ocr = job.force_ocr
             # A reprocess extracts every page again; only work from this run counts as done.
             self._since = job.created_at if job.reprocess else None
             stored = results.load_pages(session, ctx.document_id)
-        path = self.container.storage.path_for(stored_name)
         gateway = self.gateway_factory()
 
         if stored is not None and not force_ocr:
-            pages = [text for text, _ in stored]  # reuse: no repeated OCR (AC-72)
+            pages = stored  # reuse: no repeated OCR (AC-72)
         else:
-            extracted = self._text_pages(path, detected)
+            extracted = self._read_pages(doc)
             if isinstance(extracted, Failed):
                 return extracted
             pages = extracted
-            sources = [PageTextSource.text_layer] * len(pages)
-            needs_ocr = [
-                i
-                for i, t in enumerate(pages)
-                if len(t.strip()) < self.container.settings.min_text_layer_chars
-            ]
-            if needs_ocr:
-                pages = self._ocr(
-                    ctx,
-                    gateway,
-                    path.read_bytes(),
-                    MEDIA_TYPES[detected],
-                    pages,
-                    needs_ocr,
-                    all_pages=detected != DetectedFileType.pdf,
-                )
-                sources = [
-                    PageTextSource.ocr if i in needs_ocr or i >= len(sources) else sources[i]
-                    for i in range(len(pages))
-                ]
             with self.container.session() as session:
-                results.save_pages(session, ctx.document_id, list(zip(pages, sources, strict=True)))
+                results.save_pages(session, ctx.document_id, pages)
                 session.commit()
+        texts = [text for text, _ in pages]
 
-        doc_type, method = self._classify(ctx, gateway, pages)
+        doc_type, method = self._classify(ctx, gateway, doc, pages)
         with self.container.session() as session:
-            doc = session.get(Document, ctx.document_id)
-            assert doc is not None  # noqa: S101
-            doc.doc_type = DocumentType(doc_type.value)
-            doc.classification_method = method
-            doc.page_count = len(pages)
+            row = session.get(Document, ctx.document_id)
+            assert row is not None  # noqa: S101
+            row.doc_type = DocumentType(doc_type.value)
+            row.classification_method = method
+            row.page_count = len(pages)
             audit.record(
                 session,
                 "document_classified",
-                shipment_id=doc.shipment_id,
-                document_id=doc.id,
+                shipment_id=row.shipment_id,
+                document_id=row.id,
                 job_id=ctx.job_id,
                 details={
                     "doc_type": doc_type.value,
@@ -188,20 +218,20 @@ class PipelineHandler:
         if doc_type in PAGE_SCHEMAS:
             if gateway is None:
                 raise _Pause(MODEL_UNCONFIGURED)
-            for index, text in enumerate(pages):
-                self._extract_page(ctx, gateway, doc_type, index + 1, len(pages), text)
+            for index, (text, source) in enumerate(pages):
+                self._extract_page(ctx, gateway, doc, doc_type, index + 1, len(texts), text, source)
 
         with self.container.session() as session:
-            doc = session.get(Document, ctx.document_id)
-            assert doc is not None  # noqa: S101
+            row = session.get(Document, ctx.document_id)
+            assert row is not None  # noqa: S101
             summary = results.finalize_document(
-                session, doc, PIPELINE_VERSION, self.vcfg, self.rcfg
+                session, row, PIPELINE_VERSION, self.vcfg, self.rcfg
             )
             audit.record(
                 session,
                 "document_finalized",
-                shipment_id=doc.shipment_id,
-                document_id=doc.id,
+                shipment_id=row.shipment_id,
+                document_id=row.id,
                 job_id=ctx.job_id,
                 details={**summary, "pipeline_version": PIPELINE_VERSION},
             )
@@ -209,14 +239,16 @@ class PipelineHandler:
         log_event(logger, "document_finalized", document_id=ctx.document_id, **summary)
         return Succeeded()
 
-    def _text_pages(self, path: Path, detected: DetectedFileType) -> list[str] | Failed:
-        if detected != DetectedFileType.pdf:
+    # --- page text and images ---
+
+    def _text_layer(self, doc: _Doc) -> list[str] | Failed:
+        if doc.detected != DetectedFileType.pdf:
             return [""]
         settings = self.container.settings
         outcome = run_sandboxed(
             "cargomind.adapters.text.pdf_text:extract_pages",
             {
-                "path": str(path),
+                "path": str(doc.path),
                 "decompression_limit_bytes": settings.pdf_decompression_limit_bytes,
             },
             timeout_seconds=settings.pdf_parse_timeout_seconds,
@@ -233,6 +265,65 @@ class PipelineHandler:
             return Failed(_TEXT_FAILURES.get(status, "unreadable_pdf"))
         return [str(p) for p in outcome.result["pages"]]
 
+    def _page_image(self, doc: _Doc, index: int) -> ImagePart:
+        """One page as an image: image uploads as-is; PDF pages rendered in the sandbox."""
+        if index in self._images:
+            return self._images[index]
+        if doc.detected != DetectedFileType.pdf:
+            image = ImagePart(MEDIA_TYPES[doc.detected], doc.path.read_bytes())
+        else:
+            settings = self.container.settings
+            outcome = run_sandboxed(
+                "cargomind.adapters.text.render:render_page",
+                {
+                    "path": str(doc.path),
+                    "page_index": index,
+                    "dpi": settings.render_dpi,
+                    "max_pixels": settings.render_max_pixels,
+                },
+                timeout_seconds=settings.pdf_parse_timeout_seconds,
+                memory_mb=settings.pdf_parse_memory_mb,
+            )
+            result = outcome.result or {}
+            if outcome.status != "ok" or result.get("status") != "ok":
+                raise _Fail(f"render_failed:{outcome.status}:{result.get('status')}"[:64])
+            image = ImagePart("image/png", base64.b64decode(str(result["png_b64"])))
+        self._images[index] = image
+        return image
+
+    def _read_pages(self, doc: _Doc) -> list[tuple[str, PageTextSource]] | Failed:
+        layer = self._text_layer(doc)
+        if isinstance(layer, Failed):
+            return layer
+        settings = self.container.settings
+        pages: list[tuple[str, PageTextSource]] = []
+        for index, text in enumerate(layer):
+            if len(text.strip()) >= settings.min_text_layer_chars:
+                pages.append((text, PageTextSource.text_layer))
+                continue
+            if not self.ocr.available():
+                if settings.page_image_route == "tesseract":
+                    raise _Pause(OCR_UNAVAILABLE)
+                pages.append(("", PageTextSource.unavailable))
+                continue
+            try:
+                pages.append(
+                    (self.ocr.image_to_text(self._page_image(doc, index).data), PageTextSource.ocr)
+                )
+            except (OcrFailedError, OcrUnavailableError) as exc:
+                log_event(
+                    logger,
+                    "ocr_failed",
+                    logging.WARNING,
+                    document_id=doc.id,
+                    page=index + 1,
+                    error_type=type(exc).__name__,
+                )
+                pages.append(("", PageTextSource.unavailable))
+        return pages
+
+    # --- model calls ---
+
     def _document_calls(self, ctx: JobContext) -> int:
         with self.container.session() as session:
             return int(
@@ -241,49 +332,23 @@ class PipelineHandler:
                     .select_from(ModelCall)
                     .where(
                         ModelCall.job_id == ctx.job_id,
-                        ModelCall.status != ModelCallStatus.rate_limited,
+                        ModelCall.status.not_in(
+                            [ModelCallStatus.rate_limited, ModelCallStatus.cache_hit]
+                        ),
                     )
                 )
                 or 0
             )
 
-    def _ocr(
+    def _classify(
         self,
         ctx: JobContext,
         gateway: ModelGateway | None,
-        content: bytes,
-        media_type: str,
-        pages: list[str],
-        indices: list[int],
-        *,
-        all_pages: bool,
-    ) -> list[str]:
-        if gateway is None or not (
-            self.container.settings.ocr_configured or gateway.adapter.ocr_model_id
-        ):
-            raise _Pause(MODEL_UNCONFIGURED)
-        try:
-            result = gateway.ocr(
-                content,
-                media_type,
-                None if all_pages else indices,
-                CallContext(ctx.job_id, ctx.document_id, None, "ocr"),
-            )
-        except AttemptFailed as failed:
-            # Not retried automatically; the user can reprocess (Phase 3b).
-            raise _Fail(f"ocr_failed:{failed.error_code}"[:64]) from failed
-        texts = list(pages)
-        for page in result.pages:
-            if all_pages and page.index >= len(texts):
-                texts.extend([""] * (page.index + 1 - len(texts)))
-            if 0 <= page.index < len(texts):
-                texts[page.index] = page.text
-        return texts
-
-    def _classify(
-        self, ctx: JobContext, gateway: ModelGateway | None, pages: list[str]
+        doc: _Doc,
+        pages: list[tuple[str, PageTextSource]],
     ) -> tuple[DocType, ClassificationMethod]:
-        decision = classify(pages)
+        texts = [text for text, _ in pages]
+        decision = classify(texts)
         if decision.doc_type is not None:
             return decision.doc_type, ClassificationMethod.rule
         if gateway is None:
@@ -292,21 +357,33 @@ class PipelineHandler:
         if not allowed.allowed:
             return DocType.other_unknown, ClassificationMethod.model
         settings = self.container.settings
+        has_text = any(t.strip() for t in texts)
+        if has_text:
+            messages = self._messages(
+                lambda n: classification_v1.build_messages("\n".join(texts), n)
+            )
+            images: tuple[ImagePart, ...] = ()
+            prompt_version = classification_v1.PROMPT_VERSION
+        else:
+            messages = classification_image_v1.build_messages()
+            images = (self._page_image(doc, 0),)
+            prompt_version = classification_image_v1.PROMPT_VERSION
         request = ChatRequest(
-            messages=self._messages(
-                lambda n: classification_v1.build_messages("\n".join(pages), n)
-            ),
+            messages=messages,
             schema_name="document_classification",
             json_schema=json_schema(ClassificationAnswer),
             temperature=settings.model_temperature,
-            max_output_tokens=64,
+            max_output_tokens=256,
+            images=images,
         )
         try:
             result = gateway.chat(
                 request,
-                CallContext(ctx.job_id, ctx.document_id, None, classification_v1.PROMPT_VERSION),
+                CallContext(
+                    ctx.job_id, ctx.document_id, None, prompt_version, SCHEMA_VERSION, doc.sha256
+                ),
             )
-        except AttemptFailed:
+        except (AttemptFailed, NonRetryable):
             return DocType.other_unknown, ClassificationMethod.model
         parsed = parse_output(result.content, ClassificationAnswer)
         if not parsed.ok or not isinstance(parsed.value, ClassificationAnswer):
@@ -325,17 +402,28 @@ class PipelineHandler:
         self,
         ctx: JobContext,
         gateway: ModelGateway,
+        doc: _Doc,
         doc_type: DocType,
         page: int,
         page_count: int,
         text: str,
+        source: PageTextSource,
     ) -> None:
         with self.container.session() as session:
             if results.page_done(session, ctx.document_id, page, PIPELINE_VERSION, self._since):
                 return
         settings = self.container.settings
+        use_image = settings.page_image_route == "image" and source != PageTextSource.text_layer
+        if not use_image and source == PageTextSource.unavailable:
+            self._page_failed(ctx, page, "no page text: OCR failed or unavailable")
+            return
+        # Excerpts are verified only against independent text (text layer or Tesseract).
+        verify_text: str | None = text if source != PageTextSource.unavailable else None
         model_cls = PAGE_SCHEMAS[doc_type]
         schema = json_schema(model_cls)
+        prompt_version = (
+            extraction_image_v1.PROMPT_VERSION if use_image else extraction_v1.PROMPT_VERSION
+        )
         attempts = 0
         last_error = "no attempt made"
         while True:
@@ -346,24 +434,44 @@ class PipelineHandler:
                 self._page_failed(ctx, page, f"{decision.reason}; last error: {last_error}")
                 return
             attempts += 1
-            request = ChatRequest(
-                messages=self._messages(
+            if use_image:
+                messages = extraction_image_v1.build_messages(doc_type, page, page_count)
+                images: tuple[ImagePart, ...] = (self._page_image(doc, page - 1),)
+            else:
+                messages = self._messages(
                     lambda n: extraction_v1.build_messages(doc_type, page, page_count, text, n)
-                ),
+                )
+                images = ()
+            request = ChatRequest(
+                messages=messages,
                 schema_name=schema_name(doc_type),
                 json_schema=schema,
                 temperature=settings.model_temperature,
                 max_output_tokens=settings.model_max_output_tokens,
+                images=images,
+            )
+            call = CallContext(
+                ctx.job_id,
+                ctx.document_id,
+                page,
+                prompt_version,
+                SCHEMA_VERSION,
+                doc.sha256,
+                attempts,
             )
             try:
-                result = gateway.chat(
-                    request,
-                    CallContext(ctx.job_id, ctx.document_id, page, extraction_v1.PROMPT_VERSION),
-                )
+                result = gateway.chat(request, call)
+                parsed = parse_output(result.content, model_cls)
+                if result.cache_hit and (not parsed.ok or parsed.value is None):
+                    # A cached invalid answer is not replayed: ask again (entry replaced).
+                    result = gateway.chat(request, replace(call, use_cache=False))
+                    parsed = parse_output(result.content, model_cls)
             except AttemptFailed as failed:
                 last_error = failed.error_code
                 continue
-            parsed = parse_output(result.content, model_cls)
+            except NonRetryable as blocked:
+                self._page_failed(ctx, page, f"{blocked.error_code}: {blocked.detail}")
+                return
             if not parsed.ok or parsed.value is None:
                 last_error = f"{parsed.error_kind}: {'; '.join(parsed.errors[:3])}"[:200]
                 log_event(
@@ -374,28 +482,29 @@ class PipelineHandler:
                     page=page,
                     attempt=attempts,
                     error_kind=parsed.error_kind,
+                    finish_reason=result.finish_reason,
                 )
                 continue
             prov = results.Provenance(
                 provider=gateway.adapter.provider,
-                model=settings.model_name or gateway.adapter.model_id,
-                model_version=gateway.adapter.model_id,
-                prompt_version=extraction_v1.PROMPT_VERSION,
+                model=result.model_id or gateway.adapter.model_id,
+                model_version=result.provider_model or "unknown",
+                prompt_version=prompt_version,
                 pipeline_version=PIPELINE_VERSION,
                 schema_attempt=attempts,
             )
             with self.container.session() as session:
-                doc = session.get(Document, ctx.document_id)
-                assert doc is not None  # noqa: S101
+                row = session.get(Document, ctx.document_id)
+                assert row is not None  # noqa: S101
                 results.save_page_fields(
-                    session, doc, page, text, results.flatten(parsed.value), prov
+                    session, row, page, verify_text, results.flatten(parsed.value), prov
                 )
                 if parsed.repairs:
                     audit.record(
                         session,
                         "extraction_repaired",
-                        shipment_id=doc.shipment_id,
-                        document_id=doc.id,
+                        shipment_id=row.shipment_id,
+                        document_id=row.id,
                         job_id=ctx.job_id,
                         details={"page": page, "repairs": parsed.repairs},
                     )
@@ -404,15 +513,15 @@ class PipelineHandler:
 
     def _page_failed(self, ctx: JobContext, page: int, reason: str) -> None:
         with self.container.session() as session:
-            doc = session.get(Document, ctx.document_id)
-            assert doc is not None  # noqa: S101
-            spec = exc_rules.page_failure(doc.id, page, reason)
-            results.create_exceptions(session, doc.shipment_id, [spec])
+            row = session.get(Document, ctx.document_id)
+            assert row is not None  # noqa: S101
+            spec = exc_rules.page_failure(row.id, page, reason)
+            results.create_exceptions(session, row.shipment_id, [spec])
             audit.record(
                 session,
                 "page_extraction_failed",
-                shipment_id=doc.shipment_id,
-                document_id=doc.id,
+                shipment_id=row.shipment_id,
+                document_id=row.id,
                 job_id=ctx.job_id,
                 details={"page": page},
             )

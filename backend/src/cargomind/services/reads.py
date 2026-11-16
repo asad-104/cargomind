@@ -11,8 +11,10 @@ from sqlalchemy.orm import Session
 
 import cargomind
 from cargomind.adapters.storage.local import LocalStorage
+from cargomind.config import Settings
 from cargomind.db.enums import ExceptionStatus, JobStatus, Severity
 from cargomind.db.models import Document, ModelCall, ProcessingJob, ShipmentException
+from cargomind.services import quota
 from cargomind.services.container import WorkerStatus
 from cargomind.services.errors import NotFoundError
 from cargomind.services.fields import exception_dict
@@ -93,6 +95,46 @@ def usage(session: Session, monthly_budget: int, now: datetime | None = None) ->
         "budget_remaining": max(monthly_budget - total, 0),
         "source": "model_calls",
     }
+
+
+def models_today(
+    session: Session, settings: Settings, now: datetime | None = None
+) -> list[dict[str, Any]]:
+    """Per-model usage for the current Pacific-time day against the limits (AC-76)."""
+    now = now or datetime.now(UTC)
+    configured = {
+        "primary": settings.gemini_primary_model,
+        "fallback": settings.gemini_fallback_model,
+        "second_arm": settings.gemini_second_arm_model,
+    }
+    seen = set(
+        session.scalars(
+            select(ModelCall.model).where(ModelCall.created_at >= quota.day_start(now)).distinct()
+        )
+    )
+    models = {m for m in configured.values() if m} | seen
+    out = []
+    for model in sorted(models):
+        used = quota.usage_for(session, model, now)
+        limits = quota.limits_for(settings, model)
+        out.append(
+            {
+                "model": model,
+                "role": quota.role_of(settings, model) if model in configured.values() else "other",
+                "requests_today": used.requests_today,
+                "requests_per_day_limit": limits.rpd,
+                "requests_last_minute": used.requests_minute,
+                "requests_per_minute_limit": limits.rpm,
+                "input_tokens_last_minute": used.input_tokens_minute,
+                "input_tokens_per_minute_limit": limits.tpm,
+                "input_tokens_today": used.input_tokens_today,
+                "output_tokens_today": used.output_tokens_today,
+                "thought_tokens_today": used.thought_tokens_today,
+                "cache_hits_today": used.cache_hits_today,
+                "resets_at": quota.next_reset(now),
+            }
+        )
+    return out
 
 
 def health(session: Session, worker: WorkerStatus) -> dict[str, Any]:

@@ -109,3 +109,43 @@ def make_text_pdf(pages: list[list[str]]) -> bytes:
     buf = io.BytesIO()
     writer.write(buf)
     return buf.getvalue()
+
+
+def make_text_image(
+    lines: list[str], *, noise: float = 0.0, seed: int = 7, rotate: float = 0.0
+) -> bytes:
+    """A page image with real text (scan-like when noise/rotation > 0), as PNG bytes."""
+    import random
+
+    from PIL import ImageDraw, ImageFilter, ImageFont
+
+    width, line_h = 1240, 46
+    img = Image.new("L", (width, 120 + line_h * len(lines)), color=255)
+    draw = ImageDraw.Draw(img)
+    font = ImageFont.load_default(size=30)
+    for i, line in enumerate(lines):
+        draw.text((60, 60 + i * line_h), line, fill=0, font=font)
+    if rotate:
+        img = img.rotate(rotate, expand=True, fillcolor=255)
+    if noise > 0:
+        rng = random.Random(seed)  # noqa: S311 - deterministic test noise
+        px = img.load()
+        assert px is not None
+        for _ in range(int(img.width * img.height * noise)):
+            x, y = rng.randrange(img.width), rng.randrange(img.height)
+            px[x, y] = 0 if rng.random() < 0.5 else 255
+        img = img.filter(ImageFilter.GaussianBlur(radius=0.6))
+    buf = io.BytesIO()
+    img.convert("RGB").save(buf, format="PNG")
+    return buf.getvalue()
+
+
+def make_scanned_pdf(pages: list[list[str]], *, noise: float = 0.0) -> bytes:
+    """A PDF whose pages are images only (no text layer), like a scan."""
+    images = [
+        Image.open(io.BytesIO(make_text_image(p, noise=noise, seed=i))).convert("RGB")
+        for i, p in enumerate(pages)
+    ]
+    buf = io.BytesIO()
+    images[0].save(buf, format="PDF", save_all=True, append_images=images[1:], resolution=150)
+    return buf.getvalue()

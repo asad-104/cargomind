@@ -48,7 +48,7 @@ from cargomind.db.models import (
 from cargomind.db.types import new_id, utcnow
 from cargomind.pipeline import exceptions as exc_rules
 from cargomind.pipeline import normalization as nz
-from cargomind.pipeline.provenance import check_excerpt
+from cargomind.pipeline.provenance import ExcerptCheck, check_excerpt
 from cargomind.pipeline.reconciliation import Comparison, ReconciliationConfig, reconcile
 from cargomind.pipeline.schemas import field_kind
 from cargomind.pipeline.types import DocType, DocumentView, FieldRecord
@@ -148,18 +148,30 @@ def load_pages(session: Session, document_id: str) -> list[tuple[str, PageTextSo
     return [(r.text, r.source) for r in rows] if rows else None
 
 
+UNVERIFIABLE = "not independently verifiable (no OCR text for this page image)"
+
+
 def save_page_fields(
     session: Session,
     document: Document,
     page: int,
-    page_text: str,
+    page_text: str | None,
     values: list[FlatValue],
     prov: Provenance,
 ) -> int:
-    """Insert or update one page's AI fields; returns the number of proposals created."""
+    """Insert or update one page's AI fields; returns the number of proposals created.
+
+    `page_text` is independent text for excerpt verification (text layer or Tesseract).
+    None means there is none (page-image route without OCR): every value is uncertain,
+    and it is never verified against the model's own output (AC-80).
+    """
     proposals = 0
     for item in values:
-        check = check_excerpt(item.value, item.excerpt, page_text)
+        if page_text is None:
+            has_value = item.value is not None and item.value.strip() != ""
+            check = ExcerptCheck(False, None, None, has_value, UNVERIFIABLE if has_value else None)
+        else:
+            check = check_excerpt(item.value, item.excerpt, page_text)
         existing = session.scalar(
             select(ExtractedField).where(
                 ExtractedField.document_id == document.id,

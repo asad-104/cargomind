@@ -34,7 +34,7 @@ from cargomind.pipeline.validation import ValidationConfig
 from cargomind.services import results
 from cargomind.services.versions import PIPELINE_VERSION
 from tests.conftest import ClientFactory, SettingsFactory, create_shipment, upload, wait_for
-from tests.helpers.fake_model import HonestFake, ocr_from, page_text_of
+from tests.helpers.fake_model import FakeOcr, HonestFake, page_text_of
 from tests.helpers.files import make_png, make_text_pdf
 
 pytestmark = pytest.mark.api
@@ -115,8 +115,11 @@ def e2e(client_factory: ClientFactory, make_settings: SettingsFactory) -> Any:
     def build(
         responder: Callable[[ChatRequest], ChatResult] | None = None, **overrides: Any
     ) -> tuple[TestClient, FakeModelAdapter]:
-        fake = FakeModelAdapter(responder or HonestFake(), ocr_responder=overrides.pop("ocr", None))
-        client = client_factory(make_settings(worker_enabled=True, **overrides), model_adapter=fake)
+        ocr = overrides.pop("ocr", None)
+        fake = FakeModelAdapter(responder or HonestFake())
+        client = client_factory(
+            make_settings(worker_enabled=True, **overrides), model_adapter=fake, ocr_engine=ocr
+        )
         return client, fake
 
     return build
@@ -498,24 +501,25 @@ def test_inconclusive_rules_fall_back_to_one_model_call(e2e: Any, db_session: Se
 
 def test_image_is_ocrd_then_extracted(e2e: Any, db_session: Session) -> None:
     text_ = "\n".join(lading_pages()[0])
-    client, fake = e2e(ocr=ocr_from([text_]))
+    ocr = FakeOcr([text_])
+    client, fake = e2e(ocr=ocr)
     sid = create_shipment(client)
     doc_id = upload(client, sid, make_png(), "scan.png", "image/png").json()["id"]
     wait_for(lambda: _settled(client, sid, 1))
     doc = _docs(client, sid)[0]
     assert (doc["status"], doc["doc_type"]) == ("processed", "bill_of_lading")
-    assert [c.kind for c in fake.calls] == ["ocr", "chat"]
+    assert ocr.calls == 1 and [c.kind for c in fake.calls] == ["chat"]  # local OCR, no model OCR
     assert _fields(db_session, doc_id)["origin"].excerpt_verified
 
 
-def test_image_without_ocr_model_pauses(
+def test_image_without_tesseract_pauses_ocr_unavailable(
     client_factory: ClientFactory, make_settings: SettingsFactory
 ) -> None:
-    client = client_factory(make_settings(worker_enabled=True))
+    client = client_factory(make_settings(worker_enabled=True), ocr_engine=FakeOcr(available=False))
     sid = create_shipment(client)
     upload(client, sid, make_png(), "scan.png", "image/png")
     wait_for(lambda: client.get("/api/v1/queue").json()["counts"]["paused"] == 1)
-    assert client.get("/api/v1/queue").json()["paused"][0]["pause_reason"] == ("model_unconfigured")
+    assert client.get("/api/v1/queue").json()["paused"][0]["pause_reason"] == "ocr_unavailable"
 
 
 # --- Human-confirmed values (AC-40) ---
