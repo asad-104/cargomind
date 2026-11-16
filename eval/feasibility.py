@@ -15,6 +15,9 @@ Safety:
   never written into configuration.
 
 Usage (repo root):
+  # offline: re-parse recorded responses with the current parser (no API call)
+  PYTHONPATH=backend/src:backend uv run --project backend python eval/feasibility.py \
+      --rescore docs/evaluation/feasibility-2026-11-16-outputs.json
   PYTHONPATH=backend/src:backend uv run --project backend python eval/feasibility.py --plan
   PYTHONPATH=backend/src:backend uv run --project backend python eval/feasibility.py --run \
       --out docs/evaluation/feasibility-YYYY-MM-DD-outputs.json
@@ -677,12 +680,86 @@ def run(pages: dict[str, Page], settings: Settings, out_path: Path) -> int:
     return 0
 
 
+def _response_text(response: dict[str, Any]) -> str:
+    parts = ((response.get("candidates") or [{}])[0].get("content") or {}).get("parts") or []
+    return "".join(str(p.get("text", "")) for p in parts if isinstance(p, dict))
+
+
+def output_status(parsed_ok: bool, repairs: list[str]) -> str:
+    if not parsed_ok:
+        return "invalid"
+    return "valid_after_repair" if repairs else "valid"
+
+
+def rescore(path: Path, pages: dict[str, Page]) -> dict[str, Any]:
+    """Offline (no API call): re-parse every recorded 200 response with the current
+    parser and allowlist, and re-score it with the current normalization. Recorded
+    responses are matched, in order, to the attempts that received a response."""
+    data = json.loads(path.read_text())
+    responses = [
+        c["response"]
+        for c in data["cached_outputs"]
+        if c.get("status") == 200 and isinstance(c.get("response"), dict)
+    ]
+    received = [
+        (i, row, a)
+        for i, row in enumerate(data["results"])
+        for a in row["attempts"]
+        if "schema_valid" in a
+    ]
+    if len(received) != len(responses):
+        raise SystemExit(f"{len(received)} attempts vs {len(responses)} recorded responses")
+    out: dict[str, Any] = {"attempts": [], "first_attempt": {}}
+    for (i, row, attempt), response in zip(received, responses, strict=True):
+        page = pages[row["page"]]
+        parsed = parse_output(_response_text(response), PAGE_SCHEMAS[page.doc_type])
+        status = output_status(parsed.ok, parsed.repairs)
+        item: dict[str, Any] = {
+            "result_index": i,
+            "page": row["page"],
+            "model": row["model"],
+            "attempt": row["attempts"].index(attempt) + 1,
+            "recorded_status": "valid" if attempt["schema_valid"] else "invalid",
+            "status_now": status,
+            "repairs": parsed.repairs,
+        }
+        if parsed.ok and parsed.value is not None:
+            values = {f.field_path: (f.value, f.excerpt) for f in flatten(parsed.value)}
+            item["score"] = score(page, values)
+        out["attempts"].append(item)
+        if item["attempt"] == 1:
+            counts = out["first_attempt"].setdefault(
+                row["model"], {"valid": 0, "valid_after_repair": 0, "invalid": 0}
+            )
+            counts[status] += 1
+    return out
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--plan", action="store_true", help="print the plan only (default)")
     parser.add_argument("--run", action="store_true", help="make live calls (approved caps)")
     parser.add_argument("--out", type=Path, default=Path("feasibility-outputs.json"))
+    parser.add_argument(
+        "--rescore", type=Path, help="offline: re-parse and re-score a recorded outputs file"
+    )
     args = parser.parse_args()
+    if args.rescore:
+        with tempfile.TemporaryDirectory() as tmp:
+            result = rescore(args.rescore, build_pages(Path(tmp)))
+        print(json.dumps(result["first_attempt"], indent=2))
+        for item in result["attempts"]:
+            if item["status_now"] != item["recorded_status"]:
+                print(json.dumps(item))
+        text = args.rescore.read_text()
+        if "rescored_after_repair_allowlist" in json.loads(text):
+            raise SystemExit("already rescored; nothing written")
+        # Append the one key without re-serializing (keeps the recorded file byte-identical).
+        block = json.dumps(result, indent=2).replace("\n", "\n  ")
+        body = text.rstrip().removesuffix("}").rstrip()
+        args.rescore.write_text(f'{body},\n  "rescored_after_repair_allowlist": {block}\n}}')
+        print(f"updated {args.rescore} (no API call made)")
+        return 0
     settings = Settings()
     print(f"GEMINI_API_KEY present: {'yes' if settings.gemini_api_key else 'no'}")
     with tempfile.TemporaryDirectory() as tmp:

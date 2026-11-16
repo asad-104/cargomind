@@ -11979,5 +11979,305 @@
    "note": "informational: parsed after removing a trailing ``` (not an allowlisted repair)"
   }
  },
- "note": "Inline page images in recorded requests are replaced by their SHA-256 and size; responses are complete. Accuracy in results[] is as first recorded; rescored_after_normalization_fix applies the attached-unit weight fix offline."
+ "note": "Inline page images in recorded requests are replaced by their SHA-256 and size; responses are complete. Accuracy in results[] is as first recorded; rescored_after_normalization_fix applies the attached-unit weight fix offline.",
+  "rescored_after_repair_allowlist": {
+    "attempts": [
+      {
+        "result_index": 0,
+        "page": "invoice_text",
+        "model": "gemini-3.5-flash-lite",
+        "attempt": 1,
+        "recorded_status": "valid",
+        "status_now": "valid",
+        "repairs": [],
+        "score": {
+          "fields": 26,
+          "correct": 26,
+          "wrong": [],
+          "missing": [],
+          "unexpected_values": [],
+          "accuracy": 1.0,
+          "excerpts_verified": "26/26"
+        }
+      },
+      {
+        "result_index": 1,
+        "page": "invoice_text",
+        "model": "gemini-3.5-flash-lite",
+        "attempt": 1,
+        "recorded_status": "valid",
+        "status_now": "valid",
+        "repairs": [],
+        "score": {
+          "fields": 26,
+          "correct": 26,
+          "wrong": [],
+          "missing": [],
+          "unexpected_values": [],
+          "accuracy": 1.0,
+          "excerpts_verified": "26/26"
+        }
+      },
+      {
+        "result_index": 2,
+        "page": "invoice_text",
+        "model": "gemini-3.5-flash-lite",
+        "attempt": 1,
+        "recorded_status": "valid",
+        "status_now": "valid",
+        "repairs": [],
+        "score": {
+          "fields": 26,
+          "correct": 26,
+          "wrong": [],
+          "missing": [],
+          "unexpected_values": [],
+          "accuracy": 1.0,
+          "excerpts_verified": "26/26"
+        }
+      },
+      {
+        "result_index": 3,
+        "page": "lading_text",
+        "model": "gemini-3.5-flash-lite",
+        "attempt": 1,
+        "recorded_status": "valid",
+        "status_now": "valid",
+        "repairs": [],
+        "score": {
+          "fields": 10,
+          "correct": 10,
+          "wrong": [],
+          "missing": [],
+          "unexpected_values": [],
+          "accuracy": 1.0,
+          "excerpts_verified": "10/10"
+        }
+      },
+      {
+        "result_index": 4,
+        "page": "lading_text",
+        "model": "gemini-3.5-flash-lite",
+        "attempt": 1,
+        "recorded_status": "valid",
+        "status_now": "valid",
+        "repairs": [],
+        "score": {
+          "fields": 10,
+          "correct": 10,
+          "wrong": [],
+          "missing": [],
+          "unexpected_values": [],
+          "accuracy": 1.0,
+          "excerpts_verified": "10/10"
+        }
+      },
+      {
+        "result_index": 5,
+        "page": "lading_text",
+        "model": "gemini-3.5-flash-lite",
+        "attempt": 1,
+        "recorded_status": "valid",
+        "status_now": "valid",
+        "repairs": [],
+        "score": {
+          "fields": 10,
+          "correct": 10,
+          "wrong": [],
+          "missing": [],
+          "unexpected_values": [],
+          "accuracy": 1.0,
+          "excerpts_verified": "10/10"
+        }
+      },
+      {
+        "result_index": 6,
+        "page": "packing_ocr",
+        "model": "gemini-3.5-flash-lite",
+        "attempt": 1,
+        "recorded_status": "valid",
+        "status_now": "valid",
+        "repairs": [],
+        "score": {
+          "fields": 27,
+          "correct": 24,
+          "wrong": [
+            "line_items[0].description",
+            "line_items[1].description",
+            "line_items[2].description"
+          ],
+          "missing": [],
+          "unexpected_values": [],
+          "accuracy": 0.889,
+          "excerpts_verified": "27/27"
+        }
+      },
+      {
+        "result_index": 7,
+        "page": "packing_ocr",
+        "model": "gemini-3.5-flash-lite",
+        "attempt": 1,
+        "recorded_status": "valid",
+        "status_now": "valid",
+        "repairs": [],
+        "score": {
+          "fields": 27,
+          "correct": 24,
+          "wrong": [
+            "line_items[0].description",
+            "line_items[1].description",
+            "line_items[2].description"
+          ],
+          "missing": [],
+          "unexpected_values": [],
+          "accuracy": 0.889,
+          "excerpts_verified": "27/27"
+        }
+      },
+      {
+        "result_index": 8,
+        "page": "packing_ocr",
+        "model": "gemini-3.5-flash-lite",
+        "attempt": 1,
+        "recorded_status": "valid",
+        "status_now": "valid",
+        "repairs": [],
+        "score": {
+          "fields": 27,
+          "correct": 24,
+          "wrong": [
+            "line_items[0].description",
+            "line_items[1].description",
+            "line_items[2].description"
+          ],
+          "missing": [],
+          "unexpected_values": [],
+          "accuracy": 0.889,
+          "excerpts_verified": "27/27"
+        }
+      },
+      {
+        "result_index": 9,
+        "page": "packing_image",
+        "model": "gemini-3.5-flash-lite",
+        "attempt": 1,
+        "recorded_status": "valid",
+        "status_now": "valid",
+        "repairs": [],
+        "score": {
+          "fields": 27,
+          "correct": 27,
+          "wrong": [],
+          "missing": [],
+          "unexpected_values": [],
+          "accuracy": 1.0,
+          "excerpts_verified": "23/27"
+        }
+      },
+      {
+        "result_index": 10,
+        "page": "packing_image",
+        "model": "gemini-3.5-flash-lite",
+        "attempt": 1,
+        "recorded_status": "valid",
+        "status_now": "valid",
+        "repairs": [],
+        "score": {
+          "fields": 27,
+          "correct": 27,
+          "wrong": [],
+          "missing": [],
+          "unexpected_values": [],
+          "accuracy": 1.0,
+          "excerpts_verified": "23/27"
+        }
+      },
+      {
+        "result_index": 11,
+        "page": "packing_image",
+        "model": "gemini-3.5-flash-lite",
+        "attempt": 1,
+        "recorded_status": "valid",
+        "status_now": "valid",
+        "repairs": [],
+        "score": {
+          "fields": 27,
+          "correct": 27,
+          "wrong": [],
+          "missing": [],
+          "unexpected_values": [],
+          "accuracy": 1.0,
+          "excerpts_verified": "23/27"
+        }
+      },
+      {
+        "result_index": 13,
+        "page": "invoice_text",
+        "model": "gemma-4-31b-it",
+        "attempt": 1,
+        "recorded_status": "valid",
+        "status_now": "valid",
+        "repairs": [],
+        "score": {
+          "fields": 26,
+          "correct": 26,
+          "wrong": [],
+          "missing": [],
+          "unexpected_values": [],
+          "accuracy": 1.0,
+          "excerpts_verified": "26/26"
+        }
+      },
+      {
+        "result_index": 14,
+        "page": "invoice_text",
+        "model": "gemma-4-31b-it",
+        "attempt": 1,
+        "recorded_status": "valid",
+        "status_now": "valid",
+        "repairs": [],
+        "score": {
+          "fields": 26,
+          "correct": 26,
+          "wrong": [],
+          "missing": [],
+          "unexpected_values": [],
+          "accuracy": 1.0,
+          "excerpts_verified": "26/26"
+        }
+      },
+      {
+        "result_index": 15,
+        "page": "packing_image",
+        "model": "gemma-4-31b-it",
+        "attempt": 1,
+        "recorded_status": "invalid",
+        "status_now": "valid_after_repair",
+        "repairs": [
+          "strip_trailing_code_fence"
+        ],
+        "score": {
+          "fields": 27,
+          "correct": 27,
+          "wrong": [],
+          "missing": [],
+          "unexpected_values": [],
+          "accuracy": 1.0,
+          "excerpts_verified": "23/27"
+        }
+      }
+    ],
+    "first_attempt": {
+      "gemini-3.5-flash-lite": {
+        "valid": 12,
+        "valid_after_repair": 0,
+        "invalid": 0
+      },
+      "gemma-4-31b-it": {
+        "valid": 2,
+        "valid_after_repair": 1,
+        "invalid": 0
+      }
+    }
+  }
 }
