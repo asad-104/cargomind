@@ -58,6 +58,29 @@ def blocked_models(settings: Settings, models: list[dict[str, Any]] | None) -> d
     return blocked
 
 
+VERIFIED, DISABLED = "verified", "disabled"
+
+
+def status_table(settings: Settings, blocked: dict[str, str]) -> list[dict[str, str]]:
+    """Per configured model, from the startup check (AC-85): `verified`, `changed`,
+    `unverified`, or `disabled` (a fallback without both its verified and listed versions,
+    ADR 0028). Reads no API; `blocked` is the result of the check made at app start."""
+    out: list[dict[str, str]] = []
+    for role, model in configured_models(settings).items():
+        if role == "fallback" and not (
+            settings.gemini_fallback_verified_version and settings.gemini_fallback_listed_version
+        ):
+            status = DISABLED
+        elif blocked.get(model) == CHANGED:
+            status = "changed"
+        elif model in blocked:
+            status = "unverified"
+        else:
+            status = VERIFIED
+        out.append({"role": role, "model": model, "status": status})
+    return out
+
+
 class EvaluationBlockedError(Exception):
     """Raised at evaluation start when a model the run will use is blocked."""
 

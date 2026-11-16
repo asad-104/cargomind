@@ -23,7 +23,7 @@ Offset = Annotated[int, Query(ge=0)]
 
 @router.get("/health", response_model=schemas.HealthOut, tags=["health"])
 def health(session: SessionDep, container: ContainerDep) -> dict[str, Any]:
-    return reads.health(session, container.worker_status())
+    return reads.health(session, container.worker_status(), container.model_status)
 
 
 # --- Shipments ---

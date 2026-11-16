@@ -164,8 +164,11 @@ def models_today(
     return out
 
 
-def health(session: Session, worker: WorkerStatus) -> dict[str, Any]:
-    """No model call is made (AC-59)."""
+def health(
+    session: Session, worker: WorkerStatus, model_status: list[dict[str, str]] | None = None
+) -> dict[str, Any]:
+    """No model call is made (AC-59). Model version status comes from the startup
+    models.list check (AC-85); `checked` is false when that check did not run."""
     database_ok = True
     paused_jobs = 0
     reasons: dict[str, int] = {}
@@ -185,4 +188,5 @@ def health(session: Session, worker: WorkerStatus) -> dict[str, Any]:
         "version": cargomind.__version__,
         "database": {"reachable": database_ok},
         "worker": {"state": worker.state, "paused_jobs": paused_jobs, "pause_reasons": reasons},
+        "models": {"checked": model_status is not None, "items": model_status or []},
     }

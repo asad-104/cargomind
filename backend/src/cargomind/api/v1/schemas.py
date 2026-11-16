@@ -172,11 +172,24 @@ class HealthWorker(BaseModel):
     pause_reasons: dict[str, int]
 
 
+class HealthModel(BaseModel):
+    role: str
+    model: str
+    status: Literal["verified", "changed", "unverified", "disabled"]
+
+
+class HealthModels(BaseModel):
+    #: False when the startup models.list check did not run (no Gemini adapter).
+    checked: bool
+    items: list[HealthModel]
+
+
 class HealthOut(BaseModel):
     status: str
     version: str
     database: HealthDatabase
     worker: HealthWorker
+    models: HealthModels
 
 
 # --- Phase 3b: review, reprocess, delete, audit ---

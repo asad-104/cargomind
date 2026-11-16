@@ -34,6 +34,8 @@ class Container:
     storage: LocalStorage
     notify_job_enqueued: Callable[[], None] = field(default=_noop)
     worker_status: Callable[[], WorkerStatus] = field(default=_disabled)
+    #: Startup models.list version check per model (AC-85); None = the check did not run.
+    model_status: list[dict[str, str]] | None = None
 
     @contextmanager
     def session(self) -> Iterator[Session]:

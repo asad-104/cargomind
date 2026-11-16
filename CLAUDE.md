@@ -2,7 +2,7 @@
 
 Read this file fully at the start of every session. It is the source of truth for how work is done in this repo.
 
-**Current phase:** 3c — complete, pending go-ahead for Phase 4.
+**Current phase:** 4a — dataset, baseline, harness (offline).
 
 ## Phases
 
@@ -16,7 +16,9 @@ Each phase ends with a written report and stops until explicit go-ahead.
 | 3a | Offline pipeline + model adapter (mocked): text extraction, classification, schemas, normalization, validation, reconciliation, exceptions, budgets; FakeModelAdapter and httpx.MockTransport tests only | Pipeline works end to end on generated PDFs with the fake model; no live calls |
 | 3b | Review, export, reprocess and document-delete APIs | Review/export/reprocess/delete ACs tested |
 | 3c | Switch provider to Gemini (ADR 0026) and first approved live run | Gemini adapter and page routes tested offline; live feasibility test run after approval; adapter shapes verified live |
-| 4 | Synthetic generator, baseline, eval harness, dev runs, pre-registration frozen | Held-out set hashed; prompts and schemas tagged |
+| 4a | Synthetic generator, oracle check, deterministic baseline, evaluation runner and scoring, CI-width simulation (offline, no model calls) | Held-out set generated and hashed; oracle F1 = 1.0 on dev; `--estimate` printed; pre-registration draft updated |
+| 4b | Approved dev runs (live, within stated caps) | Dev results recorded; stopping rules applied |
+| 4c | Pre-registration frozen | Manifest hash, prompts, schemas, tolerances, tables, baseline and seed committed and tagged; held-out run stays in Phase 7 |
 | 5 | Frontend: tokens + `/design` gallery first, then all screens, recorded mode | Screens connected to the real API; states and a11y checked |
 | 6 | Integration, failure-path and injection tests, security hardening, a11y checks | Production checklist met or gaps documented |
 | 7 | Single held-out run, eval report, CI Docker build, gitleaks, publish (with approval) | Repo public only after approval |

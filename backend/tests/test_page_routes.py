@@ -514,3 +514,39 @@ def test_cached_content_never_reaches_logs_audit_or_exports(app: Any, db_session
     db_session.expire_all()
     assert any(marker in row.content for row in db_session.query(ResponseCache))  # it is cached
     assert all(marker not in text for text in [*outputs, buf.getvalue()])
+
+
+# --- AC-85: /health model version status from the startup check, no model call ---
+
+
+def test_health_reports_model_version_status(app: Any) -> None:
+    client, fake = app(honest(), gemini_second_arm_model="gemma-4-31b-it")
+    body = client.get("/api/v1/health").json()
+    assert body["models"]["checked"] is True
+    status = {m["role"]: (m["model"], m["status"]) for m in body["models"]["items"]}
+    assert status == {
+        "primary": (PRIMARY, "verified"),
+        "fallback": (FALLBACK, "verified"),
+        "second_arm": ("gemma-4-31b-it", "unverified"),  # no listed version stored
+    }
+    assert not fake.requests  # models.list only; no generateContent
+
+
+@pytest.mark.parametrize(
+    ("overrides", "expected"),
+    [
+        ({"gemini_primary_listed_version": "3.5-flash-lite-01-2027"}, ("changed", "verified")),
+        ({"gemini_fallback_listed_version": ""}, ("verified", "disabled")),
+        ({"gemini_fallback_verified_version": ""}, ("verified", "disabled")),
+    ],
+)
+def test_health_changed_and_disabled(
+    app: Any, overrides: dict[str, str], expected: tuple[str, str]
+) -> None:
+    client, _ = app(honest(), **overrides)
+    items = client.get("/api/v1/health").json()["models"]["items"]
+    assert tuple(m["status"] for m in items) == expected
+
+
+def test_health_without_startup_check(client: TestClient) -> None:
+    assert client.get("/api/v1/health").json()["models"] == {"checked": False, "items": []}

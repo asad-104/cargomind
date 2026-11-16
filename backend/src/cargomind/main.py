@@ -119,6 +119,7 @@ def create_app(
         storage.ensure_dirs()
         if gateway is not None and isinstance(gateway.adapter, GeminiAdapter):
             await asyncio.to_thread(check_listed_versions, gateway, settings)
+            container.model_status = model_versions.status_table(settings, gateway.blocked)
         with container.session() as session:
             reset = queue.reset_stale_running(session)
             requeued: list[str] = []
