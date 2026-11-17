@@ -272,17 +272,25 @@ class GeminiAdapter:
     def ocr(self, content: bytes, media_type: str, pages: list[int] | None) -> OcrResult:
         raise ModelError("Gemini has no OCR endpoint; pages use Tesseract or page images")
 
-    def list_models(self) -> list[dict[str, Any]]:
-        """GET /v1beta/models (paging parameters not documented; nextPageToken followed)."""
+    #: Pages fetched and whether the list was complete, for the last list_models call.
+    last_list_pages: int = 0
+    last_list_complete: bool = False
+
+    def list_models(self, max_pages: int = 20, page_size: int = 1000) -> list[dict[str, Any]]:
+        """GET /v1beta/models with pageSize (API default 50, maximum 1000) and pageToken.
+        At most `max_pages` requests; `last_list_complete` is False if pages remained."""
         models: list[dict[str, Any]] = []
         token: str | None = None
-        for _ in range(20):
-            path = "/v1beta/models" + (f"?pageToken={token}" if token else "")
+        self.last_list_pages, self.last_list_complete = 0, False
+        for _ in range(max_pages):
+            path = f"/v1beta/models?pageSize={page_size}" + (f"&pageToken={token}" if token else "")
             data = self._request("GET", path, None)
+            self.last_list_pages += 1
             models += [m for m in data.get("models") or [] if isinstance(m, dict)]
             token = (
                 data.get("nextPageToken") if isinstance(data.get("nextPageToken"), str) else None
             )
             if not token:
+                self.last_list_complete = True
                 break
         return models

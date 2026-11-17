@@ -68,12 +68,23 @@ def build_adapter(settings: Settings) -> ModelAdapter | None:
 def check_listed_versions(gateway: ModelGateway, settings: Settings) -> None:
     """ADR 0028: compare models.list versions with the stored values; block on mismatch."""
     adapter = gateway.adapter
+    complete = True
     try:
-        models = adapter.list_models() if isinstance(adapter, GeminiAdapter) else None
+        # One request (pageSize 1000) at start; an incomplete list never counts as "changed".
+        models = adapter.list_models(max_pages=1) if isinstance(adapter, GeminiAdapter) else None
+        if isinstance(adapter, GeminiAdapter):
+            complete = adapter.last_list_complete
+            log_event(
+                logger,
+                "models_list_done",
+                requests=adapter.last_list_pages,
+                complete=complete,
+                models=len(models or []),
+            )
     except ModelError as exc:
         log_event(logger, "models_list_failed", logging.WARNING, error_code=exc.code)
         models = None
-    gateway.blocked = model_versions.blocked_models(settings, models)
+    gateway.blocked = model_versions.blocked_models(settings, models, complete)
     for model, reason in gateway.blocked.items():
         log_event(logger, "model_blocked", logging.WARNING, model=model, reason=reason)
 

@@ -42,8 +42,11 @@ def configured_models(settings: Settings) -> dict[str, str]:
     }
 
 
-def blocked_models(settings: Settings, models: list[dict[str, Any]] | None) -> dict[str, str]:
-    """model ID → pause reason for every configured model that may not be used."""
+def blocked_models(
+    settings: Settings, models: list[dict[str, Any]] | None, complete: bool = True
+) -> dict[str, str]:
+    """model ID → pause reason for every configured model that may not be used. With an
+    incomplete list, a model that is not in it is unverified, not changed."""
     configured = configured_models(settings)
     if models is None:  # the list could not be read
         return {model: UNVERIFIED for model in configured.values()}
@@ -51,7 +54,7 @@ def blocked_models(settings: Settings, models: list[dict[str, Any]] | None) -> d
     blocked: dict[str, str] = {}
     for role, model in configured.items():
         expected = getattr(settings, f"gemini_{role}_listed_version")
-        if not expected:
+        if not expected or (model not in listed and not complete):
             blocked[model] = UNVERIFIED
         elif listed.get(model) != expected:
             blocked[model] = CHANGED

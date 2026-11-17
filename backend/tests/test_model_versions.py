@@ -55,6 +55,15 @@ def test_model_missing_from_list_counts_as_changed(make_settings: SettingsFactor
     assert mv.blocked_models(_settings(make_settings), listed) == {GEMMA: mv.CHANGED}
 
 
+def test_incomplete_list_never_reports_changed(make_settings: SettingsFactory) -> None:
+    partial = [m for m in LISTED if m["name"] != f"models/{GEMMA}"]
+    assert mv.blocked_models(_settings(make_settings), partial, complete=False) == {
+        GEMMA: mv.UNVERIFIED
+    }
+    wrong = _settings(make_settings, gemini_primary_listed_version="other")
+    assert mv.blocked_models(wrong, partial, complete=False)[PRIMARY] == mv.CHANGED
+
+
 def test_no_stored_value_is_unverified(make_settings: SettingsFactory) -> None:
     s = _settings(make_settings, gemini_fallback_model=FALLBACK)  # no fallback listed version
     assert mv.blocked_models(s, LISTED) == {FALLBACK: mv.UNVERIFIED}
@@ -92,7 +101,9 @@ def test_startup_check_sets_gateway_blocked(make_settings: SettingsFactory) -> N
         def __init__(self, models: list[dict[str, Any]] | None) -> None:
             self.models = models
 
-        def list_models(self) -> list[dict[str, Any]]:
+        last_list_pages, last_list_complete = 1, True
+
+        def list_models(self, max_pages: int = 20, page_size: int = 1000) -> list[dict[str, Any]]:
             if self.models is None:
                 raise ModelError("HTTP 503")
             return self.models

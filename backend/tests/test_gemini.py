@@ -299,11 +299,21 @@ def test_list_models_follows_page_tokens() -> None:
         "t2": {"models": [{"name": "models/b", "version": "001"}]},
     }
 
+    seen: list[httpx.Request] = []
+
     def handler(request: httpx.Request) -> httpx.Response:
         assert request.url.path == "/v1beta/models"
+        assert request.url.params["pageSize"] == "1000"
+        seen.append(request)
         return httpx.Response(200, json=pages[request.url.params.get("pageToken")])
 
-    assert [m["name"] for m in _adapter(handler).list_models()] == ["models/a", "models/b"]
+    adapter = _adapter(handler)
+    assert [m["name"] for m in adapter.list_models()] == ["models/a", "models/b"]
+    assert (adapter.last_list_pages, adapter.last_list_complete) == (2, True)
+    seen.clear()
+    assert [m["name"] for m in adapter.list_models(max_pages=1)] == ["models/a"]
+    assert len(seen) == 1  # the startup check makes exactly one request
+    assert (adapter.last_list_pages, adapter.last_list_complete) == (1, False)
 
 
 # --- Schema conversion round trip ---
