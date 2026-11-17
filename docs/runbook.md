@@ -79,6 +79,7 @@ From Phase 3a the worker runs the pipeline. Pause reasons shown by `/queue` and 
 | `provider_auth` | Provider rejected the key (401/403) | Manual (fix the key, reprocess in 3b) |
 | `daily_quota_exhausted` | A model's daily request quota (RPD) is used up and no fallback is available (always the case in evaluation mode) | Automatically at the next midnight America/Los_Angeles |
 | `model_version_changed` | The API returned a model version different from `GEMINI_*_VERIFIED_VERSION`, or at app start `models.list` showed a `version` different from `GEMINI_*_LISTED_VERSION`, or the model is missing from the list (ADR 0028) | At the next app start after a person checks the change and updates the stored version |
+| `model_unavailable` | Circuit breaker: more than half of the last 10 requests to a model ended in HTTP 5xx, after the gateway's own backoff (`MODEL_BREAKER_*` settings) | Automatically after the 10-minute pause; one probe request is sent, and a 5xx on it pauses again |
 | `model_version_unverified` | At app start, no `GEMINI_*_LISTED_VERSION` is stored for a model the job needs, or `models.list` could not be read (ADR 0028) | At the next app start once the value is set and the list is readable |
 | `ocr_unavailable` | A page has no text layer, route `tesseract` is configured and the Tesseract binary is missing | At the next app start once Tesseract is installed |
 | `free_tier_verification_required` | Google requires the project to be verified for free-tier use | Manual: verify the project in AI Studio (never add billing), then reprocess |

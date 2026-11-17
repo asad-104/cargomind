@@ -46,6 +46,7 @@ allowed-confusables = ["×"]
 "migrations/versions/**" = ["E501", "Q000"]
 # Reuses the `e2e` fixture by importing it; pytest injects it as a parameter.
 "tests/test_review_export.py" = ["F811"]
+"tests/test_circuit_breaker.py" = ["F811"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["cargomind", "eval"]

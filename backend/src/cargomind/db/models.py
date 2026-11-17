@@ -435,6 +435,9 @@ class ModelCall(Base):
     #: Extraction attempt (1 = first) and whether its output was schema-valid (ADR 0029).
     attempt: Mapped[int | None] = mapped_column(Integer)
     output_status: Mapped[str | None] = mapped_column(String(24))
+    #: HTTP status of the provider response (200, 500, 503, ...); None for cache hits and
+    #: transport errors.
+    http_status: Mapped[int | None] = mapped_column(Integer)
     created_at: Mapped[datetime] = mapped_column(
         UTCDateTime(), default=utcnow, nullable=False, index=True
     )

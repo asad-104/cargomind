@@ -102,6 +102,11 @@ class Settings(BaseSettings):
     model_monthly_token_budget: int = Field(default=20_000_000, ge=0)
 
     # --- Pages without a text layer (ADR 0026) ---
+    # Circuit breaker on provider 5xx (per model): pause after more than threshold of the
+    # last `window` requests ended in 5xx; one probe after each cooldown.
+    model_breaker_window: int = Field(default=10, ge=1)
+    model_breaker_threshold: float = Field(default=0.5, gt=0, lt=1)
+    model_breaker_cooldown_seconds: float = Field(default=600.0, gt=0)
     page_image_route: Literal["tesseract", "image"] = "image"  # ADR 0027
     render_dpi: int = Field(default=150, ge=72, le=400)
     #: Cap on a rendered page image (separate from the upload pixel limit).

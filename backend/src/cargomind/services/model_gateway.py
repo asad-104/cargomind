@@ -59,11 +59,14 @@ from cargomind.db.enums import ModelCallStatus
 from cargomind.db.models import ModelCall, ResponseCache
 from cargomind.logging_config import log_event
 from cargomind.services import quota
+from cargomind.services.circuit_breaker import CircuitBreaker
 from cargomind.services.ratelimit import RateLimiter
 
 logger = logging.getLogger(__name__)
 
 Mode = Literal["app", "evaluation"]
+#: Pause reason while a model's circuit breaker is open (repeated provider 5xx).
+MODEL_UNAVAILABLE = "model_unavailable"
 
 
 class PauseJob(Exception):  # noqa: N818 - control-flow signal, not an error
@@ -191,6 +194,7 @@ class ModelGateway:
         monotonic: Callable[[], float] = time.monotonic,
         sleep: Callable[[float], None] = time.sleep,
         rng: random.Random | None = None,
+        breaker: CircuitBreaker | None = None,
     ) -> None:
         self.adapter = adapter
         self.settings = settings
@@ -202,6 +206,13 @@ class ModelGateway:
         self._rng = rng or random.Random()  # noqa: S311 - jitter, not security
         #: model ID → pause reason, set by the listed-version check (ADR 0028).
         self.blocked: dict[str, str] = {}
+        #: Per-model circuit breaker on 5xx; may be shared by several gateways.
+        self.breaker = breaker or CircuitBreaker(
+            settings.model_breaker_window,
+            settings.model_breaker_threshold,
+            settings.model_breaker_cooldown_seconds,
+            now,
+        )
 
     # --- model selection ---
 
@@ -312,6 +323,7 @@ class ModelGateway:
         error_code: str | None,
         result: ChatResult | None,
         returned_version: str | None = None,
+        http_status: int | None = None,
     ) -> str:
         version = returned_version or (result.provider_model if result else None) or "unknown"
         with self._session_factory() as session:
@@ -332,6 +344,7 @@ class ModelGateway:
                 status=status,
                 error_code=error_code,
                 attempt=ctx.attempt if ctx.page is not None else None,
+                http_status=http_status,
                 created_at=self._now(),
             )
             session.add(row)
@@ -389,12 +402,18 @@ class ModelGateway:
         while True:
             self._check_budget(estimate + request.max_output_tokens)
             self._wait_for_quota(model, estimate)
+            paused_until = self.breaker.check(model)
+            if paused_until is not None:
+                raise PauseJob(MODEL_UNAVAILABLE, paused_until)
             self._limiter.acquire()
             started = self._monotonic()
             try:
                 result = self.adapter.chat_json(request)
             except ModelError as exc:
                 latency = int((self._monotonic() - started) * 1000)
+                opened = self.breaker.record(
+                    model, exc.http_status is not None and exc.http_status >= 500
+                )
                 status = (
                     ModelCallStatus.rate_limited
                     if isinstance(exc, RateLimitedError | DailyQuotaExceededError)
@@ -402,7 +421,7 @@ class ModelGateway:
                     if isinstance(exc, ProviderTimeoutError)
                     else ModelCallStatus.failed
                 )
-                self._record(ctx, model, status, latency, exc.code, None)
+                self._record(ctx, model, status, latency, exc.code, None, None, exc.http_status)
                 if isinstance(exc, DailyQuotaExceededError):
                     raise _DailyExhausted(quota.next_reset(self._now())) from exc
                 if isinstance(exc, RateLimitedError):
@@ -437,6 +456,9 @@ class ModelGateway:
                     raise PauseJob("provider_auth", None) from exc
                 if isinstance(exc, SafetyBlockedError | BadRequestError):
                     raise NonRetryable(exc.code, str(exc)[:200]) from exc
+                if opened is not None:
+                    log_event(logger, "model_circuit_open", logging.WARNING, model=model)
+                    raise PauseJob(MODEL_UNAVAILABLE, opened) from exc
                 if (
                     isinstance(exc, ServerError | ProviderTimeoutError)
                     and transient_retries < self.settings.model_max_rate_limit_retries
@@ -446,14 +468,23 @@ class ModelGateway:
                     continue
                 raise AttemptFailed(exc.code) from exc
             latency = int((self._monotonic() - started) * 1000)
+            self.breaker.record(model, False)
             returned = result.provider_model
             if verified and returned != verified:
                 self._record(
-                    ctx, model, ModelCallStatus.succeeded, latency, "model_version_changed", result
+                    ctx,
+                    model,
+                    ModelCallStatus.succeeded,
+                    latency,
+                    "model_version_changed",
+                    result,
+                    http_status=200,
                 )
                 log_event(logger, "model_version_changed", logging.ERROR, model=model)
                 raise PauseJob("model_version_changed", None)
-            call_id = self._record(ctx, model, ModelCallStatus.succeeded, latency, None, result)
+            call_id = self._record(
+                ctx, model, ModelCallStatus.succeeded, latency, None, result, http_status=200
+            )
             result = replace(result, model_id=model, model_call_id=call_id)
             if key is not None:
                 self._store(key, model, verified, ctx, result)

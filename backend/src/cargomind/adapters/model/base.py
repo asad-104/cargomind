@@ -68,9 +68,13 @@ class ModelError(Exception):
 
     code = "provider_error"
 
-    def __init__(self, message: str = "", *, retry_after: float | None = None) -> None:
+    def __init__(
+        self, message: str = "", *, retry_after: float | None = None, http_status: int | None = None
+    ) -> None:
         super().__init__(message or self.code)
         self.retry_after = retry_after
+        #: HTTP status of the provider response, if there was one (None for transport errors).
+        self.http_status = http_status
 
 
 class RateLimitedError(ModelError):

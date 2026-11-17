@@ -123,10 +123,17 @@ def _is_daily(error: dict[str, Any]) -> bool:
 
 
 def raise_for_status(response: httpx.Response) -> None:
-    """Map an error response. Never copies the body into the error message."""
+    """Map an error response. Never copies the body into the error message. The HTTP
+    status is kept on the error (recorded on the model call)."""
     status = response.status_code
     if status < 400:
         return
+    error = _mapped_error(response, status)
+    error.http_status = status
+    raise error
+
+
+def _mapped_error(response: httpx.Response, status: int) -> ModelError:
     try:
         body = response.json()
     except (json.JSONDecodeError, ValueError):
@@ -138,24 +145,24 @@ def raise_for_status(response: httpx.Response) -> None:
     label = f"HTTP {status} {code if isinstance(code, str) else status_name}".strip()
     scan = json.dumps(error).upper()
     if "FREE_TIER_VERIFICATION_REQUIRED" in scan:
-        raise VerificationRequiredError(label)
+        return VerificationRequiredError(label)
     if status == 402 or code == "payment_required":
-        raise BillingRequiredError(label)
+        return BillingRequiredError(label)
     if status == 400 and (code == "failed_precondition" or status_name == "FAILED_PRECONDITION"):
         # Classic Gemini meaning: free tier unavailable for the project; billing needed.
-        raise BillingRequiredError(label)
+        return BillingRequiredError(label)
     if status == 429:
         retry_after = _retry_after(response, error)
         if _is_daily(error):
-            raise DailyQuotaExceededError(label, retry_after=retry_after)
-        raise RateLimitedError(label, retry_after=retry_after)
+            return DailyQuotaExceededError(label, retry_after=retry_after)
+        return RateLimitedError(label, retry_after=retry_after)
     if status in (401, 403):
-        raise AuthError(label)
+        return AuthError(label)
     if status in (408, 504):
-        raise ProviderTimeoutError(label)
+        return ProviderTimeoutError(label)
     if status >= 500:
-        raise ServerError(label, retry_after=_retry_after(response, error))
-    raise BadRequestError(label)
+        return ServerError(label, retry_after=_retry_after(response, error))
+    return BadRequestError(label)
 
 
 class GeminiAdapter:
