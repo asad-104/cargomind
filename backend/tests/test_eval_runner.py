@@ -250,3 +250,14 @@ def test_prompt_ids_are_opaque(run: dict[str, Any]) -> None:
                 assert re.fullmatch(r"s-[0-9a-f]{12}", ref)
     assert sent > 0
     assert arms.opaque_id("dev-01") != arms.opaque_id("ho-01")
+
+
+def test_report_builds_from_a_run(run: dict[str, Any]) -> None:
+    from eval import report
+
+    out = report.build(run["ctx"].run_dir, run["ctx"].settings, only=BUNDLES)
+    assert out["arms_complete"] == sorted(report.ARMS)
+    assert out["detection"]["A"]["pooled"]["f1"] == 1.0
+    assert out["bootstrap"]["A - B"]["low"] <= out["bootstrap"]["A - B"]["point"]
+    assert out["model_calls"]["A"]["model_versions"] == [PRIMARY]
+    assert out["gemma"]["logical_5xx_after_retries_share"] == 0.0

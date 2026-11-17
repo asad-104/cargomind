@@ -5,7 +5,7 @@ Phase 4a: offline only. Two modes:
                     the configured daily limits for a dev pass and a held-out pass; exit.
   --offline-smoke   run every arm end to end with the truth-answering fake model on the
                     given dev bundles (no API calls); prints scores.
-There is no live-run option in this phase; live dev runs are added in 4b after approval.
+  --live-dev        Phase 4b: approved live dev runs with hard caps (eval/live.py); dev only.
 
 Usage (repo root):
   PYTHONPATH=backend/src:. backend/.venv/bin/python -m eval.runner --estimate
@@ -388,15 +388,119 @@ def offline_smoke(bundles: list[str], root: Path) -> dict[str, list[dict[str, An
     }
 
 
+# --- live dev run (Phase 4b) --------------------------------------------------------------
+
+RUNS = Path(__file__).resolve().parent / "runs"
+LIVE_ORDER = ("A", "A-P", "C", "G", "A-V", "A-R", "B")
+
+
+def live_dev(run_id: str, arm_list: list[str], caps_arg: dict[str, int]) -> int:
+    """Dev split only, with hard caps (eval/live.py). Resumable with the same run ID."""
+    from cargomind.adapters.model.gemini import GeminiAdapter
+    from cargomind.main import build_adapter
+    from cargomind.services import model_versions
+    from eval.live import Cap, CappedAdapter, CapReachedError, Usage
+
+    settings = Settings()
+    if not settings.model_configured:
+        print("model not configured; stop")
+        return 2
+    primary, gemma = settings.gemini_primary_model, settings.gemini_second_arm_model
+    caps = {
+        primary: Cap(caps_arg["primary_requests"], caps_arg["primary_tokens"]),
+        gemma: Cap(caps_arg["gemma_requests"], caps_arg["gemma_tokens"]),
+    }
+    run_dir = RUNS / run_id
+    run_dir.mkdir(parents=True, exist_ok=True)
+    folders = sorted(guard.split_dir("dev", None).iterdir())
+
+    # 1. Estimate first (no calls); stop if the expected usage is over any cap.
+    with tempfile.TemporaryDirectory() as tmp:
+        est_settings = settings.model_copy(
+            update={"data_dir": Path(tmp), "database_url": f"sqlite:///{tmp}/e.db"}
+        )
+        est = estimate(est_settings, PageText(Workspace(est_settings)))
+    models_est = est["splits"]["dev"]["models"]
+    print_estimate(est)
+    over = []
+    for model, cap in caps.items():
+        m = models_est.get(model, {"requests": 0, "input_tokens": 0})
+        print(
+            f"cap check {model}: expected {m['requests']} requests / {m['input_tokens']} tokens "
+            f"(upper {m.get('requests_upper')} / {m.get('input_tokens_upper')}) vs cap "
+            f"{cap.requests} / {cap.input_tokens}"
+        )
+        if m["requests"] > cap.requests or m["input_tokens"] > cap.input_tokens:
+            over.append(model)
+    if over:
+        print(f"estimate over cap for {over}; stop")
+        return 2
+
+    # 2. One models.list for the whole invocation; evaluation-start version check.
+    inner = build_adapter(settings)
+    assert isinstance(inner, GeminiAdapter)  # noqa: S101
+    usage = Usage.load(run_dir / "usage.json")
+    adapter = CappedAdapter(inner, caps, usage)
+    models = adapter.list_models_once()
+    model_versions.check_for_evaluation(settings, models, [primary, gemma])
+    listed = model_versions.listed_versions(models)
+    record = run_record(settings, "dev", {m: listed.get(m, "") for m in (primary, gemma)})
+    record["caps"] = caps_arg
+    record["arms"] = arm_list
+    (run_dir / f"run-{len(list(run_dir.glob('run-*.json'))) + 1}.json").write_text(
+        json.dumps(record, indent=1)
+    )
+
+    ctx = arms.ArmContext(run_dir, "dev", folders, settings, adapter, lambda: models)
+    runners: dict[str, Callable[[], list[dict[str, Any]]]] = {
+        "A": lambda: arms.run_workflow_arm(ctx, "A", primary, "image"),
+        "A-P": lambda: arms.run_whole_document(ctx, primary),
+        "C": lambda: arms.run_checker(ctx, primary),
+        "G": lambda: arms.run_workflow_arm(ctx, "G", gemma, "tesseract"),
+        "A-V": lambda: arms.run_no_validation(ctx),
+        "A-R": lambda: arms.run_no_retry(ctx, primary),
+        "B": lambda: arms.run_baseline(ctx),
+    }
+    for arm in [a for a in LIVE_ORDER if a in arm_list]:
+        try:
+            rows = runners[arm]()
+        except (CapReachedError, arms.RunPausedError, arms.MixedVersionsError) as exc:
+            print(f"{arm}: stopped: {type(exc).__name__}: {exc}")
+            (run_dir / "status.json").write_text(
+                json.dumps({"stopped_at": arm, "reason": str(exc)})
+            )
+            return 3
+        tp, fp, fn = (sum(r[k] for r in rows) for k in ("tp", "fp", "fn"))
+        print(f"{arm:4} bundles={len(rows)} TP={tp} FP={fp} FN={fn}", flush=True)
+    (run_dir / "status.json").write_text(json.dumps({"complete": True}))
+    print(json.dumps({k: v for k, v in usage.__dict__.items() if k != "path"}, indent=1))
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--estimate", action="store_true")
     mode.add_argument("--offline-smoke", action="store_true")
+    mode.add_argument("--live-dev", action="store_true", help="Phase 4b: dev split, hard caps")
+    parser.add_argument("--run-id", default="dev-pass-1")
+    parser.add_argument("--arms", default=",".join(LIVE_ORDER))
+    parser.add_argument("--cap-primary-requests", type=int, default=0)
+    parser.add_argument("--cap-primary-tokens", type=int, default=0)
+    parser.add_argument("--cap-gemma-requests", type=int, default=0)
+    parser.add_argument("--cap-gemma-tokens", type=int, default=0)
     parser.add_argument("--bundles", default="dev-02,dev-08")
     parser.add_argument("--json", action="store_true", help="print JSON instead of tables")
     parser.add_argument(guard.FLAG, dest="heldout_unlock", default=None, help="Phase 7 only")
     args = parser.parse_args()
+    if args.live_dev:
+        caps = {
+            "primary_requests": args.cap_primary_requests,
+            "primary_tokens": args.cap_primary_tokens,
+            "gemma_requests": args.cap_gemma_requests,
+            "gemma_tokens": args.cap_gemma_tokens,
+        }
+        return live_dev(args.run_id, args.arms.split(","), caps)
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         if args.estimate:
