@@ -11,6 +11,7 @@ run continues from the same totals. Dev split only (eval/guard.py keeps held-out
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -21,7 +22,12 @@ from cargomind.services.model_gateway import estimate_input_tokens
 
 
 class CapReachedError(Exception):
-    """The next request would exceed an approved cap; the run stops (resumable)."""
+    """The next request would exceed an approved cap; arms that need this model stop
+    (resumable)."""
+
+    def __init__(self, model: str, message: str) -> None:
+        super().__init__(message)
+        self.model = model
 
 
 @dataclass
@@ -37,6 +43,8 @@ class Usage:
     input_tokens: dict[str, int] = field(default_factory=dict)
     reported_missing: dict[str, int] = field(default_factory=dict)  # calls without usage
     http_errors: dict[str, int] = field(default_factory=dict)
+    http_5xx: dict[str, int] = field(default_factory=dict)
+    pauses: list[dict[str, Any]] = field(default_factory=list)  # circuit-breaker pauses
     models_list_requests: int = 0
 
     @classmethod
@@ -59,35 +67,45 @@ class CappedAdapter:
         self.provider = inner.provider
         self.model_id = inner.model_id
         self.ocr_model_id = inner.ocr_model_id
+        #: Called after every request (progress lines); set by the runner.
+        self.after_request: Callable[[], None] | None = None
 
     def chat_json(self, request: ChatRequest) -> ChatResult:
         model = request.model_id or self.inner.model_id
         cap = self.caps.get(model)
         if cap is None:
-            raise CapReachedError(f"{model}: no approved cap (0 requests)")
+            raise CapReachedError(model, f"{model}: no approved cap (0 requests)")
         used = self.usage.requests.get(model, 0)
         tokens = self.usage.input_tokens.get(model, 0)
         estimate = estimate_input_tokens(request)
         if used + 1 > cap.requests:
-            raise CapReachedError(f"{model}: request cap {cap.requests} reached")
+            raise CapReachedError(model, f"{model}: request cap {cap.requests} reached")
         if tokens + estimate > cap.input_tokens:
             raise CapReachedError(
+                model,
                 f"{model}: input-token cap {cap.input_tokens} would be exceeded "
-                f"({tokens} used + {estimate} estimated)"
+                f"({tokens} used + {estimate} estimated)",
             )
         self.usage.requests[model] = used + 1
         self.usage.save()
         try:
             result = self.inner.chat_json(request)
-        except Exception:
+        except Exception as exc:
             self.usage.http_errors[model] = self.usage.http_errors.get(model, 0) + 1
+            status = getattr(exc, "http_status", None)
+            if status is not None and status >= 500:
+                self.usage.http_5xx[model] = self.usage.http_5xx.get(model, 0) + 1
             self.usage.save()
+            if self.after_request is not None:
+                self.after_request()
             raise
         if result.input_tokens is None:
             # Unknown usage: count the estimate so the cap stays conservative.
             self.usage.reported_missing[model] = self.usage.reported_missing.get(model, 0) + 1
         self.usage.input_tokens[model] = tokens + (result.input_tokens or estimate)
         self.usage.save()
+        if self.after_request is not None:
+            self.after_request()
         return result
 
     def ocr(self, content: bytes, media_type: str, pages: list[int] | None) -> OcrResult:

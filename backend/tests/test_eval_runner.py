@@ -261,3 +261,144 @@ def test_report_builds_from_a_run(run: dict[str, Any]) -> None:
     assert out["bootstrap"]["A - B"]["low"] <= out["bootstrap"]["A - B"]["point"]
     assert out["model_calls"]["A"]["model_versions"] == [PRIMARY]
     assert out["gemma"]["logical_5xx_after_retries_share"] == 0.0
+
+
+# --- Phase 4b runner changes: circuit breaker, per-model caps, derived arms, resume ---
+
+
+class _Clock:
+    def __init__(self) -> None:
+        from datetime import UTC, datetime
+
+        self.t = datetime(2026, 11, 18, 8, 0, tzinfo=UTC)
+        self.sleeps: list[float] = []
+
+    def now(self) -> Any:
+        return self.t
+
+    def sleep(self, seconds: float) -> None:
+        from datetime import timedelta
+
+        self.sleeps.append(seconds)
+        self.t += timedelta(seconds=seconds)
+
+
+def _ctx(
+    tmp_path: Path, responder: Any, bundles: list[str], clock: _Clock, pauses: list[Any]
+) -> Any:
+    from cargomind.adapters.model.base import ServerError  # noqa: F401 - used by responders
+
+    folders = [oracle.DATASETS / "dev" / b for b in bundles]
+    return arms.ArmContext(
+        tmp_path,
+        "dev",
+        folders,
+        _settings(tmp_path),
+        FakeModelAdapter(responder),
+        _listed,
+        sleep=clock.sleep,
+        now=clock.now,
+        on_pause=pauses.append,
+    )
+
+
+def test_breaker_pause_is_waited_out_without_requests(tmp_path: Path) -> None:
+    from cargomind.adapters.model.base import ServerError
+
+    clock, sent = _Clock(), []
+    pauses: list[dict[str, Any]] = []
+
+    def responder(r: ChatRequest) -> ChatResult:
+        sent.append(clock.t)
+        if len(sent) <= 6:
+            raise ServerError("HTTP 503", http_status=503)
+        return ChatResult("{}", 1, 1, r.model_id or "", "STOP", None)
+
+    ctx = _ctx(tmp_path, responder, ["dev-04"], clock, pauses)
+    rows = arms.run_workflow_arm(ctx, "A", PRIMARY, "image")
+    assert len(rows) == 1  # the arm finished after the pause
+    assert len(pauses) == 1 and pauses[0]["consecutive"] == 1
+    assert clock.sleeps and max(clock.sleeps) >= 599  # waited out the 10-minute pause
+    pause_start = sent[5]
+    assert all(
+        t == pause_start or t >= pause_start + __import__("datetime").timedelta(minutes=10)
+        for t in sent[5:]
+    )
+
+
+def test_breaker_gives_up_after_more_than_six_pauses_in_a_row(tmp_path: Path) -> None:
+    from cargomind.adapters.model.base import ServerError
+
+    clock = _Clock()
+    pauses: list[dict[str, Any]] = []
+
+    def always_503(r: ChatRequest) -> ChatResult:
+        raise ServerError("HTTP 503", http_status=503)
+
+    ctx = _ctx(tmp_path, always_503, ["dev-04"], clock, pauses)
+    with pytest.raises(arms.BreakerLimitError):
+        arms.run_workflow_arm(ctx, "A", PRIMARY, "image")
+    assert [p["consecutive"] for p in pauses] == [1, 2, 3, 4, 5, 6, 7]
+    assert len([s for s in clock.sleeps if s >= 599]) == 6
+
+
+def test_stale_running_job_is_reset_on_resume(tmp_path: Path) -> None:
+    from cargomind.db.enums import JobStatus
+    from cargomind.db.models import ProcessingJob
+
+    ok = lambda r: ChatResult("{}", 1, 1, r.model_id or "", "STOP", None)  # noqa: E731
+    ctx = _ctx(tmp_path, ok, ["dev-04"], _Clock(), [])
+    ws = ctx.workspace("A")
+    truth = oracle.load_truth(ctx.folders[0])
+    sid = arms._shipment(ws, truth["bundle_id"])
+    arms._ingest(ws, sid, ctx.folders[0] / truth["documents"][0]["file"])
+    with ws.container.session() as s:
+        for job in s.query(ProcessingJob):
+            job.status = JobStatus.running  # as left by an interrupted run
+        s.commit()
+    rows = arms.run_workflow_arm(ctx, "A", PRIMARY, "image")
+    assert len(rows) == 1
+    with ws.container.session() as s:
+        assert {j.status for j in s.query(ProcessingJob)} == {JobStatus.succeeded}
+
+
+def test_derived_arms_use_only_bundles_a_finished(tmp_path: Path) -> None:
+    ctx = _ctx(tmp_path, lambda r: None, ["dev-04", "dev-12"], _Clock(), [])
+    arms._write(ctx, "A", oracle.load_truth(ctx.folders[0]), set(), {})
+    rows = arms.run_no_validation(ctx)
+    assert [r["bundle_id"] for r in rows] == ["dev-04"]
+
+
+def test_cap_on_one_model_stops_only_its_arms(tmp_path: Path) -> None:
+    from eval.live import CapReachedError
+
+    def rows(n: int) -> list[dict[str, Any]]:
+        return [{"tp": 0, "fp": 0, "fn": 0} for _ in range(n)]
+
+    def capped() -> list[dict[str, Any]]:
+        raise CapReachedError(PRIMARY, "request cap reached")
+
+    called: list[str] = []
+
+    def track(name: str, n: int) -> Any:
+        def run() -> list[dict[str, Any]]:
+            called.append(name)
+            return rows(n)
+
+        return run
+
+    runners = {
+        "B": track("B", 20),
+        "A": capped,
+        "A-V": track("A-V", 13),
+        "A-R": track("A-R", 13),
+        "A-P": track("A-P", 20),
+        "C": track("C", 20),
+        "G": track("G", 20),
+    }
+    needs = {"A": PRIMARY, "A-P": PRIMARY, "C": PRIMARY, "G": GEMMA}
+    status = runner.run_in_order(list(runner.LIVE_ORDER), needs, runners, 20, tmp_path, PRIMARY)
+    assert called == ["B", "A-V", "A-R", "G"]
+    assert status["B"]["state"] == status["G"]["state"] == "complete"
+    for arm in ("A", "A-V", "A-R", "A-P", "C"):
+        assert status[arm]["state"] == "incomplete" and status[arm].get("reason"), arm

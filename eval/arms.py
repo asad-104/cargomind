@@ -18,16 +18,24 @@ from __future__ import annotations
 import hashlib
 import json
 import secrets
+import time
 from collections.abc import Callable
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 
 from cargomind.adapters.model.base import ChatRequest, ImagePart, ModelAdapter
 from cargomind.config import Settings
-from cargomind.db.enums import DetectedFileType, FieldKind, JobStatus, ModelCallStatus
+from cargomind.db.enums import (
+    DetectedFileType,
+    ExceptionSourceType,
+    FieldKind,
+    JobStatus,
+    ModelCallStatus,
+)
 from cargomind.db.models import (
     Document,
     ExtractedField,
@@ -35,6 +43,7 @@ from cargomind.db.models import (
     ProcessingJob,
     ResponseCache,
     Shipment,
+    ShipmentException,
 )
 from cargomind.pipeline.output import parse_output
 from cargomind.pipeline.prompts import extraction_image_v1, extraction_v1
@@ -42,8 +51,10 @@ from cargomind.pipeline.prompts.data_block import DelimiterCollisionError
 from cargomind.pipeline.schemas import PAGE_SCHEMAS, SCHEMA_VERSION, json_schema, schema_name
 from cargomind.pipeline.types import DocType
 from cargomind.services import ingestion, model_versions, queue, results
+from cargomind.services.circuit_breaker import CircuitBreaker
 from cargomind.services.job_outcomes import JobContext, Paused, Succeeded
 from cargomind.services.model_gateway import (
+    MODEL_UNAVAILABLE,
     AttemptFailed,
     CallContext,
     ModelGateway,
@@ -70,6 +81,14 @@ class RunPausedError(Exception):
         self.reason, self.resume_at = reason, resume_at
 
 
+class BreakerLimitError(Exception):
+    """A model's circuit breaker opened more than the allowed number of times in a row."""
+
+    def __init__(self, model: str, count: int) -> None:
+        super().__init__(f"{model}: circuit breaker opened {count} times in a row; giving up")
+        self.model = model
+
+
 class MixedVersionsError(Exception):
     """The evaluation refuses to mix model versions within a run."""
 
@@ -84,9 +103,42 @@ class ArmContext:
     models_list: Callable[[], list[dict[str, Any]] | None] | None = None
     ocr_engine: Any = None  # tests may inject; default production Tesseract
     heldout_unlock: str | None = None  # full manifest SHA-256; never set in Phase 4b
+    #: Shared by every arm's gateway so a model's 5xx history spans arms.
+    breaker: CircuitBreaker | None = None
+    max_consecutive_pauses: int = 6
+    sleep: Callable[[float], None] = time.sleep
+    now: Callable[[], datetime] = field(default=lambda: datetime.now(UTC))
+    #: Progress and pause reporting (the runner prints and records them).
+    progress: Callable[[str], None] | None = None
+    on_pause: Callable[[dict[str, Any]], None] | None = None
+    #: (arm, bundle ID, workspace, document DB IDs, total pages) of the bundle in progress.
+    current: tuple[str, str, Workspace, list[str], int] | None = None
+    last_done: int = -1
 
     def __post_init__(self) -> None:
         guard.require_unlock(self.folders, self.heldout_unlock)
+        if self.breaker is None:
+            s = self.settings
+            self.breaker = CircuitBreaker(
+                s.model_breaker_window,
+                s.model_breaker_threshold,
+                s.model_breaker_cooldown_seconds,
+                self.now,
+            )
+
+    def say(self, message: str) -> None:
+        if self.progress is not None:
+            self.progress(message)
+
+    def gateway(self, ws: Workspace) -> ModelGateway:
+        assert self.adapter is not None  # noqa: S101
+        return ModelGateway(
+            self.adapter,
+            ws.settings,
+            ws.container.session_factory,
+            now=self.now,
+            breaker=self.breaker,
+        )
 
     def arm_dir(self, arm: str) -> Path:
         path = self.run_dir / arm
@@ -128,6 +180,7 @@ def _write(
         "predicted": sorted([k[0], k[1], list(k[2])] for k in predicted),
         **extra,
     }
+    ctx.say(f"{arm} {truth['bundle_id']} done: TP={score.tp} FP={score.fp} FN={score.fn}")
     _result_path(ctx, arm, truth["bundle_id"]).write_text(json.dumps(row, indent=1, sort_keys=True))
     return row
 
@@ -143,6 +196,73 @@ def _scored_extra(s: Scored) -> dict[str, Any]:
         "shipment_id": s.shipment_id,
         "documents": s.by_doc_db_id,
     }
+
+
+def wait_out(ctx: ArmContext, arm: str, model: str, resume_at: datetime | None) -> None:
+    """A circuit-breaker pause: wait without sending requests, or give up after too many
+    openings in a row."""
+    assert ctx.breaker is not None  # noqa: S101
+    count = ctx.breaker.consecutive.get(model, 0)
+    event = {
+        "arm": arm,
+        "model": model,
+        "consecutive": count,
+        "paused_at": ctx.now().isoformat(),
+        "resume_at": resume_at.isoformat() if resume_at else None,
+    }
+    if ctx.on_pause is not None:
+        ctx.on_pause(event)
+    if count > ctx.max_consecutive_pauses:
+        raise BreakerLimitError(model, count)
+    ctx.say(f"[pause] {arm} {model}: circuit open ({count} in a row) until {event['resume_at']}")
+    if resume_at is not None:
+        ctx.sleep(max(0.0, (resume_at - ctx.now()).total_seconds()))
+
+
+def chat_waiting(
+    ctx: ArmContext,
+    arm: str,
+    model: str,
+    gateway: ModelGateway,
+    request: ChatRequest,
+    call: CallContext,
+) -> Any:
+    """gateway.chat that waits out circuit-breaker pauses; other pauses stop the arm."""
+    while True:
+        try:
+            return gateway.chat(request, call)
+        except PauseJob as pause:
+            if pause.reason != MODEL_UNAVAILABLE:
+                raise RunPausedError(
+                    arm, pause.reason, str(pause.resume_at) if pause.resume_at else None
+                ) from pause
+            wait_out(ctx, arm, model, pause.resume_at)
+
+
+def tick(ctx: ArmContext) -> None:
+    """Called after every model request: print a line when a page of the bundle in
+    progress has finished (fields saved, or the page failed)."""
+    if ctx.current is None:
+        return
+    arm, bundle_id, ws, doc_ids, total = ctx.current
+    with ws.container.session() as s:
+        pages = s.execute(
+            select(ExtractedField.document_id, ExtractedField.page_number)
+            .where(ExtractedField.document_id.in_(doc_ids))
+            .distinct()
+        ).all()
+        failed = s.scalar(
+            select(func.count())
+            .select_from(ShipmentException)
+            .where(
+                ShipmentException.document_id.in_(doc_ids),
+                ShipmentException.source_type == ExceptionSourceType.page_extraction_failure,
+            )
+        )
+    done = len(pages) + int(failed or 0)
+    if done != ctx.last_done:
+        ctx.last_done = done
+        ctx.say(f"{arm} {bundle_id} pages {done}/{total}")
 
 
 def check_versions(ctx: ArmContext, model: str) -> list[dict[str, Any]] | None:
@@ -189,9 +309,11 @@ def _shipment(ws: Workspace, bundle_id: str) -> str:
     return existing if existing is not None else ws.new_shipment(bundle_id)
 
 
-def _drain(ws: Workspace, handler: PipelineHandler, arm: str) -> None:
-    """Process queued jobs like the worker; stop the run on a pause (resumable)."""
+def _drain(ctx: ArmContext, ws: Workspace, handler: PipelineHandler, arm: str, model: str) -> None:
+    """Process queued jobs like the worker. Circuit-breaker pauses are waited out; any
+    other pause stops the arm (resumable)."""
     with ws.container.session() as s:
+        queue.reset_stale_running(s)  # e.g. after an interrupted run, as at app start
         for reason in {
             r
             for r in s.scalars(
@@ -213,6 +335,12 @@ def _drain(ws: Workspace, handler: PipelineHandler, arm: str) -> None:
                 queue.mark_paused(
                     s, claimed.job_id, claimed.document_id, outcome.reason, outcome.resume_at
                 )
+                if outcome.reason == MODEL_UNAVAILABLE:
+                    s.commit()
+                    wait_out(ctx, arm, model, outcome.resume_at)
+                    with ws.container.session() as s2:
+                        queue.requeue_paused(s2, MODEL_UNAVAILABLE)
+                    continue
                 raise RunPausedError(
                     arm, outcome.reason, str(outcome.resume_at) if outcome.resume_at else None
                 )
@@ -225,7 +353,7 @@ def run_workflow_arm(ctx: ArmContext, arm: str, model: str, route: str) -> list[
     assert ctx.adapter is not None  # noqa: S101
     models = check_versions(ctx, model)
     ws = ctx.workspace(arm, page_image_route=route)
-    gateway = ModelGateway(ctx.adapter, ws.settings, ws.container.session_factory)
+    gateway = ctx.gateway(ws)
     gateway.blocked = (
         model_versions.blocked_models(ws.settings, models) if models is not None else {}
     )
@@ -246,7 +374,9 @@ def run_workflow_arm(ctx: ArmContext, arm: str, model: str, route: str) -> list[
         names = {
             _ingest(ws, shipment_id, folder / d["file"]): d["doc_id"] for d in truth["documents"]
         }
-        _drain(ws, handler, arm)
+        total = sum(d["pages"] for d in truth["documents"])
+        ctx.current, ctx.last_done = (arm, truth["bundle_id"], ws, list(names), total), -1
+        _drain(ctx, ws, handler, arm, model)
         version = _assert_one_version(ws, model)
         scored = ws.score(truth["bundle_id"], shipment_id, names)
         rows.append(
@@ -268,6 +398,8 @@ def run_no_validation(ctx: ArmContext) -> list[dict[str, Any]]:
     rows = []
     for folder in ctx.folders:
         truth = load_truth(folder)
+        if not _done(ctx, "A", truth["bundle_id"]):
+            continue  # derived from A: only bundles A finished (incomplete otherwise)
         a = json.loads(_result_path(ctx, "A", truth["bundle_id"]).read_text())
         kept = {(k[0], k[1], tuple(k[2])) for k in a["predicted"] if k[0] not in VALIDATION_TYPES}
         rows.append(_write(ctx, "A-V", truth, kept, {"from_arm": "A"}))
@@ -291,6 +423,8 @@ def run_no_retry(ctx: ArmContext, model: str) -> list[dict[str, Any]]:
         if _done(ctx, "A-R", truth["bundle_id"]):
             rows.append(json.loads(_result_path(ctx, "A-R", truth["bundle_id"]).read_text()))
             continue
+        if not _done(ctx, "A", truth["bundle_id"]):
+            continue  # needs A's results for this bundle (incomplete otherwise)
         docs = []
         with a_ws.container.session() as s:
             shipment_id = s.scalar(select(Shipment.id).where(Shipment.name == truth["bundle_id"]))
@@ -378,7 +512,7 @@ def run_whole_document(ctx: ArmContext, model: str) -> list[dict[str, Any]]:
     models = check_versions(ctx, model)
     ws = ctx.workspace("A-P", page_image_route="image")
     a_ws = ctx.workspace("A")
-    gateway = ModelGateway(ctx.adapter, ws.settings, ws.container.session_factory)
+    gateway = ctx.gateway(ws)
     gateway.blocked = (
         model_versions.blocked_models(ws.settings, models) if models is not None else {}
     )
@@ -393,6 +527,8 @@ def run_whole_document(ctx: ArmContext, model: str) -> list[dict[str, Any]]:
         if _done(ctx, "A-P", truth["bundle_id"]):
             rows.append(json.loads(_result_path(ctx, "A-P", truth["bundle_id"]).read_text()))
             continue
+        if not _done(ctx, "A", truth["bundle_id"]):
+            continue  # needs A's results for this bundle (incomplete otherwise)
         docs = []
         for d in truth["documents"]:
             path = folder / d["file"]
@@ -490,15 +626,11 @@ def _whole_extract(
             model_id=model,
         )
         try:
-            result = gateway.chat(request, call)
+            result = chat_waiting(ctx, "A-P", model, gateway, request, call)
         except AttemptFailed:
             continue
         except NonRetryable:
             return []
-        except PauseJob as pause:
-            raise RunPausedError(
-                "A-P", pause.reason, str(pause.resume_at) if pause.resume_at else None
-            ) from pause
         parsed = parse_output(result.content, model_cls)
         if parsed.ok and parsed.value is not None:
             return flatten(parsed.value)
@@ -559,7 +691,7 @@ def run_checker(ctx: ArmContext, model: str) -> list[dict[str, Any]]:
     models = check_versions(ctx, model)
     ws = ctx.workspace("C")
     a_ws = ctx.workspace("A")
-    gateway = ModelGateway(ctx.adapter, ws.settings, ws.container.session_factory)
+    gateway = ctx.gateway(ws)
     gateway.blocked = (
         model_versions.blocked_models(ws.settings, models) if models is not None else {}
     )
@@ -570,6 +702,8 @@ def run_checker(ctx: ArmContext, model: str) -> list[dict[str, Any]]:
         if _done(ctx, "C", truth["bundle_id"]):
             rows.append(json.loads(_result_path(ctx, "C", truth["bundle_id"]).read_text()))
             continue
+        if not _done(ctx, "A", truth["bundle_id"]):
+            continue  # needs A's results for this bundle (incomplete otherwise)
         a = json.loads(_result_path(ctx, "A", truth["bundle_id"]).read_text())
         payload = checker_input(a_ws, truth, a["documents"])
         bundle_sha = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
@@ -604,15 +738,11 @@ def run_checker(ctx: ArmContext, model: str) -> list[dict[str, Any]]:
                 model_id=model,
             )
             try:
-                result = gateway.chat(request, call)
+                result = chat_waiting(ctx, "C", model, gateway, request, call)
             except AttemptFailed:
                 continue
             except NonRetryable:
                 break
-            except PauseJob as pause:
-                raise RunPausedError(
-                    "C", pause.reason, str(pause.resume_at) if pause.resume_at else None
-                ) from pause
             parsed = parse_output(result.content, prompts.CheckerAnswer)
             if parsed.ok and isinstance(parsed.value, prompts.CheckerAnswer):
                 valid = True

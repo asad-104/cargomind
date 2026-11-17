@@ -186,6 +186,12 @@ The decision and the numbers behind it are logged as a pre-planned decision, not
   - **Gemma:** about 5 minutes of wall time at its limits, before server-error backoff. In the feasibility test, latency was 65–104 s per call with 500/503 retries, which would mean several hours (see the stopping rule in §5).
   - **Plan:** two dev passes plus the single held-out pass need ≈ 725–935 primary requests, so **at least 2 days** at 500 RPD; Gemma needs ≈ 343–380 requests, 1 day.
   - All counts are re-estimated by the runner before each approved run.
+- **Provider server errors.**
+  - The primary model's HTTP 5xx rate (per request, and per call after the gateway's retries) is recorded and reported for every pass. Every model call stores its HTTP status.
+  - The 5xx rate affects wall time, not validity. A failed request returns no output, so nothing is extracted from it, and a page whose attempts all fail becomes a page-extraction failure that is counted and reported.
+  - **Failed requests count toward the approved request caps.**
+  - A per-model circuit breaker pauses a model for 10 minutes when more than half of its last 10 requests ended in 5xx; each pause is followed by one probe request. Pauses send no requests. A pass stops that model's arms after more than 6 pauses in a row, and reports them as incomplete.
+  - A request cap, daily quota or breaker limit for one model stops only the arms that need that model. Arms computed from A use only bundles A finished. Run order: B, A, A−V, A−R, A−P, C, G.
 - **Dev runs:** may be repeated during development (each approved).
 - **Freeze checklist** (all committed and tagged before held-out):
   - manifest hash

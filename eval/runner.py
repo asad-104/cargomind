@@ -162,14 +162,25 @@ def _request(
 
 
 def estimate_split(
-    split: str, settings: Settings, pagetext: PageText, heldout_unlock: str | None = None
+    split: str,
+    settings: Settings,
+    pagetext: PageText,
+    heldout_unlock: str | None = None,
+    done: dict[str, set[str]] | None = None,
 ) -> dict[str, Tally]:
     """Build every request each arm would send (locally) and estimate its input tokens with
     the gateway's own estimator. Counts only; no content is printed."""
     primary, gemma = settings.gemini_primary_model, settings.gemini_second_arm_model
     tallies = {arm: Tally() for arm in ("A", "G", "A-P", "C")}
+    finished = done or {}
     for folder in sorted(guard.split_dir(split, heldout_unlock).iterdir()):
         truth = load_truth(folder)
+        bundle = truth["bundle_id"]
+
+        def add(arm: str, model: str, tokens: int, b: str = bundle) -> None:
+            if b not in finished.get(arm, set()):  # remaining work only
+                tallies[arm].add(model, tokens)
+
         checker_fields = 0
         for d in truth["documents"]:
             pages = pagetext.read(folder / d["file"])
@@ -179,12 +190,12 @@ def estimate_split(
             if decision.doc_type is None:  # model classification (A and G)
                 if any(t.strip() for t in texts):
                     req = _request(classification_v1.build_messages("\n".join(texts), NONCE), {})
-                    tallies["A"].add(primary, estimate_input_tokens(req))
-                    tallies["G"].add(gemma, estimate_input_tokens(req))
+                    add("A", primary, estimate_input_tokens(req))
+                    add("G", gemma, estimate_input_tokens(req))
                 else:
                     req = _request(classification_image_v1.build_messages(), {}, images=1)
-                    tallies["A"].add(primary, estimate_input_tokens(req))
-                    tallies["G"].add(gemma, estimate_input_tokens(req))
+                    add("A", primary, estimate_input_tokens(req))
+                    add("G", gemma, estimate_input_tokens(req))
             if doc_type not in PAGE_SCHEMAS:
                 continue
             schema = json_schema(PAGE_SCHEMAS[doc_type])
@@ -194,22 +205,22 @@ def estimate_split(
                     req = _request(
                         extraction_v1.build_messages(doc_type, i + 1, n, text, NONCE), schema
                     )
-                    tallies["A"].add(primary, estimate_input_tokens(req))
-                    tallies["G"].add(gemma, estimate_input_tokens(req))
+                    add("A", primary, estimate_input_tokens(req))
+                    add("G", gemma, estimate_input_tokens(req))
                 else:
                     img = _request(
                         extraction_image_v1.build_messages(doc_type, i + 1, n), schema, images=1
                     )
-                    tallies["A"].add(primary, estimate_input_tokens(img))
+                    add("A", primary, estimate_input_tokens(img))
                     ocr = _request(
                         extraction_v1.build_messages(doc_type, i + 1, n, text, NONCE), schema
                     )
-                    tallies["G"].add(gemma, estimate_input_tokens(ocr))
+                    add("G", gemma, estimate_input_tokens(ocr))
             if all(src == "text_layer" for _, src in pages):
                 req = _request(prompts.whole_text_messages(doc_type, texts, NONCE), schema)
             else:
                 req = _request(prompts.whole_image_messages(doc_type, n), schema, images=n)
-            tallies["A-P"].add(primary, estimate_input_tokens(req))
+            add("A-P", primary, estimate_input_tokens(req))
             checker_fields += len(d["fields"])
         # C: A's normalized fields for the bundle; size approximated from the field count.
         payload = {
@@ -227,7 +238,7 @@ def estimate_split(
             prompts.checker_messages(payload, NONCE, "0.01", "0.01", "0.5%"),
             prompts.CheckerAnswer.model_json_schema(),
         )
-        tallies["C"].add(primary, estimate_input_tokens(req))
+        add("C", primary, estimate_input_tokens(req))
     return tallies
 
 
@@ -241,14 +252,17 @@ def _limits(settings: Settings, model: str) -> tuple[int, int, int]:
 
 
 def estimate(
-    settings: Settings, pagetext: PageText, heldout_unlock: str | None = None
+    settings: Settings,
+    pagetext: PageText,
+    heldout_unlock: str | None = None,
+    done: dict[str, set[str]] | None = None,
 ) -> dict[str, Any]:
     """Dev pass always; the held-out pass only with the held-out unlock."""
     out: dict[str, Any] = {"retry_allowance": RETRY_ALLOWANCE, "splits": {}}
     per_model_total: dict[str, dict[str, float]] = {}
     plan = [("dev", 2)] + ([("heldout", 1)] if heldout_unlock is not None else [])
     for split, passes in plan:
-        tallies = estimate_split(split, settings, pagetext, heldout_unlock)
+        tallies = estimate_split(split, settings, pagetext, heldout_unlock, done)
         arms_out = {}
         models: dict[str, list[int]] = {}
         for arm, t in tallies.items():
@@ -391,21 +405,77 @@ def offline_smoke(bundles: list[str], root: Path) -> dict[str, list[dict[str, An
 # --- live dev run (Phase 4b) --------------------------------------------------------------
 
 RUNS = Path(__file__).resolve().parent / "runs"
-LIVE_ORDER = ("A", "A-P", "C", "G", "A-V", "A-R", "B")
+#: B first (no model), then A, the arms computed from A, then the other model arms.
+LIVE_ORDER = ("B", "A", "A-V", "A-R", "A-P", "C", "G")
+
+
+def _done_bundles(run_dir: Path) -> dict[str, set[str]]:
+    return {
+        arm: {p.stem for p in (run_dir / arm / "bundles").glob("*.json")}
+        for arm in LIVE_ORDER
+        if (run_dir / arm / "bundles").exists()
+    }
+
+
+def run_in_order(
+    arm_list: list[str],
+    needs: dict[str, str],
+    runners: dict[str, Callable[[], list[dict[str, Any]]]],
+    n_bundles: int,
+    run_dir: Path,
+    primary: str,
+) -> dict[str, Any]:
+    """Run arms in LIVE_ORDER. A cap, pause or circuit-breaker limit for one model stops
+    only the arms that need that model; every arm ends up complete or incomplete with a
+    reason (never silently skipped)."""
+    from eval.live import CapReachedError
+
+    stopped: dict[str, str] = {}  # model -> reason
+    status: dict[str, Any] = {}
+    for arm in [a for a in LIVE_ORDER if a in arm_list]:
+        arm_model = needs.get(arm)
+        if arm_model is not None and arm_model in stopped:
+            status[arm] = {"state": "incomplete", "reason": f"not run: {stopped[arm_model]}"}
+            print(f"{arm}: not run ({stopped[arm_model]})", flush=True)
+            continue
+        try:
+            rows = runners[arm]()
+        except (CapReachedError, arms.RunPausedError, arms.BreakerLimitError) as exc:
+            failed = getattr(exc, "model", None) or arm_model or primary
+            stopped[failed] = f"{type(exc).__name__}: {exc}"
+            rows = [json.loads(p.read_text()) for p in (run_dir / arm / "bundles").glob("*.json")]
+            status[arm] = {"state": "incomplete", "bundles": len(rows), "reason": stopped[failed]}
+            print(f"{arm}: stopped: {stopped[failed]}", flush=True)
+            continue
+        except arms.MixedVersionsError as exc:
+            status[arm] = {"state": "stopped", "reason": str(exc)}
+            print(f"{arm}: stopped: {exc}", flush=True)
+            break
+        state = "complete" if len(rows) == n_bundles else "incomplete"
+        status[arm] = {"state": state, "bundles": len(rows)}
+        if state == "incomplete":
+            status[arm]["reason"] = "depends on A, which did not finish every bundle"
+        tp, fp, fn = (sum(r[k] for r in rows) for k in ("tp", "fp", "fn"))
+        print(f"{arm:4} {state} bundles={len(rows)} TP={tp} FP={fp} FN={fn}", flush=True)
+        (run_dir / "status.json").write_text(json.dumps(status, indent=1))
+    return status
 
 
 def live_dev(run_id: str, arm_list: list[str], caps_arg: dict[str, int]) -> int:
-    """Dev split only, with hard caps (eval/live.py). Resumable with the same run ID."""
+    """Dev split only, hard caps per model for the whole pass (eval/live.py). Hitting one
+    model's cap (or its daily quota, or the circuit-breaker limit) stops only the arms that
+    need that model; arms that cannot finish are reported as incomplete. Resumable."""
     from cargomind.adapters.model.gemini import GeminiAdapter
     from cargomind.main import build_adapter
     from cargomind.services import model_versions
-    from eval.live import Cap, CappedAdapter, CapReachedError, Usage
+    from eval.live import Cap, CappedAdapter, Usage
 
     settings = Settings()
     if not settings.model_configured:
         print("model not configured; stop")
         return 2
     primary, gemma = settings.gemini_primary_model, settings.gemini_second_arm_model
+    needs = {"A": primary, "A-P": primary, "C": primary, "G": gemma}
     caps = {
         primary: Cap(caps_arg["primary_requests"], caps_arg["primary_tokens"]),
         gemma: Cap(caps_arg["gemma_requests"], caps_arg["gemma_tokens"]),
@@ -413,33 +483,35 @@ def live_dev(run_id: str, arm_list: list[str], caps_arg: dict[str, int]) -> int:
     run_dir = RUNS / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
     folders = sorted(guard.split_dir("dev", None).iterdir())
+    usage = Usage.load(run_dir / "usage.json")
 
-    # 1. Estimate first (no calls); stop if the expected usage is over any cap.
+    # 1. Remaining estimate (no calls) against the caps for the whole pass.
+    done = _done_bundles(run_dir)
     with tempfile.TemporaryDirectory() as tmp:
         est_settings = settings.model_copy(
             update={"data_dir": Path(tmp), "database_url": f"sqlite:///{tmp}/e.db"}
         )
-        est = estimate(est_settings, PageText(Workspace(est_settings)))
-    models_est = est["splits"]["dev"]["models"]
+        est = estimate(est_settings, PageText(Workspace(est_settings)), done=done)
+    print("remaining work (bundles already finished per arm are excluded):")
     print_estimate(est)
     over = []
     for model, cap in caps.items():
-        m = models_est.get(model, {"requests": 0, "input_tokens": 0})
+        m = est["splits"]["dev"]["models"].get(model, {"requests": 0, "input_tokens": 0})
+        used_r, used_t = usage.requests.get(model, 0), usage.input_tokens.get(model, 0)
         print(
-            f"cap check {model}: expected {m['requests']} requests / {m['input_tokens']} tokens "
-            f"(upper {m.get('requests_upper')} / {m.get('input_tokens_upper')}) vs cap "
-            f"{cap.requests} / {cap.input_tokens}"
+            f"cap check {model}: used {used_r} requests / {used_t} tokens + remaining expected "
+            f"{m['requests']} / {m['input_tokens']} (upper {m.get('requests_upper', 0)} / "
+            f"{m.get('input_tokens_upper', 0)}) vs cap {cap.requests} / {cap.input_tokens}"
         )
-        if m["requests"] > cap.requests or m["input_tokens"] > cap.input_tokens:
+        if used_r + m["requests"] > cap.requests or used_t + m["input_tokens"] > cap.input_tokens:
             over.append(model)
     if over:
-        print(f"estimate over cap for {over}; stop")
+        print(f"remaining estimate over cap for {over}; stop")
         return 2
 
     # 2. One models.list for the whole invocation; evaluation-start version check.
     inner = build_adapter(settings)
     assert isinstance(inner, GeminiAdapter)  # noqa: S101
-    usage = Usage.load(run_dir / "usage.json")
     adapter = CappedAdapter(inner, caps, usage)
     models = adapter.list_models_once()
     model_versions.check_for_evaluation(settings, models, [primary, gemma])
@@ -451,33 +523,53 @@ def live_dev(run_id: str, arm_list: list[str], caps_arg: dict[str, int]) -> int:
         json.dumps(record, indent=1)
     )
 
-    ctx = arms.ArmContext(run_dir, "dev", folders, settings, adapter, lambda: models)
+    def usage_line() -> str:
+        parts = []
+        for model, cap in caps.items():
+            parts.append(
+                f"{model} {usage.requests.get(model, 0)}/{cap.requests} req "
+                f"{usage.input_tokens.get(model, 0)}/{cap.input_tokens} tok "
+                f"5xx {usage.http_5xx.get(model, 0)}"
+            )
+        return " | ".join(parts)
+
+    def progress(message: str) -> None:
+        print(f"[progress] {message} || {usage_line()}", flush=True)
+
+    def on_pause(event: dict[str, Any]) -> None:
+        usage.pauses.append(event)
+        usage.save()
+
+    ctx = arms.ArmContext(
+        run_dir,
+        "dev",
+        folders,
+        settings,
+        adapter,
+        lambda: models,
+        progress=progress,
+        on_pause=on_pause,
+    )
+    adapter.after_request = lambda: arms.tick(ctx)
     runners: dict[str, Callable[[], list[dict[str, Any]]]] = {
+        "B": lambda: arms.run_baseline(ctx),
         "A": lambda: arms.run_workflow_arm(ctx, "A", primary, "image"),
+        "A-V": lambda: arms.run_no_validation(ctx),
+        "A-R": lambda: arms.run_no_retry(ctx, primary),
         "A-P": lambda: arms.run_whole_document(ctx, primary),
         "C": lambda: arms.run_checker(ctx, primary),
         "G": lambda: arms.run_workflow_arm(ctx, "G", gemma, "tesseract"),
-        "A-V": lambda: arms.run_no_validation(ctx),
-        "A-R": lambda: arms.run_no_retry(ctx, primary),
-        "B": lambda: arms.run_baseline(ctx),
     }
-    for arm in [a for a in LIVE_ORDER if a in arm_list]:
-        try:
-            rows = runners[arm]()
-        except (CapReachedError, arms.RunPausedError, arms.MixedVersionsError) as exc:
-            print(f"{arm}: stopped: {type(exc).__name__}: {exc}")
-            (run_dir / "status.json").write_text(
-                json.dumps({"stopped_at": arm, "reason": str(exc)})
-            )
-            return 3
-        tp, fp, fn = (sum(r[k] for r in rows) for k in ("tp", "fp", "fn"))
-        print(f"{arm:4} bundles={len(rows)} TP={tp} FP={fp} FN={fn}", flush=True)
-    (run_dir / "status.json").write_text(json.dumps({"complete": True}))
-    print(json.dumps({k: v for k, v in usage.__dict__.items() if k != "path"}, indent=1))
-    return 0
+    status = run_in_order(arm_list, needs, runners, len(folders), run_dir, primary)
+    (run_dir / "status.json").write_text(json.dumps(status, indent=1))
+    print(
+        json.dumps({k: v for k, v in usage.__dict__.items() if k != "path"}, indent=1, default=str)
+    )
+    return 0 if all(v.get("state") == "complete" for v in status.values()) else 3
 
 
 def main() -> int:
+    sys.stdout.reconfigure(line_buffering=True)  # type: ignore[union-attr]
     parser = argparse.ArgumentParser()
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--estimate", action="store_true")
