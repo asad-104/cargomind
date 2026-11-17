@@ -43,4 +43,4 @@ This replaces the rough guess in pre-registration §9 ("roughly ±0.05 to ±0.12
 - **What can be detected:** with 30 held-out bundles, the decision rule detects a true F1 gap of about 0.12 most of the time (94% in this simulation). A gap of about 0.03 is usually *not* demonstrated (22%).
 - **Equal arms:** when the arms are equal, the interval excludes 0 in about 4% of simulations. That is consistent with a 95% two-sided interval, given 200 simulations.
 
-Reproduce: `PYTHONPATH=backend/src:. backend/.venv/bin/python -m eval.simulate`, about 50 s on the development machine.
+Reproduce: `PYTHONPATH=backend/src:. backend/.venv/bin/python -m eval.simulate --split heldout --heldout-manifest-sha256 <manifest overall_sha256>` (held-out is locked otherwise; the simulation reads counts only), about 50 s on the development machine.

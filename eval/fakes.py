@@ -19,6 +19,7 @@ from cargomind.db.enums import DetectedFileType
 from cargomind.pipeline.schemas import PAGE_SCHEMAS
 from cargomind.pipeline.types import DocType
 from cargomind.services.processing import PipelineHandler, _Doc
+from eval.arms import opaque_id
 from eval.pagetext import PageText
 
 _BLOCK = re.compile(r'<document_text id="(\w+)">\n(.*)\n</document_text id="\1">', re.DOTALL)
@@ -59,7 +60,7 @@ class TruthResponder:
         self.truth_by_bundle: dict[str, dict[str, Any]] = {}
         for folder in folders:
             truth = json.loads((folder / "truth.json").read_text())
-            self.truth_by_bundle[truth["bundle_id"]] = truth
+            self.truth_by_bundle[opaque_id(truth["bundle_id"])] = truth
             for d in truth["documents"]:
                 path = folder / d["file"]
                 pages = pagetext.read(path)

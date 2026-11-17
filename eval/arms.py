@@ -53,7 +53,7 @@ from cargomind.services.model_gateway import (
 from cargomind.services.processing import PipelineHandler, _Doc
 from cargomind.services.results import FlatValue, Provenance, flatten
 from cargomind.services.versions import PIPELINE_VERSION
-from eval import prompts
+from eval import guard, prompts
 from eval.keys import RULE_TO_KEY, Key
 from eval.oracle import compare, load_truth, truth_keys
 from eval.pagetext import PageText
@@ -83,6 +83,10 @@ class ArmContext:
     adapter: ModelAdapter | None = None
     models_list: Callable[[], list[dict[str, Any]] | None] | None = None
     ocr_engine: Any = None  # tests may inject; default production Tesseract
+    heldout_unlock: str | None = None  # full manifest SHA-256; never set in Phase 4b
+
+    def __post_init__(self) -> None:
+        guard.require_unlock(self.folders, self.heldout_unlock)
 
     def arm_dir(self, arm: str) -> Path:
         path = self.run_dir / arm
@@ -541,7 +545,13 @@ def checker_input(a_ws: Workspace, truth: dict[str, Any], names: dict[str, str])
                     for f in fields
                 ],
             }
-    return {"shipment_reference": truth["bundle_id"], "documents": docs}
+    return {"shipment_reference": opaque_id(truth["bundle_id"]), "documents": docs}
+
+
+def opaque_id(bundle_id: str) -> str:
+    """The reference sent in prompts: a hash that does not encode split, category, template
+    family or discrepancy type (the manifest keeps the real bundle IDs)."""
+    return "s-" + hashlib.sha256(f"cargomind-eval-opaque:{bundle_id}".encode()).hexdigest()[:12]
 
 
 def run_checker(ctx: ArmContext, model: str) -> list[dict[str, Any]]:

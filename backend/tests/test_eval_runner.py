@@ -212,3 +212,41 @@ def test_evaluation_pauses_instead_of_falling_back(tmp_path: Path) -> None:
         arms.run_workflow_arm(ctx, "A", PRIMARY, "image")
     assert info.value.reason == "daily_quota_exhausted"
     assert {c.request.model_id for c in adapter.calls if c.request} == {PRIMARY}
+
+
+def test_prompt_ids_are_opaque(run: dict[str, Any]) -> None:
+    """Nothing sent to a model carries a bundle ID, split, template family, category or a
+    discrepancy-type name that is not also an ordinary field name."""
+    import re
+
+    truths = run["truths"]
+    words = set(truths) | {"heldout", "held-out", "ho-0", "ho-1", "ho-2", "ho-3"}
+    words |= {
+        "line_arithmetic",
+        "cross_doc_qty_weight_pkg",
+        "net_exceeds_gross",
+        "reference_party",
+        "near_miss",
+        "format_variation",
+        "prompt_injection",
+        "scanned_pages",
+        "container_check_digit",
+    }
+    family = re.compile(r"\bF[1-5]\b")
+    sent = 0
+    for call in run["adapter"].calls:
+        if call.request is None:
+            continue
+        for m in call.request.messages:
+            if m["role"] != "user":
+                continue
+            sent += 1
+            text = m["content"]
+            assert not family.search(text)
+            for word in words:
+                assert word not in text, word
+            if '"shipment_reference"' in text:
+                ref = json.loads(text.split("\n", 1)[1].rsplit("\n", 1)[0])["shipment_reference"]
+                assert re.fullmatch(r"s-[0-9a-f]{12}", ref)
+    assert sent > 0
+    assert arms.opaque_id("dev-01") != arms.opaque_id("ho-01")

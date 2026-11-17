@@ -28,7 +28,8 @@ from itertools import combinations
 from typing import Any
 
 from cargomind.pipeline.reconciliation import FIELD_MAP
-from eval.oracle import DATASETS, load_truth
+from eval import guard
+from eval.oracle import load_truth
 from eval.stats import Counts, paired_bootstrap
 
 SIM_SEED = 4242
@@ -44,10 +45,10 @@ DIFFERENCES = [
 ]
 
 
-def structure(split: str = "heldout") -> list[tuple[int, int]]:
+def structure(split: str = "heldout", heldout_unlock: str | None = None) -> list[tuple[int, int]]:
     """(ground-truth keys, candidate checks) per bundle. Counts only."""
     out = []
-    for folder in sorted((DATASETS / split).iterdir()):
+    for folder in sorted(guard.split_dir(split, heldout_unlock).iterdir()):
         truth = load_truth(folder)
         docs = truth["documents"]
         checks = 0
@@ -85,9 +86,12 @@ def _simulate(
 
 
 def run(
-    simulations: int = SIMULATIONS, resamples: int = RESAMPLES, split: str = "heldout"
+    simulations: int = SIMULATIONS,
+    resamples: int = RESAMPLES,
+    split: str = "heldout",
+    heldout_unlock: str | None = None,
 ) -> dict[str, Any]:
-    struct = structure(split)
+    struct = structure(split, heldout_unlock)
     bundles = [f"b{i}" for i in range(len(struct))]
     rng = random.Random(SIM_SEED)  # noqa: S311 - simulation, recorded seed
     single = []
@@ -155,8 +159,11 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--simulations", type=int, default=SIMULATIONS)
     parser.add_argument("--resamples", type=int, default=RESAMPLES)
+    parser.add_argument("--split", choices=["dev", "heldout"], default="dev")
+    parser.add_argument(guard.FLAG, dest="heldout_unlock", default=None)
     args = parser.parse_args()
-    print(json.dumps(run(args.simulations, args.resamples), indent=1))
+    out = run(args.simulations, args.resamples, args.split, args.heldout_unlock)
+    print(json.dumps(out, indent=1))
     return 0
 
 

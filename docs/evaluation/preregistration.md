@@ -206,6 +206,11 @@ The decision and the numbers behind it are logged as a pre-planned decision, not
 ## 11. Threats to validity (to report with results)
 
 - Synthetic data, and the same author wrote the generator and the prompts. Mitigated by unseen held-out templates and no inspection of held-out data.
+- **The same author wrote the generator, including the held-out template families (F3–F5), the extraction prompts and the baseline.** The held-out template code is in the repository (`eval/generator/templates.py`). The author therefore knows the held-out label wording and layouts, even though no held-out bundle is inspected.
+  - Mitigations from 2026-11-17 on: when working on prompts, the baseline or the analysis, the held-out family code and `eval/datasets/heldout/` are not read.
+  - The baseline vocabulary is restricted to dev families (`docs/evaluation/baseline-effort.md`).
+  - The evaluation code refuses held-out paths unless given the full manifest hash (`eval/guard.py`, `--heldout-manifest-sha256`), which is used only for the single Phase 7 run.
+  - This knowledge cannot be removed, only limited; results are reported with this caveat.
 - Model version drift; mitigated by stable model IDs, the verified version recorded per call, a pause on any change, no mixing of versions within a run, and the cache. The feasibility test showed that `modelVersion` echoes the model ID, so the dated `models.list` version is also recorded at freeze.
 - Free-tier dependence: Google's free limits "are not guaranteed" and may change; the free tier may use inputs, so only synthetic data is sent. Server errors (500/503) were frequent for Gemma in the feasibility test; retries are recorded and reported per arm.
 - Baseline strength depends on regex effort. The baseline is frozen before held-out, and the effort spent on it is documented.

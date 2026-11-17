@@ -22,6 +22,7 @@ from typing import Any
 
 from cargomind.services.results import FlatValue, Provenance
 from cargomind.services.versions import PIPELINE_VERSION
+from eval import guard
 from eval.keys import Key
 from eval.workspace import DocInput, Workspace, offline_settings
 
@@ -74,8 +75,9 @@ def compare(predicted: set[Key], truth: set[Key]) -> Score:
 
 
 def run(
-    split: str, datasets: Path = DATASETS
+    split: str, datasets: Path = DATASETS, heldout_unlock: str | None = None
 ) -> list[tuple[str, list[str], Score, set[Key], set[Key]]]:
+    guard.require_unlock([datasets / split], heldout_unlock)
     out = []
     with tempfile.TemporaryDirectory() as tmp:
         ws = Workspace(offline_settings(Path(tmp)))
@@ -98,8 +100,9 @@ def run(
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--split", choices=["dev", "heldout"], required=True)
+    parser.add_argument(guard.FLAG, dest="heldout_unlock", default=None)
     args = parser.parse_args()
-    rows = run(args.split)
+    rows = run(args.split, heldout_unlock=args.heldout_unlock)
     passed = [r for r in rows if r[2].f1 == 1.0 and r[2].fp == 0]
     if args.split == "heldout":  # counts only: no IDs, keys, values or categories
         print(

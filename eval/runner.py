@@ -41,7 +41,7 @@ from cargomind.pipeline.schemas import PAGE_SCHEMAS, SCHEMA_VERSION, json_schema
 from cargomind.pipeline.types import DocType
 from cargomind.services.model_gateway import estimate_input_tokens
 from cargomind.services.versions import PIPELINE_VERSION
-from eval import arms, prompts
+from eval import arms, guard, prompts
 from eval.baseline import BASELINE_VERSION
 from eval.oracle import DATASETS, load_truth
 from eval.pagetext import PageText
@@ -161,12 +161,14 @@ def _request(
     )
 
 
-def estimate_split(split: str, settings: Settings, pagetext: PageText) -> dict[str, Tally]:
+def estimate_split(
+    split: str, settings: Settings, pagetext: PageText, heldout_unlock: str | None = None
+) -> dict[str, Tally]:
     """Build every request each arm would send (locally) and estimate its input tokens with
     the gateway's own estimator. Counts only; no content is printed."""
     primary, gemma = settings.gemini_primary_model, settings.gemini_second_arm_model
     tallies = {arm: Tally() for arm in ("A", "G", "A-P", "C")}
-    for folder in sorted((DATASETS / split).iterdir()):
+    for folder in sorted(guard.split_dir(split, heldout_unlock).iterdir()):
         truth = load_truth(folder)
         checker_fields = 0
         for d in truth["documents"]:
@@ -238,11 +240,15 @@ def _limits(settings: Settings, model: str) -> tuple[int, int, int]:
     )
 
 
-def estimate(settings: Settings, pagetext: PageText) -> dict[str, Any]:
+def estimate(
+    settings: Settings, pagetext: PageText, heldout_unlock: str | None = None
+) -> dict[str, Any]:
+    """Dev pass always; the held-out pass only with the held-out unlock."""
     out: dict[str, Any] = {"retry_allowance": RETRY_ALLOWANCE, "splits": {}}
     per_model_total: dict[str, dict[str, float]] = {}
-    for split, passes in (("dev", 2), ("heldout", 1)):
-        tallies = estimate_split(split, settings, pagetext)
+    plan = [("dev", 2)] + ([("heldout", 1)] if heldout_unlock is not None else [])
+    for split, passes in plan:
+        tallies = estimate_split(split, settings, pagetext, heldout_unlock)
         arms_out = {}
         models: dict[str, list[int]] = {}
         for arm, t in tallies.items():
@@ -322,7 +328,8 @@ def print_estimate(est: dict[str, Any]) -> None:
                 f"{m:24} {v['requests']:>9} {v['requests_upper']:>11} {v['input_tokens']:>9} "
                 f"{v['limits']['rpd']:>6} {days} {v['min_minutes_rpm_tpm']:>15}"
             )
-    print("\n== plan: two dev passes + one held-out pass ==")
+    title = "two dev passes + one held-out pass" if "heldout" in est["splits"] else "two dev passes"
+    print(f"\n== plan: {title} ==")
     for m, v in est["plan_two_dev_passes_one_heldout"].items():
         days = f"{v['min_days']}-{v['min_days_upper']}"
         reqs = f"{v['requests']}-{v['requests_upper']}"
@@ -388,12 +395,13 @@ def main() -> int:
     mode.add_argument("--offline-smoke", action="store_true")
     parser.add_argument("--bundles", default="dev-02,dev-08")
     parser.add_argument("--json", action="store_true", help="print JSON instead of tables")
+    parser.add_argument(guard.FLAG, dest="heldout_unlock", default=None, help="Phase 7 only")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         if args.estimate:
             settings = estimate_settings(root)
-            est = estimate(settings, PageText(Workspace(settings)))
+            est = estimate(settings, PageText(Workspace(settings)), args.heldout_unlock)
             print(json.dumps(est, indent=1)) if args.json else print_estimate(est)
             return 0
         results = offline_smoke(args.bundles.split(","), root)
