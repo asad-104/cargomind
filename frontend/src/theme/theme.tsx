@@ -41,10 +41,14 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     } catch {
       /* storage unavailable: theme still applies for this session */
     }
-    withViewTransition(() => {
-      setModeState(next);
-      setResolved(applyTheme(next));
-    });
+    // The theme change is the one transition that crossfades the whole window.
+    withViewTransition(
+      () => {
+        setModeState(next);
+        setResolved(applyTheme(next));
+      },
+      { kind: "theme" },
+    );
   }, []);
 
   useEffect(() => {

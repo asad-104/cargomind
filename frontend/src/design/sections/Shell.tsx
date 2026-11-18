@@ -13,14 +13,12 @@ export function ShellSection() {
     <Section
       id="shell"
       title="App shell"
-      lede="Rounded container on a soft background; collapsible sidebar with sections and an active pill; top bar with breadcrumb, search pill (⌘K), theme toggle and evidence-panel toggle; quiet footer. Collapsing uses a View Transition (snapshots move with transform), with an instant fallback."
+      lede="macOS proportions: a full-height translucent sidebar (28px rows, 13px labels, 11px headers, accent icons, a gliding selection pill), a 52px toolbar whose material appears once content scrolls under it, and an inspector that stays hidden until something is selected. The live app shell is at /."
     >
-      <AppShell
-        framed
-        crumbs={[{ label: "Shipments", to: "/design" }, { label: "Overview" }]}
-        panel={<p style={{ color: "var(--text-2)" }}>Select a field to see its evidence.</p>}
-      >
-        <DemoLabel>Shell preview — no data</DemoLabel>
+      <AppShell framed title="Shipments">
+        <div style={{ padding: "var(--space-2) var(--space-8)" }}>
+          <DemoLabel>Shell preview — no data</DemoLabel>
+        </div>
       </AppShell>
     </Section>
   );
@@ -70,14 +68,14 @@ export function InspectionSection() {
       <DemoLabel />
       <AppShell
         framed
-        initialCollapsed
-        crumbs={[
-          { label: "Shipments", to: "/design" },
-          { label: "DEMO-1043" },
-          { label: "Commercial invoice" },
-        ]}
-        panelTitle="Evidence and validation"
-        panel={panel}
+        initialSidebarHidden
+        title="DEMO-1043 · Commercial invoice"
+        inspector={{
+          open: true,
+          title: "Evidence and validation",
+          body: panel,
+          onClose: () => undefined,
+        }}
       >
         <div className={styles.panes}>
           <div className={styles.pane}>

@@ -12,7 +12,7 @@ export function ErrorState({
 }: {
   title: string;
   text: string;
-  code?: string;
+  code?: string | undefined;
   onRetry?: () => void;
   retrying?: boolean;
 }) {

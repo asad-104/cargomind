@@ -23,7 +23,7 @@
   height: var(--size-row-dense);
   padding: 0 var(--space-3);
   background: var(--bg-2);
-  border-bottom: var(--hairline) solid var(--border-1);
+  box-shadow: var(--hairline-bottom);
   color: var(--text-2);
   font-size: var(--text-12);
   line-height: var(--leading-12);
@@ -43,7 +43,7 @@
   position: relative;
   height: var(--size-row);
   padding: 0 var(--space-3);
-  border-bottom: var(--hairline) solid var(--border-1);
+  box-shadow: var(--hairline-bottom);
   vertical-align: middle;
   min-width: 0;
   /* Cells never wrap: long text truncates (with a tooltip where the column allows it). */
@@ -53,7 +53,7 @@
 }
 /* No trailing separator (Finder/Mail): the rounded scroll corner would clip its ends */
 .row:last-child .td {
-  border-bottom-color: transparent;
+  box-shadow: none;
 }
 .dense .td {
   height: var(--size-row-dense);

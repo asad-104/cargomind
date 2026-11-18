@@ -50,8 +50,8 @@ export function Colors() {
           </thead>
           <tbody>
             {PAIRS.map((p) => {
-              const light = tokenContrast(css, "light", p.fg, p.bg);
-              const dark = tokenContrast(css, "dark", p.fg, p.bg);
+              const light = tokenContrast(css, "light", p.fg, p.bg, p.base);
+              const dark = tokenContrast(css, "dark", p.fg, p.bg, p.base);
               const ok = light >= p.min && dark >= p.min;
               return (
                 <tr key={`${p.fg}${p.bg}`}>

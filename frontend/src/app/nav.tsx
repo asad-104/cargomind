@@ -3,6 +3,7 @@ import {
   BarChart3,
   ClipboardCheck,
   FileText,
+  House,
   Package,
   Palette,
   Settings,
@@ -16,9 +17,11 @@ export type NavItem = {
   keys?: string[];
   devOnly?: boolean;
 };
+/** `title` is empty for the top group (no header, as in macOS sidebars). */
 export type NavSection = { title: string; items: NavItem[] };
 
 export const NAV: NavSection[] = [
+  { title: "", items: [{ label: "Home", to: "/", icon: <House />, keys: ["G", "H"] }] },
   {
     title: "Workspace",
     items: [

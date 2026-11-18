@@ -1,0 +1,19 @@
+.mark {
+  display: block;
+  width: var(--size-icon);
+  height: var(--size-icon);
+  flex: none;
+}
+.tile {
+  fill: var(--accent);
+}
+.glyph {
+  fill: var(--on-accent);
+}
+.tick {
+  fill: none;
+  stroke: var(--on-accent);
+  stroke-width: var(--icon-stroke-strong);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

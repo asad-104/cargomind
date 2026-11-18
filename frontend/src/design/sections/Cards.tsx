@@ -6,6 +6,9 @@ import { cardStyles } from "../../components/Card/Card";
 import { FieldCard } from "../../components/FieldCard/FieldCard";
 import { IconButton } from "../../components/IconButton/IconButton";
 import { KpiCard } from "../../components/KpiCard/KpiCard";
+import { LogoMark } from "../../components/Logo/Logo";
+import { Thumbnail } from "../../components/Thumbnail/Thumbnail";
+import examplePage from "../../app/home/example/dev-02-doc3-p1.png";
 import { DemoLabel, Group, Section, State } from "../parts";
 
 export function Cards() {
@@ -176,6 +179,30 @@ export function Cards() {
         </State>
       </Group>
       <DemoLabel>KPI and field values in this section are demo data</DemoLabel>
+      <Group title="Thumbnail (real page images; fixed paper frame, lazy, no layout shift)">
+        <State label="loaded (synthetic dev page)">
+          <Thumbnail documentId="example" src={examplePage} label="Synthetic example page" />
+        </State>
+        <State label="loaded, medium">
+          <Thumbnail
+            documentId="example"
+            src={examplePage}
+            size="md"
+            label="Synthetic example page"
+          />
+        </State>
+        <State label="no document yet">
+          <Thumbnail documentId={null} label="No documents yet" />
+        </State>
+        <State label="error (cannot render)">
+          <Thumbnail documentId="missing" src="data:," label="Page could not be rendered" />
+        </State>
+      </Group>
+      <Group title="Logo (original mark; accent tile, follows the theme)">
+        <State label="mark">
+          <LogoMark label="CargoMind" />
+        </State>
+      </Group>
     </Section>
   );
 }

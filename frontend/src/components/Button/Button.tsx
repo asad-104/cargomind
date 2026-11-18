@@ -6,7 +6,8 @@ export type ButtonVariant = "primary" | "contrast" | "secondary" | "ghost" | "da
 
 type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant;
-  size?: "sm" | "md";
+  /** lg: hero and page-level calls to action (44px pill, 16px label). */
+  size?: "sm" | "md" | "lg";
   loading?: boolean;
   icon?: ReactNode;
 };
@@ -26,7 +27,7 @@ export function Button({
   const classes = [
     styles.button,
     styles[variant],
-    size === "sm" ? styles.sm : "",
+    size === "sm" ? styles.sm : size === "lg" ? styles.lg : "",
     loading ? styles.loading : "",
     className ?? "",
   ];

@@ -40,8 +40,9 @@
   outline-offset: var(--focus-offset);
   box-shadow: var(--focus-halo);
 }
+/* Toggled on (macOS toolbar): the icon takes the accent; no filled square at rest */
 .iconButton[aria-pressed="true"] {
-  background: var(--pressed);
+  color: var(--accent-ink);
 }
 .iconButton:disabled {
   color: var(--text-disabled);

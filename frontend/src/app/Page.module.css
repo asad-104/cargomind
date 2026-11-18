@@ -1,0 +1,12 @@
+.page {
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
+  padding: var(--space-2) var(--space-8) var(--space-12);
+}
+.title {
+  font-size: var(--text-24);
+  line-height: var(--leading-24);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-snug);
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- CargoMind mark (original). Colours mirror --accent / --on-accent in tokens.css. -->
+  <style>
+    .tile { fill: #0071e3; }
+    .glyph { fill: #ffffff; }
+    .tick { fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    @media (prefers-color-scheme: dark) { .tile { fill: #2a74d8; } }
+  </style>
+  <rect class="tile" width="24" height="24" rx="6"/>
+  <g class="glyph">
+    <rect x="5" y="5.5" width="14" height="3.5" rx="1"/>
+    <rect x="5" y="10.25" width="7" height="3.5" rx="1"/>
+    <rect x="5" y="15" width="14" height="3.5" rx="1"/>
+  </g>
+  <path class="tick" d="M13.6 12.1 l1.7 1.7 l3.3 -3.5"/>
+</svg>

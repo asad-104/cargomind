@@ -79,6 +79,12 @@
   --material: color-mix(in srgb, var(--surface-1) 72%, transparent);
   --material-strong: color-mix(in srgb, var(--surface-1) 86%, transparent);
 
+  /* App shell (macOS): a soft grey translucent sidebar over the window background, clearly
+     distinct from the white content surface; selection is a quiet neutral pill. */
+  --content: var(--bg-2);
+  --sidebar: color-mix(in srgb, #e3e3e8 78%, transparent);
+  --sidebar-selection: var(--n-10);
+
   /* Layered soft shadows: a hairline contact layer plus 1-2 faint blurs */
   --shadow-1:
     0 0 0 0.5px rgb(0 0 0 / 0.05), 0 1px 1px rgb(0 0 0 / 0.03), 0 2px 4px rgb(0 0 0 / 0.03);
@@ -103,6 +109,10 @@
   --n-inverse: rgb(0 0 0 / 1);
 
   --bg-1: #0c0c0e;
+  /* Shell: the sidebar is an elevated grey (lighter than the content, as surfaces rise) */
+  --content: #1b1b1e;
+  --sidebar: color-mix(in srgb, #2e2e33 82%, transparent);
+  --sidebar-selection: var(--n-10);
   --bg-2: #151517;
   --bg-3: #1b1b1e;
   --surface-1: #1b1b1e;
@@ -182,6 +192,9 @@
   /* Typography: Inter only, rem scale 12/14/16/18/24/32/48/64 */
   /* System font on Apple devices; self-hosted Inter elsewhere. Never bundle SF fonts. */
   --font-sans: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+  /* 11 and 13: macOS app chrome (sidebar headers; sidebar rows, toolbar, dense tables) */
+  --text-11: 0.6875rem;
+  --text-13: 0.8125rem;
   --text-12: 0.75rem;
   --text-14: 0.875rem;
   --text-16: 1rem;
@@ -190,6 +203,8 @@
   --text-32: 2rem;
   --text-48: 3rem;
   --text-64: 4rem;
+  --leading-11: 0.875rem;
+  --leading-13: 1rem;
   --leading-12: 1rem;
   --leading-14: 1.25rem;
   --leading-16: 1.5rem;
@@ -202,6 +217,7 @@
   --weight-semibold: 600;
   --tracking-snug: -0.01em; /* 24-32px */
   --tracking-tight: -0.02em; /* 48px and above */
+  --tracking-display: -0.025em; /* Home hero headline */
 
   /* Spacing: 4px base grid */
   --space-0: 0;
@@ -235,9 +251,30 @@
   --size-content-max: 90rem;
   --size-card-min: 10rem;
   --size-frame: 45rem;
+  /* Shell (macOS proportions) and Home */
+  --size-toolbar: 3.25rem;
+  --size-sidebar-row: 1.75rem;
+  --size-inspector: 20rem;
+  --size-inspector-min: 17.5rem;
+  --size-inspector-max: 32.5rem;
+  --size-home: 61.25rem;
+  --size-hero-text: 46rem;
+  --size-meter: 0.375rem;
+  /* Document paper stays white in both themes, like a page in Preview */
+  --paper: #ffffff;
+  --paper-ink: #1d1d1f;
+  /* Page thumbnails (rendered at 320px wide, shown at up to half that on 2x screens) */
+  --size-thumb-sm: 2rem;
+  --size-thumb-md: 3.5rem;
 
   /* Lines: hairline separators are 0.5px on high-DPI screens (see below), 1px otherwise */
   --hairline: 1px;
+  /* Separators are drawn as inset shadows: Chromium snaps sub-pixel border widths up to one
+     CSS pixel, but renders a 0.5px inset shadow as exactly one device pixel on 2x screens. */
+  --hairline-top: inset 0 var(--hairline) 0 var(--border-1);
+  --hairline-bottom: inset 0 calc(-1 * var(--hairline)) 0 var(--border-1);
+  --hairline-left: inset var(--hairline) 0 0 var(--border-1);
+  --hairline-right: inset calc(-1 * var(--hairline)) 0 0 var(--border-1);
   --line-1: 1px;
   --line-2: 2px;
   --focus-offset: 2px;
@@ -255,6 +292,8 @@
   --radius-lg: 1rem;
   --radius-xl: 1.25rem;
   --radius-2xl: 1.75rem;
+  /* Home bento tiles */
+  --radius-tile: 1.5rem;
   --radius-pill: 999rem;
 
   /* Motion (CLAUDE.md "Motion spec") */

@@ -1,0 +1,16 @@
+.count {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.tick {
+  display: inline-block;
+  animation: count-in var(--duration-base) var(--ease-spring) both;
+}
+@keyframes count-in {
+  from {
+    opacity: 0;
+    transform: translateY(40%);
+  }
+}

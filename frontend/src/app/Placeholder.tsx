@@ -1,46 +1,38 @@
-import { Construction, Package, Palette } from "lucide-react";
-import { useLocation } from "react-router";
-import { AppShell } from "../components/AppShell/AppShell";
+import { House } from "lucide-react";
+import { useLocation, useNavigate } from "react-router";
+import { Button } from "../components/Button/Button";
 import { EmptyState } from "../components/EmptyState/EmptyState";
 import { NAV } from "./nav";
+import { Page } from "./Page";
 
-/** Phase 5a: screens are not built yet. Say so plainly instead of showing fake data. */
+/** A route whose screen is not in this version: say so plainly, with a way back. */
 export function Placeholder() {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const item = NAV.flatMap((s) => s.items).find((i) => i.to === pathname);
-  const title = item?.label ?? "CargoMind";
+  const title = item?.label ?? "Not found";
   return (
-    <AppShell
-      crumbs={[{ label: "CargoMind", to: "/shipments" }, { label: title }]}
-      panel={
-        <p style={{ color: "var(--text-2)" }}>
-          Evidence appears here when a field or exception is selected.
-        </p>
-      }
-    >
+    <Page title={title}>
       <EmptyState
-        icon={<Construction />}
-        title={`${title} arrives in Phase 5b`}
-        text="This build contains the design system only. Screens connect to the real API in the next phase; nothing here is demo or placeholder data."
-        needs={[
-          {
-            icon: <Package />,
-            label: "Shipments",
-            text: "Upload documents into a shipment",
-            to: "/shipments",
-          },
-          ...(import.meta.env.DEV
-            ? [
-                {
-                  icon: <Palette />,
-                  label: "Design system",
-                  text: "Every component and state",
-                  to: "/design",
-                },
-              ]
-            : []),
-        ]}
+        icon={item?.icon ?? <House />}
+        title={item ? "Not available in this version" : "This page does not exist"}
+        text={
+          item
+            ? `The ${item.label.toLowerCase()} view is not part of this version of CargoMind. Home shows live counts, recent shipments and recent activity.`
+            : "Check the address, or go back to Home."
+        }
+        action={
+          <Button
+            variant="secondary"
+            icon={<House />}
+            onClick={() => {
+              void navigate("/");
+            }}
+          >
+            Go to Home
+          </Button>
+        }
       />
-    </AppShell>
+    </Page>
   );
 }

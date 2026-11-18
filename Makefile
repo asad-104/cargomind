@@ -53,15 +53,17 @@ frontend-typecheck:
 frontend-build:
 	$(NPM) run build
 
-# Playwright screenshots of the /design gallery against frontend/visual-baseline (Chromium only),
-# plus the motion checks. Baselines are rendered on macOS, so screenshot comparison is local.
+# Playwright screenshots of the /design gallery, the app shell and Home against
+# frontend/visual-baseline (Chromium only), plus the motion checks. Home tests start a scratch
+# backend on an empty temporary database with no model API key (playwright.config.ts).
+# Baselines are rendered on macOS, so screenshot comparison is local.
 frontend-visual:
 	$(NPM) run visual
 
 # Platform-independent Playwright checks only (CLS, reduced motion, reversibility, View
 # Transitions): run in CI, where Linux font rasterisation differs from the macOS baselines.
 frontend-motion:
-	cd $(FRONTEND) && npx playwright test tests/visual/motion.spec.ts
+	cd $(FRONTEND) && CARGOMIND_E2E_BACKEND=0 npx playwright test tests/visual/motion.spec.ts
 
 dev: migrate
 	$(RUN) python -m cargomind

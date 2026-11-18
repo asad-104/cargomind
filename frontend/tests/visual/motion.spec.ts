@@ -30,12 +30,12 @@ test("no layout shift during transitions and state changes", async ({ page }) =>
   await page.getByRole("button", { name: "Open command palette" }).click();
   await page.waitForTimeout(300);
   await page.keyboard.press("Escape");
-  // Shell: collapse sidebar and evidence panel; theme switch.
+  // Shell: hide and show the sidebar; theme switch.
   const shell = page.locator("#shell");
   await shell.scrollIntoViewIfNeeded();
-  await shell.getByRole("button", { name: "Collapse sidebar" }).click();
+  await shell.getByRole("button", { name: "Hide sidebar" }).click();
   await page.waitForTimeout(400);
-  await shell.getByRole("button", { name: "Hide evidence panel" }).click();
+  await shell.getByRole("button", { name: "Show sidebar" }).click();
   await page.waitForTimeout(400);
   await page.getByRole("switch", { name: "Dark theme" }).click();
   await page.waitForTimeout(400);
@@ -65,7 +65,7 @@ test("reduced motion: durations are zero and View Transitions are skipped", asyn
   await page.getByRole("switch", { name: "Dark theme" }).click();
   const shell = page.locator("#shell");
   await shell.scrollIntoViewIfNeeded();
-  await shell.getByRole("button", { name: "Collapse sidebar" }).click();
+  await shell.getByRole("button", { name: "Hide sidebar" }).click();
   expect(await page.evaluate(() => (window as unknown as { __vt: number }).__vt)).toBe(0);
   await page.getByRole("button", { name: "Open drawer" }).click();
   const transition = await page
@@ -223,4 +223,114 @@ test("scrolling the gallery stays smooth (frame timing)", async ({ page }) => {
   });
   expect(median).toBeLessThan(20);
   expect(p95).toBeLessThan(34);
+});
+
+// ---------------------------------------------------------------- app shell (no API needed)
+
+const pillY = (page: import("@playwright/test").Page) =>
+  page.evaluate(() => {
+    const pill = document.querySelector<HTMLElement>('nav[aria-label="Main"] > span');
+    return pill ? new DOMMatrix(getComputedStyle(pill).transform).f : Number.NaN;
+  });
+
+async function samplePill(page: import("@playwright/test").Page, frames: number) {
+  return page.evaluate(async (n) => {
+    const pill = document.querySelector<HTMLElement>('nav[aria-label="Main"] > span');
+    const ys: number[] = [];
+    await new Promise<void>((resolve) => {
+      const tick = () => {
+        if (pill) ys.push(new DOMMatrix(getComputedStyle(pill).transform).f);
+        if (ys.length < n) requestAnimationFrame(tick);
+        else resolve();
+      };
+      requestAnimationFrame(tick);
+    });
+    return ys;
+  }, frames);
+}
+
+test("sidebar selection pill glides between items and retargets mid-glide", async ({ page }) => {
+  await page.goto("/shipments");
+  await expect(page.getByRole("heading", { name: "Shipments", level: 1 })).toBeVisible();
+  await page.waitForTimeout(400);
+  const nav = page.getByRole("navigation", { name: "Main" });
+  const start = await pillY(page);
+  await nav.getByRole("link", { name: "Review queue" }).click();
+  const glide = await samplePill(page, 8);
+  const end = await nav
+    .getByRole("link", { name: "Review queue" })
+    .evaluate((el) => (el as HTMLElement).offsetTop);
+  // Intermediate positions: it moves, it does not jump.
+  expect(glide.some((y) => y > start + 2 && y < end - 2)).toBe(true);
+  // Retarget mid-glide: click Documents while moving; the path stays continuous.
+  await nav.getByRole("link", { name: "Shipments" }).click();
+  await page.waitForTimeout(60);
+  await nav.getByRole("link", { name: "Documents" }).click();
+  const path = await samplePill(page, 24);
+  for (let i = 1; i < path.length; i++) {
+    expect(Math.abs((path[i] ?? 0) - (path[i - 1] ?? 0))).toBeLessThan(40);
+  }
+  await page.waitForTimeout(400);
+  const target = await nav
+    .getByRole("link", { name: "Documents" })
+    .evaluate((el) => (el as HTMLElement).offsetTop);
+  expect(await pillY(page)).toBeCloseTo(target, 0);
+});
+
+test("route change: content crossfades and settles upward in a View Transition", async ({
+  page,
+}) => {
+  await page.goto("/shipments");
+  await expect(page.getByRole("heading", { name: "Shipments", level: 1 })).toBeVisible();
+  await page.evaluate(() => {
+    const w = window as unknown as { __names: string[] };
+    w.__names = [];
+    const record = () => {
+      for (const a of document.getAnimations()) {
+        const name = (a as Partial<CSSAnimation>).animationName;
+        if (name) w.__names.push(name);
+      }
+      requestAnimationFrame(record);
+    };
+    requestAnimationFrame(record);
+  });
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Usage" }).click();
+  await expect(page.getByRole("heading", { name: "Usage", level: 1 })).toBeVisible();
+  await page.waitForTimeout(400);
+  const names = await page.evaluate(() => (window as unknown as { __names: string[] }).__names);
+  expect(names).toContain("vt-route-in");
+  expect(names).toContain("vt-fade-out");
+  // The sidebar is not snapshotted into a crossfade: the window root does not animate.
+  expect(names.filter((n) => n.startsWith("-ua-view-transition-fade"))).toHaveLength(0);
+});
+
+test("app shell: no layout shift on load or navigation", async ({ page }) => {
+  await page.goto("/settings");
+  await startCls(page);
+  await page.waitForTimeout(300);
+  await page
+    .getByRole("navigation", { name: "Main" })
+    .getByRole("link", { name: "Documents" })
+    .click();
+  await page.waitForTimeout(500);
+  expect((await readCls(page)).cls).toBe(0);
+});
+
+test("separators are true hairlines: 0.5px at 2x, 1px at 1x", async ({ browser }) => {
+  for (const [scale, expected] of [
+    [2, "-0.5px"],
+    [1, "-1px"],
+  ] as const) {
+    const context = await browser.newContext({
+      deviceScaleFactor: scale,
+      viewport: { width: 1440, height: 900 },
+    });
+    const page = await context.newPage();
+    await page.goto("/settings");
+    const shadow = await page
+      .getByRole("complementary", { name: "Sidebar" })
+      .evaluate((el) => getComputedStyle(el).boxShadow);
+    expect(shadow).toContain(`${expected} 0px 0px 0px inset`);
+    await context.close();
+  }
 });

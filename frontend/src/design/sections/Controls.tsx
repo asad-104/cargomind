@@ -79,6 +79,11 @@ export function Buttons() {
               {NAMES[v]}
             </Button>
           </State>
+          <State label="large">
+            <Button variant={v} size="lg" icon={ICONS[v]}>
+              {NAMES[v]}
+            </Button>
+          </State>
           <State label="empty" />
           <State label="error" />
           <State label="selected" />

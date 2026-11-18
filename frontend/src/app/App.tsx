@@ -1,36 +1,33 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { lazy, Suspense, ViewTransition } from "react";
-import { createBrowserRouter, Navigate, Outlet, RouterProvider } from "react-router";
+import { lazy, Suspense } from "react";
+import { createBrowserRouter, RouterProvider } from "react-router";
 import type { RouteObject } from "react-router";
 import { ToastProvider } from "../components/Toast/Toast";
 import { ThemeProvider } from "../theme/theme";
 import { NAV } from "./nav";
+import { Home } from "./home/Home";
 import { Placeholder } from "./Placeholder";
+import { ShellLayout } from "./ShellLayout";
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: true } },
+});
 
 // Dev-only gallery: `import.meta.env.DEV` is statically false in production builds, so the
 // gallery and its demo data are removed from the bundle entirely.
 const Gallery = import.meta.env.DEV ? lazy(() => import("../design/Gallery")) : null;
 
-/**
- * Route continuity: router navigations run as React transitions, so React's <ViewTransition>
- * animates them with the View Transitions API (crossfade by default; named shared elements
- * morph). Without the API, or with reduced motion (global.css), the change is instant.
- */
-function RootLayout() {
-  return (
-    <ViewTransition>
-      <Outlet />
-    </ViewTransition>
-  );
-}
-
-const pages: RouteObject[] = [
-  { path: "/", element: <Navigate to="/shipments" replace /> },
+const shellRoutes: RouteObject[] = [
+  { index: true, element: <Home /> },
   ...NAV.flatMap((s) => s.items)
-    .filter((i) => !i.devOnly)
+    .filter((i) => !i.devOnly && i.to !== "/")
     .map((i) => ({ path: i.to, element: <Placeholder /> })),
+  { path: "*", element: <Placeholder /> },
+];
+
+const routes: RouteObject[] = [
+  { path: "/", element: <ShellLayout />, children: shellRoutes },
+  // The dev-only gallery has its own layout and is not part of the app shell.
   ...(Gallery
     ? [
         {
@@ -43,10 +40,7 @@ const pages: RouteObject[] = [
         },
       ]
     : []),
-  { path: "*", element: <Placeholder /> },
 ];
-
-const routes: RouteObject[] = [{ element: <RootLayout />, children: pages }];
 
 export function App({
   router = createBrowserRouter(routes),

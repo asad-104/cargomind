@@ -7,7 +7,7 @@ describe("contrast from tokens (WCAG 2.1 AA)", () => {
   for (const theme of ["light", "dark"] as const) {
     for (const p of PAIRS) {
       it(`${theme}: ${p.fg} on ${p.bg} ≥ ${p.min} (${p.use})`, () => {
-        expect(tokenContrast(css, theme, p.fg, p.bg)).toBeGreaterThanOrEqual(p.min);
+        expect(tokenContrast(css, theme, p.fg, p.bg, p.base)).toBeGreaterThanOrEqual(p.min);
       });
     }
   }

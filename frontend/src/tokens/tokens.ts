@@ -33,6 +33,9 @@ export const COLOR_TOKENS = [
   "surface-overlay",
   "material",
   "material-strong",
+  "content",
+  "sidebar",
+  "sidebar-selection",
   "lavender",
   "lavender-ink",
   "sky",
@@ -67,7 +70,7 @@ export const STATUSES = [
 
 export const STATUS_TOKENS = STATUSES.flatMap((s) => [`status-${s}`, `status-${s}-ink`] as const);
 
-export const TEXT_SIZES = [12, 14, 16, 18, 24, 32, 48, 64] as const;
+export const TEXT_SIZES = [11, 12, 13, 14, 16, 18, 24, 32, 48, 64] as const;
 export const TYPE_TOKENS = [
   "font-sans",
   ...TEXT_SIZES.map((n) => `text-${n}` as const),
@@ -76,6 +79,7 @@ export const TYPE_TOKENS = [
   "weight-semibold",
   "tracking-snug",
   "tracking-tight",
+  "tracking-display",
 ] as const;
 
 export const SPACE_STEPS = [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20] as const;
@@ -98,6 +102,22 @@ export const SIZE_TOKENS = [
   "size-content-max",
   "size-card-min",
   "size-frame",
+  "hairline-top",
+  "hairline-bottom",
+  "hairline-left",
+  "hairline-right",
+  "size-toolbar",
+  "size-sidebar-row",
+  "size-inspector",
+  "size-inspector-min",
+  "size-inspector-max",
+  "size-home",
+  "size-hero-text",
+  "size-meter",
+  "paper",
+  "paper-ink",
+  "size-thumb-sm",
+  "size-thumb-md",
   "hairline",
   "line-1",
   "line-2",
@@ -115,6 +135,7 @@ export const RADIUS_TOKENS = [
   "radius-lg",
   "radius-xl",
   "radius-2xl",
+  "radius-tile",
   "radius-pill",
 ] as const;
 

@@ -97,11 +97,64 @@ kbd {
   transform: scale(var(--modal-scale));
 }
 
-/* View Transitions: continuity for route changes and shared elements */
-::view-transition-old(root),
+/* View Transitions: continuity for route changes and shared elements.
+   The window itself does not crossfade (the sidebar stays still while its pill glides);
+   only the theme switch crossfades everything. */
+::view-transition-old(root) {
+  display: none;
+}
 ::view-transition-new(root) {
-  animation-duration: var(--duration-panel);
-  animation-timing-function: var(--ease-standard);
+  animation: none;
+}
+:root[data-vt="theme"]::view-transition-old(root) {
+  display: block;
+  animation: vt-fade-out var(--duration-panel) var(--ease-standard) both;
+}
+:root[data-vt="theme"]::view-transition-new(root) {
+  animation: vt-fade-in var(--duration-panel) var(--ease-standard) both;
+}
+
+/* Route change: the content crossfades and settles 8px upward on the spring. */
+::view-transition-old(.route) {
+  animation: vt-fade-out var(--duration-fast) var(--ease-standard) both;
+}
+::view-transition-new(.route) {
+  animation: vt-route-in var(--duration-panel) var(--ease-spring) both;
+}
+
+/* Inspector: springs in from the right edge and mirrors out. */
+::view-transition-new(.inspector):only-child {
+  animation: vt-inspector-in var(--duration-panel) var(--ease-spring) both;
+}
+::view-transition-old(.inspector):only-child {
+  animation: vt-inspector-out var(--duration-base) var(--ease-standard) both;
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-route-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-2));
+  }
+}
+@keyframes vt-inspector-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes vt-inspector-out {
+  to {
+    transform: translateX(100%);
+  }
 }
 
 ::view-transition-group(*) {
@@ -121,4 +174,17 @@ kbd {
 :root[data-motion="reduced"]::view-transition-old(*),
 :root[data-motion="reduced"]::view-transition-new(*) {
   animation: none !important;
+}
+
+/* Scroll reveal (motion/Reveal.tsx): once only; transform and opacity only. */
+[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(var(--space-4));
+}
+[data-reveal="shown"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--duration-emphasized) var(--ease-standard),
+    transform var(--duration-emphasized) var(--ease-spring);
 }

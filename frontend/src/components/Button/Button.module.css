@@ -28,6 +28,12 @@
   font-size: var(--text-12);
   line-height: var(--leading-12);
 }
+.lg {
+  height: var(--size-control-lg);
+  padding: 0 var(--space-6);
+  font-size: var(--text-16);
+  line-height: var(--leading-16);
+}
 
 .button:active:not(:disabled),
 .button[data-demo="active"] {

@@ -118,9 +118,18 @@ export function contrast(a: Rgba, b: Rgba): number {
 }
 
 /** Contrast of token `fg` drawn on token `bg` (bg itself composited over bg-2 if translucent). */
-export function tokenContrast(css: string, theme: Theme, fg: string, bg: string): number {
+/** `base` is what shows through a translucent background (the sidebar sits on `--bg-1`). */
+export function tokenContrast(
+  css: string,
+  theme: Theme,
+  fg: string,
+  bg: string,
+  baseToken = "--bg-2",
+): number {
   const vars = themeVars(css, theme);
-  const base = parseColor(resolve(vars, "--bg-2"));
+  // The base may itself be translucent (selection on the sidebar): it sits on the window
+  // background, `--bg-1`, the bottom layer of every view.
+  const base = over(parseColor(resolve(vars, baseToken)), parseColor(resolve(vars, "--bg-1")));
   const background = over(parseColor(resolve(vars, bg)), base);
   return contrast(over(parseColor(resolve(vars, fg)), background), background);
 }
