@@ -370,19 +370,39 @@ def list_audit(session: Session, shipment_id: str, limit: int, offset: int) -> d
     rows = session.scalars(
         base.order_by(AuditEvent.created_at, AuditEvent.id).limit(limit).offset(offset)
     )
-    items = [
-        {
-            "id": e.id,
-            "event_type": e.event_type,
-            "actor": e.actor,
-            "shipment_id": e.shipment_id,
-            "document_id": e.document_id,
-            "job_id": e.job_id,
-            "entity_type": e.entity_type,
-            "entity_id": e.entity_id,
-            "details": e.details,
-            "created_at": e.created_at,
-        }
-        for e in rows
-    ]
+    items = [audit_dict(e) for e in rows]
     return {"items": items, "total": int(total), "limit": limit, "offset": offset}
+
+
+def audit_dict(e: AuditEvent) -> dict[str, Any]:
+    """One audit event as served by the API. `details` holds identifiers and metadata only
+    (AC-44), so the same shape is safe for the per-shipment and global listings."""
+    return {
+        "id": e.id,
+        "event_type": e.event_type,
+        "actor": e.actor,
+        "shipment_id": e.shipment_id,
+        "document_id": e.document_id,
+        "job_id": e.job_id,
+        "entity_type": e.entity_type,
+        "entity_id": e.entity_id,
+        "details": e.details,
+        "created_at": e.created_at,
+    }
+
+
+def list_recent_audit(session: Session, limit: int, offset: int) -> dict[str, Any]:
+    """All audit events across shipments, newest first (AC-86). Read-only."""
+    total = session.scalar(select(func.count()).select_from(AuditEvent)) or 0
+    rows = session.scalars(
+        select(AuditEvent)
+        .order_by(AuditEvent.created_at.desc(), AuditEvent.id.desc())
+        .limit(limit)
+        .offset(offset)
+    )
+    return {
+        "items": [audit_dict(e) for e in rows],
+        "total": int(total),
+        "limit": limit,
+        "offset": offset,
+    }

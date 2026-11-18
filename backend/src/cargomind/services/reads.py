@@ -12,13 +12,29 @@ from sqlalchemy.orm import Session
 import cargomind
 from cargomind.adapters.storage.local import LocalStorage
 from cargomind.config import Settings
-from cargomind.db.enums import ExceptionStatus, JobStatus, Severity
-from cargomind.db.models import Document, ModelCall, ProcessingJob, ShipmentException
+from cargomind.db.enums import (
+    ExceptionStatus,
+    FieldKind,
+    JobStatus,
+    ReconciliationStatus,
+    ReviewStatus,
+    Severity,
+)
+from cargomind.db.models import (
+    Document,
+    ExtractedField,
+    ModelCall,
+    ProcessingJob,
+    ReconciliationResult,
+    Shipment,
+    ShipmentException,
+)
 from cargomind.services import quota
 from cargomind.services.container import WorkerStatus
 from cargomind.services.errors import NotFoundError
 from cargomind.services.fields import exception_dict
 from cargomind.services.shipments import document_dict
+from cargomind.services.versions import PIPELINE_VERSION
 
 MEDIA_TYPES = {"pdf": "application/pdf", "png": "image/png", "jpeg": "image/jpeg"}
 
@@ -189,4 +205,48 @@ def health(
         "database": {"reachable": database_ok},
         "worker": {"state": worker.state, "paused_jobs": paused_jobs, "pause_reasons": reasons},
         "models": {"checked": model_status is not None, "items": model_status or []},
+    }
+
+
+def overview(session: Session) -> dict[str, Any]:
+    """Workspace counts for the Home page (AC-87). Every number is a query over current rows;
+    an empty database returns zeros from the queries, not constants."""
+
+    def by(column: Any, *where: Any) -> dict[str, int]:
+        stmt = select(column, func.count()).group_by(column)
+        for clause in where:
+            stmt = stmt.where(clause)
+        return {str(getattr(k, "value", k)): int(n) for k, n in session.execute(stmt)}
+
+    shipments = by(Shipment.status)
+    documents = by(Document.status)
+    open_statuses = (ExceptionStatus.open, ExceptionStatus.in_review)
+    exceptions_open = by(ShipmentException.severity, ShipmentException.status.in_(open_statuses))
+    reconciliation = by(
+        ReconciliationResult.status, ReconciliationResult.pipeline_version == PIPELINE_VERSION
+    )
+    # "Needs review" = the `uncertain` value kind (spec §4): current extracted fields that are
+    # flagged uncertain and not yet reviewed by a person.
+    needing_review = session.scalar(
+        select(func.count())
+        .select_from(ExtractedField)
+        .where(
+            ExtractedField.kind == FieldKind.extracted,
+            ExtractedField.pipeline_version == PIPELINE_VERSION,
+            ExtractedField.uncertain.is_(True),
+            ExtractedField.review_status == ReviewStatus.unreviewed,
+        )
+    )
+    return {
+        "shipments": {"total": sum(shipments.values()), "by_status": shipments},
+        "documents": {"total": sum(documents.values()), "by_status": documents},
+        "fields_needing_review": int(needing_review or 0),
+        "exceptions_open": {
+            "total": sum(exceptions_open.values()),
+            "by_severity": {s.value: exceptions_open.get(s.value, 0) for s in Severity},
+        },
+        "reconciliation": {
+            "total": sum(reconciliation.values()),
+            "by_status": {s.value: reconciliation.get(s.value, 0) for s in ReconciliationStatus},
+        },
     }

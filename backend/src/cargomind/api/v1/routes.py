@@ -310,6 +310,18 @@ def shipment_audit(
     return review.list_audit(session, shipment_id, limit, offset)
 
 
+@router.get("/audit", response_model=schemas.AuditPage, tags=["audit"])
+def recent_audit(session: SessionDep, limit: Limit = 50, offset: Offset = 0) -> dict[str, Any]:
+    """Global audit feed, newest first (AC-86). Read-only."""
+    return review.list_recent_audit(session, limit, offset)
+
+
+@router.get("/overview", response_model=schemas.OverviewOut, tags=["overview"])
+def get_overview(session: SessionDep) -> dict[str, Any]:
+    """Workspace counts for Home (AC-87). Read-only."""
+    return reads.overview(session)
+
+
 @router.get(
     "/shipments/{shipment_id}/export",
     tags=["export"],

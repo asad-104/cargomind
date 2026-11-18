@@ -72,7 +72,8 @@ Every field value has exactly one kind, chosen by this precedence (first match w
 | Exceptions *(revised)* | `GET /exceptions?status=&severity=` (all shipments), `GET /shipments/{id}/exceptions`; status changes only through `POST /exceptions/{id}/review` (no `PATCH /exceptions/{id}`) |
 | Review | `POST /fields/{id}/review`, `POST /exceptions/{id}/review`, `POST /shipments/{id}/approve` |
 | Reprocess | `POST /documents/{id}/reprocess` (`force_ocr` optional) |
-| Audit | `GET /shipments/{id}/audit?limit=&offset=` |
+| Audit | `GET /shipments/{id}/audit?limit=&offset=`, `GET /audit?limit=&offset=` (all shipments, newest first, AC-86) |
+| Overview | `GET /overview` (workspace counts for Home, AC-87) |
 | Export | `GET /shipments/{id}/export?format=json\|csv` |
 | Usage | `GET /usage` (tokens used this month, budget, requests) |
 
@@ -251,3 +252,5 @@ Each criterion must be verified by an automated test unless marked *(manual chec
 - **AC-83** At app start the dated `version` of each configured model is read from `models.list` and compared with `GEMINI_*_LISTED_VERSION`; a difference or a missing model pauses its jobs with `model_version_changed`, a missing stored value or an unreadable list with `model_version_unverified`. The fallback is used only when its verified and listed versions are both set; otherwise quota exhaustion pauses (ADR 0028).
 - **AC-84** An allowlisted repair (ADR 0029) is recorded on every field it affects (`output_repairs`); each extraction model call records `attempt` and `output_status` (`valid`, `valid_after_repair`, `invalid`); `/usage` reports first-attempt valid, valid after repair and invalid separately, plus retry calls.
 - **AC-85** `GET /health` reports, per configured model (role, model ID), its version-check status from the startup `models.list` check: `verified`, `changed`, `unverified` or `disabled` (a fallback without both versions), plus whether the check ran. No model call is made.
+- **AC-86** `GET /audit?limit=&offset=` lists audit events across all shipments, newest first, with a total. It is read-only and uses the same event shape as `GET /shipments/{id}/audit`, so it contains identifiers and metadata only, never document text (AC-44). Events of deleted shipments stay listed (AC-43).
+- **AC-87** `GET /overview` returns workspace counts computed by queries over current rows: shipments and documents by status, fields needing review (the `uncertain` value kind: current extracted fields flagged uncertain and not reviewed), open and in-review exceptions by severity, and current reconciliation results by status. With no rows it returns zeros from the queries. It is read-only, and a test checks every count against the existing per-resource endpoints.

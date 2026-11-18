@@ -324,3 +324,21 @@ class AuditPage(BaseModel):
     total: int
     limit: int
     offset: int
+
+
+class CountsByStatus(BaseModel):
+    total: int
+    by_status: dict[str, int]
+
+
+class OpenExceptionCounts(BaseModel):
+    total: int
+    by_severity: dict[str, int]
+
+
+class OverviewOut(BaseModel):
+    shipments: CountsByStatus
+    documents: CountsByStatus
+    fields_needing_review: int
+    exceptions_open: OpenExceptionCounts
+    reconciliation: CountsByStatus

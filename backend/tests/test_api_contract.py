@@ -58,7 +58,13 @@ def test_every_route_errors_use_the_single_shape(client_factory: ClientFactory) 
         assert_error_shape(wrong, 405, "method_not_allowed")
     # Every operation that takes input produced at least one error response.
     for op, count in checked.items():
-        if op not in {"GET /api/v1/health", "GET /api/v1/queue", "GET /api/v1/usage"}:
+        # Input-free reads cannot produce a client error.
+        if op not in {
+            "GET /api/v1/health",
+            "GET /api/v1/queue",
+            "GET /api/v1/usage",
+            "GET /api/v1/overview",
+        }:
             assert count > 0, op
     assert len(checked) >= 15
     assert_error_shape(client.get("/api/v1/does-not-exist"), 404, "not_found")
