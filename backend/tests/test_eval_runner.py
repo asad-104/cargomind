@@ -205,12 +205,24 @@ def test_evaluation_pauses_instead_of_falling_back(tmp_path: Path) -> None:
     )
     adapter = FakeModelAdapter(lambda r: ChatResult("{}", 1, 1, r.model_id or "", "STOP", None))
     listed = lambda: [*_listed(), {"name": f"models/{fallback}", "version": "v1"}]  # noqa: E731
+    clock = _Clock()
+    pauses: list[dict[str, Any]] = []
     ctx = arms.ArmContext(
-        tmp_path, "dev", [oracle.DATASETS / "dev" / "dev-04"], settings, adapter, listed
+        tmp_path,
+        "dev",
+        [oracle.DATASETS / "dev" / "dev-04"],
+        settings,
+        adapter,
+        listed,
+        sleep=clock.sleep,
+        now=clock.now,
+        on_pause=pauses.append,
     )
-    with pytest.raises(arms.RunPausedError) as info:
-        arms.run_workflow_arm(ctx, "A", PRIMARY, "image")
-    assert info.value.reason == "daily_quota_exhausted"
+    # Daily quota (RPD 1) runs out: the run pauses until the reset and then continues on the
+    # primary model (dev pass 2 protocol); it never falls back.
+    rows = arms.run_workflow_arm(ctx, "A", PRIMARY, "image")
+    assert len(rows) == 1
+    assert pauses and {p["reason"] for p in pauses} == {"daily_quota_exhausted"}
     assert {c.request.model_id for c in adapter.calls if c.request} == {PRIMARY}
 
 

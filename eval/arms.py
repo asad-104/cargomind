@@ -219,6 +219,34 @@ def wait_out(ctx: ArmContext, arm: str, model: str, resume_at: datetime | None) 
         ctx.sleep(max(0.0, (resume_at - ctx.now()).total_seconds()))
 
 
+#: Pauses with a known end that a run waits out instead of stopping: the circuit breaker
+#: (counted, with the more-than-6-in-a-row limit), the provider's daily quota (resume after
+#: the midnight Pacific reset) and a rate limit after its retries.
+TIMED_PAUSES = {MODEL_UNAVAILABLE, "daily_quota_exhausted", "rate_limited"}
+
+
+def wait_timed(
+    ctx: ArmContext, arm: str, model: str, reason: str, resume_at: datetime | None
+) -> None:
+    """Wait out a timed pause without sending requests, or stop the arm if it has no end."""
+    if reason == MODEL_UNAVAILABLE:
+        wait_out(ctx, arm, model, resume_at)
+        return
+    if reason not in TIMED_PAUSES or resume_at is None:
+        raise RunPausedError(arm, reason, str(resume_at) if resume_at else None)
+    event = {
+        "arm": arm,
+        "model": model,
+        "reason": reason,
+        "paused_at": ctx.now().isoformat(),
+        "resume_at": resume_at.isoformat(),
+    }
+    if ctx.on_pause is not None:
+        ctx.on_pause(event)
+    ctx.say(f"[pause] {arm} {model}: {reason} until {event['resume_at']}")
+    ctx.sleep(max(0.0, (resume_at - ctx.now()).total_seconds()))
+
+
 def chat_waiting(
     ctx: ArmContext,
     arm: str,
@@ -227,16 +255,12 @@ def chat_waiting(
     request: ChatRequest,
     call: CallContext,
 ) -> Any:
-    """gateway.chat that waits out circuit-breaker pauses; other pauses stop the arm."""
+    """gateway.chat that waits out timed pauses (TIMED_PAUSES); other pauses stop the arm."""
     while True:
         try:
             return gateway.chat(request, call)
         except PauseJob as pause:
-            if pause.reason != MODEL_UNAVAILABLE:
-                raise RunPausedError(
-                    arm, pause.reason, str(pause.resume_at) if pause.resume_at else None
-                ) from pause
-            wait_out(ctx, arm, model, pause.resume_at)
+            wait_timed(ctx, arm, model, pause.reason, pause.resume_at)
 
 
 def tick(ctx: ArmContext) -> None:
@@ -335,11 +359,13 @@ def _drain(ctx: ArmContext, ws: Workspace, handler: PipelineHandler, arm: str, m
                 queue.mark_paused(
                     s, claimed.job_id, claimed.document_id, outcome.reason, outcome.resume_at
                 )
-                if outcome.reason == MODEL_UNAVAILABLE:
+                if outcome.reason in TIMED_PAUSES and (
+                    outcome.reason == MODEL_UNAVAILABLE or outcome.resume_at is not None
+                ):
                     s.commit()
-                    wait_out(ctx, arm, model, outcome.resume_at)
+                    wait_timed(ctx, arm, model, outcome.reason, outcome.resume_at)
                     with ws.container.session() as s2:
-                        queue.requeue_paused(s2, MODEL_UNAVAILABLE)
+                        queue.requeue_paused(s2, outcome.reason)
                     continue
                 raise RunPausedError(
                     arm, outcome.reason, str(outcome.resume_at) if outcome.resume_at else None

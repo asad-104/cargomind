@@ -461,6 +461,25 @@ def run_in_order(
     return status
 
 
+def selected_totals(
+    arms_est: dict[str, dict[str, int]], needs: dict[str, str], arm_list: list[str]
+) -> dict[str, dict[str, int]]:
+    """Per-model remaining requests and input tokens for the selected arms only (an arm
+    that is not run, such as a dropped arm, never counts against a cap)."""
+    out: dict[str, dict[str, int]] = {}
+    for arm, est in arms_est.items():
+        model = needs.get(arm)
+        if model is None or arm not in arm_list:
+            continue
+        slot = out.setdefault(
+            model,
+            {"requests": 0, "requests_upper": 0, "input_tokens": 0, "input_tokens_upper": 0},
+        )
+        for key in slot:
+            slot[key] += int(est.get(key, 0))
+    return out
+
+
 def live_dev(run_id: str, arm_list: list[str], caps_arg: dict[str, int]) -> int:
     """Dev split only, hard caps per model for the whole pass (eval/live.py). Hitting one
     model's cap (or its daily quota, or the circuit-breaker limit) stops only the arms that
@@ -494,9 +513,11 @@ def live_dev(run_id: str, arm_list: list[str], caps_arg: dict[str, int]) -> int:
         est = estimate(est_settings, PageText(Workspace(est_settings)), done=done)
     print("remaining work (bundles already finished per arm are excluded):")
     print_estimate(est)
+    totals = selected_totals(est["splits"]["dev"]["arms"], needs, arm_list)
+    print(f"selected arms: {', '.join(arm_list)} (the cap check counts these arms only)")
     over = []
     for model, cap in caps.items():
-        m = est["splits"]["dev"]["models"].get(model, {"requests": 0, "input_tokens": 0})
+        m = totals.get(model, {"requests": 0, "input_tokens": 0})
         used_r, used_t = usage.requests.get(model, 0), usage.input_tokens.get(model, 0)
         print(
             f"cap check {model}: used {used_r} requests / {used_t} tokens + remaining expected "
