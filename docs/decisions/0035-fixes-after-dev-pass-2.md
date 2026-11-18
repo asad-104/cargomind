@@ -1,6 +1,6 @@
 # ADR 0035 — Fixes after dev pass 2 (output limit, truncation, cache key, aggregate rules, attempts)
 
-**Status:** Accepted (2026-11-18)
+**Status:** Accepted (2026-11-18); Consequences (request timeout) superseded in part by ADR 0036 (2026-11-18)
 
 **Supersedes in part:**
 - **ADR 0026, §"Model outputs are cached locally, keyed by …":** the response-cache key also includes the generation settings;
