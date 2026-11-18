@@ -8,12 +8,18 @@ BACKEND := backend
 RUN := $(UV) run --project $(BACKEND) --frozen
 export PYTHONPATH := $(CURDIR)/$(BACKEND)/src
 
-.PHONY: help setup dev test test-all lint format typecheck migrate reset-db backup-db secrets-scan check clean-clone-check
+.PHONY: help setup dev test test-all lint format typecheck migrate reset-db backup-db secrets-scan check clean-clone-check \
+	backend-test-all frontend-setup frontend-dev frontend-test frontend-lint frontend-typecheck frontend-build \
+	frontend-visual frontend-motion
+FRONTEND := frontend
+NPM := npm --prefix $(FRONTEND)
 
 help:
 	@echo "setup      install the locked backend environment"
 	@echo "dev        migrate, then run the API on 127.0.0.1:8000 (CARGOMIND_RELOAD=1 for reload)"
 	@echo "test       fast test tier (excludes slow and integration)"
+	@echo "frontend-dev     Vite dev server (gallery at http://127.0.0.1:5173/design)"
+	@echo "frontend-visual  Playwright visual tests of the /design gallery"
 	@echo "test-all   all tests except integration (real-API tests need approval)"
 	@echo "lint       ruff lint + format check"
 	@echo "format     ruff format + autofix"
@@ -25,8 +31,37 @@ help:
 	@echo "check      lint + typecheck + test + secrets-scan"
 	@echo "clean-clone-check  fresh git clone of HEAD in /tmp/cargomind-clean-clone-check: setup + check, then delete it"
 
-setup:
+setup: frontend-setup
 	$(UV) sync --project $(BACKEND) --locked --python /opt/homebrew/bin/python3.12
+
+# --- Frontend (React + TypeScript + Vite; Phase 5a) ---
+frontend-setup:
+	$(NPM) ci --no-audit --no-fund
+
+frontend-dev:
+	$(NPM) run dev
+
+frontend-test:
+	$(NPM) run test
+
+frontend-lint:
+	$(NPM) run lint
+
+frontend-typecheck:
+	$(NPM) run typecheck
+
+frontend-build:
+	$(NPM) run build
+
+# Playwright screenshots of the /design gallery against frontend/visual-baseline (Chromium only),
+# plus the motion checks. Baselines are rendered on macOS, so screenshot comparison is local.
+frontend-visual:
+	$(NPM) run visual
+
+# Platform-independent Playwright checks only (CLS, reduced motion, reversibility, View
+# Transitions): run in CI, where Linux font rasterisation differs from the macOS baselines.
+frontend-motion:
+	cd $(FRONTEND) && npx playwright test tests/visual/motion.spec.ts
 
 dev: migrate
 	$(RUN) python -m cargomind
@@ -34,7 +69,9 @@ dev: migrate
 test:
 	cd $(BACKEND) && $(UV) run --frozen pytest -m "not slow and not integration"
 
-test-all:
+test-all: backend-test-all frontend-test frontend-visual
+
+backend-test-all:
 	cd $(BACKEND) && $(UV) run --frozen pytest -m "not integration"
 
 # eval/ (generator, baseline, runner) is linted and type-checked with the backend config.
@@ -68,7 +105,7 @@ secrets-scan:
 	gitleaks git . --no-banner --redact
 	gitleaks dir . --no-banner --redact
 
-check: lint typecheck test secrets-scan
+check: lint typecheck test frontend-lint frontend-typecheck frontend-test frontend-build secrets-scan
 
 # Proves the committed tree is complete: ignored or uncommitted files are absent in the clone.
 # Fixed literal path (approved); PYTHONPATH is cleared so nothing resolves to this working tree.
