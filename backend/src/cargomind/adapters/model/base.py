@@ -50,6 +50,20 @@ class ChatResult:
     model_call_id: str | None = None
 
 
+#: Failure reason for a response cut off at the output-token limit (a1, dev pass 2).
+OUTPUT_TRUNCATED = "output_truncated"
+#: Finish reasons meaning the output hit the token limit (Gemini MAX_TOKENS; the dormant
+#: Mistral adapter reports "length"). Such output is incomplete by definition.
+TRUNCATED_FINISH_REASONS = frozenset({"MAX_TOKENS", "length"})
+
+
+def is_truncated(result: ChatResult) -> bool:
+    """True if the provider stopped because of the output-token limit. The answer is never
+    accepted (an allowlisted repair could close truncated JSON and hide lost items), and it
+    is not retried with the same settings: at temperature 0 a retry repeats the cut."""
+    return result.finish_reason in TRUNCATED_FINISH_REASONS
+
+
 @dataclass(frozen=True)
 class OcrPage:
     index: int  # 0-based page index

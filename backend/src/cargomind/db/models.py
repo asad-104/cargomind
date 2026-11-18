@@ -460,7 +460,8 @@ class ResponseCache(Base):
     """Local cache of model outputs (AC-79, pre-registration §10). Never logged or exported.
 
     Keyed by document SHA-256, page, provider, model ID, verified model version, prompt
-    version, schema version and attempt; `cache_key` is the SHA-256 of those parts.
+    version, schema version, attempt and generation settings (temperature, max output
+    tokens, thinking; a1, dev pass 2); `cache_key` is the SHA-256 of those parts.
     """
 
     __tablename__ = "response_cache"

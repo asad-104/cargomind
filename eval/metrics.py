@@ -9,6 +9,7 @@ from typing import Any
 
 from sqlalchemy import select
 
+from cargomind.adapters.model.base import OUTPUT_TRUNCATED
 from cargomind.db.enums import FieldKind, ModelCallStatus
 from cargomind.db.models import ExtractedField, ModelCall
 from cargomind.pipeline import normalization as nz
@@ -184,7 +185,10 @@ def model_calls(ws: Workspace, model: str | None = None) -> dict[str, Any]:
             "valid": sum(1 for c in first if c.output_status == "valid"),
             "valid_after_repair": sum(1 for c in first if c.output_status == "valid_after_repair"),
             "invalid": sum(1 for c in first if c.output_status == "invalid"),
+            # Subset of invalid: cut off at the output-token limit (a1, dev pass 2).
+            "invalid_truncated": sum(1 for c in first if c.error_code == OUTPUT_TRUNCATED),
         },
+        "truncated_calls": sum(1 for c in calls if c.error_code == OUTPUT_TRUNCATED),
         "retry_calls": sum(1 for c in sent if (c.attempt or 1) > 1),
         "model_versions": sorted({c.model_version for c in calls}),
     }

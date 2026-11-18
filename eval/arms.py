@@ -27,7 +27,16 @@ from typing import Any
 
 from sqlalchemy import func, select
 
-from cargomind.adapters.model.base import ChatRequest, ImagePart, ModelAdapter
+from cargomind.adapters.model.base import (
+    OUTPUT_TRUNCATED,
+    ChatRequest,
+    ImagePart,
+    ModelAdapter,
+    is_truncated,
+)
+from cargomind.adapters.model.base import (
+    TRUNCATED_FINISH_REASONS as TRUNCATED,
+)
 from cargomind.config import Settings
 from cargomind.db.enums import (
     DetectedFileType,
@@ -71,6 +80,16 @@ from eval.pagetext import PageText
 from eval.workspace import DocInput, Scored, Workspace
 
 VALIDATION_TYPES = {kind for kind, _ in RULE_TO_KEY.values()}
+
+#: Output-token limit for every evaluation model request (a1, dev pass 2: at 2,048 every
+#: invalid answer was cut off at the limit). Pinned here, not read from .env, so a run's
+#: generation settings are part of the code that the pre-registration freezes.
+EVAL_MAX_OUTPUT_TOKENS = 8192
+
+
+def pin_generation(settings: Settings) -> Settings:
+    """The evaluation's generation settings, whatever the environment says."""
+    return settings.model_copy(update={"model_max_output_tokens": EVAL_MAX_OUTPUT_TOKENS})
 
 
 class RunPausedError(Exception):
@@ -117,6 +136,7 @@ class ArmContext:
 
     def __post_init__(self) -> None:
         guard.require_unlock(self.folders, self.heldout_unlock)
+        self.settings = pin_generation(self.settings)
         if self.breaker is None:
             s = self.settings
             self.breaker = CircuitBreaker(
@@ -443,6 +463,22 @@ def run_no_retry(ctx: ArmContext, model: str) -> list[dict[str, Any]]:
         PIPELINE_VERSION,
         1,
     )
+    gateway = ctx.gateway(a_ws)
+    s_ = a_ws.settings
+
+    def first_attempt_keys(sha: str, page: int) -> list[str]:
+        """Keys of A's first attempt for the page (text or image prompt) with A's own
+        generation settings, so a response made with other settings is never used."""
+        return [
+            gateway.response_key(
+                model,
+                CallContext(None, None, page, version, SCHEMA_VERSION, sha, 1),
+                s_.model_temperature,
+                s_.model_max_output_tokens,
+            )
+            for version in (extraction_v2.PROMPT_VERSION, extraction_image_v2.PROMPT_VERSION)
+        ]
+
     rows = []
     for folder in ctx.folders:
         truth = load_truth(folder)
@@ -467,17 +503,12 @@ def run_no_retry(ctx: ArmContext, model: str) -> list[dict[str, Any]]:
                 doc_type = DocType(row.doc_type.value) if row.doc_type else DocType.other_unknown
                 values: list[list[FlatValue]] = []
                 for page in range(1, len(pages) + 1):
-                    first = s.scalar(
-                        select(ResponseCache.content).where(
-                            ResponseCache.document_sha256 == sha,
-                            ResponseCache.page == page,
-                            ResponseCache.attempt == 1,
-                            ResponseCache.model == model,
-                            ResponseCache.prompt_version.in_(
-                                [extraction_v2.PROMPT_VERSION, extraction_image_v2.PROMPT_VERSION]
-                            ),
+                    cached = s.execute(
+                        select(ResponseCache.content, ResponseCache.finish_reason).where(
+                            ResponseCache.cache_key.in_(first_attempt_keys(sha, page))
                         )
-                    )
+                    ).first()
+                    first = cached[0] if cached and cached[1] not in TRUNCATED else None
                     parsed = (
                         parse_output(first, PAGE_SCHEMAS[doc_type])
                         if first and doc_type in PAGE_SCHEMAS
@@ -657,6 +688,9 @@ def _whole_extract(
             continue
         except NonRetryable:
             return []
+        if is_truncated(result):  # a1: not accepted, not retried with the same settings
+            _mark_output(ws, result.model_call_id, False, [], OUTPUT_TRUNCATED)
+            return []
         parsed = parse_output(result.content, model_cls)
         _mark_output(ws, result.model_call_id, parsed.ok, parsed.repairs)
         if parsed.ok and parsed.value is not None:
@@ -664,10 +698,16 @@ def _whole_extract(
     return []
 
 
-def _mark_output(ws: Workspace, model_call_id: str | None, ok: bool, repairs: list[str]) -> None:
+def _mark_output(
+    ws: Workspace,
+    model_call_id: str | None,
+    ok: bool,
+    repairs: list[str],
+    error: str | None = None,
+) -> None:
     """Record on the model call whether its answer was schema-valid (B6, dev pass 1)."""
     with ws.container.session() as s:
-        results.mark_output(s, model_call_id, results.output_status(ok, repairs))
+        results.mark_output(s, model_call_id, results.output_status(ok, repairs), error)
         s.commit()
 
 
@@ -776,6 +816,9 @@ def run_checker(ctx: ArmContext, model: str) -> list[dict[str, Any]]:
             except AttemptFailed:
                 continue
             except NonRetryable:
+                break
+            if is_truncated(result):  # a1: not accepted, not retried with the same settings
+                _mark_output(ws, result.model_call_id, False, [], OUTPUT_TRUNCATED)
                 break
             parsed = parse_output(result.content, prompts.CheckerAnswer)
             _mark_output(ws, result.model_call_id, parsed.ok, parsed.repairs)

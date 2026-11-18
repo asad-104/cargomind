@@ -119,6 +119,11 @@ def run_record(settings: Settings, split: str, listed: dict[str, str] | None) ->
         },
         "settings": {
             "temperature": settings.model_temperature,
+            "max_output_tokens": settings.model_max_output_tokens,
+            "thinking": {
+                role: settings.thinking_for(getattr(settings, f"gemini_{role}_model"))
+                for role in ("primary", "second_arm")
+            },
             "page_image_route_A": "image",
             "attempts_per_page": settings.budget_attempts_per_page,
             "tolerances": {
@@ -489,7 +494,7 @@ def live_dev(run_id: str, arm_list: list[str], caps_arg: dict[str, int]) -> int:
     from cargomind.services import model_versions
     from eval.live import Cap, CappedAdapter, Usage
 
-    settings = Settings()
+    settings = arms.pin_generation(Settings())
     if not settings.model_configured:
         print("model not configured; stop")
         return 2
@@ -515,6 +520,11 @@ def live_dev(run_id: str, arm_list: list[str], caps_arg: dict[str, int]) -> int:
     print_estimate(est)
     totals = selected_totals(est["splits"]["dev"]["arms"], needs, arm_list)
     print(f"selected arms: {', '.join(arm_list)} (the cap check counts these arms only)")
+    print(
+        f"generation: temperature {settings.model_temperature}, max output tokens "
+        f"{settings.model_max_output_tokens}, thinking {settings.thinking_for(primary)} "
+        "(part of the response-cache key)"
+    )
     over = []
     for model, cap in caps.items():
         m = totals.get(model, {"requests": 0, "input_tokens": 0})

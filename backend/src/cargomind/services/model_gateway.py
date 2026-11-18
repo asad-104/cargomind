@@ -35,7 +35,7 @@ import time
 from collections.abc import Callable
 from dataclasses import dataclass, replace
 from datetime import UTC, datetime, timedelta
-from typing import Literal
+from typing import Any, Literal
 
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session, sessionmaker
@@ -175,8 +175,25 @@ def estimate_input_tokens(request: ChatRequest) -> int:
     return text + sum(estimate_image_tokens(i.width, i.height) for i in request.images)
 
 
-def cache_key(provider: str, model: str, verified_version: str, ctx: CallContext) -> str:
+def generation_config(temperature: float, max_output_tokens: int, thinking: str) -> dict[str, Any]:
+    """The generation settings that shape a response; part of the cache key (a1, dev pass 2)
+    so a response is never replayed after the output limit, temperature or thinking change."""
+    return {
+        "temperature": temperature,
+        "max_output_tokens": max_output_tokens,
+        "thinking": thinking,
+    }
+
+
+def cache_key(
+    provider: str,
+    model: str,
+    verified_version: str,
+    ctx: CallContext,
+    generation: dict[str, Any],
+) -> str:
     parts = {
+        "generation": generation,
         "document_sha256": ctx.document_sha256,
         "page": ctx.page,
         "provider": provider,
@@ -241,6 +258,17 @@ class ModelGateway:
             and self.settings.gemini_fallback_listed_version
         )
         return [primary] + ([fallback] if enabled and fallback != primary else [])
+
+    def response_key(
+        self, model: str, ctx: CallContext, temperature: float, max_output_tokens: int
+    ) -> str:
+        """Response-cache key for a call to `model` with these generation settings."""
+        generation = generation_config(
+            temperature, max_output_tokens, self.settings.thinking_for(model)
+        )
+        return cache_key(
+            self.adapter.provider, model, self.verified_version(model), ctx, generation
+        )
 
     def verified_version(self, model: str) -> str:
         role = quota.role_of(self.settings, model)
@@ -350,7 +378,7 @@ class ModelGateway:
                 latency_ms=max(latency_ms, 0),
                 status=status,
                 error_code=error_code,
-                attempt=ctx.attempt if ctx.page is not None else None,
+                attempt=ctx.attempt,  # every call, incl. whole-document and checker (B6)
                 http_status=http_status,
                 created_at=self._now(),
             )
@@ -399,7 +427,7 @@ class ModelGateway:
         verified = self.verified_version(model)
         key = None
         if ctx.document_sha256:
-            key = cache_key(self.adapter.provider, model, verified, ctx)
+            key = self.response_key(model, ctx, request.temperature, request.max_output_tokens)
             hit = self._cached(key, model, ctx) if ctx.use_cache else None
             if hit is not None:
                 return hit

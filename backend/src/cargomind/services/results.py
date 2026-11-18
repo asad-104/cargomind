@@ -103,13 +103,18 @@ def output_status(ok: bool, repairs: list[str]) -> str:
     return "valid_after_repair" if repairs else "valid"
 
 
-def mark_output(session: Session, model_call_id: str | None, status: str) -> None:
-    """Record on the model call whether its output was schema-valid (ADR 0029)."""
+def mark_output(
+    session: Session, model_call_id: str | None, status: str, error_code: str | None = None
+) -> None:
+    """Record on the model call whether its output was schema-valid (ADR 0029) and, for an
+    unusable answer, why (e.g. `output_truncated`)."""
     if model_call_id is None:
         return
     row = session.get(ModelCall, model_call_id)
     if row is not None:
         row.output_status = status
+        if error_code is not None:
+            row.error_code = error_code
 
 
 def page_done(

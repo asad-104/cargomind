@@ -4,6 +4,11 @@ Validation owns only arithmetic, format and within-document logic. All
 cross-document equality checks belong to reconciliation (ADR 0011).
 Rules read canonical (normalized) values and never modify raw values. Missing
 or unparseable inputs give `not_applicable` with a reason, never `pass`.
+
+A rule that aggregates values from every page of a document (PAGE_AGGREGATE_RULES) gives
+`not_applicable` with "page N extraction failed" when a page of the document failed: its
+inputs are incomplete, and the page-extraction-failure exception owns the gap (a2, dev
+pass 2; the same principle as reconciliation's Not comparable on a failed page, B1).
 """
 
 from __future__ import annotations
@@ -16,7 +21,7 @@ from cargomind.pipeline.normalization import number_of
 from cargomind.pipeline.types import DocType, DocumentView, FieldRecord, RuleResult, Severity
 from cargomind.pipeline.view import line_items, list_values, scalar
 
-RULES_VERSION = "val-rules-v1"
+RULES_VERSION = "val-rules-v2"
 
 
 @dataclass(frozen=True)
@@ -46,6 +51,18 @@ RULES: dict[str, tuple[str, Severity]] = {
     "DOC-WGT-001": ("Net weight does not exceed gross weight", Severity.high),
     "CNTR-FMT-001": ("Container number has a valid ISO 6346 check digit", Severity.high),
 }
+
+
+#: Rules whose inputs come from every page of the document (line items may continue on any
+#: page). INV-LINE-001 (one line), DOC-WGT-001 (two named fields; absent → not applicable)
+#: and CNTR-FMT-001 (one number) read only values that were extracted.
+PAGE_AGGREGATE_RULES = frozenset({"INV-TOT-001"})
+
+
+def _failed_pages_reason(view: DocumentView) -> str | None:
+    if not view.failed_pages:
+        return None
+    return f"page {', '.join(str(p) for p in sorted(view.failed_pages))} extraction failed"
 
 
 def _outcome(
@@ -130,6 +147,18 @@ def check_invoice_total(view: DocumentView, cfg: ValidationConfig) -> list[RuleO
     total_rec = scalar(view, "invoice_total").record
     lines = line_items(view)
     totals = [line.get("line_total") for line in lines]
+    failed = _failed_pages_reason(view) if "INV-TOT-001" in PAGE_AGGREGATE_RULES else None
+    if failed is not None:
+        return [
+            _outcome(
+                view,
+                "INV-TOT-001",
+                "document",
+                RuleResult.not_applicable,
+                [total_rec, *totals],
+                failed,
+            )
+        ]
     if total_rec is None or not lines:
         reason = "no invoice total" if total_rec is None else "no line items"
         return [

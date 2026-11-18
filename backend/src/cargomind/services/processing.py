@@ -36,7 +36,7 @@ from pathlib import Path
 from PIL import Image
 from sqlalchemy import func, or_, select
 
-from cargomind.adapters.model.base import ChatRequest, ImagePart
+from cargomind.adapters.model.base import OUTPUT_TRUNCATED, ChatRequest, ImagePart, is_truncated
 from cargomind.adapters.text.tesseract import (
     OcrEngine,
     OcrFailedError,
@@ -515,6 +515,17 @@ class PipelineHandler:
             )
             try:
                 result = gateway.chat(request, call)
+                if is_truncated(result):
+                    # a1 (dev pass 2): never accepted, never retried with the same settings.
+                    self._mark_output(result.model_call_id, False, [], OUTPUT_TRUNCATED)
+                    self._page_failed(
+                        ctx,
+                        page,
+                        f"{OUTPUT_TRUNCATED}: the answer reached the output-token limit "
+                        f"({request.max_output_tokens}); not retried, a retry with the same "
+                        "settings repeats it",
+                    )
+                    return
                 parsed = parse_output(result.content, model_cls)
                 self._mark_output(result.model_call_id, parsed.ok, parsed.repairs)
                 if result.cache_hit and (not parsed.ok or parsed.value is None):
@@ -568,9 +579,11 @@ class PipelineHandler:
                 session.commit()
             return
 
-    def _mark_output(self, model_call_id: str | None, ok: bool, repairs: list[str]) -> None:
+    def _mark_output(
+        self, model_call_id: str | None, ok: bool, repairs: list[str], error: str | None = None
+    ) -> None:
         with self.container.session() as session:
-            results.mark_output(session, model_call_id, results.output_status(ok, repairs))
+            results.mark_output(session, model_call_id, results.output_status(ok, repairs), error)
             session.commit()
 
     def _page_failed(self, ctx: JobContext, page: int, reason: str) -> None:
