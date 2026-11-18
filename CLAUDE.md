@@ -2,7 +2,7 @@
 
 Read this file fully at the start of every session. It is the source of truth for how work is done in this repo.
 
-**Current phase:** 5a.2 — Apple-grade polish (shell and Home) before 5b. (Dev pass 1 of Phase 4b is on hold; nothing under `eval/` runs until the user says "resume dev pass 1 now".)
+**Current phase:** 4b — fixes after dev pass 1 are done offline (ADR 0034); dev pass 2 awaits approval. 5b waits too.
 
 ## Phases
 

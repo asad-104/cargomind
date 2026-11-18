@@ -125,7 +125,7 @@ Each criterion must be verified by an automated test unless marked *(manual chec
 
 ### Confidence semantics
 
-- **AC-24** A field is marked `uncertain` when its `source_excerpt` cannot be found on the cited page, verbatim or after documented whitespace/case normalization.
+- **AC-24** A field is marked `uncertain` when its `source_excerpt` cannot be found on the cited page, verbatim or after documented whitespace/case normalization (including the digit–unit spacing match, ADR 0034).
 - **AC-25** Confidence shown in the UI is derived only from: excerpt verification, schema validity (first attempt vs after retry), and deterministic rule results. Each component is stored separately and shown with its source.
 - **AC-26** Model self-reported confidence, if stored, is labelled "self-reported". It is never shown as a percentage or calibrated probability, and never used to auto-confirm a value.
 
@@ -146,7 +146,7 @@ Each criterion must be verified by an automated test unless marked *(manual chec
 ### Reconciliation
 
 - **AC-32** Only field pairs listed in the reconciliation field map are compared. A test asserts that unmapped pairs (e.g. invoice total vs gross weight) produce no ReconciliationResult.
-- **AC-33** Each result has exactly one status: Match, Mismatch, Missing value, Not comparable (e.g. incompatible units with no conversion), or Needs review (e.g. a value is uncertain).
+- **AC-33** Each result has exactly one status: Match, Mismatch, Missing value, Not comparable (e.g. incompatible units with no conversion, or a field absent from a document with a failed page), or Needs review (e.g. a value is uncertain). *(Revised, ADR 0034.)* Missing value is reported only when the document lacking the field had all its pages read and the field is required for its document type. Parties are compared on their name only, and places as port and country.
 - **AC-34** When two documents disagree, both values are kept and the status is Mismatch. Neither value is chosen or written as the shipment value.
 
 ### Exceptions

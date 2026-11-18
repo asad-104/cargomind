@@ -1,6 +1,6 @@
 # ADR 0014 — Bounded agentic workflow
 
-**Status:** Accepted
+**Status:** Accepted; superseded in part by ADR 0034 (2026-11-18): requests ending in 5xx or timeout without output do not count against budgets; the job pauses with `model_unavailable` (B2)
 **Revised:** 2026-11-09 (last in-place edit, before Phase 2 implementation): `extraction_failed` pages create a Medium-severity ShipmentException. From now on, changes to accepted ADRs require a new superseding ADR.
 
 ## Context

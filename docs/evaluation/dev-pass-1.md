@@ -150,6 +150,8 @@ The deterministic validation rules are precise. Almost all false positives come 
 
 - **Requests:** primary requests exceed the dev estimate because session 1's 5xx failures count toward the cap. That cost was pre-registered, and it is why the cap rose to 450.
 - **Input tokens** are provider-reported. Failed requests add none, and no call lacked usage data. The token estimator undercounts the whole-document (A−P) and checker (C) payloads by 18–43%.
+
+  **Erratum (2026-11-18):** the "18–43%" above compared arm totals over different request counts. A per-request calibration (223 text requests rebuilt offline) gives provider tokens over the estimate at a median of 1.18 and a maximum of 1.57, for page, whole-document and checker requests alike; image requests were overestimated (0.71). The estimator was corrected accordingly (ADR 0034).
 - **models.list:** 2 requests (one per session).
 
 ## 7. Model versions, cache and bugs
@@ -191,6 +193,8 @@ The held-out set was not read; F3–F5 template code and `eval/datasets/heldout`
 3. **B3.** Split party fields into name and address in the extraction schema (a schema change, so a new schema version), or compare the normalized legal-name line only, with the address compared separately as a secondary field.
 4. **B4.** Normalize places to port and country (strip "Port" prefixes and street lines), and clarify in the prompt that destination means the port of discharge (a prompt change, so a new prompt version).
 5. **B5–B8.** Fix the explanation text; record output status for A−P and C calls; make `eval/report.py` report arms with no finished bundle and exclude interrupted calls; check excerpt matching across line breaks on multi-page documents.
+
+**Follow-up (2026-11-18).** B1–B8 are fixed offline (ADR 0034; pre-registration §13). Dev pass 2 has not been run.
 
 **What can be concluded.** Nothing about held-out performance. This dev pass is dominated by B1 and B2, which are pipeline defects, not model errors. A second dev pass after fixes is needed before the pre-registration is frozen (Phase 4c).
 

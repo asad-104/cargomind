@@ -1,6 +1,6 @@
 # ADR 0009 — Provenance and evidence-based confidence
 
-**Status:** Accepted
+**Status:** Accepted; superseded in part by ADR 0034 (2026-11-18): adds the `normalized_spacing` excerpt match type (B8)
 
 ## Context
 CLAUDE.md forbids invented evidence or confidence. The chat API is not assumed to expose usable token probabilities, and model self-reported confidence is not calibrated.

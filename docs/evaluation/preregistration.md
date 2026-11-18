@@ -16,6 +16,11 @@
 > - The pre-registered Gemma stopping rule was applied, and arm G is dropped from the evaluation (§5, "Outcome"). This is a pre-planned decision under a rule committed before any dev-pass request (`6f786e6`, 2026-11-17), not a post-hoc choice and not a deviation.
 > - No prompt, schema, tolerance, rule or baseline was changed.
 > - Dev pass 1 is reported in `docs/evaluation/dev-pass-1.md` and is not an evaluation result.
+>
+> Draft update 2026-11-18 (Phase 4b fixes after dev pass 1; before freezing; offline, no model call):
+> - Pipeline defects B1–B8 found in dev pass 1 are fixed, with new prompt, schema, rules and baseline versions (§13).
+> - The ground-truth definition of Missing value is aligned with the fixed pipeline (truth-v2, §3), the oracle passes again (§3), and the dataset manifest hash changes; no document changed (§4).
+> - The dev-iteration rule is added (§13).
 
 ## 1. Question and hypothesis
 
@@ -36,7 +41,7 @@
 
 1. **Ground-truth discrepancy key:** `(bundle_id, discrepancy_type, canonical_field, document_set)`, where `document_set` is the unordered set of document IDs involved (one ID for single-document rules such as line arithmetic, two for cross-document pairs). For a fact reported in three or more documents, the ground truth lists:
    - for Mismatch, every document pair whose values differ beyond the frozen tolerance
-   - for Missing value, every pair in which exactly one value is missing
+   - for Missing value, every pair in which exactly one value is missing **and the field is required for the document type on which it is missing** (the frozen required-fields map; *truth-v2, 2026-11-18*). Until 2026-11-18 (truth-v1) every pair with exactly one value missing was a key; see §13 for why this changed
 
    Pairs that agree within tolerance, or in which both values are missing, are not ground-truth discrepancies.
 2. **Predictions per arm:**
@@ -64,6 +69,12 @@
    - dev: F1 = 1.0 on all 20 bundles (70 TP, 0 FP, 0 FN), with no false positive on clean or near-miss bundles;
    - held-out: 30 of 30 bundles pass, run in counts-only mode.
 
+   **Re-run 2026-11-18 after the dev pass 1 fixes (truth-v2):**
+   - dev: F1 = 1.0 on all 20 bundles (63 TP, 0 FP, 0 FN);
+   - held-out: 30 of 30 bundles pass, counts-only.
+
+   Before truth-v2 was introduced, the fixed pipeline missed 7 dev keys, all Missing value on fields not required for the document type where they were absent (§13). The scorer was not changed.
+
    This shows that the generator, the field maps and the mapping table agree. No fix was needed (`eval/oracle.py`, `tests/test_eval_oracle.py`).
 
 ## 4. Dataset design
@@ -90,12 +101,12 @@
   - The manifest is committed before any model run on held-out.
   - Held-out files are not opened or inspected during prompt development.
 - **Generated (2026-11-17)** by `eval/generator` at commit `0433ad0` (clean tree), seed `20261117`.
-  - Manifest: `eval/datasets/manifest.json`, overall SHA-256 `9ca07a78cd65bfee2b885da8cf93bd0c7c5d7c00a5fffb952ac39a639725950d`.
+  - Manifest: `eval/datasets/manifest.json`, overall SHA-256 `ad7db9d0ec924702b94f2c752efab0537830c02e612da621974907d03a782c88` (since 2026-11-18, generator `gen-v2`; the gen-v1 hash was `9ca07a78cd65bfee2b885da8cf93bd0c7c5d7c00a5fffb952ac39a639725950d`). The rebuild with the same seed produced byte-identical documents (all 220 files match the gen-v1 hashes); only the 50 `truth.json` files changed (truth-v2 and the generator version recorded in each).
 
     | Split | Bundles | Documents | Pages | Scanned pages | Ground-truth keys |
     |---|---|---|---|---|---|
-    | Dev | 20 | 92 | 101 | 5 | 70 |
-    | Held-out | 30 | 128 | 141 | 10 | 93 |
+    | Dev | 20 | 92 | 101 | 5 | 63 (truth-v1: 70) |
+    | Held-out | 30 | 128 | 141 | 10 | 86 (truth-v1: 93) |
 
   - Every category appears in both splits:
     - clean: 4 dev / 6 held-out;
@@ -103,7 +114,7 @@
     - each error category: 4 / 6 bundles. Error bundles carry 2–3 categories, giving 2–9 keys per bundle;
     - format variation: 6 / 9; prompt injection: 3 / 4; scanned pages: 4 / 6.
   - **Template families:** five per document type, differing in label wording, layout style, font and table column order. Dev uses F1–F2 only, held-out F3–F5 only. The prompt-injection wording also differs between splits.
-  - **Ground truth** is computed from the generator's own typed values, never by running pipeline code. The generator checks itself: clean and near-miss bundles have no key, and every error category produced a key of its type.
+  - **Ground truth** is computed from the generator's own typed values, never by running pipeline code. The generator checks itself: clean and near-miss bundles have no key, and every error category produced a key of its type. *Exception since truth-v2:* the missing_value category may yield no key when the field it dropped is not required on that document type (dev: dev-05 and dev-19; held-out: not inspected, counts only: 7 Missing value keys remain).
   - Category 13 (scanned pages) is no longer conditional. The OCR question was resolved by ADR 0026 and ADR 0027.
 
 ## 5. Arms
@@ -252,3 +263,35 @@ The decision and the numbers behind it are logged as a pre-planned decision, not
 | — | — | (none yet) | — | — |
 
 Arm G being dropped on 2026-11-18 is **not** a deviation: it applies the pre-planned stopping rule in §5, as that rule required. It is recorded in §5 "Outcome" so that it can be traced.
+
+## 13. Changes since dev pass 1 (2026-11-18, before freezing)
+
+Dev pass 1 (`docs/evaluation/dev-pass-1.md`; dev only, not an evaluation result) found pipeline defects that dominated arm A's dev result. They were fixed offline, with no model call, before the freeze. These are pre-freeze changes, not deviations. Each fix is a general rule with a test that failed before it, and none is keyed to a dev bundle (ADR 0034).
+
+| # | Change | Reason (dev pass 1 evidence) | Versions |
+|---|---|---|---|
+| B1 | A field absent from a document with a failed page is Not comparable (owned by the page-failure exception; not a prediction). Missing value only when the document's pages were all read and the field is required for its type | 309 of 413 FP and 19 of 20 FN in A came from documents whose extraction failed | rules `rec-rules-v2` |
+| B1 (truth) | Ground truth Missing value only for required fields (truth-v2, §3) | With B1 the oracle missed 7 dev keys (non-required absences), so the ground-truth definition was aligned with the spec openly; the scorer was not changed | generator `gen-v2` (documents identical) |
+| B2 | Requests ending in 5xx or timeout without output do not count against page or document budgets; the job pauses with `model_unavailable` and resumes when the breaker clears (app and runner) | 12 documents failed after 5xx used up the call budget, against CLAUDE.md ("the job pauses") | — |
+| B3 | Parties split into `name` and `address` in the extraction schema and in the baseline; reconciled on the name only (case, whitespace and punctuation normalized; no legal-suffix rewriting); address extracted and shown, not reconciled | 88 FP compared a name with a name-plus-address block | schema `schema-v2`, baseline `baseline-v2` |
+| B4 | Places normalized to port and country (first "City, Country" line; text after "Port"/"Port of"; raw kept); prompt states destination = port of discharge; shared by all arms | 16 FP from port prefixes, street parts and one warehouse as destination | prompts `extract-v2`, `extract-image-v2`, `extract-whole-v2`, `extract-whole-image-v2` |
+| B5 | Missing value explanation text corrected | Garbled text | — |
+| B6 | A−P and C calls record output status (valid / after repair / invalid) | Schema validity was unknown for A−P and C | — |
+| B7 | `eval/report.py` reports an arm that started but finished no bundle, and excludes a call interrupted by a stop from "failed after retries" | G was missing from the report; an interrupted call was counted as failed | — |
+| B8 | Excerpt match type `normalized_spacing`: no space between a digit and a letter, on both sides; digit groups never joined | A correct value was uncertain because OCR wrote "17,475.8kg" | — |
+| C prompt | The checker states the truth-v2 Missing value definition (with the required-fields map), and name-only party and port/country place comparison | C must be scored against the same definitions as the other arms | `checker-v2` |
+| Estimator | Text margin 2.0 (was 1.2), calibrated on 223 dev pass 1 text requests (actual/estimate median 1.18, max 1.57); image rule unchanged | Caps and TPM reservations underestimated text requests | — |
+
+**Pipeline version** `p4b:extract-v2:schema-v2`. Dev pass 1's cached outputs keep their versions; arms A, A−P and C are re-run in dev pass 2.
+
+**Arm B on dev after the fixes** (offline, baseline-v2, truth-v2):
+
+| B | TP | FP | FN | F1 | Bundle bootstrap 95% CI |
+|---|---|---|---|---|---|
+| After fixes | 63 | 15 | 0 | 0.894 | 0.773–1.000 |
+| Dev pass 1 (truth-v1) | 68 | 15 | 2 | 0.889 | — |
+| Dev pass 1 predictions re-scored on truth-v2 | 61 | 22 | 2 | 0.836 | — |
+
+B's remaining 15 FP are party and PO mismatches from its own regex extraction (consignee 8, shipper 4, PO 3). The baseline was not tuned beyond the B3 split.
+
+**Dev-iteration rule (pre-registered 2026-11-18):** "Dev pass 3 runs only if dev pass 2 reveals new pipeline defects; it is never run to improve arm A's score. If A does not beat B after dev pass 2, that is reported as the pre-registered outcome."

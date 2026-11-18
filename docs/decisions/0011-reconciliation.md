@@ -1,6 +1,6 @@
 # ADR 0011 — Cross-document reconciliation
 
-**Status:** Accepted
+**Status:** Accepted; superseded in part by ADR 0034 (2026-11-18): Missing value only for required fields, failed pages are Not comparable, parties reconciled on name only, places as port and country (B1, B3, B4)
 **Revised:** 2026-11-09 (Phase 1 revisions, before implementation): reconciliation now owns all cross-document equality checks; field map extended; Incoterm removed; Needs review results raise exceptions.
 
 ## Context

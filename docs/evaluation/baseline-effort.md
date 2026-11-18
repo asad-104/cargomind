@@ -52,3 +52,7 @@ Tuning stopped there. The remaining errors come from OCR misreading values, whic
 ## Freeze
 
 The baseline is frozen with the pre-registration (Phase 4c) as `eval/baseline.py` at the tagged commit. Any later change is a logged deviation.
+
+## 2026-11-18: baseline-v2 (after dev pass 1)
+
+One change, for fairness with the extraction schema (schema-v2, ADR 0034 B3): the party rule now emits `<party>.name` (the line after the label, as before) and `<party>.address` (up to two following lines, cut at a column boundary and stopping at another label). Only the name is reconciled. No other rule changed, and no rule was tuned to improve B's score. Written from dev families only, in about 15 minutes.
