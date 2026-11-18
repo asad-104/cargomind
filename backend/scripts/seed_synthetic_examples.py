@@ -47,7 +47,9 @@ REPO = Path(__file__).resolve().parents[2]
 BACKEND = REPO / "backend"
 DEV = REPO / "eval" / "datasets" / "dev"
 DEFAULT_SOURCE = REPO / "eval" / "runs" / "dev-pass-2" / "A"
-DEFAULT_BUNDLES = ("dev-02", "dev-08", "dev-14", "dev-16")
+#: dev-02 text-layer pages; dev-08 scanned (OCR) pages; dev-01 a three-page document;
+#: dev-15 and dev-16 pages whose extraction failed (dev-16 also multi-page scans); dev-14.
+DEFAULT_BUNDLES = ("dev-01", "dev-02", "dev-08", "dev-14", "dev-15", "dev-16")
 APP_DATA = (REPO / "data").resolve()
 SKIP_TABLES = {"response_cache", "alembic_version"}
 _BUNDLE = re.compile(r"dev-\d{2}")

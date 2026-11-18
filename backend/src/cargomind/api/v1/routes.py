@@ -16,6 +16,7 @@ from cargomind.services import (
     export,
     fields,
     ingestion,
+    inspection,
     jobs,
     reads,
     review,
@@ -190,6 +191,57 @@ def get_page_thumbnail(
     return Response(content=thumb.png, media_type="image/png", headers=headers)
 
 
+@router.get(
+    "/documents/{document_id}/pages/{page}/image",
+    tags=["documents"],
+    response_class=Response,
+    responses={200: {"content": {"image/png": {}}}, 304: {"description": "Not modified"}},
+)
+def get_page_image(
+    document_id: str,
+    page: int,
+    request: Request,
+    session: SessionDep,
+    container: ContainerDep,
+    width: int = 1200,
+) -> Response:
+    """A page as a PNG at one of the allowed widths, rendered in the sandbox (AC-91)."""
+    image = inspection.page_image(
+        session, container.storage, container.settings, document_id, page, width
+    )
+    headers = {
+        "ETag": image.etag,
+        "Cache-Control": "private, max-age=86400",
+        "X-Content-Type-Options": "nosniff",
+        "Content-Security-Policy": "sandbox; default-src 'none'",
+    }
+    if request.headers.get("if-none-match") == image.etag:
+        return Response(status_code=304, headers=headers)
+    return Response(content=image.png, media_type="image/png", headers=headers)
+
+
+@router.get(
+    "/documents/{document_id}/pages",
+    response_model=schemas.DocumentPagesOut,
+    tags=["documents"],
+)
+def get_document_pages(
+    document_id: str, session: SessionDep, container: ContainerDep
+) -> dict[str, Any]:
+    """Per-page source, size, field count and extraction failure (AC-91). Read-only."""
+    return inspection.document_pages(session, container.storage, container.settings, document_id)
+
+
+@router.get(
+    "/documents/{document_id}/pages/{page}/text",
+    response_model=schemas.PageTextOut,
+    tags=["documents"],
+)
+def get_page_text(document_id: str, page: int, session: SessionDep) -> dict[str, Any]:
+    """The stored page text the pipeline used, for the evidence text view (AC-92)."""
+    return inspection.page_text(session, document_id, page)
+
+
 @router.get("/documents/{document_id}", response_model=schemas.DocumentOut, tags=["documents"])
 def get_document(document_id: str, session: SessionDep) -> dict[str, Any]:
     return reads.get_document(session, document_id)
@@ -274,6 +326,22 @@ def get_usage(session: SessionDep, container: ContainerDep) -> dict[str, Any]:
 )
 def list_document_fields(document_id: str, session: SessionDep) -> list[dict[str, Any]]:
     return fields.document_fields(session, document_id)
+
+
+@router.get("/fields/{field_id}/evidence", response_model=schemas.FieldEvidenceOut, tags=["fields"])
+def get_field_evidence(
+    field_id: str, session: SessionDep, container: ContainerDep
+) -> dict[str, Any]:
+    """Boxes of the field's verified excerpt on its cited page, or none with a reason."""
+    return inspection.field_evidence(session, container.storage, container.settings, field_id)
+
+
+@router.get(
+    "/fields/{field_id}/history", response_model=list[schemas.FieldHistoryOut], tags=["fields"]
+)
+def get_field_history(field_id: str, session: SessionDep) -> list[dict[str, Any]]:
+    """The field's review actions, oldest first (AC-93). Read-only."""
+    return inspection.field_history(session, field_id)
 
 
 @router.get("/fields/{field_id}", response_model=schemas.FieldOut, tags=["fields"])

@@ -1,6 +1,6 @@
 # ADR 0017 — Frontend stack and DataSource abstraction
 
-**Status:** Accepted
+**Status:** Accepted PDF preview superseded by ADR 0038 (2026-11-19): server-rendered page images, no pdf.js.
 
 ## Context
 The frontend must run against the live API and against a read-only recorded data source for a no-key static demo.

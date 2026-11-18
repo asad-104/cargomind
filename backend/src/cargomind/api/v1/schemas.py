@@ -356,6 +356,76 @@ class ReconciliationOut(BaseModel):
     explanation: str
 
 
+class PageFailureOut(BaseModel):
+    exception_id: str
+    status: str
+    explanation: str
+
+
+class PageOut(BaseModel):
+    page: int
+    #: text_layer | ocr | unavailable; None if the page was never read.
+    source: str | None
+    has_text: bool
+    #: Size at 100% zoom in CSS pixels (PDF points x 96/72; image pixels).
+    width: float | None
+    height: float | None
+    fields: int
+    #: Set when the page's extraction failed; that exception owns its fields (AC-69).
+    failure: PageFailureOut | None
+
+
+class DocumentPagesOut(BaseModel):
+    """Per-page status for Document Inspection (AC-91)."""
+
+    document_id: str
+    page_count: int
+    pages: list[PageOut]
+
+
+class PageTextOut(BaseModel):
+    document_id: str
+    page: int
+    source: str | None
+    text: str | None
+
+
+class EvidenceBoxOut(BaseModel):
+    """A box as fractions of the page, top-left origin."""
+
+    x: float
+    y: float
+    w: float
+    h: float
+
+
+class FieldEvidenceOut(BaseModel):
+    """Where the field's verified excerpt is on its cited page (AC-92). `occurrences` is
+    empty when it cannot be located; `reason` says why. Boxes are never invented."""
+
+    field_id: str
+    document_id: str
+    page: int
+    page_source: str | None
+    excerpt: str | None
+    excerpt_verified: bool | None
+    match_type: str | None
+    #: text_layer (PDF character boxes) | ocr_words (Tesseract word boxes) | None
+    method: str | None
+    occurrences: list[list[EvidenceBoxOut]]
+    reason: str | None
+
+
+class FieldHistoryOut(BaseModel):
+    id: str
+    action: str
+    reviewer: str
+    note: str | None
+    before_value: str | None
+    after_value: str | None
+    created_at: datetime
+
+
 class DocumentDeleted(BaseModel):
     id: str
     deleted: bool
