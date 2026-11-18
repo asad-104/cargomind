@@ -154,3 +154,104 @@ export type ShipmentQueue = {
   basis: string;
   documents: QueueDocument[];
 };
+
+// --- Document Inspection (AC-91 to AC-93) ------------------------------------------------
+
+export type FieldValueKind = "human_confirmed" | "uncertain" | "validated" | "ai_extracted";
+
+export type Field = {
+  id: string;
+  document_id: string;
+  page_number: number;
+  field_path: string;
+  value: string | null;
+  value_kind: FieldValueKind;
+  raw_value: string | null;
+  normalized_value: string | null;
+  human_value: string | null;
+  uncertain: boolean;
+  uncertain_reason: string | null;
+  null_reason: string | null;
+  source_excerpt: string | null;
+  excerpt_verified: boolean | null;
+  excerpt_match_type: string | null;
+  value_in_excerpt: boolean | null;
+  schema_attempt: number | null;
+  validation_status: string;
+  review_status: string;
+  reviewed_by: string | null;
+  reviewed_at: string | null;
+  provider: string;
+  model: string;
+  model_version: string;
+  prompt_version: string;
+  pipeline_version: string;
+  reconciliation: { result_id: string; canonical_field: string; status: string }[];
+  proposal_value: string | null;
+};
+
+export type PageInfo = {
+  page: number;
+  source: string | null;
+  has_text: boolean;
+  width: number | null;
+  height: number | null;
+  fields: number;
+  failure: { exception_id: string; status: string; explanation: string } | null;
+};
+export type DocumentPages = { document_id: string; page_count: number; pages: PageInfo[] };
+export type PageText = {
+  document_id: string;
+  page: number;
+  source: string | null;
+  text: string | null;
+};
+
+export type EvidenceBox = { x: number; y: number; w: number; h: number };
+export type FieldEvidence = {
+  field_id: string;
+  document_id: string;
+  page: number;
+  page_source: string | null;
+  excerpt: string | null;
+  excerpt_verified: boolean | null;
+  match_type: string | null;
+  method: string | null;
+  occurrences: EvidenceBox[][];
+  reason: string | null;
+};
+
+export type FieldHistoryEntry = {
+  id: string;
+  action: string;
+  reviewer: string;
+  note: string | null;
+  before_value: string | null;
+  after_value: string | null;
+  created_at: string;
+};
+
+export type ValidationResult = {
+  id: string;
+  document_id: string;
+  rule_id: string;
+  rule_name: string;
+  subject_key: string;
+  result: string;
+  severity: string;
+  field_ids: string[];
+  explanation: string;
+  expected: string | null;
+  actual: string | null;
+};
+
+export type ReconciliationResult = {
+  id: string;
+  canonical_field: string;
+  document_a_id: string;
+  document_b_id: string;
+  value_a: string | null;
+  value_b: string | null;
+  status: string;
+  explanation: string;
+};

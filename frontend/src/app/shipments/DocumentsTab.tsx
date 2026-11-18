@@ -1,5 +1,9 @@
 import { FileText, PauseCircle } from "lucide-react";
+import { useState } from "react";
 import type { ReactNode } from "react";
+import { useNavigate } from "react-router";
+import { QuickLook } from "../../components/QuickLook/QuickLook";
+import { pageSrc } from "../inspection/DocumentPane";
 import { errorCode } from "../../api/client";
 import { useShipmentDocuments, useShipmentQueue } from "../../api/queries";
 import type { DocumentDetail, QueueDocument, ShipmentQueue } from "../../api/types";
@@ -211,11 +215,15 @@ export function DocumentsTable({
   queue,
   thumbnails = true,
   table,
+  onOpen,
+  onQuickLook,
 }: {
   rows: Row[];
   queue: ShipmentQueue | undefined;
   thumbnails?: boolean;
   table?: { loading?: boolean; error?: ReactNode; empty?: ReactNode };
+  onOpen?: (row: Row) => void;
+  onQuickLook?: (row: Row) => void;
 }) {
   return (
     <>
@@ -229,12 +237,16 @@ export function DocumentsTable({
         skeletonRows={3}
         error={table?.error}
         empty={table?.empty}
+        {...(onOpen ? { onActivate: onOpen, onRowClick: onOpen } : {})}
+        {...(onQuickLook ? { onSpace: onQuickLook } : {})}
       />
     </>
   );
 }
 
 export function DocumentsTab({ shipmentId }: { shipmentId: string }) {
+  const navigate = useNavigate();
+  const [look, setLook] = useState<{ row: Row; index: number } | null>(null);
   const queue = useShipmentQueue(shipmentId);
   const active = queue.data?.documents.some((d) => ACTIVE.has(d.document_status)) ?? false;
   const shipment = useShipmentDocuments(shipmentId, active);
@@ -251,6 +263,12 @@ export function DocumentsTab({ shipmentId }: { shipmentId: string }) {
       <DocumentsTable
         rows={rows}
         queue={queue.data}
+        onOpen={(r) => {
+          void navigate(`/shipments/${shipmentId}/documents/${r.doc.id}`);
+        }}
+        onQuickLook={(r) => {
+          setLook({ row: r, index: 0 });
+        }}
         table={{
           loading: shipment.isPending,
           error: failed ? (
@@ -272,6 +290,22 @@ export function DocumentsTab({ shipmentId }: { shipmentId: string }) {
               text="Drop the shipment's invoice, packing list, bill of lading and other papers above. Each one is checked, stored and queued for processing."
             />
           ),
+        }}
+      />
+      <QuickLook
+        open={look !== null}
+        onClose={() => {
+          setLook(null);
+        }}
+        title={look?.row.doc.original_filename ?? ""}
+        pages={Array.from({ length: look?.row.doc.page_count ?? 0 }, (_, i) => ({
+          src: pageSrc(look?.row.doc.id ?? "", i + 1, 1200),
+          label: `Page ${String(i + 1)} of ${look?.row.doc.original_filename ?? ""}`,
+          aspect: 816 / 1056,
+        }))}
+        index={look?.index ?? 0}
+        onIndex={(index) => {
+          setLook((l) => (l ? { ...l, index } : l));
         }}
       />
     </div>

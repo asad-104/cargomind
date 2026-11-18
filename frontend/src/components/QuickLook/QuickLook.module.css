@@ -1,0 +1,93 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  display: grid;
+  place-items: center;
+}
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim);
+  opacity: 0;
+  transition: opacity var(--duration-panel) var(--ease-standard);
+}
+.layer[data-state="open"] .scrim {
+  opacity: 1;
+}
+/* Springs up from slightly smaller on the panel spring; closing mirrors on the standard
+   curve. Transform and opacity only, so reversing mid-way is smooth. */
+.panel {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--space-2);
+  max-width: calc(100vw - var(--space-12));
+  max-height: calc(100vh - var(--space-12));
+  padding: var(--space-2) var(--space-3) var(--space-3);
+  border-radius: var(--radius-xl);
+  background: var(--material-strong);
+  -webkit-backdrop-filter: var(--material-filter);
+  backdrop-filter: var(--material-filter);
+  box-shadow: var(--shadow-3);
+  opacity: 0;
+  transform: scale(0.92);
+  transition:
+    opacity var(--duration-base) var(--ease-standard),
+    transform var(--duration-panel) var(--ease-spring-soft);
+}
+.layer[data-state="open"] .panel {
+  opacity: 1;
+  transform: none;
+}
+.layer[data-state="closed"] .panel {
+  transition-timing-function: var(--ease-standard);
+}
+.panel:focus-visible {
+  outline: none;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--size-control-sm);
+}
+.title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-13);
+  line-height: var(--leading-13);
+  font-weight: var(--weight-semibold);
+}
+.count {
+  color: var(--text-2);
+  font-weight: var(--weight-regular);
+}
+/* The page keeps its aspect inside the viewport: no layout shift while the image loads. */
+.stage {
+  width: min(
+    calc(100vw - var(--space-16)),
+    calc((100vh - var(--space-16) - var(--size-control-sm)) * var(--aspect))
+  );
+  aspect-ratio: var(--aspect);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow: var(--shadow-1);
+}
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .panel {
+    background: var(--surface-1);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

@@ -1,0 +1,631 @@
+/* Document Inspection: macOS Mail-like panes, chrome text at the 13 size, dense and calm. The screen fills
+   the shell's content area; each pane scrolls on its own. */
+
+.screen {
+  display: grid;
+  grid-template-columns: var(--doc-width) auto minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+  box-shadow: var(--hairline-top);
+  font-size: var(--text-13);
+  line-height: var(--leading-13);
+}
+.state {
+  padding: var(--space-12) var(--space-8);
+}
+.muted {
+  color: var(--text-2);
+}
+.barSpacer {
+  flex: 1;
+}
+
+/* --- pane bars --- */
+.paneBar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: var(--size-control);
+  padding: 0 var(--space-3);
+  box-shadow: var(--hairline-bottom);
+  min-width: 0;
+}
+.pageCount {
+  white-space: nowrap;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- document pane --- */
+.docPane {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  background: var(--bg-2);
+}
+.docBody {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  min-height: 0;
+}
+.thumbs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-2);
+  overflow-y: auto;
+  box-shadow: var(--hairline-right);
+}
+.thumb {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-2);
+  font: inherit;
+  font-size: var(--text-11);
+  line-height: var(--leading-11);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+.thumb:hover {
+  background: var(--hover);
+}
+.thumb[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: var(--weight-semibold);
+}
+.thumb:focus-visible {
+  outline: var(--line-2) solid var(--focus);
+  box-shadow: var(--focus-halo);
+}
+.thumbLabel {
+  font-variant-numeric: tabular-nums;
+}
+.pages {
+  display: grid;
+  justify-content: safe center;
+  align-content: start;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  overflow: auto;
+  overscroll-behavior: contain;
+  contain: strict;
+}
+.pages:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 var(--line-2) var(--focus);
+}
+.page {
+  position: relative;
+  border-radius: var(--radius-xs);
+  background: var(--paper);
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+}
+.pageImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+/* Evidence highlight: a soft accent box that fades in with one gentle pulse.
+   Reduced motion: a static box. Transform and opacity only. */
+.box {
+  position: absolute;
+  margin: calc(-1 * var(--space-1) / 2);
+  padding: calc(var(--space-1) / 2);
+  box-sizing: content-box;
+  border-radius: var(--radius-xs);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 var(--line-2) var(--accent);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  animation: box-in var(--duration-emphasized) var(--ease-spring-soft) both;
+}
+.boxOther {
+  box-shadow: 0 0 0 var(--line-1) var(--accent);
+  opacity: 0.7;
+  animation: box-in-soft var(--duration-base) var(--ease-standard) both;
+}
+@keyframes box-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes box-in-soft {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .box,
+  .boxOther {
+    animation: none;
+  }
+}
+:root[data-motion="reduced"] .box,
+:root[data-motion="reduced"] .boxOther {
+  animation: none;
+}
+:root[data-theme="dark"] .box {
+  mix-blend-mode: normal;
+  opacity: 0.55;
+}
+.pageFailed {
+  position: absolute;
+  inset: 0 0 auto;
+  padding: var(--space-2) var(--space-3);
+  background: var(--status-failed);
+  color: var(--status-failed-ink);
+  font-weight: var(--weight-semibold);
+}
+
+/* Page-text view (excerpt shown in the stored text when it has no box) */
+.textView {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  overflow: auto;
+}
+.textNotice {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text-2);
+}
+.pageText {
+  margin: 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--paper-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+  white-space: pre-wrap;
+  box-shadow: var(--shadow-1);
+}
+.textMark {
+  border-radius: var(--radius-xs);
+  background: var(--accent-soft);
+  color: inherit;
+  box-shadow: 0 0 0 var(--line-1) var(--accent);
+}
+
+/* --- fields pane --- */
+.fieldsPane {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  background: var(--content);
+}
+.fieldsHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  width: 100%;
+}
+.crumb {
+  color: var(--accent-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.crumb:hover {
+  text-decoration: underline;
+}
+.crumbSep {
+  color: var(--text-2);
+}
+.docTitle {
+  font-weight: var(--weight-semibold);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fieldsScroll {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4) var(--space-12);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.failedNotice {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--status-failed);
+  color: var(--status-failed-ink);
+}
+.failedNotice .muted {
+  color: inherit;
+  opacity: 0.85;
+}
+.noticeIcon {
+  display: inline-grid;
+  flex-shrink: 0;
+  padding-top: var(--space-1);
+}
+.noticeIcon svg {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+.group {
+  display: grid;
+}
+.groupTitle {
+  padding: 0 var(--space-2) var(--space-1);
+  color: var(--text-2);
+  font-size: var(--text-11);
+  line-height: var(--leading-11);
+  font-weight: var(--weight-semibold);
+}
+.skeletonRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: var(--size-row);
+  padding: 0 var(--space-2);
+}
+.fieldItem {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+}
+.fieldItem .expand {
+  height: var(--size-control-lg);
+}
+.fieldRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "label kind"
+    "value badges";
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  min-height: var(--size-control-lg);
+  padding: var(--space-1) var(--space-2);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-1);
+  font: inherit;
+  text-align: left;
+  cursor: default;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+.fieldLabel {
+  grid-area: label;
+}
+.fieldKind {
+  grid-area: kind;
+  display: flex;
+  justify-content: flex-end;
+}
+.fieldRow > :nth-child(3) {
+  grid-area: value;
+  min-width: 0;
+}
+.fieldBadges {
+  grid-area: badges;
+  justify-content: flex-end;
+}
+.fieldRow:hover {
+  background: var(--hover);
+}
+/* macOS-style selection highlight */
+.fieldRow[aria-current="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+/* Tags keep their own colours on the selection: they sit on a light chip. */
+.fieldRow[aria-current="true"] .fieldKind > * {
+  background: var(--surface-1);
+  border-radius: var(--radius-xs);
+}
+.fieldRow[aria-current="true"] .fieldLabel,
+.fieldRow[aria-current="true"] .muted {
+  color: inherit;
+  opacity: 0.85;
+}
+.fieldRow:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-halo);
+}
+.fieldLabel {
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+  color: var(--text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fieldValue {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.fieldBadges {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.expand {
+  display: inline-grid;
+  place-items: center;
+  width: var(--size-control-sm);
+  border: none;
+  background: none;
+  color: var(--text-2);
+  cursor: pointer;
+}
+.expand svg {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+  transition: transform var(--duration-fast) var(--ease-spring);
+}
+.fieldItem[data-open] .expand svg {
+  transform: rotate(90deg);
+}
+.rawNorm {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-1) var(--space-3);
+  margin: 0 0 var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+}
+.rawNorm dt {
+  color: var(--text-2);
+}
+.rawNorm dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* line items */
+.lines {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+}
+.lines th {
+  position: sticky;
+  top: 0;
+  height: var(--size-row-dense);
+  padding: 0 var(--space-2);
+  background: var(--content);
+  box-shadow: var(--hairline-bottom);
+  color: var(--text-2);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+  font-weight: var(--weight-regular);
+  text-align: left;
+}
+.lines td {
+  height: var(--size-row-dense);
+  padding: var(--space-1) var(--space-1);
+  box-shadow: var(--hairline-bottom);
+}
+.lineNo {
+  width: var(--space-8);
+  color: var(--text-2);
+}
+.numericHead,
+.numeric {
+  text-align: right;
+}
+.cell {
+  display: block;
+  width: 100%;
+  min-height: var(--size-control-sm);
+  padding: 0 var(--space-2);
+  border: none;
+  border-radius: var(--radius-xs);
+  background: none;
+  color: var(--text-1);
+  font: inherit;
+  text-align: inherit;
+  cursor: default;
+}
+.cellValue {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Value kind by outline shape (as ValueKindTag), never colour alone */
+.kind_ai_extracted {
+  box-shadow: inset 0 0 0 var(--line-1) var(--border-1);
+  outline: var(--line-1) dashed var(--border-control);
+  outline-offset: calc(-1 * var(--line-1));
+}
+.kind_validated {
+  box-shadow: inset 0 0 0 var(--line-1) var(--status-validated-ink);
+}
+.kind_uncertain {
+  outline: var(--line-1) dotted var(--status-review-ink);
+  outline-offset: calc(-1 * var(--line-1));
+}
+.kind_human_confirmed {
+  background: var(--status-confirmed);
+}
+.cell[aria-current="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+  outline: none;
+}
+.cell:focus-visible {
+  box-shadow: var(--focus-halo);
+}
+.legend {
+  margin-top: var(--space-2);
+  color: var(--text-2);
+  font-size: var(--text-11);
+  line-height: var(--leading-11);
+}
+
+/* --- inspector (right) --- */
+.inspector {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-3) var(--space-4) var(--space-12);
+  font-size: var(--text-13);
+  line-height: var(--leading-13);
+}
+.inspHead {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+}
+.inspLabel {
+  color: var(--text-2);
+}
+.inspValue {
+  font-size: var(--text-18);
+  line-height: var(--leading-18);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.proposal {
+  display: grid;
+  gap: var(--space-1);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--status-review);
+  color: var(--status-review-ink);
+}
+.proposal .muted {
+  color: inherit;
+}
+.inspSection {
+  display: grid;
+  gap: var(--space-2);
+}
+.inspTitle {
+  color: var(--text-2);
+  font-size: var(--text-11);
+  line-height: var(--leading-11);
+  font-weight: var(--weight-semibold);
+}
+.excerpt {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  box-shadow: inset var(--line-2) 0 0 var(--accent);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.meta {
+  color: var(--text-2);
+}
+.verify {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+}
+.facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+}
+.facts dt {
+  color: var(--text-2);
+}
+.facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.results {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.results li {
+  display: grid;
+  gap: var(--space-1);
+}
+.resultHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.correctRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--size-col-pages);
+  gap: var(--space-2);
+}
+.noteField {
+  display: grid;
+  gap: var(--space-1);
+}
+.notesLabel {
+  font-weight: var(--weight-semibold);
+}
+.textarea {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--surface-1);
+  box-shadow: inset 0 0 0 var(--line-1) var(--border-control);
+  color: var(--text-1);
+  font: inherit;
+  resize: vertical;
+}
+.textarea:focus-visible {
+  outline: var(--line-2) solid var(--focus);
+  box-shadow: var(--focus-halo);
+}
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.docMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-2);
+}

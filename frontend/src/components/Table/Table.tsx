@@ -30,6 +30,8 @@ type Props<T> = {
   onActivate?: (row: T) => void;
   /** Single click on the row (not on a control inside it) opens it, as in a list view. */
   onRowClick?: (row: T) => void;
+  /** Space on a row when the table is not selectable (e.g. Quick Look). */
+  onSpace?: (row: T) => void;
   rowMenu?: (row: T) => MenuItem[];
   dense?: boolean;
   loading?: boolean;
@@ -55,6 +57,7 @@ export function Table<T>(props: Props<T>) {
     onSelectedChange,
     onActivate,
     onRowClick,
+    onSpace,
     rowMenu,
     dense = false,
     loading = false,
@@ -102,6 +105,7 @@ export function Table<T>(props: Props<T>) {
       },
       " ": () => {
         if (selectable) toggle(rowId(row));
+        else onSpace?.(row);
       },
       Enter: () => {
         onActivate?.(row);

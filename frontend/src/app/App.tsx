@@ -8,6 +8,7 @@ import { NAV } from "./nav";
 import { Home } from "./home/Home";
 import { Placeholder } from "./Placeholder";
 import { ShellLayout } from "./ShellLayout";
+import { Inspection } from "./inspection/Inspection";
 import { ShipmentDetail } from "./shipments/ShipmentDetail";
 import { ShipmentsList } from "./shipments/ShipmentsList";
 
@@ -23,6 +24,7 @@ const shellRoutes: RouteObject[] = [
   { index: true, element: <Home /> },
   { path: "shipments", element: <ShipmentsList /> },
   { path: "shipments/:id", element: <ShipmentDetail /> },
+  { path: "shipments/:sid/documents/:did", element: <Inspection /> },
   ...NAV.flatMap((s) => s.items)
     .filter((i) => !i.devOnly && i.to !== "/" && i.to !== "/shipments")
     .map((i) => ({ path: i.to, element: <Placeholder /> })),

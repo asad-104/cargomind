@@ -1,0 +1,40 @@
+/* A hairline with a wider invisible hit area; the line tints on hover, drag and focus. */
+.splitter {
+  position: relative;
+  width: var(--space-2);
+  margin: 0 calc(-1 * var(--space-1));
+  z-index: 1;
+  cursor: col-resize;
+  touch-action: none;
+}
+.splitter::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: var(--line-1);
+  background: var(--border-1);
+  transform: translateX(-50%);
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+.splitter::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: var(--line-2);
+  background: var(--accent);
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+.splitter:hover::before,
+.splitter:active::before,
+.splitter:focus-visible::before {
+  opacity: 1;
+}
+.splitter:focus-visible {
+  outline: none;
+}

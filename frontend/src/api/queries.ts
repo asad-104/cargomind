@@ -9,6 +9,13 @@ import { api, uploadFile } from "./client";
 import type {
   AuditPage,
   DocumentDetail,
+  DocumentPages,
+  Field,
+  FieldEvidence,
+  FieldHistoryEntry,
+  PageText,
+  ReconciliationResult,
+  ValidationResult,
   ShipmentQueue,
   ShipmentStatus,
   ShipmentSummary,
@@ -166,6 +173,87 @@ export function useUploadDocument(shipmentId: string) {
       void client.invalidateQueries({ queryKey: ["shipment-queue", shipmentId] });
       void client.invalidateQueries({ queryKey: ["shipment-summary", shipmentId] });
       void client.invalidateQueries({ queryKey: ["shipment-summaries"] });
+    },
+  });
+}
+
+// --- Document Inspection (AC-91 to AC-93) ------------------------------------------------
+
+export const useDocument = (id: string) =>
+  useQuery({
+    queryKey: ["document", id],
+    queryFn: () => api<DocumentDetail>(`/documents/${id}`),
+    refetchInterval: (q) =>
+      q.state.data && ["queued", "processing", "paused", "uploaded"].includes(q.state.data.status)
+        ? 2_000
+        : false,
+  });
+
+export const useDocumentPages = (id: string) =>
+  useQuery({
+    queryKey: ["document-pages", id],
+    queryFn: () => api<DocumentPages>(`/documents/${id}/pages`),
+  });
+
+export const useDocumentFields = (id: string) =>
+  useQuery({
+    queryKey: ["document-fields", id],
+    queryFn: () => api<Field[]>(`/documents/${id}/fields`),
+  });
+
+export const useShipmentValidations = (id: string) =>
+  useQuery({
+    queryKey: ["shipment-validations", id],
+    queryFn: () => api<ValidationResult[]>(`/shipments/${id}/validations`),
+  });
+
+export const useShipmentReconciliation = (id: string) =>
+  useQuery({
+    queryKey: ["shipment-reconciliation", id],
+    queryFn: () => api<ReconciliationResult[]>(`/shipments/${id}/reconciliation`),
+  });
+
+export const useFieldEvidence = (fieldId: string | null) =>
+  useQuery({
+    queryKey: ["field-evidence", fieldId],
+    queryFn: () => api<FieldEvidence>(`/fields/${fieldId ?? ""}/evidence`),
+    enabled: fieldId !== null,
+    staleTime: Infinity,
+  });
+
+export const useFieldHistory = (fieldId: string | null) =>
+  useQuery({
+    queryKey: ["field-history", fieldId],
+    queryFn: () => api<FieldHistoryEntry[]>(`/fields/${fieldId ?? ""}/history`),
+    enabled: fieldId !== null,
+  });
+
+export const usePageText = (documentId: string, page: number, enabled: boolean) =>
+  useQuery({
+    queryKey: ["page-text", documentId, page],
+    queryFn: () => api<PageText>(`/documents/${documentId}/pages/${String(page)}/text`),
+    enabled,
+    staleTime: Infinity,
+  });
+
+export type ReviewBody = {
+  reviewer: string;
+  action: "confirm" | "correct";
+  value?: string;
+  note?: string;
+};
+
+export function useReviewField(documentId: string, shipmentId: string) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: ({ fieldId, body }: { fieldId: string; body: ReviewBody }) =>
+      api<Field>(`/fields/${fieldId}/review`, { method: "POST", body: JSON.stringify(body) }),
+    onSuccess: (field) => {
+      client.setQueryData<Field[]>(["document-fields", documentId], (all) =>
+        all?.map((f) => (f.id === field.id ? field : f)),
+      );
+      void client.invalidateQueries({ queryKey: ["field-history", field.id] });
+      void client.invalidateQueries({ queryKey: ["shipment-summary", shipmentId] });
     },
   });
 }
