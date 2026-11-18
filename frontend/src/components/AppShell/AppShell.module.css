@@ -1,0 +1,257 @@
+.page {
+  height: 100vh;
+  padding: var(--space-2);
+  background: var(--bg-1);
+}
+.framed {
+  height: var(--size-frame);
+  border-radius: var(--radius-xl);
+}
+.container {
+  display: grid;
+  grid-template-columns: var(--size-sidebar) minmax(0, 1fr) var(--size-panel);
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-2xl);
+  background: var(--bg-2);
+  box-shadow: var(--shadow-1);
+}
+.sidebarCollapsed {
+  grid-template-columns: var(--size-sidebar-collapsed) minmax(0, 1fr) var(--size-panel);
+}
+.panelClosed {
+  grid-template-columns: var(--size-sidebar) minmax(0, 1fr) 0;
+}
+.sidebarCollapsed.panelClosed {
+  grid-template-columns: var(--size-sidebar-collapsed) minmax(0, 1fr) 0;
+}
+.sidebar {
+  view-transition-name: var(--vt-sidebar);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-3);
+  border-right: var(--line-1) solid var(--border-1);
+  min-width: 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--size-control);
+  padding: 0 var(--space-2);
+  font-size: var(--text-16);
+  line-height: var(--leading-16);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  flex: none;
+  border-radius: var(--radius-sm);
+  background: var(--brand);
+  color: var(--n-inverse);
+}
+:root[data-theme="light"] .mark {
+  color: var(--text-1);
+}
+.mark svg {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+.nav {
+  display: grid;
+  align-content: start;
+  gap: var(--space-5);
+  overflow: auto;
+}
+.section {
+  display: grid;
+  gap: var(--space-1);
+}
+.sectionTitle {
+  padding: 0 var(--space-3);
+  height: var(--leading-12);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: var(--size-control);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--text-1);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-spring);
+}
+.link svg {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+  flex: none;
+}
+.link:hover,
+.link[data-demo="hover"] {
+  background: var(--hover);
+}
+.link:active {
+  transform: scale(var(--press-scale));
+}
+.link:focus-visible {
+  outline: var(--line-2) solid var(--focus);
+  outline-offset: calc(-1 * var(--line-2));
+}
+.link[aria-current="page"] {
+  background: var(--surface-3);
+  font-weight: var(--weight-semibold);
+}
+.collapsed .label,
+.collapsed .sectionTitle span {
+  position: absolute;
+  width: var(--line-1);
+  height: var(--line-1);
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.collapsed .link {
+  justify-content: center;
+  padding: 0;
+}
+.sidebarFoot {
+  padding: 0 var(--space-3);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.main {
+  view-transition-name: var(--vt-main);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 0;
+}
+.topbar {
+  container: topbar / inline-size;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--space-16);
+  padding: 0 var(--space-5);
+  border-bottom: var(--line-1) solid var(--border-1);
+  min-width: 0;
+}
+.crumbs {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  margin-left: var(--space-2);
+}
+/* On a tight top bar the pill gives up its label first (icon and ⌘K stay). */
+.searchPill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 0 1 auto;
+  min-width: 0;
+  height: var(--size-control-sm);
+  padding: 0 var(--space-1) 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: var(--text-14);
+  line-height: var(--leading-14);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-spring);
+}
+.searchPill svg {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+.searchPill:hover {
+  background: var(--surface-3);
+}
+.searchPill:active {
+  transform: scale(var(--press-scale));
+}
+.searchPill:focus-visible {
+  outline: var(--line-2) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+.searchLabel {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-align: left;
+}
+.searchPill svg,
+.searchPill kbd {
+  flex: none;
+}
+.content {
+  min-height: 0;
+  overflow: auto;
+  padding: var(--space-6) var(--space-8);
+}
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-8);
+  border-top: var(--line-1) solid var(--border-1);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+  color: var(--text-2);
+}
+.panel {
+  view-transition-name: var(--vt-panel);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  border-left: var(--line-1) solid var(--border-1);
+  overflow: hidden;
+}
+.panelClosed .panel {
+  visibility: hidden;
+  border-left: 0;
+}
+.panelHead {
+  display: flex;
+  align-items: center;
+  height: var(--space-16);
+  padding: 0 var(--space-5);
+  border-bottom: var(--line-1) solid var(--border-1);
+  font-size: var(--text-14);
+  line-height: var(--leading-14);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+}
+.panelBody {
+  min-height: 0;
+  overflow: auto;
+  padding: var(--space-5);
+}
+
+/* Tight top bar: the search pill keeps its icon and ⌘K hint, the breadcrumb gets the room. */
+@container topbar (width < 34rem) {
+  .searchLabel {
+    display: none;
+  }
+}

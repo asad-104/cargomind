@@ -1,0 +1,39 @@
+.error {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-10) var(--space-6);
+  text-align: center;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: var(--space-12);
+  height: var(--space-12);
+  border-radius: var(--radius-lg);
+  background: var(--rose);
+  color: var(--rose-ink);
+}
+.icon svg {
+  width: var(--size-icon);
+  height: var(--size-icon);
+}
+.title {
+  font-size: var(--text-18);
+  line-height: var(--leading-18);
+  font-weight: var(--weight-semibold);
+}
+.text {
+  max-width: var(--size-dialog);
+  color: var(--text-2);
+}
+.code {
+  font-family: var(--font-sans);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-xs);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+  font-variant-numeric: tabular-nums;
+}

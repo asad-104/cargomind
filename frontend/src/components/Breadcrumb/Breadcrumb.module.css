@@ -1,0 +1,55 @@
+.list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-14);
+  line-height: var(--leading-14);
+  min-width: 0;
+}
+/* Parent crumbs shrink first (much faster), then the current page; every truncated
+   crumb ends in an ellipsis and shows its full text in a tooltip. */
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 0 100 auto;
+  min-width: 0;
+  color: var(--text-2);
+}
+.item:last-child {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.link {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-2);
+  text-decoration: none;
+  border-radius: var(--radius-xs);
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+.link:hover,
+.link[data-demo="hover"] {
+  color: var(--text-1);
+}
+.link:focus-visible,
+.link[data-demo="focus"] {
+  outline: var(--line-2) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+.current {
+  min-width: 0;
+  color: var(--text-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sep {
+  color: var(--text-disabled);
+}

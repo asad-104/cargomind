@@ -1,0 +1,48 @@
+.iconButton {
+  display: inline-grid;
+  place-items: center;
+  width: var(--size-control);
+  height: var(--size-control);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-1);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-spring);
+}
+.sm {
+  width: var(--size-control-sm);
+  height: var(--size-control-sm);
+}
+.iconButton svg {
+  width: var(--size-icon);
+  height: var(--size-icon);
+}
+.sm svg {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+.iconButton:hover:not(:disabled),
+.iconButton[data-demo="hover"] {
+  background: var(--hover);
+}
+.iconButton:active:not(:disabled),
+.iconButton[data-demo="active"] {
+  background: var(--pressed);
+  transform: scale(var(--press-scale));
+}
+.iconButton:focus-visible,
+.iconButton[data-demo="focus"] {
+  outline: var(--line-2) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+.iconButton[aria-pressed="true"] {
+  background: var(--pressed);
+}
+.iconButton:disabled {
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}

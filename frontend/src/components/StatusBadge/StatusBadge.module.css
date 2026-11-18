@@ -1,0 +1,62 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: var(--space-6);
+  padding: 0 var(--space-2) 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+  background: var(--fill);
+  color: var(--ink);
+}
+.icon {
+  display: inline-flex;
+  width: var(--space-3);
+  height: var(--space-3);
+}
+.icon svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: 2.5;
+}
+.dot {
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: currentColor;
+}
+.extracted {
+  --fill: var(--status-extracted);
+  --ink: var(--status-extracted-ink);
+}
+.validated {
+  --fill: var(--status-validated);
+  --ink: var(--status-validated-ink);
+}
+.review {
+  --fill: var(--status-review);
+  --ink: var(--status-review-ink);
+}
+.mismatch {
+  --fill: var(--status-mismatch);
+  --ink: var(--status-mismatch-ink);
+}
+.resolved {
+  --fill: var(--status-resolved);
+  --ink: var(--status-resolved-ink);
+}
+.confirmed {
+  --fill: var(--status-confirmed);
+  --ink: var(--status-confirmed-ink);
+}
+.failed {
+  --fill: var(--status-failed);
+  --ink: var(--status-failed-ink);
+}
+.paused {
+  --fill: var(--status-paused);
+  --ink: var(--status-paused-ink);
+}

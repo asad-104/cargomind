@@ -1,0 +1,89 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+}
+.preview {
+  position: absolute;
+  z-index: auto;
+}
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim);
+  opacity: 0;
+  transition: opacity var(--duration-panel) var(--ease-standard);
+}
+.layer[data-state="open"] .scrim {
+  opacity: 1;
+}
+/* Dialog: centred, scale + fade on the critically damped spring */
+.dialog {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  gap: var(--space-4);
+  width: min(var(--size-dialog), calc(100% - var(--space-8)));
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  background: var(--surface-1);
+  box-shadow: var(--shadow-3);
+  opacity: 0;
+  transform: translate(-50%, -48%) scale(0.97);
+  transition:
+    opacity var(--duration-base) var(--ease-standard),
+    transform var(--duration-panel) var(--ease-spring);
+}
+.layer[data-state="open"] .dialog {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+/* Drawer: slides from the right on the gentle-bounce spring, mirrors out */
+.drawer {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  bottom: var(--space-2);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  width: min(var(--size-drawer), calc(100% - var(--space-4)));
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  background: var(--surface-1);
+  box-shadow: var(--shadow-3);
+  transform: translateX(calc(100% + var(--space-4)));
+  transition: transform var(--duration-emphasized) var(--ease-spring-bounce);
+}
+.layer[data-state="open"] .drawer {
+  transform: none;
+}
+.layer[data-state="closed"] .drawer {
+  transition-timing-function: var(--ease-standard);
+  transition-duration: var(--duration-panel);
+}
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.title {
+  font-size: var(--text-18);
+  line-height: var(--leading-18);
+  font-weight: var(--weight-semibold);
+}
+.description {
+  margin-top: var(--space-1);
+  color: var(--text-2);
+}
+.body {
+  min-height: 0;
+  overflow: auto;
+}
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}

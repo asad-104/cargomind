@@ -1,0 +1,27 @@
+/** Every foreground/background pair the UI uses, with its WCAG minimum. */
+
+export type Pair = { fg: string; bg: string; min: 4.5 | 3; use: string };
+
+const levels = ["--bg-1", "--bg-2", "--bg-3", "--surface-1", "--surface-2", "--surface-3"];
+const pastels = ["lavender", "sky", "mint", "amber", "rose"];
+
+export const PAIRS: Pair[] = [
+  ...levels.flatMap((bg) => [
+    { fg: "--text-1", bg, min: 4.5 as const, use: "primary text" },
+    { fg: "--text-2", bg, min: 4.5 as const, use: "secondary text" },
+    { fg: "--focus", bg, min: 3 as const, use: "focus ring" },
+  ]),
+  ...["--bg-1", "--bg-2", "--surface-1", "--surface-2"].flatMap((bg) => [
+    { fg: "--brand-ink", bg, min: 4.5 as const, use: "brand text and icons" },
+    { fg: "--border-control", bg, min: 3 as const, use: "control border" },
+  ]),
+  { fg: "--on-primary", bg: "--primary", min: 4.5, use: "primary button label" },
+  { fg: "--primary", bg: "--bg-2", min: 3, use: "primary button boundary" },
+  ...pastels.map((p) => ({
+    fg: `--${p}-ink`,
+    bg: `--${p}`,
+    min: 4.5 as const,
+    use: `${p} badge text`,
+  })),
+  { fg: "--status-paused-ink", bg: "--status-paused", min: 4.5, use: "paused badge text" },
+];

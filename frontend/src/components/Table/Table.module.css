@@ -1,0 +1,104 @@
+.wrap {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.scroll {
+  overflow: auto;
+  max-height: var(--table-max-height, none);
+  border-radius: var(--radius-md);
+}
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  font-size: var(--text-14);
+  line-height: var(--leading-14);
+}
+.th {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  height: var(--size-row-dense);
+  padding: 0 var(--space-3);
+  background: var(--bg-2);
+  border-bottom: var(--line-1) solid var(--border-1);
+  color: var(--text-2);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+  font-weight: var(--weight-regular);
+  text-align: left;
+  white-space: nowrap;
+}
+.right {
+  text-align: right;
+}
+.row {
+  position: relative;
+  cursor: default;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+.td {
+  position: relative;
+  height: var(--size-row);
+  padding: 0 var(--space-3);
+  border-bottom: var(--line-1) solid var(--border-1);
+  vertical-align: middle;
+  min-width: 0;
+  /* Cells never wrap: long text truncates (with a tooltip where the column allows it). */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dense .td {
+  height: var(--size-row-dense);
+}
+.dense .table {
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+}
+.numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.truncate {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row:hover,
+.row[data-demo="hover"] {
+  background: var(--hover);
+}
+.row:focus-visible,
+.row[data-demo="focus"] {
+  outline: none;
+  background: var(--hover);
+  box-shadow: inset 0 0 0 var(--line-2) var(--focus);
+}
+.row[aria-selected="true"] {
+  background: var(--surface-2);
+}
+.select {
+  width: var(--space-10);
+}
+.menuCell {
+  width: var(--space-10);
+  text-align: right;
+}
+.menu {
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+.row:hover .menu,
+.row:focus-within .menu,
+.row:focus-visible .menu,
+.row[data-demo="hover"] .menu,
+.menu:has([aria-expanded="true"]) {
+  opacity: 1;
+}
+.state {
+  padding: 0;
+}

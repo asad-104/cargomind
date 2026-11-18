@@ -1,0 +1,100 @@
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  padding: var(--space-10) var(--space-6);
+  text-align: center;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: var(--space-12);
+  height: var(--space-12);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  color: var(--text-2);
+}
+.icon svg {
+  width: var(--size-icon);
+  height: var(--size-icon);
+}
+.title {
+  font-size: var(--text-18);
+  line-height: var(--leading-18);
+  font-weight: var(--weight-semibold);
+}
+.text {
+  max-width: var(--size-dialog);
+  color: var(--text-2);
+  font-size: var(--text-14);
+  line-height: var(--leading-14);
+}
+.needs {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: var(--size-palette);
+  margin-top: var(--space-2);
+  text-align: left;
+}
+.needsTitle {
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+  font-weight: var(--weight-semibold);
+  color: var(--text-2);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--size-card-min), 1fr));
+  gap: var(--space-2);
+}
+.needCard {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-1) var(--space-3);
+  align-items: center;
+  padding: var(--space-3);
+  border: var(--line-1) solid var(--border-1);
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+  color: inherit;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-spring);
+}
+.needCard:hover,
+.needCard[data-demo="hover"] {
+  background: var(--surface-2);
+}
+.needCard:active {
+  transform: scale(var(--press-scale));
+}
+.needCard:focus-visible {
+  outline: var(--line-2) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+.needIcon {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: var(--size-control);
+  height: var(--size-control);
+  border-radius: var(--radius-sm);
+  background: var(--sky);
+  color: var(--sky-ink);
+}
+.needIcon svg {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+.needLabel {
+  font-weight: var(--weight-semibold);
+}
+.needText {
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+  color: var(--text-2);
+}

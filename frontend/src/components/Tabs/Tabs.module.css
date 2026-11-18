@@ -1,0 +1,74 @@
+.tabs {
+  display: grid;
+  gap: var(--space-4);
+}
+.list {
+  position: relative;
+  display: flex;
+  gap: var(--space-6);
+  border-bottom: var(--line-1) solid var(--border-1);
+}
+.tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--size-control);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  font-size: var(--text-14);
+  line-height: var(--leading-14);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+  flex: none;
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+.tab:hover:not(:disabled),
+.tab[data-demo="hover"] {
+  color: var(--text-1);
+}
+.tab[aria-selected="true"] {
+  color: var(--text-1);
+}
+.tab:focus-visible,
+.tab[data-demo="focus"] {
+  outline: var(--line-2) solid var(--focus);
+  outline-offset: var(--focus-offset);
+  border-radius: var(--radius-xs);
+}
+.tab:disabled {
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+.count {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--space-5);
+  height: var(--space-5);
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--surface-3);
+  color: var(--text-1);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+  font-variant-numeric: tabular-nums;
+}
+/* The underline glides: one element moved with transform (translateX + scaleX). */
+.indicator {
+  position: absolute;
+  left: 0;
+  bottom: calc(-1 * var(--line-1));
+  width: var(--line-1);
+  height: var(--line-2);
+  background: var(--text-1);
+  transform-origin: left center;
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+.panel:focus-visible {
+  outline: var(--line-2) solid var(--focus);
+  outline-offset: var(--focus-offset);
+  border-radius: var(--radius-sm);
+}

@@ -1,0 +1,78 @@
+.kpi {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  background: var(--tint, var(--surface-2));
+  min-width: 0;
+}
+.sky {
+  --tint: var(--sky);
+}
+.lavender {
+  --tint: var(--lavender);
+}
+.label {
+  font-size: var(--text-14);
+  line-height: var(--leading-14);
+  font-weight: var(--weight-semibold);
+  color: var(--text-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--leading-24);
+}
+.value {
+  display: inline-block;
+  font-size: var(--text-24);
+  line-height: var(--leading-24);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--tracking-tight);
+}
+/* A changed value (real data only) slides in once; never counts up on load. */
+.changed {
+  animation: valueIn var(--duration-base) var(--ease-spring);
+}
+@keyframes valueIn {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-1));
+  }
+}
+.delta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+  color: var(--text-1);
+  font-variant-numeric: tabular-nums;
+}
+.delta svg {
+  width: var(--space-3);
+  height: var(--space-3);
+}
+.hint {
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+  color: var(--text-2);
+}
+.skeleton {
+  display: block;
+  width: 40%;
+  height: var(--leading-24);
+  border-radius: var(--radius-sm);
+  background: var(--n-10);
+}
+.errorText {
+  font-size: var(--text-14);
+  line-height: var(--leading-24);
+  color: var(--rose-ink);
+}

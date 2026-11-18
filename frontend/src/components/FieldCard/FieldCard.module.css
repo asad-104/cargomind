@@ -1,0 +1,101 @@
+/* An extracted field: label, value, value kind, page citation. Selectable (opens evidence). */
+.card {
+  display: grid;
+  gap: var(--space-1);
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: var(--line-1) solid var(--border-1);
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-spring);
+}
+.dense {
+  padding: var(--space-2) var(--space-3);
+}
+.card:hover:not(:disabled),
+.card[data-demo="hover"] {
+  background: var(--surface-2);
+}
+.card:active:not(:disabled),
+.card[data-demo="active"] {
+  transform: scale(var(--press-scale));
+}
+.card:focus-visible,
+.card[data-demo="focus"] {
+  outline: var(--line-2) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+.card[aria-pressed="true"] {
+  border-color: var(--text-1);
+  background: var(--surface-2);
+}
+.card:disabled {
+  cursor: default;
+  color: var(--text-disabled);
+}
+.error {
+  border-color: var(--rose-ink);
+}
+.label {
+  flex: 1 0 auto;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+  color: var(--text-2);
+}
+.value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-14);
+  line-height: var(--leading-14);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+.empty {
+  color: var(--text-2);
+  font-weight: var(--weight-regular);
+  font-style: italic;
+}
+/* Label and value kind share a row; the tag wraps below when they do not fit together. */
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
+  min-width: 0;
+}
+.tag {
+  display: inline-flex;
+}
+.page {
+  font-variant-numeric: tabular-nums;
+}
+/* The value spans the full card width; only genuinely long values truncate (with tooltip). */
+.valueRow {
+  min-width: 0;
+  display: flex;
+}
+.skeleton {
+  display: block;
+  height: var(--leading-14);
+  width: 60%;
+  border-radius: var(--radius-xs);
+  background: var(--surface-3);
+}
+.errorText {
+  color: var(--rose-ink);
+  font-weight: var(--weight-regular);
+}

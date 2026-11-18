@@ -1,0 +1,73 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-14);
+  line-height: var(--leading-14);
+}
+.track {
+  position: relative;
+  width: var(--space-10);
+  height: var(--space-6);
+  padding: 0;
+  border: 0;
+  /* Inset ring instead of a border keeps the 4px thumb gap equal on every side. */
+  box-shadow: inset 0 0 0 var(--line-1) var(--border-control);
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard);
+}
+.thumb {
+  position: absolute;
+  top: var(--space-1);
+  left: var(--space-1);
+  width: var(--space-4);
+  height: var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--text-2);
+  box-shadow: var(--shadow-1);
+  transition:
+    transform var(--duration-base) var(--ease-spring),
+    background-color var(--duration-base) var(--ease-standard);
+}
+.track[aria-checked="true"] {
+  background: var(--primary);
+  box-shadow: inset 0 0 0 var(--line-1) var(--primary);
+}
+.track[aria-checked="true"] .thumb {
+  transform: translateX(var(--space-4));
+  background: var(--on-primary);
+}
+.track:hover:not(:disabled) .thumb,
+.track[data-demo="hover"] .thumb {
+  transform: scale(1.08);
+}
+.track[aria-checked="true"]:hover:not(:disabled) .thumb,
+.track[aria-checked="true"][data-demo="hover"] .thumb {
+  transform: translateX(var(--space-4)) scale(1.08);
+}
+.track:active:not(:disabled) .thumb {
+  transform: scale(0.92);
+}
+.track[aria-checked="true"]:active:not(:disabled) .thumb {
+  transform: translateX(var(--space-4)) scale(0.92);
+}
+.track:focus-visible,
+.track[data-demo="focus"] {
+  outline: var(--line-2) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+.track:disabled {
+  cursor: not-allowed;
+  box-shadow: inset 0 0 0 var(--line-1) var(--text-disabled);
+  background: var(--surface-2);
+}
+.track:disabled .thumb {
+  background: var(--text-disabled);
+}
+.disabled {
+  color: var(--text-disabled);
+}

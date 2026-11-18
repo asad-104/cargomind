@@ -1,0 +1,19 @@
+/* Sized like the final content (callers pass the same size tokens), so nothing shifts. */
+.skeleton {
+  display: block;
+  border-radius: var(--radius-sm);
+  background: var(--surface-3);
+  animation: pulse var(--duration-pulse) var(--ease-standard) infinite;
+}
+.text {
+  height: var(--leading-14);
+  border-radius: var(--radius-xs);
+}
+.circle {
+  border-radius: var(--radius-pill);
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.55;
+  }
+}

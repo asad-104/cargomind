@@ -1,0 +1,76 @@
+import { describe, expect, it } from "vitest";
+import { findViolations } from "./check";
+import { themeVars } from "./parse";
+import css from "./tokens.css?raw";
+import { ALL_TOKENS } from "./tokens";
+
+describe("tokens.ts mirrors tokens.css", () => {
+  it("has exactly the custom properties defined in tokens.css", () => {
+    const names = new Set([
+      ...Object.keys(themeVars(css, "light")),
+      ...Object.keys(themeVars(css, "dark")),
+    ]);
+    expect([...names].map((n) => n.slice(2)).sort()).toEqual([...ALL_TOKENS].sort());
+  });
+
+  it("defines every colour role in both themes", () => {
+    const light = themeVars(css, "light");
+    const dark = themeVars(css, "dark");
+    for (const name of ALL_TOKENS) {
+      if (name === "n-15") continue; // dark-only step
+      expect(light, name).toHaveProperty(`--${name}`);
+    }
+    expect(dark).toHaveProperty("--n-15");
+  });
+
+  it("stays under ~32 colours per theme", () => {
+    for (const theme of ["light", "dark"] as const) {
+      const vars = themeVars(css, theme);
+      const literals = new Set(
+        Object.values(vars).filter((v) => /^(#|rgb\()/.test(v) && !v.includes(",")),
+      );
+      expect(literals.size).toBeLessThanOrEqual(32);
+    }
+  });
+});
+
+describe("raw-value checker", () => {
+  it.each([
+    [".a { color: #fff; }", "hex colour"],
+    [".a { color: rgb(0 0 0); }", "colour function"],
+    [".a { font-size: 14px; }", "px length"],
+    [".a { padding: 1.5rem; }", "rem/em length"],
+    [".a { transition: opacity 200ms; }", "duration"],
+    ["<div style={{ width: 300 }} />", "numeric inline style"],
+  ])("flags %s", (src, rule) => {
+    const file = src.startsWith("<") ? "x.tsx" : "x.css";
+    expect(findViolations(src, file).map((v) => v.rule)).toContain(rule);
+  });
+
+  it.each([
+    ['const a = "12px";', "px length"],
+    ['el.style.transition = "opacity 200ms";', "duration"],
+    ['const c = "#0a0a0a";', "hex colour"],
+  ])("flags CSS-like values in TS: %s", (src, rule) => {
+    expect(findViolations(src, "x.tsx").map((v) => v.rule)).toContain(rule);
+  });
+
+  it("ignores prose and zero in TS", () => {
+    expect(
+      findViolations('<p lede="A 4px grid; 30ms stagger" style={{ margin: 0 }} />', "x.tsx"),
+    ).toEqual([]);
+  });
+
+  it("allows breakpoint literals only in @media/@container conditions", () => {
+    expect(findViolations("@container topbar (width < 34rem) {", "x.css")).toEqual([]);
+    expect(findViolations(".a { width: 34rem; }", "x.css").map((v) => v.rule)).toContain(
+      "rem/em length",
+    );
+  });
+
+  it("accepts token references", () => {
+    const ok =
+      ".a { padding: var(--space-2); transition: opacity var(--duration-fast) var(--ease-standard); }";
+    expect(findViolations(ok, "x.css")).toEqual([]);
+  });
+});

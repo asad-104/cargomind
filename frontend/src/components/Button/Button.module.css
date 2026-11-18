@@ -1,0 +1,114 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: var(--size-control);
+  padding: 0 var(--space-4);
+  border: var(--line-1) solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-14);
+  line-height: var(--leading-14);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-spring),
+    outline-offset var(--duration-fast) var(--ease-standard);
+}
+
+.sm {
+  height: var(--size-control-sm);
+  padding: 0 var(--space-3);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+}
+
+.button:active:not(:disabled),
+.button[data-demo="active"] {
+  transform: scale(var(--press-scale));
+}
+
+.button:focus-visible,
+.button[data-demo="focus"] {
+  outline: var(--line-2) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+.primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.primary:hover:not(:disabled),
+.primary[data-demo="hover"] {
+  background: var(--primary-hover);
+}
+
+.secondary {
+  background: var(--surface-2);
+  color: var(--text-1);
+  border-color: var(--border-1);
+}
+.secondary:hover:not(:disabled),
+.secondary[data-demo="hover"] {
+  background: var(--surface-3);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--text-1);
+}
+.ghost:hover:not(:disabled),
+.ghost[data-demo="hover"] {
+  background: var(--hover);
+}
+
+.danger {
+  background: var(--rose-ink);
+  color: var(--n-inverse);
+}
+.danger:hover:not(:disabled),
+.danger[data-demo="hover"] {
+  background: color-mix(in srgb, var(--rose-ink) 86%, var(--n-inverse));
+}
+
+.button:disabled:not([aria-busy="true"]) {
+  cursor: not-allowed;
+  background: var(--surface-2);
+  color: var(--text-disabled);
+  border-color: transparent;
+}
+
+.loading {
+  cursor: progress;
+}
+.loading .label {
+  opacity: 0;
+}
+.spinner {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.icon {
+  display: inline-flex;
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+.icon svg {
+  width: 100%;
+  height: 100%;
+}
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}

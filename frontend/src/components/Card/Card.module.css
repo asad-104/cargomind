@@ -1,0 +1,58 @@
+.surface {
+  border-radius: var(--radius-xl);
+}
+.level1 {
+  background: var(--surface-1);
+  box-shadow: var(--shadow-1);
+}
+.level2 {
+  background: var(--surface-2);
+}
+.level3 {
+  background: var(--surface-3);
+}
+.outlined {
+  background: var(--surface-1);
+  border: var(--line-1) solid var(--border-1);
+}
+.card {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  min-width: 0;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--size-control-sm);
+}
+.title {
+  font-size: var(--text-14);
+  line-height: var(--leading-14);
+  font-weight: var(--weight-semibold);
+}
+.selectable {
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-spring);
+}
+.selectable:hover,
+.selectable[data-demo="hover"] {
+  box-shadow: var(--shadow-2);
+}
+.selectable:active,
+.selectable[data-demo="active"] {
+  transform: scale(var(--press-scale));
+}
+.selectable:focus-visible,
+.selectable[data-demo="focus"] {
+  outline: var(--line-2) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+.selectable[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 var(--line-2) var(--text-1);
+}

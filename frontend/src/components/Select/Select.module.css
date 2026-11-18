@@ -1,0 +1,48 @@
+.control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.select {
+  appearance: none;
+  width: 100%;
+  height: var(--size-control);
+  padding: 0 var(--space-10) 0 var(--space-4);
+  border: var(--line-1) solid var(--border-control);
+  border-radius: var(--radius-pill);
+  background: var(--surface-1);
+  color: var(--text-1);
+  font-size: var(--text-14);
+  line-height: var(--leading-14);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+.select:hover:not(:disabled),
+.select[data-demo="hover"] {
+  border-color: var(--text-1);
+}
+.select:focus-visible,
+.select[data-demo="focus"] {
+  outline: var(--line-2) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+.select:disabled {
+  border-color: var(--border-1);
+  background: var(--surface-2);
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+.select[aria-invalid="true"] {
+  border-color: var(--rose-ink);
+}
+.chevron {
+  position: absolute;
+  right: var(--space-4);
+  display: inline-flex;
+  color: var(--text-2);
+  pointer-events: none;
+}
+.chevron svg {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}

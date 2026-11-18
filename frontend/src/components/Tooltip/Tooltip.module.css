@@ -1,0 +1,33 @@
+.anchor {
+  display: inline-flex;
+  max-width: 100%;
+  min-width: 0;
+}
+.tip {
+  position: fixed;
+  z-index: var(--z-tooltip);
+  width: max-content;
+  max-width: var(--size-panel);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+  margin-top: var(--space-2);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(var(--space-1));
+  transition:
+    opacity var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-spring);
+}
+.tip[data-state="open"] {
+  opacity: 1;
+  transform: none;
+}
+.static {
+  position: static;
+  display: inline-block;
+  margin-top: 0;
+}

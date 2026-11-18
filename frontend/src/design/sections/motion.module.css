@@ -1,0 +1,86 @@
+.rows {
+  display: grid;
+  gap: var(--space-3);
+}
+.row {
+  display: grid;
+  grid-template-columns: var(--size-card-min) var(--size-panel) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-4);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+.track {
+  position: relative;
+  height: var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+}
+.dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--space-4);
+  height: var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--text-1);
+  transition-property: transform;
+}
+.on .dot {
+  transform: translateX(calc(var(--size-panel) - var(--space-4)));
+}
+.curves {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--size-panel), 1fr));
+  gap: var(--space-6);
+}
+.curve {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-xl);
+  background: var(--surface-2);
+}
+.plot {
+  width: 100%;
+  height: auto;
+  color: var(--text-1);
+  overflow: visible;
+}
+.axis {
+  stroke: var(--border-1);
+}
+.caption {
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+  color: var(--text-2);
+}
+.list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: var(--size-panel);
+}
+.item {
+  height: var(--size-control-sm);
+  padding: 0 var(--space-3);
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+  animation: enter var(--duration-base) var(--ease-spring) both;
+  animation-delay: calc(var(--i) * var(--stagger-step));
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-2));
+  }
+}
