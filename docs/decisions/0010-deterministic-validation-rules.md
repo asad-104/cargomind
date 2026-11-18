@@ -1,6 +1,6 @@
 # ADR 0010 — Deterministic validation rule engine
 
-**Status:** Accepted
+**Status:** Accepted; superseded in part by ADR 0035 (2026-11-18): a rule that aggregates across pages (INV-TOT-001) is `not_applicable` ("page N extraction failed") when a page of the document failed
 **Revised:** 2026-11-09 (Phase 1 revisions, before implementation): cross-document checks moved to reconciliation (ADR 0011); `XDOC-WGT-003` renamed `DOC-WGT-001`; `INV-TOT-001` tolerance changed.
 
 ## Context

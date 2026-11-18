@@ -2,7 +2,7 @@
 
 Read this file fully at the start of every session. It is the source of truth for how work is done in this repo.
 
-**Current phase:** 4b — fixes after dev pass 1 are done offline (ADR 0034); dev pass 2 awaits approval. 5b waits too.
+**Current phase:** 4b — dev pass 2 done; fixes after it are done offline (ADR 0035). Dev pass 3 is approved with caps but starts only on the user's "start dev pass 3". 5b waits too.
 
 ## Phases
 

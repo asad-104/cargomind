@@ -137,6 +137,8 @@ Each criterion must be verified by an automated test unless marked *(manual chec
   - `DOC-WGT-001`: net weight ≤ gross weight, per document
   - `CNTR-FMT-001`: container number ISO 6346 format and check digit
 
+  A rule that aggregates across pages (`INV-TOT-001`) returns `not_applicable` with "page N extraction failed" when a page of the document failed (ADR 0035).
+
   All cross-document equality checks belong to reconciliation (AC-32 to AC-34): gross and net weight, package count, currency, container numbers, PO and other references, shipper and consignee, origin and destination. A test asserts that no validation rule reads fields from more than one document.
 - **AC-28** Each ValidationResult stores `rule_id`, `rule_name`, `result`, `severity`, the field IDs involved, `explanation`, `expected` and `actual`.
 - **AC-29** Tolerances are read from configuration. A test shows the same input passing within tolerance and failing just outside it.
@@ -241,7 +243,7 @@ Each criterion must be verified by an automated test unless marked *(manual chec
   - with no fallback, the job pauses with `daily_quota_exhausted` until the next midnight America/Los_Angeles
   - in evaluation mode there is never a fallback; the run pauses instead
 - **AC-78** Every model call records the API-returned model version. If a verified version is configured for that model and the returned version differs (or is missing), the output is not used, the call is recorded with `model_version_changed`, and the job pauses with `model_version_changed` until a person updates the verified version.
-- **AC-79** Model outputs are cached locally by document SHA-256, page, provider, model ID, verified model version, prompt version, schema version and attempt. A cache hit sends no request, uses no quota and is recorded as a `cache_hit` model call. Cached content never appears in logs, audit events or exports beyond what the fields already expose.
+- **AC-79** *(revised, ADR 0035)* Model outputs are cached locally by document SHA-256, page, provider, model ID, verified model version, prompt version, schema version, attempt and generation settings (temperature, maximum output tokens, thinking setting), so changed settings never replay an old response. An answer cut off at the output-token limit is never accepted and is not retried with the same settings; it is recorded as `output_truncated`. A cache hit sends no request, uses no quota and is recorded as a `cache_hit` model call. Cached content never appears in logs, audit events or exports beyond what the fields already expose.
 - **AC-80** Pages without a text layer are rendered one at a time (pypdfium2, in the sandbox) and handled by the configured route (default (b), ADR 0027); each extraction request covers one page:
   - (a) Tesseract text is stored in `document_pages` (source `ocr`) and sent through the text prompt
   - (b) the page image is sent; excerpts are verified against Tesseract text when available, otherwise every value on that page is uncertain ("not independently verifiable")

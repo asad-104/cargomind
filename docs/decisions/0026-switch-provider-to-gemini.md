@@ -1,6 +1,6 @@
 # ADR 0026 — Switch AI provider from Mistral to the Gemini API free tier
 
-**Status:** Accepted (2026-11-16). Partly superseded: §8 route default by ADR 0027; §4 and §6 by ADR 0028.
+**Status:** Accepted (2026-11-16). Partly superseded: §8 route default by ADR 0027; §4 and §6 by ADR 0028; the cache key by ADR 0035 (adds the generation settings).
 **Supersedes:** ADR 0005 (model provider adapter and pinned Mistral model) and ADR 0007 (text extraction and OCR strategy). Both were still Proposed and are now marked Superseded.
 **Amends, without editing them:** ADR 0006 (provider limits; per-model limits replace "~1 req/s") and ADR 0022 (the "Mistral key" in CI wording now refers to the Gemini key; no key is used in CI).
 

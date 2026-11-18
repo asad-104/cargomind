@@ -199,7 +199,7 @@ The decision and the numbers behind it are logged as a pre-planned decision, not
 
 ## 10. Caching, reproducibility and run protocol
 
-- **Cache key:** SHA-256 of document bytes, page (or `whole` for A−P), provider, model, model version, prompt version, schema version and attempt index. Temperature is `MODEL_TEMPERATURE` (0). Cache entries are never edited by hand.
+- **Cache key:** SHA-256 of document bytes, page (or `whole` for A−P), provider, model, model version, prompt version, schema version, attempt index and generation settings (temperature, maximum output tokens, thinking setting; added after dev pass 2, §14). Temperature is `MODEL_TEMPERATURE` (0); maximum output tokens 8,192 for every evaluation request, pinned in code. Cache entries are never edited by hand.
 - **Runner:** resumable and throttled (ADR 0006). Before any run it prints the estimated calls, tokens and time, then waits for approval.
 - **Planning estimate (from `python -m eval.runner --estimate`, 2026-11-17; an estimate, not a result).**
   - Every request each arm would send was built locally from the generated dataset and sized with the gateway's own input-token estimator: text at about 4 characters per token plus 20%; images by the tile rule, which overestimated by 42% in the feasibility test.
@@ -295,3 +295,25 @@ Dev pass 1 (`docs/evaluation/dev-pass-1.md`; dev only, not an evaluation result)
 B's remaining 15 FP are party and PO mismatches from its own regex extraction (consignee 8, shipper 4, PO 3). The baseline was not tuned beyond the B3 split.
 
 **Dev-iteration rule (pre-registered 2026-11-18):** "Dev pass 3 runs only if dev pass 2 reveals new pipeline defects; it is never run to improve arm A's score. If A does not beat B after dev pass 2, that is reported as the pre-registered outcome."
+
+## 14. Changes since dev pass 2 (2026-11-18, before freezing)
+
+Dev pass 2 (`docs/evaluation/dev-pass-2.md`; dev only, not an evaluation result) found two new pipeline defects (a1, a2) and one recording gap (the B6 remainder). Under the dev-iteration rule (§13), they justify a dev pass 3 limited to them. They were fixed offline, with no model call. These are pre-freeze changes, not deviations. Each fix is a general rule with a test that failed before it (`backend/tests/test_devpass2_fixes.py`), and none is keyed to a dev bundle (ADR 0035). **No prompt, schema, tolerance, rule threshold, baseline or ground-truth change was made.**
+
+| # | Change | Reason (dev pass 2 evidence) | Versions |
+|---|---|---|---|
+| a1 (limit) | Maximum output tokens 8,192 for every evaluation request, pinned in code (`EVAL_MAX_OUTPUT_TOKENS`); app default and `.env.example` 8,192 | Every invalid answer in dev pass 2 (20 in A, 24 in A−P) had finishReason `MAX_TOKENS` at about 2,032 of 2,048 output tokens. All 6 misses in A and 8 lost A−P documents came from them | — |
+| a1 (truncation) | A `MAX_TOKENS` answer is never accepted (even if it parses or could be repaired) and is not retried with the same settings. It is recorded as `output_truncated` (its own failure reason; `output_status = invalid`). The page fails at once; in A−P the document gets no values; in C the bundle is not schema-valid | At temperature 0, the retries repeated the same cut. They spent quota and could never succeed. Repairing truncated JSON could hide lost line items | — |
+| a1 (cache key) | The response-cache key adds temperature, maximum output tokens and the thinking setting (§10); A−R reads A's first attempts through the same key | Changed generation settings must never replay an old response. Dev pass 3 therefore re-runs A, A−P and C in full | — |
+| a2 | A validation rule that aggregates across pages (`INV-TOT-001`) returns `not_applicable` with "page N extraction failed" when a page of the document failed; the page-failure exception owns the gap (the same principle as B1) | 1 FP in A: INV-TOT-001 compared the invoice total with the line items of the pages that were read, while page 1 had failed | validation `val-rules-v2` |
+| B6 (remainder) | The attempt number is recorded on every model call, including whole-document and checker calls. First-attempt metrics for A−P and C come from the database. The metrics add `invalid_truncated` and `truncated_calls` | In dev pass 2, A−P and C calls had no attempt number, so their first-attempt metrics showed 0 and had to be recovered from the cache | — |
+| Runner (before dev pass 2) | The cap check counts only the arms selected for the run (`selected_totals`) | With arm G dropped and a Gemma cap of 0, the remaining estimate for G would have stopped a run that never calls Gemma | — (commit c9795a7) |
+| Runner (before dev pass 2) | Daily-quota and per-minute rate-limit pauses are waited out until their resume time, and the arm then continues. Circuit-breaker pauses keep the 6-in-a-row stop rule | The approval for dev pass 2 said "if the daily quota runs out, pause and resume after the reset"; before this change the arm stopped instead | — (commit c9795a7) |
+
+**Model errors left unfixed (dev-iteration rule).** These are classified (b), model errors, and are not fixed: a prompt change made to remove them would be made to improve arm A's score, which the dev-iteration rule forbids.
+- **b1:** three delivery-instruction destinations were returned without the country ("Port Antwerp" where "Port Antwerp, Belgium" is printed), giving 9 FP in A.
+  - **Prompt v2 association.** Under extract-v1 (dev pass 1), the same three documents returned the full printed text. Under extract-v2, which says that "destination" is the port of discharge, "each as printed", the model returned only the port.
+  - **Why it stays.** Both prompt versions require the value exactly as printed, so it is a model error; the v2 wording stays as frozen.
+- **b2:** one destination was taken from an address line, giving 3 FP in A. The same error occurred in dev pass 1.
+
+**Dev pass 3** re-runs A, A−P and C in full, because the cache key changed. A−V and A−R are computed from A's new results and cache. B is offline and unchanged. Dev pass 3 is the last dev pass unless it reveals a new pipeline defect.
