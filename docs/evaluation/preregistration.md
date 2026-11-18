@@ -100,7 +100,7 @@
   - The generator writes `manifest.json` with the SHA-256 of every file and its ground truth, the generator commit, the seed and the split assignment, plus an overall hash.
   - The manifest is committed before any model run on held-out.
   - Held-out files are not opened or inspected during prompt development.
-- **Generated (2026-11-17)** by `eval/generator` at commit `0433ad0` (clean tree), seed `20261117`.
+- **Generated (2026-11-17)** by `eval/generator` at commit `0433ad0` (clean tree), seed `20261117`. **Rebuilt 2026-11-18** (gen-v2, truth-v2) at commit `a727796` (clean tree), same seed; documents byte-identical.
   - Manifest: `eval/datasets/manifest.json`, overall SHA-256 `ad7db9d0ec924702b94f2c752efab0537830c02e612da621974907d03a782c88` (since 2026-11-18, generator `gen-v2`; the gen-v1 hash was `9ca07a78cd65bfee2b885da8cf93bd0c7c5d7c00a5fffb952ac39a639725950d`). The rebuild with the same seed produced byte-identical documents (all 220 files match the gen-v1 hashes); only the 50 `truth.json` files changed (truth-v2 and the generator version recorded in each).
 
     | Split | Bundles | Documents | Pages | Scanned pages | Ground-truth keys |
