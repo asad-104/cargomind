@@ -37,6 +37,17 @@ ORACLE_PROV = Provenance(
 )
 
 
+#: Ground truth stores party values under the schema-v1 paths (the name only). Since
+#: schema-v2 (B3, dev pass 1) the extraction paths are `<party>.name`; truth values are fed
+#: to the pipeline and compared with extracted fields under these paths. This maps inputs;
+#: it never changes a ground-truth key or the scorer.
+TRUTH_PATHS: dict[str, str] = {"shipper": "shipper.name", "consignee": "consignee.name"}
+
+
+def schema_path(path: str) -> str:
+    return TRUTH_PATHS.get(path, path)
+
+
 def load_truth(folder: Path) -> dict[str, Any]:
     data: dict[str, Any] = json.loads((folder / "truth.json").read_text())
     return data
@@ -51,7 +62,8 @@ def truth_inputs(folder: Path, truth: dict[str, Any]) -> list[DocInput]:
     for d in truth["documents"]:
         pages: list[list[FlatValue]] = [[] for _ in range(d["pages"])]
         for f in d["fields"]:
-            pages[f["page"] - 1].append(FlatValue(f["path"], f["value"], f["value"]))
+            path = schema_path(f["path"])
+            pages[f["page"] - 1].append(FlatValue(path, f["value"], f["value"]))
         docs.append(
             DocInput(d["doc_id"], d["doc_type"], folder / d["file"], pages, d["page_texts"])
         )

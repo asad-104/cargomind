@@ -7,9 +7,10 @@ carries the verbatim source excerpt it was read from. Unknown keys are rejected
 the response invalid.
 
 Field names that equal a canonical reconciliation field (ADR 0011) are used
-as-is by reconciliation: shipper, consignee, origin, destination, po_number,
-invoice_number, currency, gross_weight, net_weight, package_count,
-total_quantity, container_numbers.
+as-is by reconciliation: origin, destination, po_number, invoice_number, currency,
+gross_weight, net_weight, package_count, total_quantity, container_numbers. Parties
+(shipper, consignee) are objects with `name` and `address`; reconciliation reads
+`shipper.name` and `consignee.name` only.
 """
 
 from __future__ import annotations
@@ -21,7 +22,8 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from cargomind.pipeline.types import DocType
 
-SCHEMA_VERSION = "schema-v1"
+#: schema-v2 (after dev pass 1, B3): shipper and consignee are split into name and address.
+SCHEMA_VERSION = "schema-v2"
 
 
 class _Strict(BaseModel):
@@ -34,6 +36,16 @@ class Value(_Strict):
     value: str | None = Field(description="The value exactly as printed, or null if absent.")
     excerpt: str | None = Field(
         description="Verbatim text from the page containing the value, or null if absent."
+    )
+
+
+class Party(_Strict):
+    """A party block split into its name and the rest of its address (schema-v2).
+    Only the name is reconciled across documents; the address is extracted and shown."""
+
+    name: Value = Field(description="The party's name only, as printed.")
+    address: Value = Field(
+        description="The rest of the party block (street, city, postal code), as printed."
     )
 
 
@@ -63,8 +75,8 @@ class CommercialInvoicePage(_Strict):
     invoice_number: Value
     invoice_date: Value
     po_number: Value
-    shipper: Value
-    consignee: Value
+    shipper: Party
+    consignee: Party
     origin: Value
     destination: Value
     currency: Value
@@ -81,8 +93,8 @@ class PackingListPage(_Strict):
     packing_list_number: Value
     invoice_number: Value
     po_number: Value
-    shipper: Value
-    consignee: Value
+    shipper: Party
+    consignee: Party
     origin: Value
     destination: Value
     total_quantity: Value
@@ -96,8 +108,8 @@ class PackingListPage(_Strict):
 class BillOfLadingPage(_Strict):
     bl_number: Value
     po_number: Value
-    shipper: Value
-    consignee: Value
+    shipper: Party
+    consignee: Party
     origin: Value = Field(description="Port or place of loading.")
     destination: Value = Field(description="Port or place of discharge.")
     package_count: Value
@@ -109,8 +121,8 @@ class BillOfLadingPage(_Strict):
 class PurchaseOrderPage(_Strict):
     po_number: Value
     order_date: Value
-    shipper: Value = Field(description="Seller / vendor.")
-    consignee: Value = Field(description="Buyer / ship-to party.")
+    shipper: Party = Field(description="Seller / vendor.")
+    consignee: Party = Field(description="Buyer / ship-to party.")
     currency: Value
     total_amount: Value
     total_quantity: Value
@@ -120,7 +132,7 @@ class PurchaseOrderPage(_Strict):
 class DeliveryInstructionPage(_Strict):
     reference_number: Value
     po_number: Value
-    consignee: Value
+    consignee: Party
     destination: Value
     package_count: Value
     container_numbers: list[Value]
@@ -129,8 +141,8 @@ class DeliveryInstructionPage(_Strict):
 class SupportingCertificatePage(_Strict):
     certificate_number: Value
     po_number: Value
-    shipper: Value
-    consignee: Value
+    shipper: Party
+    consignee: Party
     origin: Value
     destination: Value
 
@@ -190,15 +202,26 @@ FIELD_KINDS: dict[str, str] = {
     "bl_number": "reference",
     "reference_number": "reference",
     "certificate_number": "reference",
-    "shipper": "party",
-    "consignee": "party",
+    "shipper": "party",  # legacy schema-v1 path
+    "consignee": "party",  # legacy schema-v1 path
     "origin": "place",
     "destination": "place",
     "description": "text",
 }
 
 
+#: Kinds of party sub-fields (schema-v2): the name is a party; the address is free text.
+PATH_KINDS: dict[str, str] = {
+    "shipper.name": "party",
+    "consignee.name": "party",
+    "shipper.address": "address",
+    "consignee.address": "address",
+}
+
+
 def field_kind(field_path: str) -> str:
     """Kind of a field path such as `line_items[2].unit_price` or `container_numbers[0]`."""
+    if field_path in PATH_KINDS:
+        return PATH_KINDS[field_path]
     leaf = field_path.split(".")[-1].split("[")[0]
     return FIELD_KINDS.get(leaf, "text")

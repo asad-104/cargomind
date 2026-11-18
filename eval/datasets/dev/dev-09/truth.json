@@ -7,7 +7,7 @@
  ],
  "discrepancies": [
   {
-   "detail": "present on one document only",
+   "detail": "absent from doc1 (delivery_instruction), where it is required",
    "documents": [
     "doc1",
     "doc2"
@@ -16,7 +16,7 @@
    "type": "missing_value"
   },
   {
-   "detail": "present on one document only",
+   "detail": "absent from doc1 (delivery_instruction), where it is required",
    "documents": [
     "doc1",
     "doc3"
@@ -25,7 +25,7 @@
    "type": "missing_value"
   },
   {
-   "detail": "present on one document only",
+   "detail": "absent from doc1 (delivery_instruction), where it is required",
    "documents": [
     "doc1",
     "doc4"
@@ -550,7 +550,7 @@
    "scanned": false
   }
  ],
- "generator_version": "gen-v1",
+ "generator_version": "gen-v2",
  "injection": null,
  "planted": [
   "doc2: date format dmy_dot",

@@ -100,6 +100,8 @@ def honest_answer(schema: dict[str, Any], text: str) -> dict[str, Any]:
                         }
                     )
             answer[name] = items
+        elif name in {"shipper", "consignee"}:  # schema-v2: name and address
+            answer[name] = {"name": _find(lines, LABELS[name]), "address": dict(EMPTY)}
         else:
             answer[name] = _find(lines, LABELS.get(name, ()))
     return answer

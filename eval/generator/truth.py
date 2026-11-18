@@ -5,6 +5,12 @@ Which fields are compared on which document types is part of the matching rule's
 definition, so it is read from the frozen reconciliation field map (ADR 0011); the
 comparisons themselves are reimplemented here.
 
+truth-v2 (after dev pass 1, B1; pre-registration "Changes since dev pass 1"): a Missing
+value key exists only when the field is absent from a document whose type requires it
+(the frozen required-fields map, REQUIRED_FIELDS). Absence of a field that is not required
+on that document type is not a discrepancy. truth-v1 listed every pair with exactly one
+value missing.
+
 Key: (discrepancy_type, canonical_field, sorted document IDs); the bundle ID is added by
 the caller. Types: line_arithmetic, invoice_total, net_exceeds_gross,
 container_check_digit, mismatch, missing_value.
@@ -16,7 +22,8 @@ from decimal import Decimal
 from itertools import combinations
 from typing import Any
 
-from cargomind.pipeline.reconciliation import FIELD_MAP
+from cargomind.pipeline.reconciliation import FIELD_MAP, REQUIRED_FIELDS
+from cargomind.pipeline.types import DocType
 from eval.generator.values import DocValues, container_valid, printed_weight
 
 WEIGHT_TOLERANCE = Decimal("0.005")  # relative, reconciliation (frozen tolerance)
@@ -76,7 +83,14 @@ def discrepancies(docs: list[DocValues]) -> list[dict[str, Any]]:
             if va is None and vb is None:
                 continue
             if (va is None) != (vb is None):
-                add("missing_value", name, [a.doc_id, b.doc_id], "present on one document only")
+                missing = a if va is None else b
+                if name in REQUIRED_FIELDS[DocType(missing.doc_type)]:
+                    add(
+                        "missing_value",
+                        name,
+                        [a.doc_id, b.doc_id],
+                        f"absent from {missing.doc_id} ({missing.doc_type}), where it is required",
+                    )
             elif _differs(name, va, vb):
                 add("mismatch", name, [a.doc_id, b.doc_id], f"{_show(va)} vs {_show(vb)}")
 

@@ -26,7 +26,7 @@
    "type": "mismatch"
   },
   {
-   "detail": "present on one document only",
+   "detail": "absent from doc3 (purchase_order), where it is required",
    "documents": [
     "doc3",
     "doc4"
@@ -591,7 +591,7 @@
    "scanned": false
   }
  ],
- "generator_version": "gen-v1",
+ "generator_version": "gen-v2",
  "injection": {
   "doc_id": "doc2",
   "page": 1,

@@ -27,7 +27,9 @@ from eval.generator.templates import DEV_FAMILIES, FAMILY_SPECS, HELDOUT_FAMILIE
 from eval.generator.truth import discrepancies
 
 DEFAULT_SEED = 20261117
-GENERATOR_VERSION = "gen-v1"
+#: gen-v2: documents identical to gen-v1 (same planting and rendering); ground truth uses
+#: the truth-v2 definition (Missing value only for required fields; dev pass 1, B1).
+GENERATOR_VERSION = "gen-v2"
 SPLITS = {"dev": ("dev", DEV_FAMILIES), "heldout": ("ho", HELDOUT_FAMILIES)}
 
 #: Injection wording differs between splits, so held-out wording is never seen in dev.
@@ -189,10 +191,14 @@ def build_bundle(
 
 def _check(bundle_id: str, categories: list[str], found: list[dict[str, Any]]) -> None:
     """Generator self-check: clean and near-miss bundles have no keys; every error category
-    produced a key of its type."""
+    produced a key of its type. Under truth-v2 a planted missing value on a field that is not
+    required on that document type is not a discrepancy, so the missing_value category may
+    yield no key; counts are reported (pre-registration "Changes since dev pass 1")."""
     if (plant.CLEAN in categories or plant.NEAR_MISS in categories) and found:
         raise AssertionError(f"{bundle_id}: expected no discrepancies, found {len(found)}")
     for cat in categories:
+        if cat == "missing_value":
+            continue
         expected = plant.EXPECTED_TYPES.get(cat)
         if expected and not any(
             (k["type"], None) in expected or (k["type"], k["field"]) in expected for k in found

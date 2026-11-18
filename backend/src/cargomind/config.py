@@ -107,6 +107,9 @@ class Settings(BaseSettings):
     model_breaker_window: int = Field(default=10, ge=1)
     model_breaker_threshold: float = Field(default=0.5, gt=0, lt=1)
     model_breaker_cooldown_seconds: float = Field(default=600.0, gt=0)
+    #: Pause after a request's 5xx/timeout retries run out while the breaker stays closed
+    #: (B2, dev pass 1): the job resumes after this delay instead of failing the page.
+    model_unavailable_retry_seconds: float = Field(default=60.0, gt=0)
     page_image_route: Literal["tesseract", "image"] = "image"  # ADR 0027
     render_dpi: int = Field(default=150, ge=72, le=400)
     #: Cap on a rendered page image (separate from the upload pixel limit).

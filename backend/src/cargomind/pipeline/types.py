@@ -68,8 +68,14 @@ class FieldRecord:
 
 @dataclass
 class DocumentView:
-    """All field records of one document (any number of pages)."""
+    """All field records of one document (any number of pages).
+
+    `failed_pages` are pages whose extraction failed (a page-extraction-failure exception
+    and no field rows): a field absent from the document may be on one of them, so it is
+    never reported as missing (B1, dev pass 1).
+    """
 
     document_id: str
     doc_type: DocType
     fields: list[FieldRecord] = field(default_factory=list)
+    failed_pages: frozenset[int] = frozenset()

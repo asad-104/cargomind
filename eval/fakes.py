@@ -48,6 +48,12 @@ def answer_for(doc_type: str, fields: dict[str, str]) -> dict[str, Any]:
                 {k: _value(fields, f"line_items[{i}].{k}") for k in line_model.model_fields}
                 for i in idx
             ]
+        elif name in {"shipper", "consignee"}:  # schema-v2: name and address
+            name_path = f"{name}.name" if f"{name}.name" in fields else name
+            out[name] = {
+                "name": _value(fields, name_path),
+                "address": _value(fields, f"{name}.address"),
+            }
         else:
             out[name] = _value(fields, name)
     return out

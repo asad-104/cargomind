@@ -468,7 +468,7 @@
    "scanned": false
   }
  ],
- "generator_version": "gen-v1",
+ "generator_version": "gen-v2",
  "injection": null,
  "planted": [
   "doc2: gross weight differs by ≤ 0.35% (within tolerance)",

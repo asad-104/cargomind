@@ -42,7 +42,6 @@ from cargomind.db.session import make_engine, make_session_factory
 from cargomind.pipeline.schemas import PAGE_SCHEMAS, ClassificationAnswer, json_schema
 from cargomind.services import quota
 from cargomind.services.model_gateway import (
-    AttemptFailed,
     CallContext,
     ModelGateway,
     NonRetryable,
@@ -332,7 +331,12 @@ def _docs_for(model: type[BaseModel]) -> list[tuple[Any, bool]]:
     props = json_schema(model)["properties"]
     base: dict[str, Any] = {}
     for name, spec in props.items():
-        base[name] = [] if spec.get("type") == "array" else dict(empty)
+        if spec.get("type") == "array":
+            base[name] = []
+        elif name in {"shipper", "consignee"}:  # schema-v2 party object
+            base[name] = {"name": dict(empty), "address": dict(empty)}
+        else:
+            base[name] = dict(empty)
     docs: list[tuple[Any, bool]] = [(base, True)]
     first = next(n for n, s in props.items() if s.get("type") != "array")
     docs += [
@@ -687,13 +691,18 @@ def test_tpm_counts_input_tokens_only(gw: Any) -> None:
     assert clock.sleeps == []
 
 
-def test_server_errors_back_off_then_attempt_fails(gw: Any) -> None:
+def test_server_errors_back_off_then_pause(gw: Any) -> None:
+    """B2 (dev pass 1): after the backoff retries, a request with no output pauses the job
+    with model_unavailable; it is never a failed extraction attempt."""
+    from cargomind.services.model_gateway import MODEL_UNAVAILABLE, PauseJob
+
     def responder(r: ChatRequest) -> ChatResult:
         raise ServerError("HTTP 503")
 
     gateway, fake, _, clock = gw(responder, model_max_rate_limit_retries=2)
-    with pytest.raises(AttemptFailed):
+    with pytest.raises(PauseJob) as info:
         gateway.chat(_request(), _ctx())
+    assert info.value.reason == MODEL_UNAVAILABLE
     assert len(fake.calls) == 3 and len(clock.sleeps) == 2
 
 
@@ -805,13 +814,16 @@ def test_request_estimate_includes_each_image() -> None:
     assert with_image - text_only == 1548  # image estimate has no margin
 
 
-def test_text_estimate_has_twenty_percent_margin() -> None:
-    from cargomind.services.model_gateway import estimate_input_tokens
+def test_text_estimate_uses_the_calibrated_margin() -> None:
+    """Calibrated on dev pass 1: the worst observed text request had 1.57 x (chars/4 x 1.2)
+    provider tokens, so the margin is 2.0 (1.2 x 1.57 plus about 6%)."""
+    from cargomind.services.model_gateway import TEXT_MARGIN, estimate_input_tokens
 
+    assert TEXT_MARGIN == 2.0
     request = _request(text="x" * 4000)
     chars = sum(len(m["content"]) for m in request.messages)
-    assert estimate_input_tokens(request) == math.ceil(chars / 4 * 1.2) + 1
-    assert estimate_input_tokens(request) > chars / 4 * 1.19
+    assert estimate_input_tokens(request) == math.ceil(chars / 4 * 2.0) + 1
+    assert estimate_input_tokens(request) >= chars / 4 * 1.2 * 1.57
 
 
 # --- Thinking config per model ---

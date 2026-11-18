@@ -198,7 +198,7 @@ def test_consistent_shipment_end_to_end(e2e: Any, db_session: Session) -> None:
     assert total.excerpt_match_type == "verbatim" and not total.uncertain
     for row in fields.values():
         assert row.provider == "fake" and row.model_version == fake.model_id
-        assert row.prompt_version == "extract-v1" and row.pipeline_version == PIPELINE_VERSION
+        assert row.prompt_version == "extract-v2" and row.pipeline_version == PIPELINE_VERSION
         assert row.raw_value is not None or row.null_reason == "not_on_page"
     assert _fields(db_session, pl)["gross_weight"].normalized_value == "520"
 

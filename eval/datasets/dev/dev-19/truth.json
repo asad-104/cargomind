@@ -8,15 +8,6 @@
  ],
  "discrepancies": [
   {
-   "detail": "present on one document only",
-   "documents": [
-    "doc1",
-    "doc2"
-   ],
-   "field": "destination",
-   "type": "missing_value"
-  },
-  {
    "detail": "7274.9 vs 7499.9",
    "documents": [
     "doc1",
@@ -26,15 +17,6 @@
    "type": "mismatch"
   },
   {
-   "detail": "present on one document only",
-   "documents": [
-    "doc1",
-    "doc4"
-   ],
-   "field": "destination",
-   "type": "missing_value"
-  },
-  {
    "detail": "7274.9 vs 7499.9",
    "documents": [
     "doc1",
@@ -42,15 +24,6 @@
    ],
    "field": "net_weight",
    "type": "mismatch"
-  },
-  {
-   "detail": "present on one document only",
-   "documents": [
-    "doc1",
-    "doc5"
-   ],
-   "field": "destination",
-   "type": "missing_value"
   },
   {
    "detail": "EUR vs USD",
@@ -584,7 +557,7 @@
    "scanned": false
   }
  ],
- "generator_version": "gen-v1",
+ "generator_version": "gen-v2",
  "injection": {
   "doc_id": "doc3",
   "page": 1,

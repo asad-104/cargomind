@@ -325,16 +325,43 @@ def normalize_document(session: Session, document: Document, pipeline_version: s
     session.flush()
 
 
+def failed_pages(session: Session, document_id: str, pages_read: set[int]) -> frozenset[int]:
+    """Pages with a page-extraction-failure exception and no field rows (B1): their values
+    are unknown, so a field absent from the document is never reported as missing."""
+    keys = session.scalars(
+        select(ShipmentException.source_id).where(
+            ShipmentException.document_id == document_id,
+            ShipmentException.source_type == ExceptionSourceType.page_extraction_failure,
+        )
+    )
+    out: set[int] = set()
+    prefix = f"{document_id}:p"
+    for key in keys:
+        if key.startswith(prefix) and key[len(prefix) :].isdigit():
+            page = int(key[len(prefix) :])
+            if page not in pages_read:
+                out.add(page)
+    return frozenset(out)
+
+
 def document_view(session: Session, document: Document, pipeline_version: str) -> DocumentView:
-    rows = session.scalars(
-        select(ExtractedField).where(
-            ExtractedField.document_id == document.id,
-            ExtractedField.pipeline_version == pipeline_version,
-            ExtractedField.kind == FieldKind.extracted,
+    rows = list(
+        session.scalars(
+            select(ExtractedField).where(
+                ExtractedField.document_id == document.id,
+                ExtractedField.pipeline_version == pipeline_version,
+                ExtractedField.kind == FieldKind.extracted,
+            )
         )
     )
     doc_type = DocType(document.doc_type.value) if document.doc_type else DocType.other_unknown
-    return DocumentView(document.id, doc_type, [_field_record(r) for r in rows])
+    read = {r.page_number for r in rows}
+    return DocumentView(
+        document.id,
+        doc_type,
+        [_field_record(r) for r in rows],
+        failed_pages(session, document.id, read),
+    )
 
 
 def save_validation(

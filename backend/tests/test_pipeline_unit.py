@@ -390,12 +390,18 @@ def _status(name: str, a: DocumentView, b: DocumentView) -> RecStatus | None:
 
 
 def test_reconciliation_statuses() -> None:
-    a = pl("a1", gross_weight="1000 kg", package_count="10", consignee="ACME Ltd")
+    a = pl("a1", gross_weight="1000 kg", package_count="10")
+    a.fields.append(rec("a1", "consignee.name", "ACME Ltd"))
     assert _status("gross_weight", a, bl("b1", gross_weight="1004 kg")) == RecStatus.match
     assert _status("gross_weight", a, bl("b1", gross_weight="1100 kg")) == RecStatus.mismatch
-    assert _status("package_count", a, bl("b1")) == RecStatus.missing_value
+    # B1 (dev pass 1): package_count is not required on a bill of lading -> no result;
+    # consignee is required there -> Missing value.
+    assert _status("package_count", a, bl("b1")) is None
+    assert _status("consignee", a, bl("b1")) == RecStatus.missing_value
     assert _status("gross_weight", a, bl("b1", gross_weight="1000")) == RecStatus.needs_review
-    assert _status("consignee", a, bl("b1", consignee="acme   ltd")) == RecStatus.match
+    acme = bl("b1")
+    acme.fields.append(rec("b1", "consignee.name", "acme   ltd"))
+    assert _status("consignee", a, acme) == RecStatus.match
     assert _status("origin", a, bl("b1")) is None  # neither has it
 
 
@@ -536,6 +542,8 @@ def test_budget_policy() -> None:
 def _valid_invoice_json() -> dict[str, Any]:
     empty = {"value": None, "excerpt": None}
     data: dict[str, Any] = {k: dict(empty) for k in CommercialInvoicePage.model_fields}
+    for party in ("shipper", "consignee"):  # schema-v2: name and address
+        data[party] = {"name": dict(empty), "address": dict(empty)}
     data["container_numbers"] = []
     data["line_items"] = []
     data["invoice_number"] = {"value": "INV-1", "excerpt": "Invoice No: INV-1"}

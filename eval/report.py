@@ -54,15 +54,19 @@ def gemma_errors(ws: Workspace, model: str) -> dict[str, Any]:
     groups: dict[tuple[Any, ...], list[ModelCall]] = defaultdict(list)
     for c in sent:
         groups[(c.job_id, c.document_id, c.page, c.attempt)].append(c)
-    logical = len(groups)
-    failed_logical = sum(
-        1 for g in groups.values() if not any(c.status == ModelCallStatus.succeeded for c in g)
-    )
-    failed_5xx = sum(
-        1
-        for g in groups.values()
-        if not any(c.status == ModelCallStatus.succeeded for c in g) and g[-1] in server
-    )
+
+    def ok(g: list[ModelCall]) -> bool:
+        return any(c.status == ModelCallStatus.succeeded for c in g)
+
+    # A call whose last request is the run's last request and did not succeed was still in
+    # progress when the run stopped (B7, dev pass 1): it never "ended after retries", so it
+    # is reported separately and excluded from the shares.
+    ordered = sorted(groups.values(), key=lambda g: g[-1].created_at)
+    open_at_stop = 1 if ordered and not ok(ordered[-1]) else 0
+    completed = ordered[: len(ordered) - open_at_stop]
+    logical = len(completed)
+    failed_logical = sum(1 for g in completed if not ok(g))
+    failed_5xx = sum(1 for g in completed if not ok(g) and g[-1] in server)
     times = [c.created_at for c in sent]
     wall = (max(times) - min(times)).total_seconds() if len(times) > 1 else 0.0
     pages = len({(c.document_id, c.page) for c in sent if c.page is not None})
@@ -72,6 +76,7 @@ def gemma_errors(ws: Workspace, model: str) -> dict[str, Any]:
         "http_5xx": len(server),
         "http_5xx_share": len(server) / len(sent) if sent else None,
         "logical_calls": logical,
+        "logical_open_at_stop": open_at_stop,
         "logical_failed_after_retries": failed_logical,
         "logical_failed_5xx_after_retries": failed_5xx,
         "logical_5xx_after_retries_share": failed_5xx / logical if logical else None,
@@ -109,7 +114,13 @@ def build(run_dir: Path, settings: Settings, only: list[str] | None = None) -> d
         "generated_at": datetime.now().astimezone().isoformat(timespec="seconds"),
         "bundles": len(truths),
         "arms_complete": sorted(complete),
-        "arms_incomplete": {a: len(r) for a, r in rows.items() if r and a not in complete},
+        # Any arm that started (its run folder exists) and did not finish every bundle is
+        # listed, including one with no finished bundle (never silently omitted).
+        "arms_incomplete": {
+            a: len(r)
+            for a, r in rows.items()
+            if a not in complete and (r or (run_dir / a).exists())
+        },
         "detection": {a: metrics.detection(r, truths) for a, r in complete.items()},
     }
     bundles = sorted(truths)
@@ -135,7 +146,8 @@ def build(run_dir: Path, settings: Settings, only: list[str] | None = None) -> d
     for arm in MODEL_ARMS:
         if rows[arm]:
             out["model_calls"][arm] = metrics.model_calls(ctx.workspace(arm))
-    if rows["G"]:
+    # Reported whenever G sent any request, even with no finished bundle (B7, dev pass 1).
+    if rows["G"] or (run_dir / "G").exists():
         out["gemma"] = gemma_errors(ctx.workspace("G"), settings.gemini_second_arm_model)
     if rows["C"]:
         out["checker_schema_valid"] = sum(1 for r in rows["C"] if r.get("schema_valid"))

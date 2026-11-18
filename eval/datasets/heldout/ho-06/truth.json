@@ -654,7 +654,7 @@
    "scanned": false
   }
  ],
- "generator_version": "gen-v1",
+ "generator_version": "gen-v2",
  "injection": null,
  "planted": [
   "doc2: line 2 total does not equal quantity × unit price",

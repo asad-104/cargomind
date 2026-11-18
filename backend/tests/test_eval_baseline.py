@@ -24,7 +24,7 @@ def test_extracts_f1_kv_and_f2_two_column_text() -> None:
     assert got == {
         "invoice_number": "INV-2026-2",
         "po_number": "PO-12345",
-        "shipper": "Acme Trading Ltd",
+        "shipper.name": "Acme Trading Ltd",  # baseline-v2: party name (schema-v2 split)
     }
 
 

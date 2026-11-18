@@ -46,7 +46,7 @@ from cargomind.db.models import (
     ShipmentException,
 )
 from cargomind.pipeline.output import parse_output
-from cargomind.pipeline.prompts import extraction_image_v1, extraction_v1
+from cargomind.pipeline.prompts import extraction_image_v2, extraction_v2
 from cargomind.pipeline.prompts.data_block import DelimiterCollisionError
 from cargomind.pipeline.schemas import PAGE_SCHEMAS, SCHEMA_VERSION, json_schema, schema_name
 from cargomind.pipeline.types import DocType
@@ -448,7 +448,7 @@ def run_no_retry(ctx: ArmContext, model: str) -> list[dict[str, Any]]:
                             ResponseCache.attempt == 1,
                             ResponseCache.model == model,
                             ResponseCache.prompt_version.in_(
-                                [extraction_v1.PROMPT_VERSION, extraction_image_v1.PROMPT_VERSION]
+                                [extraction_v2.PROMPT_VERSION, extraction_image_v2.PROMPT_VERSION]
                             ),
                         )
                     )
@@ -632,9 +632,17 @@ def _whole_extract(
         except NonRetryable:
             return []
         parsed = parse_output(result.content, model_cls)
+        _mark_output(ws, result.model_call_id, parsed.ok, parsed.repairs)
         if parsed.ok and parsed.value is not None:
             return flatten(parsed.value)
     return []
+
+
+def _mark_output(ws: Workspace, model_call_id: str | None, ok: bool, repairs: list[str]) -> None:
+    """Record on the model call whether its answer was schema-valid (B6, dev pass 1)."""
+    with ws.container.session() as s:
+        results.mark_output(s, model_call_id, results.output_status(ok, repairs))
+        s.commit()
 
 
 def _with_nonce(build: Callable[[str], list[dict[str, str]]]) -> list[dict[str, str]]:
@@ -744,6 +752,7 @@ def run_checker(ctx: ArmContext, model: str) -> list[dict[str, Any]]:
             except NonRetryable:
                 break
             parsed = parse_output(result.content, prompts.CheckerAnswer)
+            _mark_output(ws, result.model_call_id, parsed.ok, parsed.repairs)
             if parsed.ok and isinstance(parsed.value, prompts.CheckerAnswer):
                 valid = True
                 for item in parsed.value.discrepancies:

@@ -210,7 +210,7 @@ def test_route_a_scanned_pdf_uses_ocr_text(app: Any, db_session: Session) -> Non
     assert all("inlineData" not in p for p in body["contents"][0]["parts"])
     gross = _fields(db_session, doc_id)["gross_weight"]
     assert gross.raw_value == "520.0 kg" and gross.excerpt_verified and not gross.uncertain
-    assert gross.prompt_version == "extract-v1" and gross.model == PRIMARY
+    assert gross.prompt_version == "extract-v2" and gross.model == PRIMARY
     assert gross.model_version == f"{PRIMARY}-v1"
 
 
@@ -256,7 +256,7 @@ def test_route_b_sends_image_and_verifies_against_ocr(app: Any, db_session: Sess
     assert base64.b64decode(parts[0]["inlineData"]["data"]).startswith(b"\x89PNG")
     assert "image" in body["systemInstruction"]["parts"][0]["text"]
     gross = _fields(db_session, doc_id)["gross_weight"]
-    assert gross.prompt_version == "extract-image-v1"
+    assert gross.prompt_version == "extract-image-v2"
     assert gross.excerpt_verified and not gross.uncertain
 
 

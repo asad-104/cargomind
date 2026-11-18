@@ -13,6 +13,7 @@ from cargomind.db.enums import FieldKind, ModelCallStatus
 from cargomind.db.models import ExtractedField, ModelCall
 from cargomind.pipeline import normalization as nz
 from cargomind.pipeline.schemas import field_kind
+from eval.oracle import schema_path
 from eval.stats import f1, wilson
 from eval.workspace import Workspace
 
@@ -74,7 +75,9 @@ def _truth_normalized(doc: dict[str, Any]) -> dict[tuple[int, str], str | None]:
     dates = [f["value"] for f in doc["fields"] if field_kind(f["path"]) == "date"]
     ctx = nz.DocContext(nz.infer_number_convention(raws), nz.infer_date_convention(dates))
     return {
-        (f["page"], f["path"]): nz.normalize(field_kind(f["path"]), f["value"], ctx).canonical
+        (f["page"], schema_path(f["path"])): nz.normalize(
+            field_kind(schema_path(f["path"])), f["value"], ctx
+        ).canonical
         for f in doc["fields"]
     }
 

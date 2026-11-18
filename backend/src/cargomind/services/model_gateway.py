@@ -16,7 +16,10 @@ Outcomes:
   always in evaluation mode) pause `daily_quota_exhausted` until midnight Pacific.
 - Monthly budget: pause `budget_exhausted` until next month (UTC).
 - Auth / free-tier verification / billing: pause with a visible reason, no resume time.
-- 5xx and timeouts: exponential backoff up to the cap, then `AttemptFailed`.
+- 5xx and timeouts: exponential backoff up to the cap, then the job pauses with
+  `model_unavailable` (B2, dev pass 1): a request that returned no output is never a
+  failed extraction attempt and never fails a document. The pause ends when the circuit
+  breaker clears, or after `model_unavailable_retry_seconds` if it is closed.
 - Safety block or 400 invalid request: `NonRetryable` (the page fails with the reason).
 - Model version differs from the verified version: pause `model_version_changed`.
 """
@@ -135,7 +138,12 @@ def tokens_used_this_month(session: Session, now: datetime) -> int:
 
 
 IMAGE_TILE_TOKENS = 258
-TEXT_MARGIN = 1.2
+#: Calibrated on dev pass 1 (2026-11-18; 223 text requests rebuilt offline and compared with
+#: provider-reported input tokens): actual / (chars/4 x 1.2) had median 1.18 and maximum
+#: 1.57 (page text 1.52, whole-document text 1.57, checker 1.29). 2.0 = 1.2 x 1.57 plus
+#: about 6% margin, so no observed text request is underestimated. Images are estimated
+#: separately by the tile rule, which overestimated by about 40% (ratio 0.71).
+TEXT_MARGIN = 2.0
 SMALL_IMAGE_MAX_SIDE = 384
 TILE_SIDE = 768
 #: Used only when an image's pixel size is unknown (conservative: 12 tiles).
@@ -159,11 +167,10 @@ def estimate_image_tokens(width: int | None, height: int | None) -> int:
 
 
 def estimate_input_tokens(request: ChatRequest) -> int:
-    """Rough pre-call estimate used only for budget and TPM reservation: about 4 characters
-    per token for text plus a 20% margin, and the tile rule per image (no margin). Recorded
-    usage always comes from the provider."""
+    """Conservative pre-call estimate used only for budget and TPM reservation: 4 characters
+    per token for text times TEXT_MARGIN (calibrated, see above), and the tile rule per
+    image. Recorded usage always comes from the provider."""
     chars = sum(len(m.get("content", "")) for m in request.messages)
-    # +20% margin: the 2026-11-16 feasibility test measured 9-18% more tokens than chars/4.
     text = math.ceil(chars / 4 * TEXT_MARGIN) + 1
     return text + sum(estimate_image_tokens(i.width, i.height) for i in request.images)
 
@@ -459,13 +466,15 @@ class ModelGateway:
                 if opened is not None:
                     log_event(logger, "model_circuit_open", logging.WARNING, model=model)
                     raise PauseJob(MODEL_UNAVAILABLE, opened) from exc
-                if (
-                    isinstance(exc, ServerError | ProviderTimeoutError)
-                    and transient_retries < self.settings.model_max_rate_limit_retries
-                ):
-                    self._sleep(self._backoff(transient_retries, exc.retry_after))
-                    transient_retries += 1
-                    continue
+                if isinstance(exc, ServerError | ProviderTimeoutError):
+                    if transient_retries < self.settings.model_max_rate_limit_retries:
+                        self._sleep(self._backoff(transient_retries, exc.retry_after))
+                        transient_retries += 1
+                        continue
+                    resume = self.breaker.check(model) or self._now() + timedelta(
+                        seconds=self.settings.model_unavailable_retry_seconds
+                    )
+                    raise PauseJob(MODEL_UNAVAILABLE, resume) from exc
                 raise AttemptFailed(exc.code) from exc
             latency = int((self._monotonic() - started) * 1000)
             self.breaker.record(model, False)

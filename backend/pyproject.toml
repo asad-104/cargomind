@@ -48,6 +48,7 @@ allowed-confusables = ["×"]
 "tests/test_review_export.py" = ["F811"]
 "tests/test_circuit_breaker.py" = ["F811"]
 "tests/test_overview_audit.py" = ["F811"]
+"tests/test_devpass1_fixes.py" = ["F811"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["cargomind", "eval"]

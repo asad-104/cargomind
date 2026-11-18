@@ -7,11 +7,17 @@ one status:
 
 - Match: equal after normalization, within tolerance
 - Mismatch: both present and different beyond tolerance (both values kept)
-- Missing value: present on one document, absent on the other
-- Not comparable: no defined comparison (e.g. quantity units differ)
+- Missing value: present on one document and absent on the other, where the other
+  document's pages were all read and the field is required for its document type
+  (REQUIRED_FIELDS, frozen with the pre-registration)
+- Not comparable: no defined comparison (e.g. quantity units differ), or the field is
+  absent from a document with a failed page (the value may be on that page; the
+  page-extraction-failure exception owns it)
 - Needs review: at least one value is uncertain (unless human-confirmed)
 
-Pairs where neither document has the field produce no result.
+Pairs where neither document has the field produce no result, and neither does an
+absence of a field that is not required on that document type. Parties are compared
+on their name only (`shipper.name`, `consignee.name`; the address is not reconciled).
 """
 
 from __future__ import annotations
@@ -23,9 +29,13 @@ from itertools import combinations
 
 from cargomind.pipeline.normalization import number_of
 from cargomind.pipeline.types import DocType, DocumentView, FieldRecord, RecStatus
-from cargomind.pipeline.view import has_field, list_values, scalar
+from cargomind.pipeline.view import list_values, scalar
 
-RULES_VERSION = "rec-rules-v1"
+RULES_VERSION = "rec-rules-v2"
+
+#: Field paths read for a reconciliation field when they differ from its name (schema-v2:
+#: parties are split into name and address, and only the name is reconciled).
+READ_PATHS: dict[str, str] = {"shipper": "shipper.name", "consignee": "consignee.name"}
 
 CI, PL, BL, PO, DI, SC = (
     DocType.commercial_invoice,
@@ -101,7 +111,7 @@ class _Side:
 
 
 def _scalar_side(view: DocumentView, name: str) -> _Side:
-    record = scalar(view, name).record
+    record = scalar(view, READ_PATHS.get(name, name)).record
     if record is None:
         return _Side(None, None, None, False, False, None)
     uncertain = record.uncertain and not record.human
@@ -183,13 +193,21 @@ def compare_pair(
         )
 
     if sa.present != sb.present:
-        missing_view = a if not sa.present else b
-        required = name in REQUIRED_FIELDS.get(missing_view.doc_type, frozenset())
-        reported = "not on the document" if not has_field(missing_view, name) else "no value"
+        missing_view, present_view = (a, b) if not sa.present else (b, a)
+        if missing_view.failed_pages:
+            pages = ", ".join(str(p) for p in sorted(missing_view.failed_pages))
+            return result(
+                RecStatus.not_comparable,
+                f"{name} cannot be compared: extraction failed on page {pages} of document "
+                f"{missing_view.document_id}",
+            )
+        if name not in REQUIRED_FIELDS.get(missing_view.doc_type, frozenset()):
+            return None  # absence of a field that is not required is not a discrepancy
         return result(
             RecStatus.missing_value,
-            f"{name} present on one document, {reported} on document {missing_view.document_id}",
-            required,
+            f"{name} is on document {present_view.document_id} but not on document "
+            f"{missing_view.document_id}, where it is required",
+            True,
         )
     if sa.uncertain or sb.uncertain:
         reasons = "; ".join(r for r in (sa.reason, sb.reason) if r) or "uncertain value"

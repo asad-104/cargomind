@@ -5,7 +5,11 @@ Canonical formats (stored as `normalized_value`):
 - quantity with unit: "1200 PCS"; count: integer string "12"
 - weight: kilograms as a decimal string, e.g. "1234.5" (always kg)
 - date: ISO "YYYY-MM-DD"; currency: ISO 4217 code; container: "MSCU1234565"
-- reference: case-folded, separators removed; party/place: case-folded, whitespace collapsed
+- reference: case-folded, separators removed
+- party name: NFKC, punctuation removed, whitespace collapsed, case-folded (no legal-suffix
+  rewriting: "Ltd" and "Limited" stay different)
+- place: reduced to port and country (the "City, Country" line of a block; text after a
+  "Port" / "Port of" word, so street parts before it are dropped), then as a party name
 
 Ambiguous input is never guessed: the result has `canonical=None`, `uncertain=True`
 and a reason. Examples: "1.234" or "1,234" with no document-level number
@@ -485,7 +489,40 @@ def normalize_reference(raw: str) -> Normalized:
 
 
 def normalize_name(raw: str) -> Normalized:
+    """Legacy (schema-v1) normalization for free-text names; kept for old rows."""
     text = re.sub(r"[\s,.;]+", " ", _clean(raw)).strip().casefold()
+    return Normalized(text or None, uncertain=not text, reason=None if text else "empty")
+
+
+def _letters_only(text: str) -> str:
+    """NFKC, punctuation removed, whitespace collapsed, case-folded."""
+    text = unicodedata.normalize("NFKC", text)
+    text = "".join(" " if unicodedata.category(ch).startswith("P") else ch for ch in text)
+    return " ".join(text.split()).casefold()
+
+
+def normalize_party_name(raw: str) -> Normalized:
+    """Party names compare by case, whitespace and punctuation only (B3, dev pass 1)."""
+    text = _letters_only(raw)
+    return Normalized(text or None, uncertain=not text, reason=None if text else "empty")
+
+
+_PORT_WORD = re.compile(r"\bport(?:\s+of)?\s+(?=\S)", re.IGNORECASE)
+
+
+def normalize_place(raw: str) -> Normalized:
+    """Places compare as port and country (B4, dev pass 1). The raw value is kept by the
+    caller. From a multi-line block, the first line with a comma ("City, Country") is
+    used; text after a "Port"/"Port of" word is kept, so street parts before it drop."""
+    lines = [line.strip() for line in unicodedata.normalize("NFKC", raw).splitlines()]
+    lines = [line for line in lines if line]
+    if not lines:
+        return Normalized(None, uncertain=True, reason="empty")
+    line = next((x for x in lines if "," in x), lines[0])
+    matches = list(_PORT_WORD.finditer(line))
+    if matches:
+        line = line[matches[-1].end() :]
+    text = _letters_only(line)
     return Normalized(text or None, uncertain=not text, reason=None if text else "empty")
 
 
@@ -510,8 +547,10 @@ def normalize(kind: str, raw: str | None, ctx: DocContext) -> Normalized:
             return canonical_container(raw)
         case "reference":
             return normalize_reference(raw)
-        case "party" | "place":
-            return normalize_name(raw)
+        case "party":
+            return normalize_party_name(raw)
+        case "place":
+            return normalize_place(raw)
         case _:
             return Normalized(_clean(raw))
 

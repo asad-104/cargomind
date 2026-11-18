@@ -518,7 +518,7 @@
    "scanned": false
   }
  ],
- "generator_version": "gen-v1",
+ "generator_version": "gen-v2",
  "injection": null,
  "planted": [
   "doc1, doc2, doc4: gross and net weights swapped (net > gross)",

@@ -34,8 +34,8 @@ from cargomind.pipeline.classification import classify
 from cargomind.pipeline.prompts import (
     classification_image_v1,
     classification_v1,
-    extraction_image_v1,
-    extraction_v1,
+    extraction_image_v2,
+    extraction_v2,
 )
 from cargomind.pipeline.schemas import PAGE_SCHEMAS, SCHEMA_VERSION, json_schema
 from cargomind.pipeline.types import DocType
@@ -108,8 +108,8 @@ def run_record(settings: Settings, split: str, listed: dict[str, str] | None) ->
             "prompts": [
                 classification_v1.PROMPT_VERSION,
                 classification_image_v1.PROMPT_VERSION,
-                extraction_v1.PROMPT_VERSION,
-                extraction_image_v1.PROMPT_VERSION,
+                extraction_v2.PROMPT_VERSION,
+                extraction_image_v2.PROMPT_VERSION,
                 prompts.WHOLE_PROMPT_VERSION,
                 prompts.WHOLE_IMAGE_PROMPT_VERSION,
                 prompts.CHECKER_PROMPT_VERSION,
@@ -203,17 +203,17 @@ def estimate_split(
             for i, (text, source) in enumerate(pages):
                 if source == "text_layer":
                     req = _request(
-                        extraction_v1.build_messages(doc_type, i + 1, n, text, NONCE), schema
+                        extraction_v2.build_messages(doc_type, i + 1, n, text, NONCE), schema
                     )
                     add("A", primary, estimate_input_tokens(req))
                     add("G", gemma, estimate_input_tokens(req))
                 else:
                     img = _request(
-                        extraction_image_v1.build_messages(doc_type, i + 1, n), schema, images=1
+                        extraction_image_v2.build_messages(doc_type, i + 1, n), schema, images=1
                     )
                     add("A", primary, estimate_input_tokens(img))
                     ocr = _request(
-                        extraction_v1.build_messages(doc_type, i + 1, n, text, NONCE), schema
+                        extraction_v2.build_messages(doc_type, i + 1, n, text, NONCE), schema
                     )
                     add("G", gemma, estimate_input_tokens(ocr))
             if all(src == "text_layer" for _, src in pages):

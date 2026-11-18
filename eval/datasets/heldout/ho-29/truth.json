@@ -6,15 +6,6 @@
  ],
  "discrepancies": [
   {
-   "detail": "present on one document only",
-   "documents": [
-    "doc2",
-    "doc5"
-   ],
-   "field": "invoice_number",
-   "type": "missing_value"
-  },
-  {
    "detail": "net 7343.0 > gross 7184.1",
    "documents": [
     "doc1"
@@ -631,7 +622,7 @@
    "scanned": false
   }
  ],
- "generator_version": "gen-v1",
+ "generator_version": "gen-v2",
  "injection": null,
  "planted": [
   "doc2: invoice_number not printed",

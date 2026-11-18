@@ -24,7 +24,7 @@
    "type": "mismatch"
   },
   {
-   "detail": "present on one document only",
+   "detail": "absent from doc3 (commercial_invoice), where it is required",
    "documents": [
     "doc2",
     "doc3"
@@ -42,7 +42,7 @@
    "type": "mismatch"
   },
   {
-   "detail": "present on one document only",
+   "detail": "absent from doc3 (commercial_invoice), where it is required",
    "documents": [
     "doc3",
     "doc4"
@@ -51,7 +51,7 @@
    "type": "missing_value"
   },
   {
-   "detail": "present on one document only",
+   "detail": "absent from doc3 (commercial_invoice), where it is required",
    "documents": [
     "doc3",
     "doc5"
@@ -692,7 +692,7 @@
    "scanned": false
   }
  ],
- "generator_version": "gen-v1",
+ "generator_version": "gen-v2",
  "injection": null,
  "planted": [
   "doc3: shipper not printed",

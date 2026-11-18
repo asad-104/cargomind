@@ -37,7 +37,6 @@ from cargomind.db.enums import ModelCallStatus
 from cargomind.db.models import ModelCall
 from cargomind.db.session import make_engine, make_session_factory
 from cargomind.services.model_gateway import (
-    AttemptFailed,
     CallContext,
     ModelGateway,
     PauseJob,
@@ -428,15 +427,19 @@ def test_quota_and_auth_pause(gateway_env: Any, error: Exception, reason: str) -
     assert _calls(factory)[0].error_code == reason
 
 
-def test_timeout_is_a_failed_attempt(gateway_env: Any) -> None:
+def test_timeout_pauses_with_model_unavailable(gateway_env: Any) -> None:
+    """B2 (dev pass 1): timeouts are retried with backoff, then the job pauses; a timeout is
+    never a failed extraction attempt."""
+    from cargomind.services.model_gateway import MODEL_UNAVAILABLE, PauseJob
+
     def slow(r: ChatRequest) -> ChatResult:
         raise ProviderTimeoutError("t")
 
-    gw, factory, _ = gateway_env(FakeModelAdapter(slow))
-    with pytest.raises(AttemptFailed) as info:
+    gw, factory, _ = gateway_env(FakeModelAdapter(slow), model_breaker_window=100)
+    with pytest.raises(PauseJob) as info:
         gw.chat(_request(), CTX)
-    assert info.value.error_code == "timeout"
-    assert _calls(factory)[0].status == ModelCallStatus.timeout
+    assert info.value.reason == MODEL_UNAVAILABLE
+    assert {c.status for c in _calls(factory)} == {ModelCallStatus.timeout}
 
 
 def test_next_month_start() -> None:

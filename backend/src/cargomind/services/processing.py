@@ -34,7 +34,7 @@ from datetime import datetime
 from pathlib import Path
 
 from PIL import Image
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 
 from cargomind.adapters.model.base import ChatRequest, ImagePart
 from cargomind.adapters.text.tesseract import (
@@ -61,8 +61,8 @@ from cargomind.pipeline.output import parse_output
 from cargomind.pipeline.prompts import (
     classification_image_v1,
     classification_v1,
-    extraction_image_v1,
-    extraction_v1,
+    extraction_image_v2,
+    extraction_v2,
 )
 from cargomind.pipeline.prompts.data_block import DelimiterCollisionError
 from cargomind.pipeline.reconciliation import ReconciliationConfig
@@ -345,6 +345,9 @@ class PipelineHandler:
     # --- model calls ---
 
     def _document_calls(self, ctx: JobContext) -> int:
+        """Calls that count against the per-document budget (ADR 0014). Requests that
+        returned no output because of a provider 5xx or a timeout do not count (B2, dev
+        pass 1); the gateway pauses the job on those instead."""
         with self.container.session() as session:
             return int(
                 session.scalar(
@@ -353,8 +356,30 @@ class PipelineHandler:
                     .where(
                         ModelCall.job_id == ctx.job_id,
                         ModelCall.status.not_in(
-                            [ModelCallStatus.rate_limited, ModelCallStatus.cache_hit]
+                            [
+                                ModelCallStatus.rate_limited,
+                                ModelCallStatus.cache_hit,
+                                ModelCallStatus.timeout,
+                            ]
                         ),
+                        or_(ModelCall.error_code.is_(None), ModelCall.error_code != "server_error"),
+                    )
+                )
+                or 0
+            )
+
+    def _page_attempts(self, ctx: JobContext, page: int) -> int:
+        """Earlier attempts on this page in this job that returned output (an invalid
+        answer). Counted from stored calls, so a pause and resume never reset the budget."""
+        with self.container.session() as session:
+            return int(
+                session.scalar(
+                    select(func.count())
+                    .select_from(ModelCall)
+                    .where(
+                        ModelCall.job_id == ctx.job_id,
+                        ModelCall.page == page,
+                        ModelCall.status == ModelCallStatus.succeeded,
                     )
                 )
                 or 0
@@ -449,9 +474,9 @@ class PipelineHandler:
         model_cls = PAGE_SCHEMAS[doc_type]
         schema = json_schema(model_cls)
         prompt_version = (
-            extraction_image_v1.PROMPT_VERSION if use_image else extraction_v1.PROMPT_VERSION
+            extraction_image_v2.PROMPT_VERSION if use_image else extraction_v2.PROMPT_VERSION
         )
-        attempts = 0
+        attempts = self._page_attempts(ctx, page)
         last_error = "no attempt made"
         while True:
             decision = budget_rules.may_extract(
@@ -462,11 +487,11 @@ class PipelineHandler:
                 return
             attempts += 1
             if use_image:
-                messages = extraction_image_v1.build_messages(doc_type, page, page_count)
+                messages = extraction_image_v2.build_messages(doc_type, page, page_count)
                 images: tuple[ImagePart, ...] = (self._page_image(doc, page - 1),)
             else:
                 messages = self._messages(
-                    lambda n: extraction_v1.build_messages(doc_type, page, page_count, text, n)
+                    lambda n: extraction_v2.build_messages(doc_type, page, page_count, text, n)
                 )
                 images = ()
             request = ChatRequest(

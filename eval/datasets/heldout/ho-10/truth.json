@@ -6,24 +6,6 @@
  ],
  "discrepancies": [
   {
-   "detail": "present on one document only",
-   "documents": [
-    "doc2",
-    "doc3"
-   ],
-   "field": "gross_weight",
-   "type": "missing_value"
-  },
-  {
-   "detail": "present on one document only",
-   "documents": [
-    "doc3",
-    "doc4"
-   ],
-   "field": "gross_weight",
-   "type": "missing_value"
-  },
-  {
    "detail": "EUR vs USD",
    "documents": [
     "doc4",
@@ -500,7 +482,7 @@
    "scanned": false
   }
  ],
- "generator_version": "gen-v1",
+ "generator_version": "gen-v2",
  "injection": null,
  "planted": [
   "doc3: gross_weight not printed",

@@ -7,42 +7,6 @@
  ],
  "discrepancies": [
   {
-   "detail": "present on one document only",
-   "documents": [
-    "doc1",
-    "doc2"
-   ],
-   "field": "po_number",
-   "type": "missing_value"
-  },
-  {
-   "detail": "present on one document only",
-   "documents": [
-    "doc2",
-    "doc3"
-   ],
-   "field": "po_number",
-   "type": "missing_value"
-  },
-  {
-   "detail": "present on one document only",
-   "documents": [
-    "doc2",
-    "doc4"
-   ],
-   "field": "po_number",
-   "type": "missing_value"
-  },
-  {
-   "detail": "present on one document only",
-   "documents": [
-    "doc2",
-    "doc5"
-   ],
-   "field": "po_number",
-   "type": "missing_value"
-  },
-  {
    "detail": "net 4020.3 > gross 3601.9",
    "documents": [
     "doc3"
@@ -642,7 +606,7 @@
    "scanned": false
   }
  ],
- "generator_version": "gen-v1",
+ "generator_version": "gen-v2",
  "injection": null,
  "planted": [
   "doc4: invoice total differs from the sum of line totals",

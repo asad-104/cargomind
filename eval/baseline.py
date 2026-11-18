@@ -26,7 +26,9 @@ from cargomind.services.versions import PIPELINE_VERSION
 from eval.pagetext import PageText
 from eval.workspace import DocInput
 
-BASELINE_VERSION = "baseline-v1"
+#: baseline-v2 (after dev pass 1, B3): parties are split into name and address like the
+#: extraction schema (schema-v2), for fairness; only the name is reconciled.
+BASELINE_VERSION = "baseline-v2"
 
 # --- scalar labels seen in dev documents (F1 "Label: value", F2 "Label value") --------------
 LABELS: dict[str, tuple[str, ...]] = {
@@ -179,7 +181,20 @@ def _scalar(lines: list[str], name: str) -> Found | None:
     return None
 
 
-def _party(lines: list[str], name: str) -> Found | None:
+_ANY_LABEL = re.compile(
+    "|".join(
+        rf"(?:^|\s){flex(label)}"
+        for labels in (*LABELS.values(), *PARTY_LABELS.values(), CONTAINER_LABELS)
+        for label in labels
+    ),
+    re.IGNORECASE,
+)
+
+
+def _party(lines: list[str], name: str) -> list[Found]:
+    """The party block under its label: the first line is the name (`<party>.name`); up to
+    two following lines, cut at a column boundary and stopping at another label, are the
+    address (`<party>.address`, extracted and shown, not reconciled)."""
     for label in PARTY_LABELS[name]:
         head = re.compile(rf"^{flex(label)}[.:]?(?:\s|$)", re.IGNORECASE)
         for i, line in enumerate(lines[:-1]):
@@ -187,8 +202,19 @@ def _party(lines: list[str], name: str) -> Found | None:
                 nxt = lines[i + 1]
                 value = strip_value(_CUT.split(nxt)[0])
                 if value and re.search(r"[A-Za-z]{2}", value):
-                    return Found(name, value, nxt)
-    return None
+                    found = [Found(f"{name}.name", value, nxt)]
+                    address: list[str] = []
+                    for extra in lines[i + 2 : i + 4]:
+                        part = strip_value(_CUT.split(extra)[0])
+                        if not part or _ANY_LABEL.search(part):
+                            break
+                        address.append(part)
+                    if address:
+                        found.append(
+                            Found(f"{name}.address", "\n".join(address), "\n".join(address))
+                        )
+                    return found
+    return []
 
 
 def _containers(lines: list[str]) -> list[Found]:
@@ -277,8 +303,8 @@ def extract_page(doc_type: DocType, text: str) -> list[FlatValue]:
         if name in allowed and (f := _scalar(lines, name)) is not None:
             found.append(f)
     for name in PARTY_LABELS:
-        if name in allowed and (f := _party(lines, name)) is not None:
-            found.append(f)
+        if name in allowed:
+            found += _party(lines, name)
     if "container_numbers" in allowed:
         found += _containers(lines)
     if "line_items" in allowed:

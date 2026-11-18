@@ -528,7 +528,7 @@ def test_csv_export_columns_rows_and_escaping(e2e: Any) -> None:
     rows = list(csv.reader(io.StringIO(response.text)))
     assert tuple(rows[0]) == CSV_COLUMNS
     assert len(rows) - 1 == len(client.get(f"/api/v1/documents/{pl}/fields").json())
-    shipper = [r for r in rows[1:] if r[CSV_COLUMNS.index("field_path")] == "shipper"]
+    shipper = [r for r in rows[1:] if r[CSV_COLUMNS.index("field_path")] == "shipper.name"]
     assert shipper and all(r[CSV_COLUMNS.index("value")].startswith("'=") for r in shipper)
     assert_error_shape(client.get(f"/api/v1/shipments/{sid}/export?format=xml"), 422)
 

@@ -12,7 +12,7 @@ pytestmark = pytest.mark.unit
 def test_structure_counts_match_dev_truth() -> None:
     struct = simulate.structure("dev")
     assert len(struct) == 20
-    assert sum(k for k, _ in struct) == 70  # dev ground-truth keys
+    assert sum(k for k, _ in struct) == 63  # dev ground-truth keys (truth-v2; 70 under truth-v1)
 
 
 def test_simulation_is_seeded_and_narrows_with_better_arms() -> None:
