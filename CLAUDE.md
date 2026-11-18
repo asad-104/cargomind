@@ -108,9 +108,9 @@ PDF, PNG, JPEG only. Magic-byte validation (not extension or MIME alone), size a
 - Design is done in code. One source-of-truth token file: colour roles with light and dark values, type scale in rem, radii, spacing, elevation, motion durations and easings. Theming through CSS variables.
 - Styling: CSS Modules + CSS variables. A script test fails on hardcoded colours or sizes outside the token file.
 - The brand light blue is for fills and non-text only. Text and icons on light surfaces use a darker brand-ink token that meets 4.5:1. Pastel badges are checked the same way; contrast is computed from tokens in a test.
-- Inter is self-hosted (OFL woff2 files); no external font or CDN requests.
+- Font stack: `-apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif`. Apple devices render the system font legitimately; everyone else gets self-hosted Inter (OFL woff2 files). Never bundle SF Pro or SF Symbols (not licensed for web use); no external font or CDN requests.
 - A dev-only `/design` route shows every component in every state (default, hover, focus, disabled, loading, empty, error) in both themes.
-- Visual direction: clean light theme with matching dark theme; black/white neutrals at fixed opacity steps; black as the primary action colour; one light-blue brand colour; a small pastel secondary set; three background and three surface levels; soft grey surfaces with large radii; Inter only (12/14/16/18/24/32/48/64, regular and semibold); open-licensed icons (Lucide). Never copy third-party kit files, components, icons, illustrations or layouts.
+- Visual direction: the feel of Apple's own macOS apps (Mail, Finder, Notes, Settings), with SnowUI as the structural reference only (layout, palette roles, cards, tables). Clean light theme with matching dark theme; black/white neutrals at fixed opacity steps; one calm system-blue-style accent for primary actions, selection, focus and active states (a black/white "contrast" button stays available for neutral high-emphasis actions; ADR 0031); one light-blue brand colour for fills; a small pastel secondary set; three background and three surface levels; soft grey surfaces with large radii; the font stack above (12/14/16/18/24/32/48/64, regular and semibold); open-licensed icons (Lucide) at a thin stroke. Never copy third-party kit files, components, icons, illustrations or layouts, and never Apple assets.
 - Denser than a typical marketing dashboard: compact tables and field lists; Document Inspection uses three panes (source preview, extracted fields, evidence and validation). The right panel is evidence/exception context.
 - **Accessibility:** contrast measured at 4.5:1 for text and 3:1 for large text and UI borders; status shown as dot or badge plus text, never colour alone; keyboard navigation; visible focus; labelled controls; `prefers-reduced-motion` respected.
 - **Motion:** purposeful and fast — 120–200 ms micro-interactions, up to ~300 ms panels, one or two easings, enter and exit mirrored, animate `transform`/`opacity` only, no layout shift, no motion implying activity that is not happening. CSS first; a motion library only with an ADR.
@@ -130,12 +130,21 @@ Every future session follows these. Visual claims must be verified by screenshot
 - Status always dot or badge plus text; focus always visible; every control has an accessible name.
 - No gradients on data, no decorative illustration copied from anywhere, no fake activity; demo data clearly labelled.
 
+**Apple-quality standards** (macOS Mail, Finder, Notes, Settings as the target feel: calm, precise, physical; Apple's Human Interface Guidelines may be read for principles only, never copied):
+- Typography: the system font on Apple devices, Inter elsewhere; letter-spacing −0.01em at 24–32px and −0.02em at 48px and above; tabular numbers for all data.
+- Materials: translucent "vibrancy" surfaces (semi-transparent background plus `backdrop-filter` blur and saturate) for the top bar, sidebar, command palette, menus, popovers and toasts, with an opaque fallback when unsupported or under `prefers-reduced-transparency`. Never behind large scrolling tables. Scrolling must stay smooth on the 8 GB development Mac.
+- Depth and lines: hairline separators (0.5px on high-DPI screens, 1px otherwise); layered soft shadows (2–3 faint layers, never one dark shadow); in dark mode, surfaces get slightly lighter as they elevate.
+- Accent: one calm system-blue-style accent for selection, the focus ring (a soft glow), primary actions and active states. Contrast tests cover it in both themes.
+- Controls: segmented control; toggle with a springing knob; pill buttons; macOS-style selection highlight in lists and tables; Lucide icons at a thinner stroke matched to the type weight.
+- Density: tables and Document Inspection follow Mail/Finder density — compact rows, clear hierarchy, quiet chrome.
+
 **Motion spec** (springy, interruptible, continuous, restrained):
 - Durations: instant 0, fast 120ms, base 200ms, panel 280ms, emphasized 400ms (large transitions only).
-- Easing: standard `cubic-bezier(0.2, 0, 0, 1)`; spring curves via CSS `linear()` approximating a critically damped spring, plus one gentle-bounce spring (bounce only for drawers and toasts, never on data).
+- Easing: standard `cubic-bezier(0.2, 0, 0, 1)`; spring curves via CSS `linear()` approximating a critically damped spring, plus one gentle-bounce spring (bounce only for sheets, drawers, toasts and the toggle knob, never on data).
 - Interruptible: CSS transitions (not keyframes) for state changes, so reversing mid-way is smooth.
 - Continuity: View Transitions API for route changes and shared elements (e.g. shipment row → shipment detail header, field row → evidence panel), with a graceful fallback.
 - Micro-interactions: hover changes tone or elevation only (no layout shift); press scales to 0.97–0.98; the focus ring animates in; the tab underline glides; table row selection and expansion animate via transform or clip where possible; toasts and drawers spring in and mirror out; list entrance stagger ≤ 30ms per item, at most 8 items, first load only.
+- Sheets and drawers slide in on a spring. While a modal or sheet is open, the app content behind scales to about 0.98 and dims slightly, and restores on close (disabled under reduced motion). Popovers and menus scale from their anchor point. Everything stays interruptible.
 - Numbers animate only when real data changes (never count up on load); no motion implying activity that is not happening; skeletons match the final layout.
 - Only `transform` and `opacity` animate (plus `clip-path` where needed); 60 fps on the 8 GB development Mac; no layout thrash.
 - `prefers-reduced-motion`: movement becomes instant or opacity-only; View Transitions disabled.
