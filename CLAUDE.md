@@ -2,7 +2,7 @@
 
 Read this file fully at the start of every session. It is the source of truth for how work is done in this repo.
 
-**Current phase:** 4a — dataset, baseline, harness (offline).
+**Current phase:** 5a — design system. (Dev pass 1 of Phase 4b is on hold; nothing under `eval/` runs until the user says "resume dev pass 1 now".)
 
 ## Phases
 
@@ -19,7 +19,9 @@ Each phase ends with a written report and stops until explicit go-ahead.
 | 4a | Synthetic generator, oracle check, deterministic baseline, evaluation runner and scoring, CI-width simulation (offline, no model calls) | Held-out set generated and hashed; oracle F1 = 1.0 on dev; `--estimate` printed; pre-registration draft updated |
 | 4b | Approved dev runs (live, within stated caps) | Dev results recorded; stopping rules applied |
 | 4c | Pre-registration frozen | Manifest hash, prompts, schemas, tolerances, tables, baseline and seed committed and tagged; held-out run stays in Phase 7 |
-| 5 | Frontend: tokens + `/design` gallery first, then all screens, recorded mode | Screens connected to the real API; states and a11y checked |
+| 5a | Frontend design system: tokens, components, motion, dev-only `/design` gallery (no backend changes) | Every component in every state in both themes; contrast and token checks pass; visual baselines committed; craft checklist verified by screenshots |
+| 5b | Screens on the real API | Screens connected to the real API; real loading, empty, error and success states |
+| 5c | Recorded mode, accessibility, polish | Recorded mode labelled; a11y checks; motion and craft checklist re-verified |
 | 6 | Integration, failure-path and injection tests, security hardening, a11y checks | Production checklist met or gaps documented |
 | 7 | Single held-out run, eval report, CI Docker build, gitleaks, publish (with approval) | Repo public only after approval |
 
@@ -113,6 +115,31 @@ PDF, PNG, JPEG only. Magic-byte validation (not extension or MIME alone), size a
 - **Accessibility:** contrast measured at 4.5:1 for text and 3:1 for large text and UI borders; status shown as dot or badge plus text, never colour alone; keyboard navigation; visible focus; labelled controls; `prefers-reduced-motion` respected.
 - **Motion:** purposeful and fast — 120–200 ms micro-interactions, up to ~300 ms panels, one or two easings, enter and exit mirrored, animate `transform`/`opacity` only, no layout shift, no motion implying activity that is not happening. CSS first; a motion library only with an ADR.
 - Real API states everywhere (loading, empty, error, success). No buttons that do nothing. Demo data clearly labelled. Show only metrics computable from real or labelled demo data.
+
+## Craft and motion standards
+
+Every future session follows these. Visual claims must be verified by screenshots taken and inspected in that session; never claim a visual result that was not looked at.
+
+**Craft checklist** (each item verified by screenshot):
+- Pixel alignment to the 4px grid; consistent radii; optical alignment of icons with text; no orphan widths or uneven gutters.
+- Typographic hierarchy: at most 3 sizes per view region; tabular numbers in tables; truncation with a tooltip, never overflow.
+- Dense mode for tables and field lists without losing legibility; sticky table headers; keyboard row navigation.
+- Every component has designed default, hover, focus, active, disabled, loading, empty, error and selected states, in light and dark with visual parity.
+- ⌘K command palette (navigation targets); keyboard shortcuts shown with Kbd.
+- Zero layout shift on load and on state change; skeletons sized like the final content.
+- Status always dot or badge plus text; focus always visible; every control has an accessible name.
+- No gradients on data, no decorative illustration copied from anywhere, no fake activity; demo data clearly labelled.
+
+**Motion spec** (springy, interruptible, continuous, restrained):
+- Durations: instant 0, fast 120ms, base 200ms, panel 280ms, emphasized 400ms (large transitions only).
+- Easing: standard `cubic-bezier(0.2, 0, 0, 1)`; spring curves via CSS `linear()` approximating a critically damped spring, plus one gentle-bounce spring (bounce only for drawers and toasts, never on data).
+- Interruptible: CSS transitions (not keyframes) for state changes, so reversing mid-way is smooth.
+- Continuity: View Transitions API for route changes and shared elements (e.g. shipment row → shipment detail header, field row → evidence panel), with a graceful fallback.
+- Micro-interactions: hover changes tone or elevation only (no layout shift); press scales to 0.97–0.98; the focus ring animates in; the tab underline glides; table row selection and expansion animate via transform or clip where possible; toasts and drawers spring in and mirror out; list entrance stagger ≤ 30ms per item, at most 8 items, first load only.
+- Numbers animate only when real data changes (never count up on load); no motion implying activity that is not happening; skeletons match the final layout.
+- Only `transform` and `opacity` animate (plus `clip-path` where needed); 60 fps on the 8 GB development Mac; no layout thrash.
+- `prefers-reduced-motion`: movement becomes instant or opacity-only; View Transitions disabled.
+- A motion library (`motion`) only with an ADR showing that a specific animation cannot be done cleanly with CSS transitions, `linear()` springs or the View Transitions API.
 
 ## Quality bar
 
