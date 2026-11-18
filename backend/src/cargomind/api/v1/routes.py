@@ -12,7 +12,16 @@ from cargomind.api.deps import ContainerDep, SessionDep
 from cargomind.api.v1 import schemas
 from cargomind.api.v1.uploads import stream_upload
 from cargomind.db.enums import ExceptionStatus, JobStatus, Severity
-from cargomind.services import export, fields, ingestion, jobs, reads, review, shipments
+from cargomind.services import (
+    export,
+    fields,
+    ingestion,
+    jobs,
+    reads,
+    review,
+    shipments,
+    thumbnails,
+)
 from cargomind.services.errors import AppError
 
 router = APIRouter(prefix="/api/v1")
@@ -121,6 +130,30 @@ async def upload_document(
     if document["status"] == "queued":
         container.notify_job_enqueued()
     return document
+
+
+@router.get(
+    "/documents/{document_id}/pages/{page}/thumbnail",
+    tags=["documents"],
+    response_class=Response,
+    responses={200: {"content": {"image/png": {}}}, 304: {"description": "Not modified"}},
+)
+def get_page_thumbnail(
+    document_id: str, page: int, request: Request, session: SessionDep, container: ContainerDep
+) -> Response:
+    """A small PNG of one page, rendered in the sandbox (AC-88). Read-only."""
+    thumb = thumbnails.page_thumbnail(
+        session, container.storage, container.settings, document_id, page
+    )
+    headers = {
+        "ETag": thumb.etag,
+        "Cache-Control": "private, max-age=86400",
+        "X-Content-Type-Options": "nosniff",
+        "Content-Security-Policy": "sandbox; default-src 'none'",
+    }
+    if request.headers.get("if-none-match") == thumb.etag:
+        return Response(status_code=304, headers=headers)
+    return Response(content=thumb.png, media_type="image/png", headers=headers)
 
 
 @router.get("/documents/{document_id}", response_model=schemas.DocumentOut, tags=["documents"])
