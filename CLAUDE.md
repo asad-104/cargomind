@@ -2,7 +2,7 @@
 
 Read this file fully at the start of every session. It is the source of truth for how work is done in this repo.
 
-**Current phase:** 5a — design system. (Dev pass 1 of Phase 4b is on hold; nothing under `eval/` runs until the user says "resume dev pass 1 now".)
+**Current phase:** 5a.2 — Apple-grade polish (shell and Home) before 5b. (Dev pass 1 of Phase 4b is on hold; nothing under `eval/` runs until the user says "resume dev pass 1 now".)
 
 ## Phases
 
@@ -20,6 +20,7 @@ Each phase ends with a written report and stops until explicit go-ahead.
 | 4b | Approved dev runs (live, within stated caps) | Dev results recorded; stopping rules applied |
 | 4c | Pre-registration frozen | Manifest hash, prompts, schemas, tolerances, tables, baseline and seed committed and tagged; held-out run stays in Phase 7 |
 | 5a | Frontend design system: tokens, components, motion, dev-only `/design` gallery (no backend changes) | Every component in every state in both themes; contrast and token checks pass; visual baselines committed; craft checklist verified by screenshots |
+| 5a.2 | Apple-grade polish: macOS-proportioned shell, Home on the real API (read-only `GET /audit`, `GET /overview`) | Shell and Home shot in both themes at 1440×900, 1280×800 and 2×; empty, loading, populated and error states; motion checks pass; screenshots inspected |
 | 5b | Screens on the real API | Screens connected to the real API; real loading, empty, error and success states |
 | 5c | Recorded mode, accessibility, polish | Recorded mode labelled; a11y checks; motion and craft checklist re-verified |
 | 6 | Integration, failure-path and injection tests, security hardening, a11y checks | Production checklist met or gaps documented |
@@ -110,7 +111,7 @@ PDF, PNG, JPEG only. Magic-byte validation (not extension or MIME alone), size a
 - The brand light blue is for fills and non-text only. Text and icons on light surfaces use a darker brand-ink token that meets 4.5:1. Pastel badges are checked the same way; contrast is computed from tokens in a test.
 - Font stack: `-apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif`. Apple devices render the system font legitimately; everyone else gets self-hosted Inter (OFL woff2 files). Never bundle SF Pro or SF Symbols (not licensed for web use); no external font or CDN requests.
 - A dev-only `/design` route shows every component in every state (default, hover, focus, disabled, loading, empty, error) in both themes.
-- Visual direction: the feel of Apple's own macOS apps (Mail, Finder, Notes, Settings), with SnowUI as the structural reference only (layout, palette roles, cards, tables). Clean light theme with matching dark theme; black/white neutrals at fixed opacity steps; one calm system-blue-style accent for primary actions, selection, focus and active states (a black/white "contrast" button stays available for neutral high-emphasis actions; ADR 0031); one light-blue brand colour for fills; a small pastel secondary set; three background and three surface levels; soft grey surfaces with large radii; the font stack above (12/14/16/18/24/32/48/64, regular and semibold); open-licensed icons (Lucide) at a thin stroke. Never copy third-party kit files, components, icons, illustrations or layouts, and never Apple assets.
+- Visual direction: the feel of Apple's own macOS apps (Mail, Finder, Notes, Settings), with SnowUI as the structural reference only (layout, palette roles, cards, tables). Clean light theme with matching dark theme; black/white neutrals at fixed opacity steps; one calm system-blue-style accent for primary actions, selection, focus and active states (a black/white "contrast" button stays available for neutral high-emphasis actions; ADR 0031); one light-blue brand colour for fills; a small pastel secondary set; three background and three surface levels; soft grey surfaces with large radii; the font stack above (12/14/16/18/24/32/48/64, plus 11 and 13 for macOS app chrome; regular and semibold); open-licensed icons (Lucide) at a thin stroke. Never copy third-party kit files, components, icons, illustrations or layouts, and never Apple assets.
 - Denser than a typical marketing dashboard: compact tables and field lists; Document Inspection uses three panes (source preview, extracted fields, evidence and validation). The right panel is evidence/exception context.
 - **Accessibility:** contrast measured at 4.5:1 for text and 3:1 for large text and UI borders; status shown as dot or badge plus text, never colour alone; keyboard navigation; visible focus; labelled controls; `prefers-reduced-motion` respected.
 - **Motion:** purposeful and fast — 120–200 ms micro-interactions, up to ~300 ms panels, one or two easings, enter and exit mirrored, animate `transform`/`opacity` only, no layout shift, no motion implying activity that is not happening. CSS first; a motion library only with an ADR.
@@ -130,10 +131,16 @@ Every future session follows these. Visual claims must be verified by screenshot
 - Status always dot or badge plus text; focus always visible; every control has an accessible name.
 - No gradients on data, no decorative illustration copied from anywhere, no fake activity; demo data clearly labelled.
 
+**Two design languages** (ADR 0032):
+- **Home** uses the apple.com language: large confident type (hero 48–64px semibold, tracking −0.02 to −0.03em, at most about two lines), generous space, a bento grid of real entry points (24px tile radius, quiet surfaces, one idea per tile), and sections revealed once on scroll. apple.com may be studied for principles only; never copy its layouts, images, wording, icons, fonts or logos, and keep any reference screenshots out of the repo.
+- **Working screens** (shipments, inspection, exceptions, review) use the macOS app language: dense and calm. Chrome text is 13px (sidebar items, toolbar, dense tables and body), sidebar section headers are 11px semibold secondary, and page titles are 22–26px semibold at −0.01em. The sidebar is a full-height translucent tinted layer with 28px rows, 16px accent icons and an 8px-radius selection pill that glides. The toolbar is 52px, and its material and hairline appear only after content scrolls under it, where the large page title collapses into the toolbar title. The right inspector is hidden until something is selected, springs in, and is resizable with a remembered width. Toolbar icon buttons have no fill at rest.
+
+**Imagery** (ADR 0033): the product is the image. Use real components and real data: page thumbnails rendered from uploaded documents, live mini-previews in tiles, and a hero shot exported from a DEV synthetic bundle and labelled "Synthetic example" (never held-out data, never invented values). No stock photos, no AI-generated or 3D decorative art, no third-party images. The logo is our own SVG mark.
+
 **Apple-quality standards** (macOS Mail, Finder, Notes, Settings as the target feel: calm, precise, physical; Apple's Human Interface Guidelines may be read for principles only, never copied):
 - Typography: the system font on Apple devices, Inter elsewhere; letter-spacing −0.01em at 24–32px and −0.02em at 48px and above; tabular numbers for all data.
 - Materials: translucent "vibrancy" surfaces (semi-transparent background plus `backdrop-filter` blur and saturate) for the top bar, sidebar, command palette, menus, popovers and toasts, with an opaque fallback when unsupported or under `prefers-reduced-transparency`. Never behind large scrolling tables. Scrolling must stay smooth on the 8 GB development Mac.
-- Depth and lines: hairline separators (0.5px on high-DPI screens, 1px otherwise); layered soft shadows (2–3 faint layers, never one dark shadow); in dark mode, surfaces get slightly lighter as they elevate.
+- Depth and lines: hairline separators (0.5px on high-DPI screens, 1px otherwise; drawn with the `--hairline-*` inset-shadow tokens, because Chromium snaps sub-pixel borders up to 1px); layered soft shadows (2–3 faint layers, never one dark shadow); in dark mode, surfaces get slightly lighter as they elevate.
 - Accent: one calm system-blue-style accent for selection, the focus ring (a soft glow), primary actions and active states. Contrast tests cover it in both themes.
 - Controls: segmented control; toggle with a springing knob; pill buttons; macOS-style selection highlight in lists and tables; Lucide icons at a thinner stroke matched to the type weight.
 - Density: tables and Document Inspection follow Mail/Finder density — compact rows, clear hierarchy, quiet chrome.
