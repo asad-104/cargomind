@@ -25,12 +25,15 @@ function rawVsNormalized(f: Field): string {
 function FieldButton({
   field,
   selected,
+  tabStop,
   onSelect,
   children,
   className,
 }: {
   field: Field;
   selected: boolean;
+  /** The pane's single tab stop: the selected field, or the first one. */
+  tabStop: boolean;
   onSelect: (f: Field) => void;
   children: ReactNode;
   className: string;
@@ -40,7 +43,7 @@ function FieldButton({
       type="button"
       id={fieldDomId(field.id)}
       data-field={field.id}
-      tabIndex={selected ? 0 : -1}
+      tabIndex={tabStop ? 0 : -1}
       aria-current={selected || undefined}
       className={className}
       onClick={() => {
@@ -58,10 +61,12 @@ function FieldButton({
 function FieldRow({
   field,
   selected,
+  tabStop,
   onSelect,
 }: {
   field: Field;
   selected: boolean;
+  tabStop: boolean;
   onSelect: (f: Field) => void;
 }) {
   const [open, setOpen] = useState(false);
@@ -73,6 +78,7 @@ function FieldRow({
       <FieldButton
         field={field}
         selected={selected}
+        tabStop={tabStop}
         onSelect={onSelect}
         className={styles.fieldRow ?? ""}
       >
@@ -201,7 +207,8 @@ export function FieldsPane({
                   <FieldRow
                     key={f.id}
                     field={f}
-                    selected={f.id === tabTarget}
+                    selected={f.id === selectedId}
+                    tabStop={f.id === tabTarget}
                     onSelect={onSelect}
                   />
                 ))}
@@ -238,7 +245,8 @@ export function FieldsPane({
                               {f ? (
                                 <FieldButton
                                   field={f}
-                                  selected={f.id === tabTarget}
+                                  selected={f.id === selectedId}
+                                  tabStop={f.id === tabTarget}
                                   onSelect={onSelect}
                                   className={`${styles.cell} ${styles[`kind_${f.value_kind}`] ?? ""}`}
                                 >

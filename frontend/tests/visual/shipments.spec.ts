@@ -35,7 +35,13 @@ const requireSeed = () => {
   );
 };
 
-const masks = (page: Page) => [page.locator("time"), page.locator("[data-id]")];
+// Relative times are masked by their whole (fixed-width) table cell, so a time whose text
+// length changed (another spec's review made "Just now") does not change the mask.
+const masks = (page: Page) => [
+  page.locator("td:has(time)"),
+  page.locator("time"),
+  page.locator("[data-id]"),
+];
 
 async function open(page: Page, path: string, theme: Theme) {
   await page.addInitScript((t) => {

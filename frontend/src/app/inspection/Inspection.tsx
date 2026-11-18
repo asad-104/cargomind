@@ -1,5 +1,5 @@
 import { FileText } from "lucide-react";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { KeyboardEvent } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { ApiError, errorCode } from "../../api/client";
@@ -58,12 +58,37 @@ export function Inspection() {
   const navigate = useNavigate();
   const toast = useToast();
   const reviewer = useReviewer();
-  const [params, setParams] = useSearchParams();
-  const selectedId = params.get("field");
+  const [params] = useSearchParams();
+  // Selection is React state (immediate, never raced by router navigations); the URL
+  // mirrors it with replaceState so a link opens the same field.
+  const [selectedId, setSelectedId] = useState<string | null>(() => params.get("field"));
+  useEffect(() => {
+    const next = new URL(window.location.href);
+    if (selectedId) next.searchParams.set("field", selectedId);
+    else next.searchParams.delete("field");
+    if (next.href !== window.location.href) {
+      window.history.replaceState(window.history.state, "", next);
+    }
+  }, [selectedId]);
   const [inspectorOpen, setInspectorOpen] = useState(selectedId !== null);
   const [editing, setEditing] = useState(false);
   const [look, setLook] = useState<{ open: boolean; index: number }>({ open: false, index: 0 });
   const [docWidth, setDocWidth] = useState(storedWidth);
+  // The fields pane keeps at least MIN_FIELDS: the document pane is clamped to the screen.
+  const [screenWidth, setScreenWidth] = useState(0);
+  const screenRef = useCallback((el: HTMLDivElement | null) => {
+    if (!el) return;
+    const ro = new ResizeObserver(() => {
+      setScreenWidth(el.clientWidth);
+    });
+    ro.observe(el);
+    setScreenWidth(el.clientWidth);
+    return () => {
+      ro.disconnect();
+    };
+  }, []);
+  const maxDoc = Math.max(MIN_DOC, screenWidth - MIN_FIELDS);
+  const effectiveDoc = screenWidth ? Math.min(docWidth, maxDoc) : docWidth;
 
   const doc = useDocument(did);
   const pages = useDocumentPages(did);
@@ -80,20 +105,10 @@ export function Inspection() {
   const title = doc.data?.original_filename ?? "Document";
   usePageTitle(title);
 
-  const select = useCallback(
-    (f: Field) => {
-      setEditing(false);
-      setParams(
-        (p) => {
-          const next = new URLSearchParams(p);
-          next.set("field", f.id);
-          return next;
-        },
-        { replace: true },
-      );
-    },
-    [setParams],
-  );
+  const select = useCallback((f: Field) => {
+    setEditing(false);
+    setSelectedId(f.id);
+  }, []);
 
   const highlight: Highlight =
     selected && evidence.data?.occurrences.length
@@ -247,18 +262,24 @@ export function Inspection() {
       </span>
     </div>
   );
+  // Rendered all at once (when the document has loaded) on a reserved line: no shift.
   const meta = (
     <div className={styles.docMeta}>
-      <span>{doc.data ? docTypeLabel(doc.data.doc_type) : "\u00a0"}</span>
-      {badge ? <StatusBadge status={badge.tone} label={badge.label} dot /> : null}
-      {summary.data?.synthetic_example ? <SyntheticTag /> : null}
+      {doc.data && summary.data ? (
+        <>
+          <span>{docTypeLabel(doc.data.doc_type)}</span>
+          {badge ? <StatusBadge status={badge.tone} label={badge.label} dot /> : null}
+          {summary.data.synthetic_example ? <SyntheticTag /> : null}
+        </>
+      ) : null}
     </div>
   );
 
   return (
     <div
       className={styles.screen}
-      style={{ ["--doc-width" as string]: `${String(docWidth)}px` }}
+      ref={screenRef}
+      style={{ ["--doc-width" as string]: `${String(effectiveDoc)}px` }}
       data-testid="inspection"
     >
       <DocumentPane
@@ -274,12 +295,9 @@ export function Inspection() {
       />
       <Splitter
         label="Resize the document pane"
-        value={docWidth}
+        value={effectiveDoc}
         min={MIN_DOC}
-        max={Math.max(
-          MIN_DOC,
-          (typeof window === "undefined" ? 1440 : window.innerWidth) - MIN_FIELDS - 480,
-        )}
+        max={maxDoc}
         onChange={(w) => {
           setDocWidth(w);
           try {

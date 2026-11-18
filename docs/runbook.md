@@ -43,6 +43,11 @@ cd /tmp/cargomind-scratch && env -u GEMINI_API_KEY -u MISTRAL_API_KEY \
 ```
 
 Then start `npm run dev` in `frontend/` and open http://localhost:5173/shipments.
+- **Document Inspection.** Open a shipment, then a document row (`/shipments/<shipment id>/documents/<document id>`).
+  - dev-02 has text-layer pages.
+  - dev-08 has scanned (OCR) pages, so its evidence boxes come from Tesseract word boxes. Tesseract must be installed.
+  - dev-15 and dev-16 have pages whose extraction failed.
+  - dev-01 has a three-page document.
 - **Playwright.** It starts its own seeded backend on port 8798, with Vite on 5198, in a temporary directory.
 - **Without the recorded run.** If the recorded run is not on the machine (for example in a clean clone), that backend starts empty and the populated Shipments tests skip with that reason.
 - **Results.** Each Playwright run's JSON results are kept in `frontend/playwright-results/`, which is gitignored.

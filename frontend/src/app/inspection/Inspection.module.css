@@ -31,6 +31,8 @@
   min-width: 0;
 }
 .pageCount {
+  /* Fits "Page 10 of 10" in tabular figures, so the bar never shifts as pages load. */
+  min-width: 11ch;
   white-space: nowrap;
   color: var(--text-2);
   font-variant-numeric: tabular-nums;
@@ -38,6 +40,7 @@
 
 /* --- document pane --- */
 .docPane {
+  container: docpane / inline-size;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   min-width: 0;
@@ -623,9 +626,31 @@
 }
 
 .docMeta {
+  min-height: var(--space-6);
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow: hidden;
   align-items: center;
   gap: var(--space-2);
   color: var(--text-2);
+}
+.docMeta > :first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.correctError {
+  color: var(--status-failed-ink);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+}
+.pageNav {
+  display: inline-flex;
+}
+/* Narrow document pane: the thumbnails strip and the keyboard still move between pages. */
+@container docpane (width < 26rem) {
+  .pageNav {
+    display: none;
+  }
 }

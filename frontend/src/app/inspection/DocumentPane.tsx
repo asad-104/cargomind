@@ -180,24 +180,26 @@ export function DocumentPane({
         <span className={styles.pageCount} aria-live="polite">
           {count ? `Page ${String(current)} of ${String(count)}` : "Pages"}
         </span>
-        <IconButton
-          size="sm"
-          label="Previous page"
-          icon={<ChevronUp />}
-          disabled={current <= 1}
-          onClick={() => {
-            scrollToPage(current - 1);
-          }}
-        />
-        <IconButton
-          size="sm"
-          label="Next page"
-          icon={<ChevronDown />}
-          disabled={current >= count}
-          onClick={() => {
-            scrollToPage(current + 1);
-          }}
-        />
+        <span className={styles.pageNav}>
+          <IconButton
+            size="sm"
+            label="Previous page"
+            icon={<ChevronUp />}
+            disabled={current <= 1}
+            onClick={() => {
+              scrollToPage(current - 1);
+            }}
+          />
+          <IconButton
+            size="sm"
+            label="Next page"
+            icon={<ChevronDown />}
+            disabled={current >= count}
+            onClick={() => {
+              scrollToPage(current + 1);
+            }}
+          />
+        </span>
         <span className={styles.barSpacer} />
         <SegmentedControl
           label="Zoom"
@@ -225,8 +227,12 @@ export function DocumentPane({
       <div className={styles.docBody}>
         <nav className={styles.thumbs} aria-label="Pages">
           {loading || !pages
-            ? [1, 2].map((n) => (
-                <Skeleton key={n} width="var(--size-thumb-md)" height="var(--size-col-pages)" />
+            ? [1].map((n) => (
+                // Same box as a real thumbnail button: frame plus its number line.
+                <div key={n} className={styles.thumb} aria-hidden="true">
+                  <Skeleton width="var(--size-thumb-md)" height="var(--size-col-pages)" />
+                  <span className={styles.thumbLabel}>&nbsp;</span>
+                </div>
               ))
             : pages.map((p) => (
                 <button
@@ -263,8 +269,15 @@ export function DocumentPane({
             data-testid="page-scroller"
           >
             {loading || !pages ? (
-              <div className={styles.page} style={{ width: "100%" }}>
-                <Skeleton shape="block" height="var(--size-frame)" label="Loading pages" />
+              // Shaped like the first page will be (fit width, letter proportions).
+              <div
+                className={styles.page}
+                style={{
+                  width: `${String(fitWidth)}px`,
+                  height: `${String((fitWidth * LETTER.height) / LETTER.width)}px`,
+                }}
+              >
+                <Skeleton shape="block" height="100%" label="Loading pages" />
               </div>
             ) : (
               pages.map((p, i) => {

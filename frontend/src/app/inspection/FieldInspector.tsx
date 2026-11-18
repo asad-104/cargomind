@@ -400,12 +400,19 @@ export function FieldInspector({
           <p className={styles.meta}>Reviewing as {(who || reviewer).trim()}</p>
         )}
         {editing ? (
-          <CorrectionInput
-            kind={kind}
-            initial={field.value ?? ""}
-            onValue={setValue}
-            error={ambiguous}
-          />
+          <>
+            <CorrectionInput
+              kind={kind}
+              initial={field.value ?? ""}
+              onValue={setValue}
+              error={ambiguous ? "Not saved: see below." : undefined}
+            />
+            {ambiguous ? (
+              <p className={styles.correctError} role="alert">
+                {ambiguous}
+              </p>
+            ) : null}
+          </>
         ) : null}
         <label className={styles.noteField}>
           <span className={styles.notesLabel}>Note (optional)</span>

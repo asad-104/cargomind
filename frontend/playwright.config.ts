@@ -49,7 +49,9 @@ const seeded = {
     [
       "exec env -u GEMINI_API_KEY -u MISTRAL_API_KEY",
       'DATABASE_URL="sqlite:///$D/s/cargomind.db" DATA_DIR="$D/s/data"',
-      `API_PORT=${SEEDED_API_PORT} LOG_LEVEL=WARNING PYTHONPATH="$BACKEND/src"`,
+      // One automated client does minutes of clicking in seconds: the API's own per-client
+      // limit (AC-66, default 300/min) is raised for this test backend only.
+      `API_PORT=${SEEDED_API_PORT} API_RATE_LIMIT_PER_MIN=100000 LOG_LEVEL=WARNING PYTHONPATH="$BACKEND/src"`,
       'uv run --project "$BACKEND" --frozen sh -c',
       '"(python $REPO/backend/scripts/seed_synthetic_examples.py --out $D/s',
       "|| (mkdir -p $D/s/data && alembic -c $BACKEND/alembic.ini upgrade head))",
