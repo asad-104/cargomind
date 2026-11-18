@@ -108,6 +108,61 @@ class QueueOut(BaseModel):
     next_resume_at: datetime | None
 
 
+class ShipmentSummaryOut(ShipmentOut):
+    """A shipment with the counts the Shipments list shows (AC-89)."""
+
+    documents_total: int
+    documents_by_status: dict[str, int]
+    exceptions_open: int
+    last_activity_at: datetime | None
+    #: True only for shipments created by the synthetic-example seed script.
+    synthetic_example: bool
+    approved_by: str | None
+    approved_at: datetime | None
+
+
+class ShipmentSummaryPage(BaseModel):
+    items: list[ShipmentSummaryOut]
+    total: int
+    limit: int
+    offset: int
+
+
+class QueueDocumentOut(BaseModel):
+    document_id: str
+    document_status: str
+    failure_reason: str | None
+    page_count: int | None
+    job_id: str | None
+    job_status: str | None
+    #: 1-based place in the worker's claim order (running jobs count as ahead).
+    position: int | None
+    pages_ahead: int | None
+    pause_reason: str | None
+    resume_at: datetime | None
+    error_code: str | None
+    #: Arithmetic on the configured limits (see `basis`); None when the queue cannot move.
+    estimated_wait_seconds: int | None
+    updated_at: datetime | None
+
+
+class QueueModelOut(BaseModel):
+    configured: bool
+    requests_per_minute: int
+    seconds_per_request: float
+
+
+class ShipmentQueueOut(BaseModel):
+    """A shipment's live queue (AC-90)."""
+
+    worker: WorkerOut
+    model: QueueModelOut
+    blocked_reason: str | None
+    held_until: datetime | None
+    basis: str
+    documents: list[QueueDocumentOut]
+
+
 class ExceptionOut(BaseModel):
     id: str
     shipment_id: str

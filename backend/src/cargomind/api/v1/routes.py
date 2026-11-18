@@ -11,7 +11,7 @@ from fastapi.responses import FileResponse, Response
 from cargomind.api.deps import ContainerDep, SessionDep
 from cargomind.api.v1 import schemas
 from cargomind.api.v1.uploads import stream_upload
-from cargomind.db.enums import ExceptionStatus, JobStatus, Severity
+from cargomind.db.enums import ExceptionStatus, JobStatus, Severity, ShipmentStatus
 from cargomind.services import (
     export,
     fields,
@@ -20,6 +20,7 @@ from cargomind.services import (
     reads,
     review,
     shipments,
+    summaries,
     thumbnails,
 )
 from cargomind.services.errors import AppError
@@ -48,6 +49,39 @@ def list_shipments(
     session: SessionDep, limit: Limit = 50, offset: Offset = 0
 ) -> list[dict[str, Any]]:
     return shipments.list_shipments(session, limit, offset)
+
+
+@router.get("/shipment-summaries", response_model=schemas.ShipmentSummaryPage, tags=["shipments"])
+def list_shipment_summaries(
+    session: SessionDep,
+    status: ShipmentStatus | None = None,
+    q: Annotated[str | None, Query(max_length=200)] = None,
+    limit: Limit = 50,
+    offset: Offset = 0,
+) -> dict[str, Any]:
+    """Shipments with document counts, open exceptions and last activity (read-only)."""
+    return summaries.shipment_summaries(session, status, q, limit, offset)
+
+
+@router.get(
+    "/shipments/{shipment_id}/summary",
+    response_model=schemas.ShipmentSummaryOut,
+    tags=["shipments"],
+)
+def get_shipment_summary(shipment_id: str, session: SessionDep) -> dict[str, Any]:
+    return summaries.shipment_summary(session, shipment_id)
+
+
+@router.get(
+    "/shipments/{shipment_id}/queue", response_model=schemas.ShipmentQueueOut, tags=["jobs"]
+)
+def get_shipment_queue(
+    shipment_id: str, session: SessionDep, container: ContainerDep
+) -> dict[str, Any]:
+    """Each document's newest job, place in the queue and estimated wait (read-only)."""
+    return summaries.shipment_queue(
+        session, container.settings, container.worker_status(), shipment_id
+    )
 
 
 @router.get("/shipments/{shipment_id}", response_model=schemas.ShipmentOut, tags=["shipments"])
