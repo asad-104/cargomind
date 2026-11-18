@@ -4,7 +4,7 @@
   gap: var(--space-1);
   width: 100%;
   padding: var(--space-3) var(--space-4);
-  border: var(--line-1) solid var(--border-1);
+  border: var(--hairline) solid var(--border-1);
   border-radius: var(--radius-md);
   background: var(--surface-1);
   color: inherit;
@@ -30,10 +30,12 @@
 .card[data-demo="focus"] {
   outline: var(--line-2) solid var(--focus);
   outline-offset: var(--focus-offset);
+  box-shadow: var(--focus-halo);
 }
+/* macOS-style selection: accent edge and tint */
 .card[aria-pressed="true"] {
-  border-color: var(--text-1);
-  background: var(--surface-2);
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 .card:disabled {
   cursor: default;

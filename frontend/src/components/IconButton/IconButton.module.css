@@ -38,6 +38,7 @@
 .iconButton[data-demo="focus"] {
   outline: var(--line-2) solid var(--focus);
   outline-offset: var(--focus-offset);
+  box-shadow: var(--focus-halo);
 }
 .iconButton[aria-pressed="true"] {
   background: var(--pressed);

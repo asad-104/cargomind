@@ -71,12 +71,24 @@ export function Navigation() {
         </State>
       </Group>
       <Group title="Menu (row actions)">
-        <State label="closed (open with click, Enter or ↓)">
+        <State label="closed (click, Enter or ↓)">
           <Menu
             label="Row actions"
             items={[
               { label: "Open", onSelect: () => undefined },
               { label: "Reprocess", onSelect: () => undefined },
+              { label: "Delete", danger: true, onSelect: () => undefined },
+            ]}
+          />
+        </State>
+        <State label="open (static)">
+          <Menu
+            label="Row actions preview"
+            preview
+            items={[
+              { label: "Open", onSelect: () => undefined },
+              { label: "Reprocess", onSelect: () => undefined },
+              { label: "Export JSON", disabled: true, onSelect: () => undefined },
               { label: "Delete", danger: true, onSelect: () => undefined },
             ]}
           />

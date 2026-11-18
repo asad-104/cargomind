@@ -20,7 +20,7 @@ export function Colors() {
     <Section
       id="colors"
       title="Colour"
-      lede="Roles, not raw colours. Neutrals are black (light) or white (dark) at fixed opacities; one light-blue brand for fills with a darker ink for text; pastel fills each with an accessible ink. Values below are read live from the CSS."
+      lede="Roles, not raw colours. Neutrals are black (light) or white (dark) at fixed opacities; one calm blue accent for primary actions, selection and focus (with a darker accent ink for text); one light-blue brand for fills; translucent materials for chrome; pastel fills each with an accessible ink. Values below are read live from the CSS."
     >
       <div className={styles.swatches}>
         {shown.map((n) => (
@@ -86,7 +86,7 @@ export function Type() {
     <Section
       id="type"
       title="Type"
-      lede="Inter only, self-hosted. Eight sizes in rem, two weights. Numbers in data use tabular figures."
+      lede="The system font on Apple devices, self-hosted Inter elsewhere. Eight sizes in rem, two weights. Display sizes track tighter (−0.01em at 24–32px, −0.02em at 48px and above). Numbers in data use tabular figures."
     >
       <div>
         {[...TEXT_SIZES].reverse().map((n) => (
@@ -100,6 +100,8 @@ export function Type() {
                 fontSize: `var(--text-${String(n)})`,
                 lineHeight: `var(--leading-${String(n)})`,
                 fontWeight: n >= 24 ? "var(--weight-semibold)" : "var(--weight-regular)",
+                letterSpacing:
+                  n >= 48 ? "var(--tracking-tight)" : n >= 24 ? "var(--tracking-snug)" : "normal",
               }}
             >
               Shipment 12,480.5 kg
@@ -132,7 +134,7 @@ export function Space() {
     <Section
       id="space"
       title="Space, radius, elevation"
-      lede="A 4px grid for every gap and size; small radii for controls, about 20px for cards; three subtle elevation levels."
+      lede="A 4px grid for every gap and size; small radii for controls, about 20px for cards; three elevation levels of 2–3 faint layered shadows (in dark, surfaces lighten as they rise); hairline separators; translucent materials for chrome."
     >
       <div style={{ display: "grid", gap: "var(--space-2)" }}>
         {SPACE_STEPS.filter((s) => s > 0).map((s) => (
@@ -161,6 +163,28 @@ export function Space() {
             </span>
           </State>
         ))}
+      </Group>
+      <Group title="Hairline and materials">
+        <State label="--hairline separator">
+          <span className={styles.hairlineDemo}>
+            <span>Above</span>
+            <span>Below</span>
+          </span>
+        </State>
+        <State label="--material (chrome)">
+          <span className={styles.materialDemo}>
+            <span className={styles.materialBehind} aria-hidden="true" />
+            <span className={styles.materialPane}>Sidebar, top bar</span>
+          </span>
+        </State>
+        <State label="--material-strong (menus)">
+          <span className={styles.materialDemo}>
+            <span className={styles.materialBehind} aria-hidden="true" />
+            <span className={[styles.materialPane, styles.materialStrong].join(" ")}>
+              Menu, palette, toast
+            </span>
+          </span>
+        </State>
       </Group>
     </Section>
   );

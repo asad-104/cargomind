@@ -37,13 +37,14 @@
 }
 .input:checked,
 .input:indeterminate {
-  background: var(--primary);
-  border-color: var(--primary);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 .input:focus-visible,
 .input[data-demo="focus"] {
   outline: var(--line-2) solid var(--focus);
   outline-offset: var(--focus-offset);
+  box-shadow: var(--focus-halo);
 }
 .input:disabled {
   border-color: var(--text-disabled);
@@ -57,7 +58,7 @@
   position: relative;
   width: var(--space-3);
   height: var(--space-3);
-  color: var(--on-primary);
+  color: var(--on-accent);
   pointer-events: none;
   opacity: 0;
   transform: scale(0.6);
@@ -73,7 +74,7 @@
 .mark svg {
   width: 100%;
   height: 100%;
-  stroke-width: 3;
+  stroke-width: var(--icon-stroke-strong);
 }
 .disabled {
   color: var(--text-disabled);

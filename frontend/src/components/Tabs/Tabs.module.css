@@ -6,7 +6,7 @@
   position: relative;
   display: flex;
   gap: var(--space-6);
-  border-bottom: var(--line-1) solid var(--border-1);
+  border-bottom: var(--hairline) solid var(--border-1);
 }
 .tab {
   position: relative;
@@ -37,6 +37,7 @@
 .tab[data-demo="focus"] {
   outline: var(--line-2) solid var(--focus);
   outline-offset: var(--focus-offset);
+  box-shadow: var(--focus-halo);
   border-radius: var(--radius-xs);
 }
 .tab:disabled {
@@ -63,12 +64,13 @@
   bottom: calc(-1 * var(--line-1));
   width: var(--line-1);
   height: var(--line-2);
-  background: var(--text-1);
+  background: var(--accent);
   transform-origin: left center;
   transition: transform var(--duration-base) var(--ease-spring);
 }
 .panel:focus-visible {
   outline: var(--line-2) solid var(--focus);
   outline-offset: var(--focus-offset);
+  box-shadow: var(--focus-halo);
   border-radius: var(--radius-sm);
 }

@@ -42,7 +42,7 @@
 .contrast td {
   height: var(--size-row-dense);
   padding: 0 var(--space-3);
-  border-bottom: var(--line-1) solid var(--border-1);
+  border-bottom: var(--hairline) solid var(--border-1);
   text-align: left;
 }
 .contrast th {
@@ -66,7 +66,7 @@
   align-items: baseline;
   gap: var(--space-4);
   padding: var(--space-2) 0;
-  border-bottom: var(--line-1) solid var(--border-1);
+  border-bottom: var(--hairline) solid var(--border-1);
 }
 .typeMeta {
   white-space: nowrap;
@@ -79,7 +79,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  letter-spacing: var(--tracking-tight);
 }
 .spaceRow {
   display: grid;
@@ -117,4 +116,52 @@
   font-size: var(--text-12);
   line-height: var(--leading-12);
   color: var(--text-2);
+}
+
+.hairlineDemo {
+  display: grid;
+  width: var(--size-card-min);
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+  box-shadow: var(--shadow-1);
+}
+.hairlineDemo > span {
+  padding: var(--space-2) var(--space-3);
+}
+.hairlineDemo > span + span {
+  border-top: var(--hairline) solid var(--border-1);
+}
+/* Coloured shapes behind a translucent pane show the blur and saturation */
+.materialDemo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--size-card-min);
+  height: var(--space-20);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-1);
+}
+.materialBehind {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 25% 35%, var(--sky) 0 22%, transparent 23%),
+    radial-gradient(circle at 70% 60%, var(--amber) 0 24%, transparent 25%),
+    radial-gradient(circle at 50% 20%, var(--lavender) 0 16%, transparent 17%);
+}
+.materialPane {
+  position: relative;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--material);
+  -webkit-backdrop-filter: var(--material-filter);
+  backdrop-filter: var(--material-filter);
+  box-shadow: var(--shadow-1);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+  white-space: nowrap;
+}
+.materialStrong {
+  background: var(--material-strong);
 }

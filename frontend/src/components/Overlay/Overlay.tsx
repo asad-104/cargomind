@@ -3,6 +3,7 @@ import { useEffect, useId, useRef } from "react";
 import type { ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { trapTab } from "../../lib/focusTrap";
+import { useModalBackdrop } from "../../motion/useModalBackdrop";
 import { usePresence } from "../../motion/usePresence";
 import { IconButton } from "../IconButton/IconButton";
 import styles from "./Overlay.module.css";
@@ -40,6 +41,8 @@ export function Overlay({
     open || preview,
     kind === "drawer" ? "duration-emphasized" : "duration-panel",
   );
+
+  useModalBackdrop(open && !preview);
 
   useEffect(() => {
     if (!open || preview) return;

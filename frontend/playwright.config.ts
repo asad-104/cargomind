@@ -8,7 +8,7 @@ export default defineConfig({
   fullyParallel: false,
   workers: 1,
   reporter: [["list"]],
-  expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.002, animations: "disabled" } },
+  expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.0002, animations: "disabled" } },
   use: { ...devices["Desktop Chrome"], baseURL: "http://127.0.0.1:5199" },
   projects: [{ name: "chromium", use: { browserName: "chromium" } }],
   webServer: {

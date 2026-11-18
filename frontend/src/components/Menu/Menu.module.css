@@ -9,12 +9,15 @@
   z-index: var(--z-overlay);
   min-width: var(--size-card-min);
   padding: var(--space-1);
-  border: var(--line-1) solid var(--border-1);
+  border: var(--hairline) solid var(--border-1);
   border-radius: var(--radius-md);
-  background: var(--surface-1);
+  background: var(--material-strong);
+  -webkit-backdrop-filter: var(--material-filter);
+  backdrop-filter: var(--material-filter);
   box-shadow: var(--shadow-2);
   opacity: 0;
-  transform: translateY(calc(-1 * var(--space-1))) scale(0.98);
+  /* Scales from its anchor (the trigger at the top right) */
+  transform: scale(0.94);
   transform-origin: top right;
   transition:
     opacity var(--duration-fast) var(--ease-standard),
@@ -40,13 +43,13 @@
   text-align: left;
   cursor: pointer;
 }
-.item:hover,
-.item:focus-visible {
-  background: var(--hover);
+/* macOS menu highlight: accent fill with on-accent text */
+.item:hover:not(:disabled),
+.item:focus-visible,
+.item[data-demo="hover"] {
+  background: var(--accent);
+  color: var(--on-accent);
   outline: none;
-}
-.item:focus-visible {
-  box-shadow: inset 0 0 0 var(--line-2) var(--focus);
 }
 .item:disabled {
   color: var(--text-disabled);
@@ -54,4 +57,13 @@
 }
 .danger {
   color: var(--rose-ink);
+}
+/* Gallery preview: open, in flow */
+.static {
+  position: static;
+  margin-top: var(--space-1);
+}
+.previewWrap {
+  display: inline-grid;
+  justify-items: start;
 }

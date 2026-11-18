@@ -1,4 +1,5 @@
 import { CheckCircle2, Info, TriangleAlert, X } from "lucide-react";
+import { createPortal } from "react-dom";
 import { createContext, useCallback, useContext, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { durationMs } from "../../motion/motion";
@@ -36,7 +37,7 @@ export function ToastItem({
       data-state={state}
       role={toast.tone === "error" ? "alert" : "status"}
     >
-      <span className={styles.icon} aria-hidden="true">
+      <span className={styles.icon} data-tone={toast.tone} aria-hidden="true">
         {ICONS[toast.tone]}
       </span>
       <div>
@@ -77,18 +78,21 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={value}>
       {children}
-      <div className={styles.region} aria-live="polite">
-        {toasts.map((t) => (
-          <ToastItem
-            key={t.id}
-            toast={t}
-            open={t.open}
-            onDismiss={() => {
-              dismiss(t.id);
-            }}
-          />
-        ))}
-      </div>
+      {createPortal(
+        <div className={styles.region} aria-live="polite">
+          {toasts.map((t) => (
+            <ToastItem
+              key={t.id}
+              toast={t}
+              open={t.open}
+              onDismiss={() => {
+                dismiss(t.id);
+              }}
+            />
+          ))}
+        </div>,
+        document.body,
+      )}
     </ToastContext.Provider>
   );
 }

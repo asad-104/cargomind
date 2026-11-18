@@ -27,11 +27,14 @@
 }
 .sidebar {
   view-transition-name: var(--vt-sidebar);
+  background: var(--material);
+  -webkit-backdrop-filter: var(--material-filter);
+  backdrop-filter: var(--material-filter);
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   gap: var(--space-4);
   padding: var(--space-5) var(--space-3);
-  border-right: var(--line-1) solid var(--border-1);
+  border-right: var(--hairline) solid var(--border-1);
   min-width: 0;
 }
 .brand {
@@ -114,7 +117,8 @@
   outline-offset: calc(-1 * var(--line-2));
 }
 .link[aria-current="page"] {
-  background: var(--surface-3);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
   font-weight: var(--weight-semibold);
 }
 .collapsed .label,
@@ -127,6 +131,8 @@
 }
 .collapsed .link {
   justify-content: center;
+  width: var(--size-control);
+  margin-inline: auto;
   padding: 0;
 }
 .sidebarFoot {
@@ -146,12 +152,17 @@
 }
 .topbar {
   container: topbar / inline-size;
+  position: relative;
+  z-index: var(--z-sticky);
+  background: var(--material);
+  -webkit-backdrop-filter: var(--material-filter);
+  backdrop-filter: var(--material-filter);
   display: flex;
   align-items: center;
   gap: var(--space-2);
   height: var(--space-16);
   padding: 0 var(--space-5);
-  border-bottom: var(--line-1) solid var(--border-1);
+  border-bottom: var(--hairline) solid var(--border-1);
   min-width: 0;
 }
 .crumbs {
@@ -193,6 +204,7 @@
 .searchPill:focus-visible {
   outline: var(--line-2) solid var(--focus);
   outline-offset: var(--focus-offset);
+  box-shadow: var(--focus-halo);
 }
 .searchLabel {
   min-width: 0;
@@ -214,7 +226,7 @@
   justify-content: space-between;
   gap: var(--space-4);
   padding: var(--space-3) var(--space-8);
-  border-top: var(--line-1) solid var(--border-1);
+  border-top: var(--hairline) solid var(--border-1);
   font-size: var(--text-12);
   line-height: var(--leading-12);
   color: var(--text-2);
@@ -225,7 +237,7 @@
   grid-template-rows: auto minmax(0, 1fr);
   min-width: 0;
   min-height: 0;
-  border-left: var(--line-1) solid var(--border-1);
+  border-left: var(--hairline) solid var(--border-1);
   overflow: hidden;
 }
 .panelClosed .panel {
@@ -237,7 +249,7 @@
   align-items: center;
   height: var(--space-16);
   padding: 0 var(--space-5);
-  border-bottom: var(--line-1) solid var(--border-1);
+  border-bottom: var(--hairline) solid var(--border-1);
   font-size: var(--text-14);
   line-height: var(--leading-14);
   font-weight: var(--weight-semibold);

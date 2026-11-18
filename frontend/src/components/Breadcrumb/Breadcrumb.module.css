@@ -42,6 +42,7 @@
 .link[data-demo="focus"] {
   outline: var(--line-2) solid var(--focus);
   outline-offset: var(--focus-offset);
+  box-shadow: var(--focus-halo);
 }
 .current {
   min-width: 0;

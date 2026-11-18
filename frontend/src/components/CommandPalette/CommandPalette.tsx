@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate } from "react-router";
 import { trapTab } from "../../lib/focusTrap";
+import { useModalBackdrop } from "../../motion/useModalBackdrop";
 import { usePresence } from "../../motion/usePresence";
 import { Kbd } from "../Kbd/Kbd";
 import styles from "./CommandPalette.module.css";
@@ -33,6 +34,7 @@ export function CommandPalette({
   const panel = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const { mounted, state } = usePresence(open || preview, "duration-base");
+  useModalBackdrop(open && !preview);
   const [wasOpen, setWasOpen] = useState(open);
   if (open !== wasOpen) {
     // Fresh search each time the palette opens (adjusted during render, not in an effect).

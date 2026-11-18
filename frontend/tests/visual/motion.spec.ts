@@ -138,3 +138,89 @@ test("frame pacing during a drawer transition (informational)", async ({ page })
   });
   expect(sorted[Math.floor(sorted.length / 2)]).toBeLessThan(20);
 });
+
+const rootScale = (page: import("@playwright/test").Page) =>
+  page.evaluate(() => {
+    const t = getComputedStyle(document.getElementById("root") as HTMLElement).transform;
+    return t === "none" ? 1 : new DOMMatrix(t).a;
+  });
+
+test("app content recedes behind an open modal and restores on close", async ({ page }) => {
+  await openGallery(page, "light");
+  expect(await rootScale(page)).toBe(1);
+  await page.getByRole("button", { name: "Open drawer" }).click();
+  await page.waitForTimeout(450);
+  expect(await rootScale(page)).toBeCloseTo(0.98, 3);
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(450);
+  expect(await rootScale(page)).toBe(1);
+  await page.getByRole("button", { name: "Open command palette" }).click();
+  await page.waitForTimeout(400);
+  expect(await rootScale(page)).toBeCloseTo(0.98, 3);
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(400);
+  expect(await rootScale(page)).toBe(1);
+});
+
+test("reduced motion: no background scale behind a modal", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await openGallery(page, "light");
+  await page.getByRole("button", { name: "Open dialog" }).click();
+  await page.waitForTimeout(100);
+  expect(await page.evaluate(() => document.documentElement.dataset.modal)).toBe("open");
+  expect(await rootScale(page)).toBe(1);
+});
+
+test("materials: backdrop filter active; reduced-transparency fallback rule present", async ({
+  page,
+}) => {
+  await openGallery(page, "light");
+  const read = () =>
+    page.evaluate(() => {
+      const s = getComputedStyle(document.documentElement);
+      return { filter: s.getPropertyValue("--material-filter").trim() };
+    });
+  const normal = await read();
+  expect(normal.filter).not.toBe("none");
+  // Chromium has no emulation for prefers-reduced-transparency; check the rule is present.
+  const hasRule = await page.evaluate(() =>
+    [...document.styleSheets].some((sheet) => {
+      try {
+        return [...sheet.cssRules].some(
+          (r) =>
+            r instanceof CSSMediaRule && r.conditionText.includes("prefers-reduced-transparency"),
+        );
+      } catch {
+        return false;
+      }
+    }),
+  );
+  expect(hasRule).toBe(true);
+});
+
+test("scrolling the gallery stays smooth (frame timing)", async ({ page }) => {
+  await openGallery(page, "light");
+  const deltas = await page.evaluate(async () => {
+    const times: number[] = [];
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    await new Promise<void>((resolve) => {
+      const tick = (t: number) => {
+        times.push(t);
+        window.scrollTo(0, Math.min(max, times.length * 40));
+        if (times.length < 120) requestAnimationFrame(tick);
+        else resolve();
+      };
+      requestAnimationFrame(tick);
+    });
+    return times.slice(1).map((t, i) => t - (times[i] ?? t));
+  });
+  const sorted = [...deltas].sort((a, b) => a - b);
+  const median = sorted[Math.floor(sorted.length / 2)] ?? 0;
+  const p95 = sorted[Math.floor(sorted.length * 0.95)] ?? 0;
+  test.info().annotations.push({
+    type: "scroll-frame-ms",
+    description: `median ${median.toFixed(1)}, p95 ${p95.toFixed(1)}, max ${String(sorted.at(-1))}`,
+  });
+  expect(median).toBeLessThan(20);
+  expect(p95).toBeLessThan(34);
+});

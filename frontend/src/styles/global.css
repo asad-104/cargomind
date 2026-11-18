@@ -71,6 +71,32 @@ kbd {
   border: 0;
 }
 
+/* Lucide icons: a thin stroke matched to the regular text weight */
+.lucide {
+  stroke-width: var(--icon-stroke);
+}
+
+/* Display sizes track tighter (Apple typography): 24–32px snug, 48px+ tight */
+.display-24,
+.display-32 {
+  letter-spacing: var(--tracking-snug);
+}
+.display-48,
+.display-64 {
+  letter-spacing: var(--tracking-tight);
+}
+
+/* Modal depth: while a dialog, sheet or the palette is open, the app behind recedes
+   slightly (the overlay's scrim dims it); it restores on close. A transition, so it is
+   interruptible. Reduced motion sets --modal-scale to 1. */
+#root {
+  transform-origin: 50% 0;
+  transition: transform var(--duration-panel) var(--ease-spring);
+}
+:root[data-modal="open"] #root {
+  transform: scale(var(--modal-scale));
+}
+
 /* View Transitions: continuity for route changes and shared elements */
 ::view-transition-old(root),
 ::view-transition-new(root) {

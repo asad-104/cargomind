@@ -24,7 +24,9 @@
   top: var(--space-20);
   width: min(var(--size-palette), calc(100% - var(--space-8)));
   border-radius: var(--radius-xl);
-  background: var(--surface-1);
+  background: var(--material-strong);
+  -webkit-backdrop-filter: var(--material-filter);
+  backdrop-filter: var(--material-filter);
   box-shadow: var(--shadow-3);
   overflow: hidden;
   opacity: 0;
@@ -53,7 +55,7 @@
   gap: var(--space-3);
   height: var(--size-control-lg);
   padding: 0 var(--space-4);
-  border-bottom: var(--line-1) solid var(--border-1);
+  border-bottom: var(--hairline) solid var(--border-1);
 }
 .search svg {
   width: var(--size-icon-sm);
@@ -102,9 +104,18 @@
   height: var(--size-icon-sm);
   color: var(--text-2);
 }
+/* macOS list highlight: accent fill */
 .option[aria-selected="true"] {
-  background: var(--hover);
-  box-shadow: inset 0 0 0 var(--line-1) var(--border-1);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.option[aria-selected="true"] * {
+  color: var(--on-accent);
+}
+/* Shortcut keys on the highlight: outlined, not filled */
+.option[aria-selected="true"] kbd {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--on-accent) 50%, transparent);
 }
 .optionLabel {
   flex: 1;
@@ -118,7 +129,7 @@
   display: flex;
   gap: var(--space-4);
   padding: var(--space-2) var(--space-4);
-  border-top: var(--line-1) solid var(--border-1);
+  border-top: var(--hairline) solid var(--border-1);
   font-size: var(--text-12);
   line-height: var(--leading-12);
   color: var(--text-2);

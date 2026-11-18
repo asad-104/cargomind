@@ -17,10 +17,13 @@ export function Menu({
   label,
   items,
   className,
+  preview = false,
 }: {
   label: string;
   items: MenuItem[];
   className?: string;
+  /** Gallery only: render the open menu in flow, second item highlighted, no focus capture. */
+  preview?: boolean;
 }) {
   const id = useId();
   const [open, setOpen] = useState(false);
@@ -29,7 +32,7 @@ export function Menu({
   const button = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || preview) return;
     wrap.current?.querySelector<HTMLElement>('[role="menuitem"]:not(:disabled)')?.focus();
     const onDoc = (e: MouseEvent) => {
       if (!wrap.current?.contains(e.target as Node)) setOpen(false);
@@ -38,7 +41,7 @@ export function Menu({
     return () => {
       document.removeEventListener("mousedown", onDoc);
     };
-  }, [open]);
+  }, [open, preview]);
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     const nodes = [
@@ -64,7 +67,9 @@ export function Menu({
   return (
     <div
       ref={wrap}
-      className={[styles.wrap, className ?? ""].filter(Boolean).join(" ")}
+      className={[styles.wrap, preview ? styles.previewWrap : "", className ?? ""]
+        .filter(Boolean)
+        .join(" ")}
       onKeyDown={onKey}
     >
       <IconButton
@@ -73,7 +78,7 @@ export function Menu({
         label={label}
         icon={<MoreHorizontal />}
         aria-haspopup="menu"
-        aria-expanded={open}
+        aria-expanded={open || preview}
         aria-controls={open ? id : undefined}
         onClick={(e) => {
           e.stopPropagation();
@@ -86,15 +91,22 @@ export function Menu({
           }
         }}
       />
-      {mounted ? (
-        <div id={id} role="menu" aria-label={label} className={styles.menu} data-state={state}>
-          {items.map((item) => (
+      {mounted || preview ? (
+        <div
+          id={id}
+          role="menu"
+          aria-label={label}
+          className={[styles.menu, preview ? styles.static : ""].filter(Boolean).join(" ")}
+          data-state={preview ? "open" : state}
+        >
+          {items.map((item, index) => (
             <button
               key={item.label}
               type="button"
               role="menuitem"
               tabIndex={-1}
               disabled={item.disabled}
+              data-demo={preview && index === 1 ? "hover" : undefined}
               className={[styles.item, item.danger ? styles.danger : ""].filter(Boolean).join(" ")}
               onClick={(e) => {
                 e.stopPropagation();

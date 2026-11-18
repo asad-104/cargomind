@@ -7,6 +7,7 @@ import { Button } from "../components/Button/Button";
 import { CommandPalette } from "../components/CommandPalette/CommandPalette";
 import type { Target } from "../components/CommandPalette/CommandPalette";
 import { Dialog } from "../components/Dialog/Dialog";
+import { SegmentedControl } from "../components/SegmentedControl/SegmentedControl";
 import { Table } from "../components/Table/Table";
 import type { Column } from "../components/Table/Table";
 import { Tabs } from "../components/Tabs/Tabs";
@@ -150,6 +151,8 @@ describe("Dialog", () => {
     await user.click(opener);
     const dialog = await screen.findByRole("dialog", { name: "Confirm" });
     expect(dialog).toHaveAttribute("aria-modal", "true");
+    // The app behind recedes while the modal is open (global.css scales #root)
+    expect(document.documentElement.dataset.modal).toBe("open");
     expect(screen.getByRole("button", { name: "OK" })).toHaveFocus();
     await user.tab(); // last → first (Close)
     expect(screen.getByRole("button", { name: "Close" })).toHaveFocus();
@@ -160,6 +163,45 @@ describe("Dialog", () => {
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     });
     expect(opener).toHaveFocus();
+    expect(document.documentElement.dataset.modal).toBeUndefined();
+  });
+});
+
+describe("SegmentedControl", () => {
+  function Harness() {
+    const [value, setValue] = useState("fields");
+    return (
+      <SegmentedControl
+        label="Panel view"
+        value={value}
+        onChange={setValue}
+        items={[
+          { id: "fields", label: "Fields" },
+          { id: "evidence", label: "Evidence", disabled: true },
+          { id: "audit", label: "Audit" },
+        ]}
+      />
+    );
+  }
+
+  it("is a radiogroup with one tab stop; arrows skip disabled and wrap", async () => {
+    const user = userEvent.setup();
+    render(<Harness />);
+    const group = screen.getByRole("radiogroup", { name: "Panel view" });
+    const fields = within(group).getByRole("radio", { name: "Fields" });
+    const audit = within(group).getByRole("radio", { name: "Audit" });
+    expect(fields).toHaveAttribute("aria-checked", "true");
+    expect(audit).toHaveAttribute("tabindex", "-1");
+    await user.tab();
+    expect(fields).toHaveFocus();
+    await user.keyboard("{ArrowRight}");
+    expect(audit).toHaveFocus();
+    expect(audit).toHaveAttribute("aria-checked", "true");
+    expect(fields).toHaveAttribute("aria-checked", "false");
+    await user.keyboard("{ArrowRight}");
+    expect(fields).toHaveFocus();
+    await user.click(audit);
+    expect(audit).toHaveAttribute("aria-checked", "true");
   });
 });
 

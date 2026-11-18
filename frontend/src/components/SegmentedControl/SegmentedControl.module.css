@@ -1,0 +1,87 @@
+.root {
+  position: relative;
+  display: inline-grid;
+  /* Equal columns sized to the widest label */
+  grid-auto-columns: 1fr;
+  max-width: 100%;
+  grid-auto-flow: column;
+  height: var(--size-control);
+  padding: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--surface-3);
+  isolation: isolate;
+}
+.sm {
+  height: var(--size-control-sm);
+}
+/* The thumb: one element, slid by transform to the selected segment (springy, interruptible) */
+.thumb {
+  position: absolute;
+  top: var(--space-1);
+  bottom: var(--space-1);
+  left: var(--space-1);
+  width: calc((100% - 2 * var(--space-1)) / var(--count));
+  border-radius: var(--radius-pill);
+  /* The raised thumb: white in light; the lightest surface in dark (surfaces lighten as they rise) */
+  background: var(--surface-overlay);
+  box-shadow: var(--shadow-1);
+  transform: translateX(calc(var(--index) * 100%));
+  transition: transform var(--duration-base) var(--ease-spring);
+  z-index: -1;
+}
+.root[aria-disabled="true"] .thumb {
+  box-shadow: none;
+}
+.segment {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-2);
+  font-size: var(--text-14);
+  line-height: var(--leading-14);
+  font-weight: var(--weight-regular);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+.sm .segment {
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+  padding: 0 var(--space-2);
+}
+.segment svg {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+  flex: none;
+}
+.segment:hover:not(:disabled),
+.segment[data-demo="hover"] {
+  color: var(--text-1);
+}
+.segment[aria-checked="true"] {
+  color: var(--text-1);
+  font-weight: var(--weight-semibold);
+}
+.segment:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.segment:focus-visible,
+.segment[data-demo="focus"] {
+  outline: var(--line-2) solid var(--focus);
+  outline-offset: calc(-1 * var(--line-1));
+  box-shadow: var(--focus-halo);
+}
+.segment:disabled {
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+.label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

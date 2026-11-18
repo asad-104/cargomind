@@ -38,14 +38,26 @@
 .button[data-demo="focus"] {
   outline: var(--line-2) solid var(--focus);
   outline-offset: var(--focus-offset);
+  box-shadow: var(--focus-halo);
 }
 
+/* Primary = the accent (macOS default button). Contrast = black (white in dark) for neutral
+   high-emphasis actions (ADR 0031). */
 .primary {
-  background: var(--primary);
-  color: var(--on-primary);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 .primary:hover:not(:disabled),
 .primary[data-demo="hover"] {
+  background: var(--accent-hover);
+}
+
+.contrast {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.contrast:hover:not(:disabled),
+.contrast[data-demo="hover"] {
   background: var(--primary-hover);
 }
 

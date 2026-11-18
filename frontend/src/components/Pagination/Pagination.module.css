@@ -40,9 +40,11 @@
 .page:focus-visible {
   outline: var(--line-2) solid var(--focus);
   outline-offset: var(--focus-offset);
+  box-shadow: var(--focus-halo);
 }
 .page[aria-current="page"] {
-  background: var(--pressed);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
   font-weight: var(--weight-semibold);
 }
 .page:disabled {

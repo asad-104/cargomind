@@ -34,7 +34,7 @@
   line-height: var(--leading-24);
   font-weight: var(--weight-semibold);
   font-variant-numeric: tabular-nums;
-  letter-spacing: var(--tracking-tight);
+  letter-spacing: var(--tracking-snug);
 }
 /* A changed value (real data only) slides in once; never counts up on load. */
 .changed {

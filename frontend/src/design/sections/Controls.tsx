@@ -1,9 +1,10 @@
-import { Download, Plus, Search, Trash2, Upload } from "lucide-react";
+import { Check, Download, Plus, Search, Trash2, Upload } from "lucide-react";
 import { useState } from "react";
 import { Button } from "../../components/Button/Button";
 import type { ButtonVariant } from "../../components/Button/Button";
 import { Checkbox } from "../../components/Checkbox/Checkbox";
 import { IconButton } from "../../components/IconButton/IconButton";
+import { SegmentedControl } from "../../components/SegmentedControl/SegmentedControl";
 import { Select } from "../../components/Select/Select";
 import { STATUS_META, StatusBadge } from "../../components/StatusBadge/StatusBadge";
 import { TextField } from "../../components/TextField/TextField";
@@ -13,16 +14,33 @@ import type { ValueKind } from "../../components/ValueKindTag/ValueKindTag";
 import { STATUSES } from "../../tokens/tokens";
 import { Group, Section, State } from "../parts";
 
-const VARIANTS: ButtonVariant[] = ["primary", "secondary", "ghost", "danger"];
-const ICONS = { primary: <Upload />, secondary: <Download />, ghost: <Plus />, danger: <Trash2 /> };
-const NAMES = { primary: "Upload", secondary: "Export CSV", ghost: "Add note", danger: "Delete" };
+const VARIANTS: ButtonVariant[] = ["primary", "contrast", "secondary", "ghost", "danger"];
+const ICONS = {
+  primary: <Upload />,
+  contrast: <Check />,
+  secondary: <Download />,
+  ghost: <Plus />,
+  danger: <Trash2 />,
+};
+const NAMES = {
+  primary: "Upload",
+  contrast: "Approve",
+  secondary: "Export CSV",
+  ghost: "Add note",
+  danger: "Delete",
+};
+const VIEWS = [
+  { id: "fields", label: "Fields" },
+  { id: "evidence", label: "Evidence" },
+  { id: "audit", label: "Audit" },
+];
 
 export function Buttons() {
   return (
     <Section
       id="buttons"
       title="Buttons"
-      lede="Black primary (white in dark), quiet secondary and ghost, danger for destructive actions. Hover changes tone only; press scales to 0.975; loading keeps the button's width."
+      lede="Pill buttons. Primary uses the calm blue accent; contrast (black, white in dark) is for neutral high-emphasis actions; quiet secondary and ghost; danger for destructive actions. Hover changes tone only; press scales to 0.975; loading keeps the button's width."
     >
       {VARIANTS.map((v) => (
         <Group key={v} title={`Button — ${v}`}>
@@ -98,6 +116,7 @@ export function Buttons() {
 export function Inputs() {
   const [on, setOn] = useState(true);
   const [check, setCheck] = useState(true);
+  const [view, setView] = useState("fields");
   const opts = [
     { value: "ci", label: "Commercial invoice" },
     { value: "pl", label: "Packing list" },
@@ -194,7 +213,59 @@ export function Inputs() {
           <Checkbox label="Dense rows" disabled checked readOnly />
         </State>
         <State label="error">
-          <Checkbox label="I reviewed the evidence" invalid />
+          <Checkbox label="Evidence reviewed" invalid />
+        </State>
+      </Group>
+      <Group title="SegmentedControl (radiogroup; thumb slides on a spring)" wide>
+        <State label="default (selected)">
+          <SegmentedControl label="Panel view" items={VIEWS} value={view} onChange={setView} />
+        </State>
+        <State label="hover">
+          <SegmentedControl
+            label="Panel view"
+            items={VIEWS}
+            value="fields"
+            onChange={() => undefined}
+            demo="hover"
+          />
+        </State>
+        <State label="focus">
+          <SegmentedControl
+            label="Panel view"
+            items={VIEWS}
+            value="evidence"
+            onChange={() => undefined}
+            demo="focus"
+          />
+        </State>
+        <State label="small">
+          <SegmentedControl
+            label="Density"
+            size="sm"
+            items={[
+              { id: "compact", label: "Compact" },
+              { id: "regular", label: "Regular" },
+            ]}
+            value="compact"
+            onChange={() => undefined}
+          />
+        </State>
+        <State label="segment disabled">
+          <SegmentedControl
+            label="Panel view"
+            items={[...VIEWS.slice(0, 2), { id: "audit", label: "Audit", disabled: true }]}
+            value="fields"
+            onChange={() => undefined}
+          />
+        </State>
+        <State label="disabled">
+          <SegmentedControl
+            label="Panel view"
+            items={VIEWS}
+            value="fields"
+            onChange={() => undefined}
+            disabled
+          />
         </State>
       </Group>
       <Group title="Toggle">
