@@ -12,6 +12,7 @@ export const SECTIONS = [
   "cards",
   "navigation",
   "table",
+  "queue",
   "overlays",
   "feedback",
   "shell",

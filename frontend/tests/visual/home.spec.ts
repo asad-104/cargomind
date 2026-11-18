@@ -157,6 +157,22 @@ for (const theme of ["light", "dark"] as const) {
   }
 }
 
+// The Shipments list on the same empty database (the seeded backend always has data).
+for (const theme of ["light", "dark"] as const) {
+  for (const vp of VIEWPORTS.filter((v) => v.scale === 1)) {
+    test(`shipments empty — ${theme} ${vp.name}`, async ({ browser }) => {
+      const context = await browser.newContext({
+        viewport: { width: vp.width, height: vp.height },
+      });
+      const page = await context.newPage();
+      await open(page, "/shipments", theme);
+      await expect(page.getByText("No shipments yet")).toBeVisible();
+      await expect(page).toHaveScreenshot(`shipments-empty-${theme}-${vp.name}.png`);
+      await context.close();
+    });
+  }
+}
+
 // ---------------------------------------------------------------- loading and error
 
 for (const theme of ["light", "dark"] as const) {

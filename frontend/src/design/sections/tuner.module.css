@@ -9,10 +9,6 @@
   display: grid;
   gap: var(--space-6);
 }
-.controls {
-  position: sticky;
-  top: var(--space-4);
-}
 .spring {
   display: grid;
   gap: var(--space-2);
@@ -134,8 +130,5 @@
 @media (max-width: 70rem) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .controls {
-    position: static;
   }
 }

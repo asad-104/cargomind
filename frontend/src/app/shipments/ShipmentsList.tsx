@@ -16,6 +16,7 @@ import { dateTime, plural, relativeTime } from "../home/format";
 import { Page } from "../Page";
 import { SHIPMENT_FILTERS, shipmentBadge } from "./labels";
 import { ShipmentSheet } from "./ShipmentSheet";
+import { useSheetState } from "./useSheetState";
 import styles from "./Shipments.module.css";
 import { SyntheticTag } from "./SyntheticTag";
 
@@ -100,8 +101,7 @@ export function ShipmentsList() {
   const [filter, setFilter] = useState<string>("all");
   const [query, setQuery] = useState("");
   const deferred = useDeferredValue(query);
-  // A new key on each open gives a fresh form; staying mounted lets the sheet animate out.
-  const [sheet, setSheet] = useState({ key: 0, open: false });
+  const sheet = useSheetState();
   const status = filter === "all" ? undefined : (filter as ShipmentStatus);
   const list = useShipmentSummaries({ status, q: deferred });
   const items = list.data?.items ?? [];
@@ -114,7 +114,7 @@ export function ShipmentsList() {
     <Button
       icon={<Plus />}
       onClick={() => {
-        setSheet((s) => ({ key: s.key + 1, open: true }));
+        sheet.show();
       }}
     >
       New shipment
@@ -213,9 +213,7 @@ export function ShipmentsList() {
       <ShipmentSheet
         key={sheet.key}
         open={sheet.open}
-        onClose={() => {
-          setSheet((s) => ({ ...s, open: false }));
-        }}
+        onClose={sheet.hide}
         onCreated={(s) => {
           void navigate(`/shipments/${s.id}`);
         }}

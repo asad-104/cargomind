@@ -20,6 +20,33 @@ Model, budget and tolerance settings (defaults in `config.py`; design choices, n
 
 Additional optional settings (defaults in `backend/src/cargomind/config.py`): `MAX_UPLOAD_BYTES` (20 MB), `MAX_PDF_PAGES` (50), `MAX_IMAGE_PIXELS` (50,000,000), `PDF_PARSE_TIMEOUT_SECONDS` (30), `PDF_PARSE_MEMORY_MB` (512), `PDF_DECOMPRESSION_LIMIT_BYTES` (200 MB), `WORKER_ENABLED` (true), `WORKER_POLL_SECONDS` (1), `LOG_LEVEL` (INFO). These defaults are design choices, not measurements.
 
+## Synthetic example data (scratch database, for viewing and screenshots)
+
+`backend/scripts/seed_synthetic_examples.py` copies real recorded results for a few DEV bundles (default dev-02, dev-08, dev-14 and dev-16, from `eval/runs/dev-pass-2/A`) into a new, empty scratch directory.
+- **What it reads.** The run's database through a temporary copy, so the run directory is never written. It never reads held-out data.
+- **What it refuses.** The app's `data/` directory and any non-empty target.
+- **What it does not do.** It makes no model call and invents no value.
+- **Labels.** Seeded shipments are labelled "Synthetic example" in the UI.
+
+Seed a scratch database:
+
+```bash
+PYTHONPATH=backend/src backend/.venv/bin/python backend/scripts/seed_synthetic_examples.py --out /tmp/cargomind-scratch
+```
+
+Run the app on it with no model key, so uploads pause with "No model set up":
+
+```bash
+cd /tmp/cargomind-scratch && env -u GEMINI_API_KEY -u MISTRAL_API_KEY \
+  DATABASE_URL=sqlite:////tmp/cargomind-scratch/cargomind.db DATA_DIR=/tmp/cargomind-scratch/data \
+  API_PORT=8000 PYTHONPATH=$OLDPWD/backend/src uv run --project $OLDPWD/backend python -m cargomind
+```
+
+Then start `npm run dev` in `frontend/` and open http://localhost:5173/shipments.
+- **Playwright.** It starts its own seeded backend on port 8798, with Vite on 5198, in a temporary directory.
+- **Without the recorded run.** If the recorded run is not on the machine (for example in a clean clone), that backend starts empty and the populated Shipments tests skip with that reason.
+- **Results.** Each Playwright run's JSON results are kept in `frontend/playwright-results/`, which is gitignored.
+
 ## OCR (Tesseract)
 
 Pages without a text layer are rendered with pypdfium2 and read with Tesseract, which runs as a separate process (ADR 0026, CLAUDE.md rule 11). Install it with `brew install tesseract` (macOS) or `apt install tesseract-ocr` (CI, Debian/Ubuntu). Tests that need the real binary skip with a stated reason when it is missing. By default (`PAGE_IMAGE_ROUTE=image`, ADR 0027) the page image goes to the model and Tesseract text is used only to verify excerpts; values Tesseract cannot confirm stay uncertain. `PAGE_IMAGE_ROUTE=tesseract` sends the OCR text to the model instead (route a).

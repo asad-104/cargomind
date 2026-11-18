@@ -15,6 +15,7 @@ import { Page } from "../Page";
 import { DocumentsTab } from "./DocumentsTab";
 import { shipmentBadge } from "./labels";
 import { ShipmentSheet } from "./ShipmentSheet";
+import { useSheetState } from "./useSheetState";
 import { titleTransition } from "./ShipmentsList";
 import styles from "./Shipments.module.css";
 import { SyntheticTag } from "./SyntheticTag";
@@ -24,7 +25,7 @@ export function ShipmentDetail() {
   const navigate = useNavigate();
   const summary = useShipmentSummary(id);
   const [tab, setTab] = useState("documents");
-  const [sheet, setSheet] = useState({ key: 0, open: false });
+  const sheet = useSheetState();
   const s = summary.data;
 
   if (summary.isError) {
@@ -94,7 +95,7 @@ export function ShipmentDetail() {
           icon={<Pencil />}
           disabled={!s}
           onClick={() => {
-            setSheet((v) => ({ key: v.key + 1, open: true }));
+            sheet.show();
           }}
         >
           Edit
@@ -102,60 +103,57 @@ export function ShipmentDetail() {
       }
     >
       {s?.notes ? <p className={styles.notesText}>{s.notes}</p> : null}
-      <Tabs
-        label="Shipment sections"
-        value={tab}
-        onChange={setTab}
-        items={[
-          {
-            id: "documents",
-            label: "Documents",
-            ...(s ? { count: s.documents_total } : {}),
-            content: <DocumentsTab shipmentId={id} />,
-          },
-          {
-            id: "reconciliation",
-            label: "Reconciliation",
-            content: later(
-              <GitCompareArrows />,
-              "Reconciliation is not shown here yet",
-              "Cross-document checks run when documents are processed. Showing their matches, mismatches and missing values for this shipment is the next step for this screen.",
-            ),
-          },
-          {
-            id: "exceptions",
-            label: "Exceptions",
-            ...(s ? { count: exceptions } : {}),
-            content: later(
-              <TriangleAlert />,
-              exceptions
-                ? `${String(exceptions)} open ${plural(exceptions, "exception")} recorded`
-                : "No open exceptions",
-              exceptions
-                ? "Reviewing and resolving them on this screen is the next step. Their records are already kept with the shipment."
-                : "Nothing needs attention for this shipment. Reviewing exceptions on this screen is the next step.",
-            ),
-          },
-          {
-            id: "audit",
-            label: "Audit",
-            content: later(
-              <History />,
-              "The audit trail is not shown here yet",
-              "Every upload, processing step and review action is recorded. Listing them for this shipment is the next step for this screen; Home shows recent activity across shipments.",
-            ),
-          },
-        ]}
-      />
       {s ? (
-        <ShipmentSheet
-          key={sheet.key}
-          open={sheet.open}
-          shipment={s}
-          onClose={() => {
-            setSheet((v) => ({ ...v, open: false }));
-          }}
+        <Tabs
+          label="Shipment sections"
+          value={tab}
+          onChange={setTab}
+          items={[
+            {
+              id: "documents",
+              label: "Documents",
+              count: s.documents_total,
+              content: <DocumentsTab shipmentId={id} />,
+            },
+            {
+              id: "reconciliation",
+              label: "Reconciliation",
+              content: later(
+                <GitCompareArrows />,
+                "Reconciliation is not shown here yet",
+                "Cross-document checks run when documents are processed. Showing their matches, mismatches and missing values for this shipment is the next step for this screen.",
+              ),
+            },
+            {
+              id: "exceptions",
+              label: "Exceptions",
+              count: exceptions,
+              content: later(
+                <TriangleAlert />,
+                exceptions
+                  ? `${String(exceptions)} open ${plural(exceptions, "exception")} recorded`
+                  : "No open exceptions",
+                exceptions
+                  ? "Reviewing and resolving them on this screen is the next step. Their records are already kept with the shipment."
+                  : "Nothing needs attention for this shipment. Reviewing exceptions on this screen is the next step.",
+              ),
+            },
+            {
+              id: "audit",
+              label: "Audit",
+              content: later(
+                <History />,
+                "The audit trail is not shown here yet",
+                "Every upload, processing step and review action is recorded. Listing them for this shipment is the next step for this screen; Home shows recent activity across shipments.",
+              ),
+            },
+          ]}
         />
+      ) : (
+        <div className={styles.tabsPlaceholder} aria-hidden="true" />
+      )}
+      {s ? (
+        <ShipmentSheet key={sheet.key} open={sheet.open} shipment={s} onClose={sheet.hide} />
       ) : null}
     </Page>
   );

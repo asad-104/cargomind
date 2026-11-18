@@ -1,4 +1,5 @@
 import { FileText, PauseCircle } from "lucide-react";
+import type { ReactNode } from "react";
 import { errorCode } from "../../api/client";
 import { useShipmentDocuments, useShipmentQueue } from "../../api/queries";
 import type { DocumentDetail, QueueDocument, ShipmentQueue } from "../../api/types";
@@ -10,11 +11,18 @@ import type { Column } from "../../components/Table/Table";
 import { Thumbnail } from "../../components/Thumbnail/Thumbnail";
 import { Tooltip } from "../../components/Tooltip/Tooltip";
 import { dateTime, plural, relativeTime } from "../home/format";
-import { docTypeLabel, documentBadge, failureText, pauseExplanation, waitText } from "./labels";
+import {
+  docTypeLabel,
+  documentBadge,
+  failureText,
+  pauseExplanation,
+  untilText,
+  waitText,
+} from "./labels";
 import styles from "./Shipments.module.css";
 import { UploadZone } from "./UploadZone";
 
-type Row = { doc: DocumentDetail; queue: QueueDocument | undefined };
+export type Row = { doc: DocumentDetail; queue: QueueDocument | undefined };
 
 const ACTIVE = new Set(["uploaded", "queued", "processing", "paused"]);
 
@@ -39,7 +47,7 @@ function Progress({ row, queue }: { row: Row; queue: ShipmentQueue | undefined }
             <>
               {" · resumes "}
               <time dateTime={q.resume_at} title={dateTime(q.resume_at)}>
-                {relativeTime(q.resume_at)}
+                {untilText(q.resume_at)}
               </time>
             </>
           ) : (
@@ -133,6 +141,99 @@ function QueueLine({ rows, queue }: { rows: Row[]; queue: ShipmentQueue | undefi
   );
 }
 
+const columnsFor = (queue: ShipmentQueue | undefined, thumbnails: boolean): Column<Row>[] => [
+  {
+    key: "thumb",
+    header: "",
+    width: "var(--size-control-lg)",
+    render: (r) => (
+      <Thumbnail
+        size="xs"
+        documentId={thumbnails ? r.doc.id : null}
+        label={`Page 1 of ${r.doc.original_filename}`}
+      />
+    ),
+  },
+  {
+    key: "name",
+    header: "Document",
+    truncate: true,
+    text: (r) => r.doc.original_filename,
+    render: (r) => (
+      <span className={styles.docName}>
+        <span className={styles.docFile}>{r.doc.original_filename}</span>
+        <span className={styles.secondary}>{docTypeLabel(r.doc.doc_type)}</span>
+      </span>
+    ),
+  },
+  {
+    key: "pages",
+    header: "Pages",
+    width: "var(--size-col-pages)",
+    numeric: true,
+    render: (r) => r.doc.page_count ?? "—",
+  },
+  {
+    key: "status",
+    header: "Status",
+    width: "var(--size-col-status)",
+    render: (r) => {
+      const status = r.queue?.document_status ?? r.doc.status;
+      const b = documentBadge(status);
+      return (
+        <span key={status} className={styles.statusSwap} data-testid="doc-status">
+          <StatusBadge status={b.tone} label={b.label} dot />
+        </span>
+      );
+    },
+  },
+  {
+    key: "progress",
+    header: "Progress",
+    truncate: false,
+    render: (r) => <Progress row={r} queue={queue} />,
+  },
+  {
+    key: "added",
+    header: "Added",
+    width: "var(--size-col-time)",
+    render: (r) => (
+      <time dateTime={r.doc.created_at} title={dateTime(r.doc.created_at)}>
+        {relativeTime(r.doc.created_at)}
+      </time>
+    ),
+  },
+];
+
+/** The documents table with live status (also shown in the /design gallery with demo rows). */
+export function DocumentsTable({
+  rows,
+  queue,
+  thumbnails = true,
+  table,
+}: {
+  rows: Row[];
+  queue: ShipmentQueue | undefined;
+  thumbnails?: boolean;
+  table?: { loading?: boolean; error?: ReactNode; empty?: ReactNode };
+}) {
+  return (
+    <>
+      <QueueLine rows={rows} queue={queue} />
+      <Table
+        label="Documents"
+        columns={columnsFor(queue, thumbnails)}
+        rows={rows}
+        rowId={(r) => r.doc.id}
+        loading={table?.loading ?? false}
+        skeletonRows={3}
+        error={table?.error}
+        empty={table?.empty}
+      />
+    </>
+  );
+}
+
 export function DocumentsTab({ shipmentId }: { shipmentId: string }) {
   const queue = useShipmentQueue(shipmentId);
   const active = queue.data?.documents.some((d) => ACTIVE.has(d.document_status)) ?? false;
@@ -143,80 +244,16 @@ export function DocumentsTab({ shipmentId }: { shipmentId: string }) {
     queue: byId.get(doc.id),
   }));
 
-  const columns: Column<Row>[] = [
-    {
-      key: "thumb",
-      header: "",
-      width: "var(--size-control-lg)",
-      render: (r) => (
-        <Thumbnail size="xs" documentId={r.doc.id} label={`Page 1 of ${r.doc.original_filename}`} />
-      ),
-    },
-    {
-      key: "name",
-      header: "Document",
-      truncate: true,
-      text: (r) => r.doc.original_filename,
-      render: (r) => (
-        <span className={styles.docName}>
-          <span className={styles.docFile}>{r.doc.original_filename}</span>
-          <span className={styles.secondary}>{docTypeLabel(r.doc.doc_type)}</span>
-        </span>
-      ),
-    },
-    {
-      key: "pages",
-      header: "Pages",
-      width: "var(--size-col-pages)",
-      numeric: true,
-      render: (r) => r.doc.page_count ?? "—",
-    },
-    {
-      key: "status",
-      header: "Status",
-      width: "var(--size-col-status)",
-      render: (r) => {
-        const status = r.queue?.document_status ?? r.doc.status;
-        const b = documentBadge(status);
-        return (
-          <span key={status} className={styles.statusSwap} data-testid="doc-status">
-            <StatusBadge status={b.tone} label={b.label} dot />
-          </span>
-        );
-      },
-    },
-    {
-      key: "progress",
-      header: "Progress",
-      truncate: false,
-      render: (r) => <Progress row={r} queue={queue.data} />,
-    },
-    {
-      key: "added",
-      header: "Added",
-      width: "var(--size-col-time)",
-      render: (r) => (
-        <time dateTime={r.doc.created_at} title={dateTime(r.doc.created_at)}>
-          {relativeTime(r.doc.created_at)}
-        </time>
-      ),
-    },
-  ];
-
   const failed = shipment.isError || queue.isError;
   return (
     <div className={styles.tab}>
       <UploadZone shipmentId={shipmentId} />
-      <QueueLine rows={rows} queue={queue.data} />
-      <Table
-        label="Documents"
-        columns={columns}
+      <DocumentsTable
         rows={rows}
-        rowId={(r) => r.doc.id}
-        loading={shipment.isPending}
-        skeletonRows={3}
-        error={
-          failed ? (
+        queue={queue.data}
+        table={{
+          loading: shipment.isPending,
+          error: failed ? (
             <ErrorState
               title="Documents could not be loaded"
               text="The CargoMind API did not answer. Uploaded files are safe."
@@ -227,15 +264,15 @@ export function DocumentsTab({ shipmentId }: { shipmentId: string }) {
               }}
               retrying={shipment.isFetching}
             />
-          ) : undefined
-        }
-        empty={
-          <EmptyState
-            icon={<FileText />}
-            title="No documents yet"
-            text="Drop the shipment's invoice, packing list, bill of lading and other papers above. Each one is checked, stored and queued for processing."
-          />
-        }
+          ) : undefined,
+          empty: (
+            <EmptyState
+              icon={<FileText />}
+              title="No documents yet"
+              text="Drop the shipment's invoice, packing list, bill of lading and other papers above. Each one is checked, stored and queued for processing."
+            />
+          ),
+        }}
       />
     </div>
   );

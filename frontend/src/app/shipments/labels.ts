@@ -4,7 +4,7 @@
  */
 import { ApiError } from "../../api/client";
 import type { Status } from "../../tokens/tokens";
-import { humanize } from "../home/format";
+import { humanize, relativeTime } from "../home/format";
 
 export type Badge = { tone: Status; label: string };
 
@@ -168,4 +168,12 @@ export function waitText(seconds: number): string {
   const minutes = Math.round(seconds / 60);
   if (minutes < 120) return `about ${String(minutes)} min`;
   return `about ${String(Math.round(minutes / 60))} h`;
+}
+
+/** A future time in words: "in under a minute", "in 9 hours" (never "just now"). */
+export function untilText(iso: string, now = Date.now()): string {
+  const seconds = (new Date(iso).getTime() - now) / 1000;
+  if (seconds <= 0) return "shortly";
+  if (seconds < 60) return "in under a minute";
+  return relativeTime(iso, now);
 }

@@ -292,3 +292,10 @@
     opacity: 0;
   }
 }
+
+/* Same height as the tab bar: tabs (with their counts) appear only once the shipment has
+   loaded, so nothing moves sideways when the counts arrive. */
+.tabsPlaceholder {
+  height: var(--size-control);
+  box-shadow: var(--hairline-bottom);
+}

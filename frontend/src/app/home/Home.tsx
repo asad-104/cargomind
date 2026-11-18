@@ -1,6 +1,6 @@
 import { ChevronRight, Plus } from "lucide-react";
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { errorCode } from "../../api/client";
 import {
   useDocuments,
@@ -24,6 +24,7 @@ import { dateTime, humanize, pauseReason } from "./format";
 import styles from "./Home.module.css";
 import { ProductShot } from "./ProductShot";
 import { ShipmentSheet } from "../shipments/ShipmentSheet";
+import { useSheetState } from "../shipments/useSheetState";
 import {
   Bento,
   HowItWorks,
@@ -45,8 +46,8 @@ type Selection = { kind: "shipment"; id: string } | { kind: "event"; event: Audi
 export function Home() {
   usePageTitle("Home");
   const largeTitle = useLargeTitle();
-  const [creating, setCreating] = useState(false);
-  const [sheetKey, setSheetKey] = useState(0);
+  const sheet = useSheetState();
+  const navigate = useNavigate();
   const [selection, setSelection] = useState<Selection>(null);
 
   const health = useHealth();
@@ -82,10 +83,7 @@ export function Home() {
 
   const apiDown = health.isError && overview.isError;
   const empty = overview.data?.shipments.total === 0;
-  const newShipment = () => {
-    setSheetKey((k) => k + 1);
-    setCreating(true);
-  };
+  const newShipment = sheet.show;
 
   return (
     <div className={styles.home}>
@@ -181,10 +179,11 @@ export function Home() {
       ) : null}
 
       <ShipmentSheet
-        key={sheetKey}
-        open={creating}
-        onClose={() => {
-          setCreating(false);
+        key={sheet.key}
+        open={sheet.open}
+        onClose={sheet.hide}
+        onCreated={(created) => {
+          void navigate(`/shipments/${created.id}`);
         }}
       />
       <Inspector

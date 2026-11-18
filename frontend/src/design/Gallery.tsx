@@ -9,6 +9,7 @@ import { Motion } from "./sections/Motion";
 import { MotionTuner } from "./sections/MotionTuner";
 import { Navigation } from "./sections/Navigation";
 import { Overlays } from "./sections/Overlays";
+import { QueueSection } from "./sections/QueueSection";
 import { InspectionSection, ShellSection } from "./sections/Shell";
 import { TableSection } from "./sections/TableSection";
 
@@ -24,6 +25,7 @@ export const SECTIONS = [
   ["cards", "Cards and surfaces"],
   ["navigation", "Navigation"],
   ["table", "Table"],
+  ["queue", "Live queue states"],
   ["overlays", "Overlays"],
   ["feedback", "Loading, empty, error"],
   ["shell", "App shell"],
@@ -67,6 +69,7 @@ export default function Gallery() {
         <Cards />
         <Navigation />
         <TableSection />
+        <QueueSection />
         <Overlays />
         <Feedback />
         <ShellSection />

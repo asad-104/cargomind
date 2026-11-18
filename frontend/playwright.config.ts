@@ -14,6 +14,12 @@ declare const process: { env: Record<string, string | undefined> };
  * and runs the gallery-only checks.
  */
 const E2E_API_PORT = "8799";
+/** Second backend for the Shipments screens: a scratch database seeded by
+ * backend/scripts/seed_synthetic_examples.py from real recorded dev-run results (DEV bundles
+ * only, labelled "Synthetic example"). If the recorded run is not on this machine, it starts
+ * empty and the populated tests skip with that reason. No model key either. */
+const SEEDED_API_PORT = "8798";
+const SEEDED_WEB_PORT = "5198";
 const withBackend = process.env.CARGOMIND_E2E_BACKEND !== "0";
 
 const backend = {
@@ -34,16 +40,40 @@ const backend = {
   timeout: 120_000,
 };
 
+const seeded = {
+  command: [
+    "BACKEND=$(cd ../backend && pwd)",
+    "REPO=$(cd .. && pwd)",
+    "D=$(mktemp -d -t cargomind-seeded)",
+    'cd "$D"',
+    [
+      "exec env -u GEMINI_API_KEY -u MISTRAL_API_KEY",
+      'DATABASE_URL="sqlite:///$D/s/cargomind.db" DATA_DIR="$D/s/data"',
+      `API_PORT=${SEEDED_API_PORT} LOG_LEVEL=WARNING PYTHONPATH="$BACKEND/src"`,
+      'uv run --project "$BACKEND" --frozen sh -c',
+      '"(python $REPO/backend/scripts/seed_synthetic_examples.py --out $D/s',
+      "|| (mkdir -p $D/s/data && alembic -c $BACKEND/alembic.ini upgrade head))",
+      '&& exec python -m cargomind"',
+    ].join(" "),
+  ].join(" && "),
+  url: `http://127.0.0.1:${SEEDED_API_PORT}/api/v1/health`,
+  reuseExistingServer: false,
+  timeout: 180_000,
+};
+
+/** Every run keeps its JSON results (gitignored folder playwright-results/). */
+const RUN_STAMP = new Date().toISOString().replace(/[:.]/g, "-");
+
 export default defineConfig({
   testDir: "./tests/visual",
   snapshotPathTemplate: "visual-baseline/{arg}{ext}",
   fullyParallel: false,
   workers: 1,
-  reporter: [["list"]],
+  reporter: [["list"], ["json", { outputFile: `playwright-results/run-${RUN_STAMP}.json` }]],
   expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.0002, animations: "disabled" } },
   use: { ...devices["Desktop Chrome"], baseURL: "http://127.0.0.1:5199" },
   projects: [{ name: "chromium", use: { browserName: "chromium" } }],
-  ...(withBackend ? {} : { testIgnore: ["**/home.spec.ts"] }),
+  ...(withBackend ? {} : { testIgnore: ["**/home.spec.ts", "**/shipments.spec.ts"] }),
   webServer: [
     {
       command: "npx vite --port 5199 --strictPort",
@@ -52,6 +82,18 @@ export default defineConfig({
       timeout: 60_000,
       env: { CARGOMIND_API_URL: `http://127.0.0.1:${E2E_API_PORT}` },
     },
-    ...(withBackend ? [backend] : []),
+    ...(withBackend
+      ? [
+          backend,
+          seeded,
+          {
+            command: `npx vite --port ${SEEDED_WEB_PORT} --strictPort`,
+            url: `http://127.0.0.1:${SEEDED_WEB_PORT}/shipments`,
+            reuseExistingServer: false,
+            timeout: 60_000,
+            env: { CARGOMIND_API_URL: `http://127.0.0.1:${SEEDED_API_PORT}` },
+          },
+        ]
+      : []),
   ],
 });
