@@ -8,6 +8,8 @@ import { NAV } from "./nav";
 import { Home } from "./home/Home";
 import { Placeholder } from "./Placeholder";
 import { ShellLayout } from "./ShellLayout";
+import { ShipmentDetail } from "./shipments/ShipmentDetail";
+import { ShipmentsList } from "./shipments/ShipmentsList";
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: true } },
@@ -19,8 +21,10 @@ const Gallery = import.meta.env.DEV ? lazy(() => import("../design/Gallery")) : 
 
 const shellRoutes: RouteObject[] = [
   { index: true, element: <Home /> },
+  { path: "shipments", element: <ShipmentsList /> },
+  { path: "shipments/:id", element: <ShipmentDetail /> },
   ...NAV.flatMap((s) => s.items)
-    .filter((i) => !i.devOnly && i.to !== "/")
+    .filter((i) => !i.devOnly && i.to !== "/" && i.to !== "/shipments")
     .map((i) => ({ path: i.to, element: <Placeholder /> })),
   { path: "*", element: <Placeholder /> },
 ];

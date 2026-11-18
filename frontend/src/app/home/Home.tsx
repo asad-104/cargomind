@@ -22,8 +22,8 @@ import { ErrorState } from "../../components/ErrorState/ErrorState";
 import { Skeleton } from "../../components/Skeleton/Skeleton";
 import { dateTime, humanize, pauseReason } from "./format";
 import styles from "./Home.module.css";
-import { NewShipmentDialog } from "./NewShipmentDialog";
 import { ProductShot } from "./ProductShot";
+import { ShipmentSheet } from "../shipments/ShipmentSheet";
 import {
   Bento,
   HowItWorks,
@@ -46,6 +46,7 @@ export function Home() {
   usePageTitle("Home");
   const largeTitle = useLargeTitle();
   const [creating, setCreating] = useState(false);
+  const [sheetKey, setSheetKey] = useState(0);
   const [selection, setSelection] = useState<Selection>(null);
 
   const health = useHealth();
@@ -82,6 +83,7 @@ export function Home() {
   const apiDown = health.isError && overview.isError;
   const empty = overview.data?.shipments.total === 0;
   const newShipment = () => {
+    setSheetKey((k) => k + 1);
     setCreating(true);
   };
 
@@ -178,7 +180,8 @@ export function Home() {
         <HowItWorks />
       ) : null}
 
-      <NewShipmentDialog
+      <ShipmentSheet
+        key={sheetKey}
         open={creating}
         onClose={() => {
           setCreating(false);

@@ -17,14 +17,14 @@ export function Thumbnail({
   documentId: string | null;
   page?: number;
   label: string;
-  size?: "sm" | "md";
+  size?: "xs" | "sm" | "md";
   /** Gallery only: show a local image instead of the API thumbnail. */
   src?: string;
 }) {
   const [state, setState] = useState<"loading" | "loaded" | "failed">("loading");
   return (
     <span
-      className={[styles.frame, size === "md" ? styles.md : ""].filter(Boolean).join(" ")}
+      className={[styles.frame, size === "sm" ? "" : styles[size]].filter(Boolean).join(" ")}
       data-state={documentId ? state : "failed"}
     >
       {documentId && state !== "failed" ? (

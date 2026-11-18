@@ -1,0 +1,162 @@
+import { GitCompareArrows, History, Package, Pencil, TriangleAlert } from "lucide-react";
+import { useState } from "react";
+import type { ReactNode } from "react";
+import { useNavigate, useParams } from "react-router";
+import { ApiError, errorCode } from "../../api/client";
+import { useShipmentSummary } from "../../api/queries";
+import { Button } from "../../components/Button/Button";
+import { EmptyState } from "../../components/EmptyState/EmptyState";
+import { ErrorState } from "../../components/ErrorState/ErrorState";
+import { Skeleton } from "../../components/Skeleton/Skeleton";
+import { StatusBadge } from "../../components/StatusBadge/StatusBadge";
+import { Tabs } from "../../components/Tabs/Tabs";
+import { dateTime, plural } from "../home/format";
+import { Page } from "../Page";
+import { DocumentsTab } from "./DocumentsTab";
+import { shipmentBadge } from "./labels";
+import { ShipmentSheet } from "./ShipmentSheet";
+import { titleTransition } from "./ShipmentsList";
+import styles from "./Shipments.module.css";
+import { SyntheticTag } from "./SyntheticTag";
+
+export function ShipmentDetail() {
+  const { id = "" } = useParams();
+  const navigate = useNavigate();
+  const summary = useShipmentSummary(id);
+  const [tab, setTab] = useState("documents");
+  const [sheet, setSheet] = useState({ key: 0, open: false });
+  const s = summary.data;
+
+  if (summary.isError) {
+    const missing = summary.error instanceof ApiError && summary.error.status === 404;
+    return (
+      <Page title={missing ? "Shipment not found" : "Shipment"}>
+        {missing ? (
+          <EmptyState
+            icon={<Package />}
+            title="This shipment does not exist"
+            text="It may have been deleted. The shipments list shows every shipment in this workspace."
+            action={
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  void navigate("/shipments");
+                }}
+              >
+                Go to Shipments
+              </Button>
+            }
+          />
+        ) : (
+          <ErrorState
+            title="The shipment could not be loaded"
+            text="The CargoMind API did not answer. Your data is unchanged."
+            code={errorCode(summary.error)}
+            onRetry={() => {
+              void summary.refetch();
+            }}
+            retrying={summary.isFetching}
+          />
+        )}
+      </Page>
+    );
+  }
+
+  const badge = s ? shipmentBadge(s.status) : null;
+  const subtitle = s ? (
+    <>
+      {badge ? <StatusBadge status={badge.tone} label={badge.label} dot /> : null}
+      <span className={styles.approval}>
+        {s.approved_at && s.approved_by
+          ? `Approved by ${s.approved_by} · ${dateTime(s.approved_at)}`
+          : "Not approved"}
+      </span>
+      {s.reference ? <span>Ref. {s.reference}</span> : null}
+      {s.synthetic_example ? <SyntheticTag /> : null}
+    </>
+  ) : (
+    <Skeleton shape="text" width="var(--size-search)" label="Loading shipment" />
+  );
+
+  const later = (icon: ReactNode, title: string, text: string) => (
+    <EmptyState icon={icon} title={title} text={text} />
+  );
+  const exceptions = s?.exceptions_open ?? 0;
+
+  return (
+    <Page
+      title={s?.name ?? "Shipment"}
+      transitionName={titleTransition(id)}
+      subtitle={subtitle}
+      actions={
+        <Button
+          variant="secondary"
+          icon={<Pencil />}
+          disabled={!s}
+          onClick={() => {
+            setSheet((v) => ({ key: v.key + 1, open: true }));
+          }}
+        >
+          Edit
+        </Button>
+      }
+    >
+      {s?.notes ? <p className={styles.notesText}>{s.notes}</p> : null}
+      <Tabs
+        label="Shipment sections"
+        value={tab}
+        onChange={setTab}
+        items={[
+          {
+            id: "documents",
+            label: "Documents",
+            ...(s ? { count: s.documents_total } : {}),
+            content: <DocumentsTab shipmentId={id} />,
+          },
+          {
+            id: "reconciliation",
+            label: "Reconciliation",
+            content: later(
+              <GitCompareArrows />,
+              "Reconciliation is not shown here yet",
+              "Cross-document checks run when documents are processed. Showing their matches, mismatches and missing values for this shipment is the next step for this screen.",
+            ),
+          },
+          {
+            id: "exceptions",
+            label: "Exceptions",
+            ...(s ? { count: exceptions } : {}),
+            content: later(
+              <TriangleAlert />,
+              exceptions
+                ? `${String(exceptions)} open ${plural(exceptions, "exception")} recorded`
+                : "No open exceptions",
+              exceptions
+                ? "Reviewing and resolving them on this screen is the next step. Their records are already kept with the shipment."
+                : "Nothing needs attention for this shipment. Reviewing exceptions on this screen is the next step.",
+            ),
+          },
+          {
+            id: "audit",
+            label: "Audit",
+            content: later(
+              <History />,
+              "The audit trail is not shown here yet",
+              "Every upload, processing step and review action is recorded. Listing them for this shipment is the next step for this screen; Home shows recent activity across shipments.",
+            ),
+          },
+        ]}
+      />
+      {s ? (
+        <ShipmentSheet
+          key={sheet.key}
+          open={sheet.open}
+          shipment={s}
+          onClose={() => {
+            setSheet((v) => ({ ...v, open: false }));
+          }}
+        />
+      ) : null}
+    </Page>
+  );
+}

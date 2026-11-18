@@ -1,0 +1,294 @@
+/* Shipments screens: macOS app language (chrome text at the 13 size, dense, calm). Transform and opacity
+   animate; tones change on hover and drag-over only. */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.search {
+  width: min(var(--size-search), 100%);
+}
+/* The search field reserves a hint line; the list toolbar has none. */
+.search > * {
+  margin-bottom: calc(-1 * var(--leading-12));
+}
+
+.secondary {
+  color: var(--text-2);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+}
+.nameCell {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nameLink {
+  color: var(--text-1);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nameLink:hover {
+  text-decoration: underline;
+}
+.docCount {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+.exceptions {
+  color: var(--status-mismatch-ink);
+  font-weight: var(--weight-semibold);
+}
+.synthetic {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: var(--space-5);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--amber);
+  color: var(--amber-ink);
+  font-size: var(--text-11);
+  line-height: var(--leading-11);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+}
+
+/* --- sheet form --- */
+.form {
+  display: grid;
+  gap: var(--space-2);
+}
+.notes {
+  display: grid;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+}
+.notesLabel {
+  font-size: var(--text-13);
+  line-height: var(--leading-13);
+  font-weight: var(--weight-semibold);
+}
+.textarea {
+  width: 100%;
+  min-height: var(--size-thumb-md);
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--surface-1);
+  box-shadow: inset 0 0 0 var(--line-1) var(--border-control);
+  color: var(--text-1);
+  font: inherit;
+  font-size: var(--text-13);
+  line-height: var(--leading-13);
+  resize: vertical;
+}
+.textarea:focus-visible {
+  outline: var(--line-2) solid var(--focus);
+  outline-offset: 0;
+  box-shadow: var(--focus-halo);
+}
+.formError {
+  min-height: var(--leading-12);
+  color: var(--status-failed-ink);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+}
+
+/* --- detail --- */
+.approval {
+  color: var(--text-2);
+}
+.notesText {
+  max-width: var(--size-hero-text);
+  color: var(--text-2);
+  font-size: var(--text-13);
+  line-height: var(--leading-13);
+  white-space: pre-wrap;
+}
+.tab {
+  display: grid;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+}
+
+/* --- upload --- */
+.upload {
+  display: grid;
+  gap: var(--space-2);
+}
+.drop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--size-drop);
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 var(--line-1) var(--border-1);
+}
+/* Drag-over: an accent layer fades in (opacity) and the icon lifts (transform). */
+.drop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 var(--line-2) var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+.drop[data-over]::after {
+  opacity: 1;
+}
+.dropIcon {
+  position: relative;
+  z-index: 1;
+  display: inline-grid;
+  place-items: center;
+  width: var(--size-control-lg);
+  height: var(--size-control-lg);
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+  color: var(--accent-ink);
+  transition: transform var(--duration-base) var(--ease-spring-soft);
+}
+.dropIcon svg {
+  width: var(--size-icon);
+  height: var(--size-icon);
+  stroke-width: 1.5;
+}
+.drop[data-over] .dropIcon {
+  transform: translateY(calc(-1 * var(--space-1))) scale(1.06);
+}
+.dropText {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-1);
+  flex: 1;
+  min-width: 0;
+  font-size: var(--text-13);
+  line-height: var(--leading-13);
+}
+.drop > button {
+  position: relative;
+  z-index: 1;
+}
+.uploads {
+  display: grid;
+  gap: var(--space-1);
+  padding: 0;
+  list-style: none;
+}
+.uploadItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-1);
+  box-shadow: var(--shadow-1);
+  font-size: var(--text-13);
+  line-height: var(--leading-13);
+  animation: row-in var(--duration-base) var(--ease-spring) both;
+}
+.uploadIcon {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--size-icon-sm);
+  height: var(--leading-13);
+  color: var(--text-2);
+}
+.uploadIcon svg {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+.uploadItem[data-state="added"] .uploadIcon {
+  color: var(--status-validated-ink);
+}
+.uploadItem[data-state="rejected"] .uploadIcon {
+  color: var(--status-failed-ink);
+}
+.uploadText {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.uploadText > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.uploadTitle {
+  font-weight: var(--weight-semibold);
+}
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--space-1)));
+  }
+}
+
+/* --- queue --- */
+/* Queue status: always present (real counts), so updates never shift the table. */
+.queueLine {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-control);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: var(--text-13);
+  line-height: var(--leading-13);
+}
+.queueLine[data-tone="paused"] {
+  background: var(--status-paused);
+  color: var(--status-paused-ink);
+}
+.noticeIcon {
+  display: inline-grid;
+  flex-shrink: 0;
+}
+.noticeIcon svg {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+.docName {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.docFile {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.progress {
+  color: var(--text-1);
+}
+/* A status change from the API fades the new badge in (opacity only). */
+.statusSwap {
+  display: inline-flex;
+  animation: swap-in var(--duration-base) var(--ease-standard) both;
+}
+@keyframes swap-in {
+  from {
+    opacity: 0;
+  }
+}

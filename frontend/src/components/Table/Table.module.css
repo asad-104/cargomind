@@ -58,6 +58,14 @@
 .dense .td {
   height: var(--size-row-dense);
 }
+/* Dense tables use the macOS chrome size (13px), like Finder and Mail lists. */
+.dense .table {
+  font-size: var(--text-13);
+  line-height: var(--leading-13);
+}
+.clickable {
+  cursor: pointer;
+}
 .dense .table {
   font-size: var(--text-12);
   line-height: var(--leading-12);

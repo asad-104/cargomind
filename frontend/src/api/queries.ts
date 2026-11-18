@@ -1,7 +1,18 @@
-import { useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
-import { api } from "./client";
+import {
+  keepPreviousData,
+  useMutation,
+  useQueries,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
+import { api, uploadFile } from "./client";
 import type {
   AuditPage,
+  DocumentDetail,
+  ShipmentQueue,
+  ShipmentStatus,
+  ShipmentSummary,
+  ShipmentSummaryPage,
   Health,
   Job,
   Overview,
@@ -54,7 +65,7 @@ export const useRecentAudit = (limit = 8) =>
 export function useCreateShipment() {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: (body: { name: string; reference?: string }) =>
+    mutationFn: (body: { name: string; reference?: string; notes?: string }) =>
       api<Shipment>("/shipments", { method: "POST", body: JSON.stringify(body) }),
     onSuccess: () => {
       void client.invalidateQueries();
@@ -87,3 +98,74 @@ export const useDocuments = (ids: string[]) =>
       refetchInterval: LIVE,
     })),
   });
+
+// --- Shipments screens (AC-89, AC-90) --------------------------------------------------
+
+/** While any document is moving, the queue is polled faster; values change only when the
+ * API reports a change (no client-side progress). */
+const ACTIVE_POLL = 2_000;
+const ACTIVE_STATES = new Set(["uploaded", "queued", "processing", "paused"]);
+
+export type SummaryFilter = { status?: ShipmentStatus | undefined; q?: string | undefined };
+
+export const useShipmentSummaries = (filter: SummaryFilter) =>
+  useQuery({
+    queryKey: ["shipment-summaries", filter],
+    queryFn: () => {
+      const params = new URLSearchParams({ limit: "200" });
+      if (filter.status) params.set("status", filter.status);
+      if (filter.q?.trim()) params.set("q", filter.q.trim());
+      return api<ShipmentSummaryPage>(`/shipment-summaries?${params.toString()}`);
+    },
+    placeholderData: keepPreviousData,
+    refetchInterval: LIVE,
+  });
+
+export const useShipmentSummary = (id: string) =>
+  useQuery({
+    queryKey: ["shipment-summary", id],
+    queryFn: () => api<ShipmentSummary>(`/shipments/${id}/summary`),
+    refetchInterval: LIVE,
+  });
+
+const isActive = (q: ShipmentQueue | undefined) =>
+  q?.documents.some((d) => ACTIVE_STATES.has(d.document_status)) ?? false;
+
+export const useShipmentQueue = (id: string) =>
+  useQuery({
+    queryKey: ["shipment-queue", id],
+    queryFn: () => api<ShipmentQueue>(`/shipments/${id}/queue`),
+    refetchInterval: (query) => (isActive(query.state.data) ? ACTIVE_POLL : LIVE),
+  });
+
+export const useShipmentDocuments = (id: string, active: boolean) =>
+  useQuery({
+    queryKey: ["shipment", id],
+    queryFn: () => api<Shipment>(`/shipments/${id}`),
+    refetchInterval: active ? ACTIVE_POLL : LIVE,
+  });
+
+export function useUpdateShipment(id: string) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (body: { name?: string; reference?: string | null; notes?: string | null }) =>
+      api<Shipment>(`/shipments/${id}`, { method: "PATCH", body: JSON.stringify(body) }),
+    onSuccess: () => {
+      void client.invalidateQueries();
+    },
+  });
+}
+
+export function useUploadDocument(shipmentId: string) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (file: File) =>
+      uploadFile<DocumentDetail>(`/shipments/${shipmentId}/documents`, file),
+    onSettled: () => {
+      void client.invalidateQueries({ queryKey: ["shipment", shipmentId] });
+      void client.invalidateQueries({ queryKey: ["shipment-queue", shipmentId] });
+      void client.invalidateQueries({ queryKey: ["shipment-summary", shipmentId] });
+      void client.invalidateQueries({ queryKey: ["shipment-summaries"] });
+    },
+  });
+}

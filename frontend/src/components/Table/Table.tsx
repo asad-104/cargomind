@@ -28,6 +28,8 @@ type Props<T> = {
   selected?: Set<string>;
   onSelectedChange?: (next: Set<string>) => void;
   onActivate?: (row: T) => void;
+  /** Single click on the row (not on a control inside it) opens it, as in a list view. */
+  onRowClick?: (row: T) => void;
   rowMenu?: (row: T) => MenuItem[];
   dense?: boolean;
   loading?: boolean;
@@ -52,6 +54,7 @@ export function Table<T>(props: Props<T>) {
     selected = new Set<string>(),
     onSelectedChange,
     onActivate,
+    onRowClick,
     rowMenu,
     dense = false,
     loading = false,
@@ -151,7 +154,12 @@ export function Table<T>(props: Props<T>) {
           aria-rowindex={i + 2}
           aria-selected={selectable ? isSelected : undefined}
           tabIndex={i === active ? 0 : -1}
-          className={styles.row}
+          className={[styles.row, onRowClick ? styles.clickable : ""].join(" ")}
+          onClick={(e) => {
+            const target = e.target as HTMLElement;
+            if (target.closest("a, button, input, [role=checkbox], [role=menu]")) return;
+            onRowClick?.(row);
+          }}
           onFocus={() => {
             setActive(i);
           }}

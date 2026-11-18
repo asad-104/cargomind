@@ -16,6 +16,10 @@
 .md {
   width: var(--size-thumb-md);
 }
+/* Table rows (Finder-like icon size) */
+.xs {
+  width: var(--size-thumb-xs);
+}
 .frame[data-state="loaded"] {
   background: var(--paper);
 }

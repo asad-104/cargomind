@@ -74,7 +74,7 @@ export type Shipment = {
   status: string;
   created_at: string;
   updated_at: string;
-  documents?: ShipmentDocument[] | null;
+  documents?: DocumentDetail[] | null;
 };
 
 export type AuditEvent = {
@@ -99,4 +99,58 @@ export type ShipmentDocument = {
   status: string;
   doc_type: string | null;
   page_count: number | null;
+};
+
+export type DocumentDetail = ShipmentDocument & {
+  detected_type: string;
+  size_bytes: number;
+  sha256: string;
+  failure_reason: string | null;
+  classification_method: string | null;
+  updated_at: string;
+};
+
+export type ShipmentStatus = "open" | "processing" | "needs_review" | "approved";
+
+/** GET /shipment-summaries and /shipments/{id}/summary (AC-89). */
+export type ShipmentSummary = Shipment & {
+  documents_total: number;
+  documents_by_status: Record<string, number>;
+  exceptions_open: number;
+  last_activity_at: string | null;
+  /** True only for shipments created by the synthetic-example seed script. */
+  synthetic_example: boolean;
+  approved_by: string | null;
+  approved_at: string | null;
+};
+export type ShipmentSummaryPage = {
+  items: ShipmentSummary[];
+  total: number;
+  limit: number;
+  offset: number;
+};
+
+/** GET /shipments/{id}/queue (AC-90). */
+export type QueueDocument = {
+  document_id: string;
+  document_status: string;
+  failure_reason: string | null;
+  page_count: number | null;
+  job_id: string | null;
+  job_status: string | null;
+  position: number | null;
+  pages_ahead: number | null;
+  pause_reason: string | null;
+  resume_at: string | null;
+  error_code: string | null;
+  estimated_wait_seconds: number | null;
+  updated_at: string | null;
+};
+export type ShipmentQueue = {
+  worker: { state: string };
+  model: { configured: boolean; requests_per_minute: number; seconds_per_request: number };
+  blocked_reason: string | null;
+  held_until: string | null;
+  basis: string;
+  documents: QueueDocument[];
 };

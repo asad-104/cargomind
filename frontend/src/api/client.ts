@@ -19,7 +19,9 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
   try {
     const headers = new Headers(init?.headers);
     headers.set("Accept", "application/json");
-    if (init?.body) headers.set("Content-Type", "application/json");
+    if (init?.body && !(init.body instanceof FormData)) {
+      headers.set("Content-Type", "application/json");
+    }
     response = await fetch(`${BASE}${path}`, { ...init, headers });
   } catch {
     throw new ApiError(0, "network_error", "The CargoMind API could not be reached.");
@@ -47,4 +49,11 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
 export function errorCode(error: unknown): string | undefined {
   if (!(error instanceof ApiError)) return undefined;
   return error.status === 0 ? error.code : `HTTP ${String(error.status)} · ${error.code}`;
+}
+
+/** Multipart upload of one file (the browser sets the boundary); same error shape as `api`. */
+export async function uploadFile<T>(path: string, file: File): Promise<T> {
+  const body = new FormData();
+  body.append("file", file, file.name);
+  return api<T>(path, { method: "POST", body, headers: { Accept: "application/json" } });
 }
