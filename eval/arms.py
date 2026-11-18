@@ -87,9 +87,21 @@ VALIDATION_TYPES = {kind for kind, _ in RULE_TO_KEY.values()}
 EVAL_MAX_OUTPUT_TOKENS = 8192
 
 
+#: Request timeout for every evaluation request: answers may now be up to 8,192 tokens.
+EVAL_TIMEOUT_SECONDS = 120.0
+
+NO_USABLE_FIRST_ATTEMPT = "A-R: the first attempt gave no usable answer"
+NO_USABLE_WHOLE_ANSWER = "A-P: the whole-document request gave no usable answer"
+
+
 def pin_generation(settings: Settings) -> Settings:
-    """The evaluation's generation settings, whatever the environment says."""
-    return settings.model_copy(update={"model_max_output_tokens": EVAL_MAX_OUTPUT_TOKENS})
+    """The evaluation's generation and request settings, whatever the environment says."""
+    return settings.model_copy(
+        update={
+            "model_max_output_tokens": EVAL_MAX_OUTPUT_TOKENS,
+            "model_timeout_seconds": EVAL_TIMEOUT_SECONDS,
+        }
+    )
 
 
 class RunPausedError(Exception):
@@ -502,6 +514,7 @@ def run_no_retry(ctx: ArmContext, model: str) -> list[dict[str, Any]]:
                 pages = results.load_pages(s, row.id) or []
                 doc_type = DocType(row.doc_type.value) if row.doc_type else DocType.other_unknown
                 values: list[list[FlatValue]] = []
+                failed: dict[int, str] = {}
                 for page in range(1, len(pages) + 1):
                     cached = s.execute(
                         select(ResponseCache.content, ResponseCache.finish_reason).where(
@@ -514,11 +527,13 @@ def run_no_retry(ctx: ArmContext, model: str) -> list[dict[str, Any]]:
                         if first and doc_type in PAGE_SCHEMAS
                         else None
                     )
-                    values.append(
-                        flatten(parsed.value) if parsed and parsed.ok and parsed.value else []
-                    )
+                    answer = parsed.value if parsed is not None and parsed.ok else None
+                    values.append(flatten(answer) if answer is not None else [])
+                    if doc_type in PAGE_SCHEMAS and answer is None:
+                        # As in A with a budget of one attempt: the page failed.
+                        failed[page] = NO_USABLE_FIRST_ATTEMPT
                 verify = [t if src != "unavailable" else None for t, src in pages]
-                docs.append(DocInput(d["doc_id"], doc_type.value, path, values, verify))
+                docs.append(DocInput(d["doc_id"], doc_type.value, path, values, verify, failed))
         scored = out_ws.score_values(truth["bundle_id"], docs, prov)
         rows.append(
             _write(ctx, "A-R", truth, scored.predicted, {**_scored_extra(scored), "from_arm": "A"})
@@ -606,10 +621,14 @@ def run_whole_document(ctx: ArmContext, model: str) -> list[dict[str, Any]]:
             texts = [t for t, _ in pages]
             verify = [t if src != "unavailable" else None for t, src in pages]
             values: list[FlatValue] = []
+            failed: dict[int, str] = {}
             if doc_type in PAGE_SCHEMAS:
-                values = _whole_extract(
+                answer = _whole_extract(
                     ctx, ws, gateway, handler, model, doc_type, path, sha, pages
                 )
+                if answer is None:  # no usable answer: every page failed, as in A
+                    failed = {p: NO_USABLE_WHOLE_ANSWER for p in range(1, len(pages) + 1)}
+                values = answer or []
             docs.append(
                 DocInput(
                     d["doc_id"],
@@ -617,6 +636,7 @@ def run_whole_document(ctx: ArmContext, model: str) -> list[dict[str, Any]]:
                     path,
                     _assign_pages(values, [t or "" for t in texts]),
                     verify,
+                    failed,
                 )
             )
         version = _assert_one_version(ws, model)
@@ -645,7 +665,8 @@ def _whole_extract(
     path: Path,
     sha: str,
     pages: list[tuple[str, str]],
-) -> list[FlatValue]:
+) -> list[FlatValue] | None:
+    """The document's values, or None if no attempt gave a usable answer."""
     use_image = any(src != "text_layer" for _, src in pages)
     model_cls = PAGE_SCHEMAS[doc_type]
     images: tuple[ImagePart, ...] = ()
@@ -687,15 +708,15 @@ def _whole_extract(
         except AttemptFailed:
             continue
         except NonRetryable:
-            return []
+            return None
         if is_truncated(result):  # a1: not accepted, not retried with the same settings
             _mark_output(ws, result.model_call_id, False, [], OUTPUT_TRUNCATED)
-            return []
+            return None
         parsed = parse_output(result.content, model_cls)
         _mark_output(ws, result.model_call_id, parsed.ok, parsed.repairs)
         if parsed.ok and parsed.value is not None:
             return flatten(parsed.value)
-    return []
+    return None
 
 
 def _mark_output(

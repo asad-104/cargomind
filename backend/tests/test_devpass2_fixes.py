@@ -282,3 +282,120 @@ def test_whole_document_and_checker_first_attempt_metrics_come_from_the_database
     whole = metrics.model_calls(ctx.workspace("A-P"))["first_attempt"]
     checker = metrics.model_calls(ctx.workspace("C"))["first_attempt"]
     assert whole["valid"] == docs and checker["valid"] == 1
+
+
+# --- Ablation consistency: a page with no usable answer is a failed page, as in A --------
+
+
+def _first_answer_invalid(inner: Any) -> Any:
+    """The first copy of each page request gets an invalid answer; repeats get the truth."""
+    seen: set[str] = set()
+
+    def responder(request: ChatRequest) -> ChatResult:
+        result: ChatResult = inner(request)
+        if request.schema_name == CLASSIFY:
+            return result
+        import hashlib
+        import re
+
+        # The data-block nonce changes on every attempt; the request is otherwise the same.
+        text = re.sub(r'id="[^"]*"', "", repr(request.messages))
+        key = hashlib.sha256(repr((text, [i.data for i in request.images])).encode()).hexdigest()
+        if key in seen:
+            return result
+        seen.add(key)
+        return replace(result, content="not json")
+
+    return responder
+
+
+def _whole_document_invalid(inner: Any) -> Any:
+    def responder(request: ChatRequest) -> ChatResult:
+        result: ChatResult = inner(request)
+        system = request.messages[0]["content"] if request.messages else ""
+        if "from a whole" in system:
+            return replace(result, content="not json")
+        return result
+
+    return responder
+
+
+def _ablation_failures(ctx: Any, arm: str) -> tuple[set[str], set[str]]:
+    """(expected page keys of every extracted document, page-failure keys recorded)."""
+    from cargomind.db.models import Document
+    from cargomind.pipeline.schemas import PAGE_SCHEMAS
+
+    with ctx.workspace(arm).container.session() as s:
+        docs = list(s.scalars(select(Document)))
+        expected = {
+            f"{d.id}:p{p}"
+            for d in docs
+            if d.doc_type and DocType(d.doc_type.value) in PAGE_SCHEMAS
+            for p in range(1, d.page_count + 1)
+        }
+        got = set(
+            s.scalars(
+                select(ShipmentException.source_id).where(
+                    ShipmentException.source_type == "page_extraction_failure"
+                )
+            )
+        )
+    return expected, got
+
+
+def _ablation_ctx(tmp_path: Path, wrap: Any) -> tuple[Any, Any]:
+    from cargomind.services.processing import PipelineHandler
+    from eval import arms, oracle
+    from eval.fakes import TruthResponder
+    from eval.pagetext import PageText
+    from eval.workspace import Workspace
+    from tests.test_eval_runner import PRIMARY, _listed, _settings
+
+    folders = [oracle.DATASETS / "dev" / "dev-01"]
+    base = _settings(tmp_path / "base")
+    ws0 = Workspace(base)
+    truth = TruthResponder(
+        folders, PageText(ws0, cache=tmp_path / "pt"), PipelineHandler(ws0.container, lambda: None)
+    )
+    adapter = FakeModelAdapter(wrap(truth), provider="gemini", model_id=PRIMARY)
+    ctx = arms.ArmContext(tmp_path / "run", "dev", folders, base, adapter, _listed)
+    return ctx, PRIMARY
+
+
+@pytest.mark.api
+def test_no_retry_ablation_fails_a_page_whose_first_attempt_was_unusable(tmp_path: Path) -> None:
+    from eval import arms
+
+    ctx, model = _ablation_ctx(tmp_path, _first_answer_invalid)
+    (a_row,) = arms.run_workflow_arm(ctx, "A", model, "image")
+    assert a_row["fn"] == 0  # A recovered every page on its retry
+    (row,) = arms.run_no_retry(ctx, model)
+    expected, got = _ablation_failures(ctx, "A-R")
+    assert expected and got == expected  # every page failed, exactly like A with one attempt
+    assert not [k for k in row["predicted"] if k[0] == "missing_value"]
+
+
+@pytest.mark.api
+def test_whole_document_ablation_fails_every_page_of_an_unusable_document(
+    tmp_path: Path,
+) -> None:
+    from eval import arms
+
+    ctx, model = _ablation_ctx(tmp_path, _whole_document_invalid)
+    arms.run_workflow_arm(ctx, "A", model, "image")
+    (row,) = arms.run_whole_document(ctx, model)
+    expected, got = _ablation_failures(ctx, "A-P")
+    assert expected and got == expected
+    assert not [k for k in row["predicted"] if k[0] == "missing_value"]
+
+
+# --- Request timeout 120 s (answers up to 8,192 tokens) ---------------------------------
+
+
+def test_request_timeout_is_120_seconds_for_app_and_evaluation(tmp_path: Path) -> None:
+    from cargomind.config import Settings
+    from eval import arms
+
+    assert Settings.model_fields["model_timeout_seconds"].default == 120.0
+    env = Settings(_env_file=None, model_timeout_seconds=60.0)
+    assert arms.pin_generation(env).model_timeout_seconds == 120.0

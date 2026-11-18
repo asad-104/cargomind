@@ -34,6 +34,7 @@ from cargomind.db.models import (
     ShipmentException,
 )
 from cargomind.db.session import make_engine, make_session_factory
+from cargomind.pipeline import exceptions as exc_rules
 from cargomind.pipeline.reconciliation import ReconciliationConfig
 from cargomind.pipeline.validation import ValidationConfig
 from cargomind.services import results
@@ -73,6 +74,9 @@ class DocInput:
     file: Path
     pages: list[list[FlatValue]]
     page_texts: list[str | None]  # independent text for excerpt verification per page
+    #: Pages with no usable answer → reason. Scored like A: a page-extraction-failure
+    #: exception, so absent fields there are Not comparable, never Missing value (B1).
+    failed_pages: dict[int, str] = field(default_factory=dict)
 
 
 @dataclass
@@ -139,6 +143,14 @@ class Workspace:
                 names[row.id] = d.doc_id
                 for page, values in enumerate(d.pages, start=1):
                     results.save_page_fields(s, row, page, d.page_texts[page - 1], values, prov)
+                results.create_exceptions(
+                    s,
+                    shipment_id,
+                    [
+                        exc_rules.page_failure(row.id, p, r)
+                        for p, r in sorted(d.failed_pages.items())
+                    ],
+                )
             s.commit()
         return self.finalize_and_score(bundle_id, shipment_id, names)
 

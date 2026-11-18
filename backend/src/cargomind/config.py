@@ -93,7 +93,7 @@ class Settings(BaseSettings):
     gemini_second_arm_rpd: int = Field(default=14_400, gt=0)
 
     # --- Shared model settings ---
-    model_timeout_seconds: float = Field(default=60.0, gt=0)
+    model_timeout_seconds: float = Field(default=120.0, gt=0)
     model_temperature: float = Field(default=0.0, ge=0)
     model_max_output_tokens: int = Field(default=8192, gt=0)
     #: Overall pacing floor across models (requests per second), on top of per-model RPM.

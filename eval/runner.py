@@ -120,6 +120,7 @@ def run_record(settings: Settings, split: str, listed: dict[str, str] | None) ->
         "settings": {
             "temperature": settings.model_temperature,
             "max_output_tokens": settings.model_max_output_tokens,
+            "timeout_seconds": settings.model_timeout_seconds,
             "thinking": {
                 role: settings.thinking_for(getattr(settings, f"gemini_{role}_model"))
                 for role in ("primary", "second_arm")
@@ -523,7 +524,7 @@ def live_dev(run_id: str, arm_list: list[str], caps_arg: dict[str, int]) -> int:
     print(
         f"generation: temperature {settings.model_temperature}, max output tokens "
         f"{settings.model_max_output_tokens}, thinking {settings.thinking_for(primary)} "
-        "(part of the response-cache key)"
+        f"(part of the response-cache key); request timeout {settings.model_timeout_seconds} s"
     )
     over = []
     for model, cap in caps.items():
