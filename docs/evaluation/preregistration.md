@@ -11,6 +11,11 @@
 > - The Gemma stopping rule is added (§5).
 > - The CI-width guess is replaced by a simulation (§9).
 > - Request and day estimates come from the runner's `--estimate` (§10).
+>
+> Draft update 2026-11-18 (Phase 4b, dev pass 1; before freezing):
+> - The pre-registered Gemma stopping rule was applied, and arm G is dropped from the evaluation (§5, "Outcome"). This is a pre-planned decision under a rule committed before any dev-pass request (`6f786e6`, 2026-11-17), not a post-hoc choice and not a deviation.
+> - No prompt, schema, tolerance, rule or baseline was changed.
+> - Dev pass 1 is reported in `docs/evaluation/dev-pass-1.md` and is not an evaluation result.
 
 ## 1. Question and hypothesis
 
@@ -126,6 +131,23 @@ G is compared with A descriptively (paired bootstrap); it has no decision rule. 
 
 The decision and the numbers behind it are logged as a pre-planned decision, not a deviation.
 
+**Outcome (2026-11-18, dev pass 1): arm G is dropped from the evaluation.**
+- **Pre-planned, not post-hoc.** The rule above was committed in `6f786e6` on 2026-11-17, before dev pass 1 sent any request. It was applied as written, and the thresholds were not changed.
+- **Evidence.** All 20 Gemma HTTP requests were sent on 2026-11-18 between 08:05 and 08:36 UTC, on the dev split only. G ran on text routes. Full details are in `docs/evaluation/dev-pass-1.md`.
+  - **HTTP 5xx share per request:** 13 of 20 = 65% (Wilson 95%: 43%–82%). A further 6 requests timed out after 60 s, so only 1 of 20 succeeded.
+  - **Gateway calls completed after retries:** 1 of 3 ended in HTTP 5xx, and 2 of 3 failed (5xx or timeout). That is 33% (Wilson 95%: 6%–79%) and 67% (21%–94%). Counting the call that was interrupted by the stop, mid-retry: 2 of 4 = 50% (15%–85%).
+  - **Criterion 1 (more than 20% of requests still end in 5xx after retries) is met** on every measure above. The sample is small, so only the per-request share has a 95% lower bound above 20%.
+  - **Projected held-out wall time** at the observed pace (141 held-out pages):
+    - 1 successful page in 32.7 minutes → about 77 hours;
+    - 2 pages ended (1 succeeded, 1 failed) → about 38 hours;
+    - wall time to the last request ÷ 3 pages touched → about 24 hours.
+  - **Criterion 2 (more than 48 hours)** is therefore met only at the success pace, and is not relied on.
+  - **Circuit breaker:** it opened 3 times for Gemma, each a 10-minute pause. The run was stopped during the third pause, with no request in flight. Usage and cache stayed consistent.
+- **Consequences.**
+  - G finished 0 of 20 dev bundles. It is reported as **incomplete (dropped by the stopping rule)** in every results table, never omitted.
+  - G is not run on the held-out set, and no G comparison is made.
+  - The "G page route" freeze item is moot; the freeze records this outcome instead.
+
 ## 6. Ablations (secondary, descriptive)
 
 | Arm | Change from A | Extra calls |
@@ -205,7 +227,7 @@ The decision and the numbers behind it are logged as a pre-planned decision, not
   - model name and version
   - bootstrap seed
   - simulation-based CI width
-  - arm G page route and the outcome of the Gemma stopping rule (from the 4b dev runs)
+  - arm G page route and the outcome of the Gemma stopping rule (from the 4b dev runs). Outcome, 2026-11-18: G dropped under the pre-planned rule (§5); no page route is frozen for G
   - dataset manifest commit (`0433ad0` generator, seed `20261117`)
 - **Held-out run:** one run of all arms. A crash mid-run is resumed from cache and is not a re-run. Any post-run bug fix is logged as a deviation, and both the original and corrected results are reported.
 
@@ -228,3 +250,5 @@ The decision and the numbers behind it are logged as a pre-planned decision, not
 | Date | Section | Deviation | Reason | Impact |
 |---|---|---|---|---|
 | — | — | (none yet) | — | — |
+
+Arm G being dropped on 2026-11-18 is **not** a deviation: it applies the pre-planned stopping rule in §5, as that rule required. It is recorded in §5 "Outcome" so that it can be traced.
