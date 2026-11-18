@@ -24,6 +24,15 @@ export const COLOR_TOKENS = [
   "on-primary",
   "brand",
   "brand-ink",
+  "accent",
+  "accent-hover",
+  "on-accent",
+  "accent-ink",
+  "accent-soft",
+  "focus-glow",
+  "surface-overlay",
+  "material",
+  "material-strong",
   "lavender",
   "lavender-ink",
   "sky",
@@ -65,6 +74,7 @@ export const TYPE_TOKENS = [
   ...TEXT_SIZES.map((n) => `leading-${n}` as const),
   "weight-regular",
   "weight-semibold",
+  "tracking-snug",
   "tracking-tight",
 ] as const;
 
@@ -88,9 +98,14 @@ export const SIZE_TOKENS = [
   "size-content-max",
   "size-card-min",
   "size-frame",
+  "hairline",
   "line-1",
   "line-2",
   "focus-offset",
+  "focus-halo",
+  "material-filter",
+  "icon-stroke",
+  "icon-stroke-strong",
 ] as const;
 
 export const RADIUS_TOKENS = [
@@ -118,6 +133,7 @@ export const MOTION_TOKENS = [
   "ease-spring",
   "ease-spring-bounce",
   "press-scale",
+  "modal-scale",
 ] as const;
 
 export const LAYER_TOKENS = ["z-sticky", "z-overlay", "z-toast", "z-tooltip"] as const;

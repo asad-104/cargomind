@@ -36,9 +36,18 @@
   --primary-hover: var(--n-80);
   --on-primary: var(--n-inverse);
 
-  /* Brand: light blue for fills only; brand-ink for text and icons */
+  /* Accent: one calm system-blue-style accent for primary actions, selection, focus and
+     active states (ADR 0031). Derived tints use color-mix, not new literals. */
+  --accent: #0071e3;
+  --accent-hover: color-mix(in srgb, var(--accent) 88%, black);
+  --on-accent: var(--n-inverse);
+  --accent-ink: #0a5ac0;
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --focus-glow: color-mix(in srgb, var(--accent) 28%, transparent);
+
+  /* Brand: light blue for fills only; text in brand contexts uses the accent ink */
   --brand: #8fd2f6;
-  --brand-ink: #075e8c;
+  --brand-ink: var(--accent-ink);
 
   /* Pastel secondary set: fill + accessible ink */
   --lavender: #ecebfd;
@@ -58,10 +67,25 @@
   --text-disabled: var(--n-40);
   --border-1: var(--n-10);
   --border-control: var(--n-56);
-  --focus: var(--brand-ink);
+  --focus: var(--accent);
   --scrim: rgb(0 0 0 / 0.2);
   --hover: var(--n-4);
   --pressed: var(--n-10);
+
+  /* Elevated popovers (menus, palette, tooltips' surfaces) */
+  --surface-overlay: var(--surface-1);
+
+  /* Materials ("vibrancy"): translucent surface + backdrop blur; opaque fallback below */
+  --material: color-mix(in srgb, var(--surface-1) 72%, transparent);
+  --material-strong: color-mix(in srgb, var(--surface-1) 86%, transparent);
+
+  /* Layered soft shadows: a hairline contact layer plus 1-2 faint blurs */
+  --shadow-1:
+    0 0 0 0.5px rgb(0 0 0 / 0.05), 0 1px 1px rgb(0 0 0 / 0.03), 0 2px 4px rgb(0 0 0 / 0.03);
+  --shadow-2:
+    0 0 0 0.5px rgb(0 0 0 / 0.06), 0 2px 6px rgb(0 0 0 / 0.05), 0 8px 24px rgb(0 0 0 / 0.08);
+  --shadow-3:
+    0 0 0 0.5px rgb(0 0 0 / 0.08), 0 8px 20px rgb(0 0 0 / 0.1), 0 24px 64px rgb(0 0 0 / 0.16);
 }
 
 :root[data-theme="dark"] {
@@ -89,8 +113,15 @@
   --primary-hover: var(--n-80);
   --on-primary: var(--n-inverse);
 
+  --accent: #2a74d8;
+  --accent-hover: color-mix(in srgb, var(--accent) 88%, black);
+  --on-accent: rgb(255 255 255 / 1);
+  --accent-ink: #5aa8ff;
+  --accent-soft: color-mix(in srgb, var(--accent-ink) 18%, transparent);
+  --focus-glow: color-mix(in srgb, var(--accent-ink) 32%, transparent);
+
   --brand: #8fd2f6;
-  --brand-ink: #8fd2f6;
+  --brand-ink: var(--accent-ink);
 
   --lavender: #2a2846;
   --lavender-ink: #c3bfff;
@@ -108,10 +139,25 @@
   --text-disabled: var(--n-40);
   --border-1: var(--n-10);
   --border-control: var(--n-40);
-  --focus: var(--brand-ink);
+  --focus: var(--accent-ink);
   --scrim: rgb(0 0 0 / 0.56);
   --hover: var(--n-4);
   --pressed: var(--n-15);
+
+  /* In dark mode surfaces get lighter as they elevate */
+  --surface-overlay: #2c2c31;
+
+  --material: color-mix(in srgb, var(--surface-overlay) 72%, transparent);
+  --material-strong: color-mix(in srgb, var(--surface-overlay) 86%, transparent);
+
+  /* Darker shadows plus a faint top highlight on elevated surfaces */
+  --shadow-1: 0 0 0 0.5px rgb(0 0 0 / 0.5), 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-2:
+    0 0 0 0.5px rgb(0 0 0 / 0.6), inset 0 0.5px 0 rgb(255 255 255 / 0.06),
+    0 8px 24px rgb(0 0 0 / 0.4);
+  --shadow-3:
+    0 0 0 0.5px rgb(0 0 0 / 0.7), inset 0 0.5px 0 rgb(255 255 255 / 0.08),
+    0 24px 64px rgb(0 0 0 / 0.55);
 }
 
 :root {
@@ -134,7 +180,8 @@
   --status-paused-ink: var(--text-2);
 
   /* Typography: Inter only, rem scale 12/14/16/18/24/32/48/64 */
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  /* System font on Apple devices; self-hosted Inter elsewhere. Never bundle SF fonts. */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
   --text-12: 0.75rem;
   --text-14: 0.875rem;
   --text-16: 1rem;
@@ -153,7 +200,8 @@
   --leading-64: 4.5rem;
   --weight-regular: 400;
   --weight-semibold: 600;
-  --tracking-tight: -0.02em;
+  --tracking-snug: -0.01em; /* 24-32px */
+  --tracking-tight: -0.02em; /* 48px and above */
 
   /* Spacing: 4px base grid */
   --space-0: 0;
@@ -175,8 +223,9 @@
   --size-control-sm: 1.75rem;
   --size-control: 2.25rem;
   --size-control-lg: 2.75rem;
-  --size-row-dense: 2rem;
-  --size-row: 2.75rem;
+  /* Mail/Finder density */
+  --size-row-dense: 1.75rem;
+  --size-row: 2.25rem;
   --size-sidebar: 15rem;
   --size-sidebar-collapsed: 4rem;
   --size-panel: 20rem;
@@ -187,10 +236,17 @@
   --size-card-min: 10rem;
   --size-frame: 45rem;
 
-  /* Lines */
+  /* Lines: hairline separators are 0.5px on high-DPI screens (see below), 1px otherwise */
+  --hairline: 1px;
   --line-1: 1px;
   --line-2: 2px;
   --focus-offset: 2px;
+
+  /* Materials and icons */
+  --material-filter: blur(20px) saturate(180%);
+  --icon-stroke: 1.5;
+  --icon-stroke-strong: 2;
+  --focus-halo: 0 0 0 6px var(--focus-glow);
 
   /* Radii: controls small, cards ~20px, app container larger */
   --radius-xs: 0.25rem;
@@ -200,11 +256,6 @@
   --radius-xl: 1.25rem;
   --radius-2xl: 1.75rem;
   --radius-pill: 999rem;
-
-  /* Elevation: few, subtle levels */
-  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.04), 0 1px 1px rgb(0 0 0 / 0.02);
-  --shadow-2: 0 4px 16px rgb(0 0 0 / 0.08), 0 1px 3px rgb(0 0 0 / 0.06);
-  --shadow-3: 0 16px 48px rgb(0 0 0 / 0.16), 0 2px 8px rgb(0 0 0 / 0.08);
 
   /* Motion (CLAUDE.md "Motion spec") */
   --duration-instant: 0ms;
@@ -270,6 +321,8 @@
     1
   );
   --press-scale: 0.975;
+  /* App content behind an open modal or sheet */
+  --modal-scale: 0.98;
 
   /* Layers */
   --z-sticky: 10;
@@ -288,6 +341,7 @@
     --duration-spin: 0ms;
     --duration-pulse: 0ms;
     --press-scale: 1;
+    --modal-scale: 1;
   }
 }
 
@@ -301,4 +355,28 @@
   --duration-spin: 0ms;
   --duration-pulse: 0ms;
   --press-scale: 1;
+  --modal-scale: 1;
+}
+
+/* High-DPI screens: true hairlines */
+@media (min-resolution: 2dppx) {
+  :root {
+    --hairline: 0.5px;
+  }
+}
+
+/* Materials fall back to opaque surfaces when blur is unsupported or transparency is reduced */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --material: var(--surface-overlay);
+    --material-strong: var(--surface-overlay);
+    --material-filter: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --material: var(--surface-overlay);
+    --material-strong: var(--surface-overlay);
+    --material-filter: none;
+  }
 }

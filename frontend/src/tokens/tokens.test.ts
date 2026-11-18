@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { findViolations } from "./check";
-import { themeVars } from "./parse";
+import { parseColor, themeVars } from "./parse";
 import css from "./tokens.css?raw";
 import { ALL_TOKENS } from "./tokens";
 
@@ -72,5 +72,21 @@ describe("raw-value checker", () => {
     const ok =
       ".a { padding: var(--space-2); transition: opacity var(--duration-fast) var(--ease-standard); }";
     expect(findViolations(ok, "x.css")).toEqual([]);
+  });
+});
+
+describe("colour parser", () => {
+  it("mixes colours in sRGB with premultiplied alpha", () => {
+    const half = parseColor("color-mix(in srgb, #0071e3 50%, white)");
+    expect(half.r).toBeCloseTo(127.5, 6);
+    expect(half.g).toBeCloseTo(184, 6);
+    expect(half.b).toBeCloseTo(241, 6);
+    expect(half.a).toBeCloseTo(1, 6);
+    const soft = parseColor("color-mix(in srgb, #0071e3 12%, transparent)");
+    expect(soft.a).toBeCloseTo(0.12, 6);
+    // Premultiplied: mixing with transparent keeps the hue, only alpha drops
+    expect(soft.r).toBeCloseTo(0, 6);
+    expect(soft.g).toBeCloseTo(113, 6);
+    expect(soft.b).toBeCloseTo(227, 6);
   });
 });

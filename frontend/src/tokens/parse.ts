@@ -48,8 +48,33 @@ export function resolve(vars: Record<string, string>, name: string, depth = 0): 
   return value.replace(/var\((--[\w-]+)\)/g, (_, ref: string) => resolve(vars, ref, depth + 1));
 }
 
+const NAMED: Record<string, Rgba> = {
+  transparent: { r: 0, g: 0, b: 0, a: 0 },
+  black: { r: 0, g: 0, b: 0, a: 1 },
+  white: { r: 255, g: 255, b: 255, a: 1 },
+};
+
+/** color-mix(in srgb, A p%, B): premultiplied-alpha interpolation as in CSS Color 5. */
+function mix(value: string): Rgba | null {
+  const m = /^color-mix\(in srgb,\s*(.+?)\s+([\d.]+)%,\s*(.+)\)$/.exec(value);
+  if (!m?.[1] || !m[2] || !m[3]) return null;
+  const a = parseColor(m[1]);
+  const b = parseColor(m[3]);
+  const p = Number(m[2]) / 100;
+  const alpha = a.a * p + b.a * (1 - p);
+  if (alpha === 0) return { r: 0, g: 0, b: 0, a: 0 };
+  const ch = (x: number, y: number) => (x * a.a * p + y * b.a * (1 - p)) / alpha;
+  return { r: ch(a.r, b.r), g: ch(a.g, b.g), b: ch(a.b, b.b), a: alpha };
+}
+
 export function parseColor(value: string): Rgba {
   const v = value.trim();
+  const named = NAMED[v];
+  if (named) return named;
+  if (v.startsWith("color-mix(")) {
+    const mixed = mix(v);
+    if (mixed) return mixed;
+  }
   const hex = /^#([0-9a-f]{6})$/i.exec(v);
   if (hex?.[1]) {
     const n = parseInt(hex[1], 16);
