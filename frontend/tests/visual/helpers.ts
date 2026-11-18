@@ -5,6 +5,7 @@ export const SECTIONS = [
   "type",
   "space",
   "motion",
+  "tuner",
   "buttons",
   "inputs",
   "status",

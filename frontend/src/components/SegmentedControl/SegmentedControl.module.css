@@ -26,7 +26,7 @@
   background: var(--surface-overlay);
   box-shadow: var(--shadow-1);
   transform: translateX(calc(var(--index) * 100%));
-  transition: transform var(--duration-base) var(--ease-spring);
+  transition: transform var(--duration-base) var(--ease-spring-soft);
   z-index: -1;
 }
 .root[aria-disabled="true"] .thumb {

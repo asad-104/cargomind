@@ -7,7 +7,11 @@ import styles from "./motion.module.css";
 const DURATIONS = ["instant", "fast", "base", "panel", "emphasized"] as const;
 const EASINGS = [
   { name: "ease-standard", text: "cubic-bezier(0.2, 0, 0, 1) — state changes, fades" },
-  { name: "ease-spring", text: "critically damped spring (linear()) — panels, selection, focus" },
+  { name: "ease-spring", text: "critically damped spring (linear()) — data, lists, counts, press" },
+  {
+    name: "ease-spring-soft",
+    text: "soft spring, ~1% overshoot — panels, sheets, selection pill, indicators, routes",
+  },
   { name: "ease-spring-bounce", text: "gentle bounce, ~4.6% overshoot — drawers and toasts only" },
 ] as const;
 

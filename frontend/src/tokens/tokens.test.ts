@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { findViolations } from "./check";
 import { parseColor, themeVars } from "./parse";
 import css from "./tokens.css?raw";
+import { SPRINGS, springCurve } from "./spring";
 import { ALL_TOKENS } from "./tokens";
 
 describe("tokens.ts mirrors tokens.css", () => {
@@ -88,5 +89,22 @@ describe("colour parser", () => {
     expect(soft.r).toBeCloseTo(0, 6);
     expect(soft.g).toBeCloseTo(113, 6);
     expect(soft.b).toBeCloseTo(227, 6);
+  });
+});
+
+describe("spring tokens", () => {
+  it.each(Object.keys(SPRINGS) as (keyof typeof SPRINGS)[])(
+    "--%s equals the curve generated from its documented parameters",
+    (name) => {
+      const value = themeVars(css, "light")[`--${name}`] ?? "";
+      expect(value.replace(/\s+/g, "")).toBe(springCurve(SPRINGS[name]).replace(/\s+/g, ""));
+    },
+  );
+
+  it("never overshoots on the data spring and stays gentle elsewhere", async () => {
+    const { overshoot } = await import("./spring");
+    expect(overshoot(SPRINGS["ease-spring"])).toBe(0);
+    expect(overshoot(SPRINGS["ease-spring-soft"])).toBeLessThan(0.02);
+    expect(overshoot(SPRINGS["ease-spring-bounce"])).toBeLessThan(0.05);
   });
 });

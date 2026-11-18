@@ -7,6 +7,13 @@ import { applyTheme, readStoredMode } from "./theme/theme";
 
 applyTheme(readStoredMode()); // before first paint: no theme flash
 
+// Dev only: motion values tuned on /design apply to the whole app in this browser.
+if (import.meta.env.DEV) {
+  void import("./design/tunerStore").then((m) => {
+    m.applyStoredMotion();
+  });
+}
+
 const root = document.getElementById("root");
 if (!root) throw new Error("missing #root");
 

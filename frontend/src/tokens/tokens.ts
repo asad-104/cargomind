@@ -73,6 +73,7 @@ export const STATUS_TOKENS = STATUSES.flatMap((s) => [`status-${s}`, `status-${s
 export const TEXT_SIZES = [11, 12, 13, 14, 16, 18, 24, 32, 48, 64] as const;
 export const TYPE_TOKENS = [
   "font-sans",
+  "font-mono",
   ...TEXT_SIZES.map((n) => `text-${n}` as const),
   ...TEXT_SIZES.map((n) => `leading-${n}` as const),
   "weight-regular",
@@ -147,11 +148,13 @@ export const MOTION_TOKENS = [
   "duration-base",
   "duration-panel",
   "duration-emphasized",
+  "duration-route",
   "stagger-step",
   "duration-spin",
   "duration-pulse",
   "ease-standard",
   "ease-spring",
+  "ease-spring-soft",
   "ease-spring-bounce",
   "press-scale",
   "modal-scale",

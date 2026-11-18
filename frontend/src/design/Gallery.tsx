@@ -6,6 +6,7 @@ import { Buttons, Inputs, StatusSection } from "./sections/Controls";
 import { Feedback } from "./sections/Feedback";
 import { Colors, Space, Type } from "./sections/Foundations";
 import { Motion } from "./sections/Motion";
+import { MotionTuner } from "./sections/MotionTuner";
 import { Navigation } from "./sections/Navigation";
 import { Overlays } from "./sections/Overlays";
 import { InspectionSection, ShellSection } from "./sections/Shell";
@@ -16,6 +17,7 @@ export const SECTIONS = [
   ["type", "Type"],
   ["space", "Space, radius, elevation"],
   ["motion", "Motion"],
+  ["tuner", "Motion tuner"],
   ["buttons", "Buttons"],
   ["inputs", "Inputs"],
   ["status", "Status and value kinds"],
@@ -58,6 +60,7 @@ export default function Gallery() {
         <Type />
         <Space />
         <Motion />
+        <MotionTuner />
         <Buttons />
         <Inputs />
         <StatusSection />

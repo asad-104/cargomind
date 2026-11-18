@@ -17,7 +17,7 @@
 .layer[data-state="open"] .scrim {
   opacity: 1;
 }
-/* Dialog: centred, scale + fade on the critically damped spring */
+/* Dialog: centred, scale + fade on the soft spring (panels) */
 .dialog {
   position: absolute;
   left: 50%;
@@ -33,11 +33,39 @@
   transform: translate(-50%, -48%) scale(0.97);
   transition:
     opacity var(--duration-base) var(--ease-standard),
-    transform var(--duration-panel) var(--ease-spring);
+    transform var(--duration-panel) var(--ease-spring-soft);
 }
 .layer[data-state="open"] .dialog {
   opacity: 1;
   transform: translate(-50%, -50%);
+}
+/* Sheet (macOS): drops from under the toolbar on the soft spring; closing mirrors out on
+   the standard curve. Transform and opacity only. */
+.sheet {
+  position: absolute;
+  left: 50%;
+  top: var(--size-toolbar);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  width: min(var(--size-dialog), calc(100% - var(--space-8)));
+  max-height: calc(100% - var(--size-toolbar) - var(--space-8));
+  padding: var(--space-6);
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  background: var(--surface-1);
+  box-shadow: var(--shadow-3);
+  opacity: 0;
+  transform: translate(-50%, calc(-100% - var(--size-toolbar)));
+  transition:
+    opacity var(--duration-fast) var(--ease-standard),
+    transform var(--duration-panel) var(--ease-spring-soft);
+}
+.layer[data-state="open"] .sheet {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.layer[data-state="closed"] .sheet {
+  transition-timing-function: var(--ease-standard);
 }
 /* Drawer: slides from the right on the gentle-bounce spring, mirrors out */
 .drawer {

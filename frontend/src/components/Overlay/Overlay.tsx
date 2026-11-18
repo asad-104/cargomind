@@ -9,7 +9,7 @@ import { IconButton } from "../IconButton/IconButton";
 import styles from "./Overlay.module.css";
 
 type Props = {
-  kind: "dialog" | "drawer";
+  kind: "dialog" | "drawer" | "sheet";
   open: boolean;
   onClose: () => void;
   title: string;
@@ -76,7 +76,7 @@ export function Overlay({
         aria-labelledby={`${id}-title`}
         aria-describedby={description ? `${id}-desc` : undefined}
         tabIndex={-1}
-        className={kind === "dialog" ? styles.dialog : styles.drawer}
+        className={styles[kind]}
       >
         <div className={styles.header}>
           <div>

@@ -44,6 +44,9 @@ type Props = {
   initialSidebarHidden?: boolean;
   /** Gallery only: inspector driven by props instead of a page's <Inspector>. */
   inspector?: { open: boolean; title: string; body: ReactNode; onClose: () => void };
+  /** Gallery only (Motion tuner): the selected item comes from here, and clicks report the
+   * target instead of navigating, so the real selection pill can be tuned in place. */
+  preview?: { path: string; onNavigate: (to: string) => void };
 };
 
 /**
@@ -58,6 +61,7 @@ export function AppShell({
   framed = false,
   initialSidebarHidden = false,
   inspector: inspectorProp,
+  preview,
 }: Props) {
   const { resolved, setMode } = useTheme();
   const { pathname } = useLocation();
@@ -152,7 +156,7 @@ export function AppShell({
   }, []);
   useLayoutEffect(() => {
     placePill();
-  }, [pathname, sidebarHidden, placePill]);
+  }, [pathname, sidebarHidden, placePill, preview?.path]);
   useEffect(() => {
     // Enable the glide after the first placement, so the pill does not fly in on load.
     const frame = requestAnimationFrame(() => {
@@ -236,19 +240,39 @@ export function AppShell({
             {sections.map((s, i) => (
               <div key={s.title || i} className={styles.section}>
                 {s.title ? <div className={styles.sectionTitle}>{s.title}</div> : null}
-                {s.items.map((item) => (
-                  <NavLink
-                    key={item.to}
-                    to={item.to}
-                    end={item.to === "/"}
-                    className={styles.link ?? ""}
-                  >
-                    <span className={styles.icon} aria-hidden="true">
-                      {item.icon}
-                    </span>
-                    <span className={styles.label}>{item.label}</span>
-                  </NavLink>
-                ))}
+                {s.items.map((item) => {
+                  const inner = (
+                    <>
+                      <span className={styles.icon} aria-hidden="true">
+                        {item.icon}
+                      </span>
+                      <span className={styles.label}>{item.label}</span>
+                    </>
+                  );
+                  return preview ? (
+                    <a
+                      key={item.to}
+                      href={item.to}
+                      className={styles.link}
+                      aria-current={preview.path === item.to ? "page" : undefined}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        preview.onNavigate(item.to);
+                      }}
+                    >
+                      {inner}
+                    </a>
+                  ) : (
+                    <NavLink
+                      key={item.to}
+                      to={item.to}
+                      end={item.to === "/"}
+                      className={styles.link ?? ""}
+                    >
+                      {inner}
+                    </NavLink>
+                  );
+                })}
               </div>
             ))}
           </nav>

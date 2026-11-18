@@ -66,7 +66,7 @@
   height: var(--line-2);
   background: var(--accent);
   transform-origin: left center;
-  transition: transform var(--duration-base) var(--ease-spring);
+  transition: transform var(--duration-base) var(--ease-spring-soft);
 }
 .panel:focus-visible {
   outline: var(--line-2) solid var(--focus);

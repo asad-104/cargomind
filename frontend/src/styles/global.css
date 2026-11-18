@@ -91,7 +91,7 @@ kbd {
    interruptible. Reduced motion sets --modal-scale to 1. */
 #root {
   transform-origin: 50% 0;
-  transition: transform var(--duration-panel) var(--ease-spring);
+  transition: transform var(--duration-panel) var(--ease-spring-soft);
 }
 :root[data-modal="open"] #root {
   transform: scale(var(--modal-scale));
@@ -114,17 +114,17 @@ kbd {
   animation: vt-fade-in var(--duration-panel) var(--ease-standard) both;
 }
 
-/* Route change: the content crossfades and settles 8px upward on the spring. */
+/* Route change: the content crossfades and settles 8px upward on the soft spring. */
 ::view-transition-old(.route) {
   animation: vt-fade-out var(--duration-fast) var(--ease-standard) both;
 }
 ::view-transition-new(.route) {
-  animation: vt-route-in var(--duration-panel) var(--ease-spring) both;
+  animation: vt-route-in var(--duration-route) var(--ease-spring-soft) both;
 }
 
 /* Inspector: springs in from the right edge and mirrors out. */
 ::view-transition-new(.inspector):only-child {
-  animation: vt-inspector-in var(--duration-panel) var(--ease-spring) both;
+  animation: vt-inspector-in var(--duration-panel) var(--ease-spring-soft) both;
 }
 ::view-transition-old(.inspector):only-child {
   animation: vt-inspector-out var(--duration-base) var(--ease-standard) both;
@@ -159,7 +159,7 @@ kbd {
 
 ::view-transition-group(*) {
   animation-duration: var(--duration-panel);
-  animation-timing-function: var(--ease-spring);
+  animation-timing-function: var(--ease-spring-soft);
 }
 
 @media (prefers-reduced-motion: reduce) {
