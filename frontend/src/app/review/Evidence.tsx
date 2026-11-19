@@ -120,6 +120,12 @@ export function PairView({
   names: Record<string, string>;
 }) {
   const badge = recBadge(pair.status);
+  // Sides in filename order, as the matrix columns are (stored pairs are ordered by
+  // internal ID, which says nothing to a reader).
+  const sides = [
+    { ev: pair.a, id: pair.document_a_id, value: pair.value_a },
+    { ev: pair.b, id: pair.document_b_id, value: pair.value_b },
+  ].sort((x, y) => (names[x.id] ?? "").localeCompare(names[y.id] ?? ""));
   return (
     <div className={styles.pair}>
       <div className={styles.pairHead}>
@@ -127,18 +133,15 @@ export function PairView({
         <span className={styles.pairText}>{pair.explanation}</span>
       </div>
       <div className={styles.sides}>
-        <EvidenceCard
-          ev={pair.a}
-          shipmentId={shipmentId}
-          documentName={names[pair.document_a_id] ?? "Document"}
-          fallback={pair.value_a ?? sideFallback(pair.status)}
-        />
-        <EvidenceCard
-          ev={pair.b}
-          shipmentId={shipmentId}
-          documentName={names[pair.document_b_id] ?? "Document"}
-          fallback={pair.value_b ?? sideFallback(pair.status)}
-        />
+        {sides.map((side) => (
+          <EvidenceCard
+            key={side.id}
+            ev={side.ev}
+            shipmentId={shipmentId}
+            documentName={names[side.id] ?? "Document"}
+            fallback={side.value ?? sideFallback(pair.status)}
+          />
+        ))}
       </div>
     </div>
   );

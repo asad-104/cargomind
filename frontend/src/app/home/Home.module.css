@@ -725,6 +725,9 @@
 }
 .thumbCaption,
 .miniTime {
+  /* A fixed slot: "Just now" and "5 minutes ago" take the same width (no reflow). */
+  min-width: var(--size-col-age);
+  text-align: right;
   font-size: var(--text-11);
   line-height: var(--leading-11);
   color: var(--text-2);

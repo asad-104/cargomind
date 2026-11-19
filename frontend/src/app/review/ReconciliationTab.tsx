@@ -83,8 +83,18 @@ function RowInspector({
   shipmentId: string;
 }) {
   const names = Object.fromEntries(documents.map((d) => [d.id, d.filename]));
-  const problems = row.pairs.filter((p) => p.status !== "match");
-  const matches = row.pairs.filter((p) => p.status === "match");
+  // Within a status (the API lists the worst first), pairs read in filename order, not in
+  // the order of their internal document IDs.
+  const pairName = (p: MatrixRow["pairs"][number]) =>
+    [names[p.document_a_id] ?? "", names[p.document_b_id] ?? ""].sort().join(" ");
+  const ordered = row.pairs
+    .map((p, i) => ({ p, i }))
+    .sort((x, y) =>
+      x.p.status === y.p.status ? pairName(x.p).localeCompare(pairName(y.p)) : x.i - y.i,
+    )
+    .map(({ p }) => p);
+  const problems = ordered.filter((p) => p.status !== "match");
+  const matches = ordered.filter((p) => p.status === "match");
   const badge = recBadge(row.status);
   const summary = Object.entries(row.counts)
     .filter(([, n]) => n > 0)

@@ -18,7 +18,8 @@ const VIEWPORTS = [
 ] as const;
 
 /** Volatile values (relative times, IDs) are masked in screenshot comparisons. */
-const masks = (page: Page) => [page.locator("time"), page.locator("[data-id]")];
+// IDs are masked with their row, so the mask does not change size with the ID's text.
+const masks = (page: Page) => [page.locator("time"), page.locator("[data-id]").locator("..")];
 
 async function open(page: Page, path: string, theme: Theme) {
   await page.addInitScript((t) => {
@@ -417,6 +418,8 @@ test("imagery: labelled synthetic product shot, real page thumbnails, logo", asy
   await expect(shot.locator("[inert]")).toHaveCount(1);
   // Real thumbnails rendered by the backend (320px wide PNGs), in fixed frames.
   const row = page.getByRole("button", { name: /SYN-0042 Ceramic tiles/ });
+  // Thumbnails load lazily: bring the row near the viewport first (as a reader scrolling).
+  await row.scrollIntoViewIfNeeded();
   const thumb = row.locator("img");
   await expect(thumb).toHaveAttribute("src", /\/api\/v1\/documents\/\w+\/pages\/1\/thumbnail$/);
   await expect

@@ -30,7 +30,10 @@ const backend = {
     [
       "exec env -u GEMINI_API_KEY -u MISTRAL_API_KEY",
       'DATABASE_URL="sqlite:///$D/e2e.db" DATA_DIR="$D/data"',
-      `API_PORT=${E2E_API_PORT} LOG_LEVEL=WARNING PYTHONPATH="$BACKEND/src"`,
+      // As for the seeded backend: one automated client loads pages far faster than a person,
+      // and the API's per-client limit (AC-66, default 300/min) would refuse page thumbnails
+      // (images are not retried on 429). Raised for this test backend only.
+      `API_PORT=${E2E_API_PORT} API_RATE_LIMIT_PER_MIN=100000 LOG_LEVEL=WARNING PYTHONPATH="$BACKEND/src"`,
       'uv run --project "$BACKEND" --frozen sh -c',
       '"alembic -c $BACKEND/alembic.ini upgrade head && exec python -m cargomind"',
     ].join(" "),

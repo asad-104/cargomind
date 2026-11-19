@@ -41,6 +41,7 @@ import type {
 import { Skeleton } from "../../components/Skeleton/Skeleton";
 import { StatusBadge } from "../../components/StatusBadge/StatusBadge";
 import { Thumbnail } from "../../components/Thumbnail/Thumbnail";
+import { KIND_TAG } from "../inspection/fieldModel";
 import { ValueKindTag } from "../../components/ValueKindTag/ValueKindTag";
 import type { Status } from "../../tokens/tokens";
 import { Count } from "../../motion/Count";
@@ -272,7 +273,7 @@ function MiniEvidence() {
         )}
       </span>
       <span className={styles.miniMeta}>
-        <ValueKindTag kind="ai" />
+        <ValueKindTag kind={KIND_TAG[f.value_kind as keyof typeof KIND_TAG]} />
         <span className={styles.synthetic}>Synthetic example</span>
       </span>
     </span>

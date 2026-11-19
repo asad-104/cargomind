@@ -58,7 +58,14 @@ async function context(browser: Browser, width: number, height: number, scale = 
 const SCREENS = [
   { name: "documents", path: () => "/documents", ready: "Documents in all shipments" },
   { name: "review", path: () => "/review", ready: "Review queue" },
-  { name: "activity", path: () => "/activity", ready: "Activity in all shipments" },
+  // The global list also holds other spec files' events, whose number depends on timing;
+  // the shot shows one actor's events (the seed's fixture reviewer), which never change.
+  {
+    name: "activity",
+    path: () => "/activity",
+    ready: "Activity in all shipments",
+    actor: "Fixture reviewer (seed script)",
+  },
   {
     name: "audit",
     path: () => `/shipments/${ids["dev-01"] ?? ""}?tab=audit`,
@@ -76,11 +83,19 @@ for (const theme of THEMES) {
         const ctx = await context(browser, vp.width, vp.height);
         const page = await ctx.newPage();
         await open(page, screen.path(), theme);
+        if ("actor" in screen) {
+          await page.getByRole("combobox", { name: "Actor" }).selectOption(screen.actor);
+        }
         const grid = page.getByRole("grid", { name: screen.ready });
         await expect(grid.locator("tr[data-row]").first()).toBeVisible();
         await settled(page);
         await expect(page).toHaveScreenshot(`${screen.name}-${theme}-${vp.name}.png`, {
-          mask: masks(page),
+          // Seeded fixture events can share a timestamp, so their order (and with it the
+          // Document column) may differ between seeds; the rest of the row is identical.
+          mask:
+            "actor" in screen
+              ? [...masks(page), page.locator("tr[data-row] td:nth-child(5)")]
+              : masks(page),
         });
         await ctx.close();
       });
