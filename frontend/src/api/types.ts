@@ -255,3 +255,164 @@ export type ReconciliationResult = {
   status: string;
   explanation: string;
 };
+
+// --- Review triage (AC-94 to AC-96) -------------------------------------------------------
+
+/** One stored field's value and evidence. */
+export type Evidence = {
+  field_id: string;
+  document_id: string;
+  document_name: string;
+  page: number;
+  field_path: string;
+  value: string | null;
+  normalized_value: string | null;
+  raw_value: string | null;
+  human_value: string | null;
+  value_kind: "ai_extracted" | "validated" | "uncertain" | "human_confirmed";
+  review_status: string;
+  source_excerpt: string | null;
+  excerpt_verified: boolean | null;
+  excerpt_match_type: string | null;
+  uncertain_reason: string | null;
+};
+
+export type MatrixDocument = {
+  id: string;
+  filename: string;
+  doc_type: string | null;
+  status: string;
+};
+export type MatrixCell = {
+  state: "value" | "missing" | "not_comparable";
+  evidence?: Evidence | null;
+  reason?: string | null;
+};
+export type MatrixPair = {
+  result_id: string;
+  status: string;
+  explanation: string;
+  document_a_id: string;
+  document_b_id: string;
+  value_a: string | null;
+  value_b: string | null;
+  a: Evidence | null;
+  b: Evidence | null;
+};
+export type MatrixRow = {
+  canonical_field: string;
+  status: string;
+  counts: Record<string, number>;
+  cells: Record<string, MatrixCell>;
+  pairs: MatrixPair[];
+};
+export type ReconciliationMatrix = {
+  shipment_id: string;
+  documents: MatrixDocument[];
+  rows: MatrixRow[];
+};
+
+export type ExceptionStatus = "open" | "in_review" | "resolved" | "dismissed";
+export type ExceptionRow = {
+  id: string;
+  shipment_id: string;
+  document_id: string | null;
+  source_type: string;
+  source_id: string;
+  severity: "critical" | "high" | "medium" | "low";
+  status: ExceptionStatus;
+  title: string;
+  explanation: string;
+  reviewer: string | null;
+  status_changed_at: string | null;
+  resolution_note: string | null;
+  dismiss_reason: string | null;
+  source_changed: boolean;
+  source_changed_at: string | null;
+  created_at: string;
+  kind: "validation" | "reconciliation" | "page_failure" | "proposal";
+  fields: string[];
+  page: number | null;
+  rule_id: string | null;
+  documents: { id: string; filename: string }[];
+  shipment_name: string;
+};
+export type ExceptionRows = {
+  items: ExceptionRow[];
+  total: number;
+  counts: {
+    status: Record<ExceptionStatus, number>;
+    severity: Record<string, number>;
+    source_changed: number;
+  };
+};
+export type ExceptionSource = {
+  kind: "validation" | "reconciliation" | "proposal" | "page_failure";
+  rule_id?: string | null;
+  rule_name?: string | null;
+  result?: string | null;
+  severity?: string | null;
+  explanation?: string | null;
+  expected?: string | null;
+  actual?: string | null;
+  fields?: Evidence[];
+  canonical_field?: string | null;
+  status?: string | null;
+  value_a?: string | null;
+  value_b?: string | null;
+  document_a_id?: string | null;
+  document_b_id?: string | null;
+  a?: Evidence | null;
+  b?: Evidence | null;
+  field?: Evidence | null;
+  proposal_value?: string | null;
+  document_id?: string | null;
+  document_name?: string | null;
+  page?: number | null;
+};
+export type ExceptionHistory = {
+  at: string;
+  event: "created" | "status_changed" | "source_changed" | "source_restored";
+  actor: string;
+  note: string | null;
+  from_status: string | null;
+  to_status: string | null;
+};
+export type ExceptionDetail = ExceptionRow & {
+  source: ExceptionSource | null;
+  history: ExceptionHistory[];
+};
+
+export type ApprovalItem = {
+  kind: "exception" | "document";
+  id: string;
+  label: string;
+  status: string;
+  severity: string | null;
+  reason?: string | null;
+  pause_reason?: string | null;
+  exception_kind?: ExceptionRow["kind"] | null;
+  fields?: string[];
+  page?: number | null;
+  rule_id?: string | null;
+  documents?: string[];
+};
+export type ApprovalBlocker = {
+  code: "no_documents" | "open_exceptions" | "source_changed" | "documents_not_ready";
+  items: ApprovalItem[];
+};
+export type ApprovalState = {
+  shipment_id: string;
+  status: string;
+  approved: boolean;
+  ready: boolean;
+  api_code: string | null;
+  blockers: ApprovalBlocker[];
+  last_approval: { reviewer: string; at: string; note: string | null } | null;
+  approval_removed: {
+    at: string;
+    document_id: string | null;
+    document_name: string | null;
+    reason: string;
+  } | null;
+};

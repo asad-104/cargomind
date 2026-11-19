@@ -10,6 +10,7 @@ import { Home } from "./home/Home";
 import { Placeholder } from "./Placeholder";
 import { ShellLayout } from "./ShellLayout";
 import { Inspection } from "./inspection/Inspection";
+import { ExceptionsPage } from "./review/ExceptionsPage";
 import { ShipmentDetail } from "./shipments/ShipmentDetail";
 import { ShipmentsList } from "./shipments/ShipmentsList";
 
@@ -31,8 +32,9 @@ const shellRoutes: RouteObject[] = [
   { path: "shipments", element: <ShipmentsList /> },
   { path: "shipments/:id", element: <ShipmentDetail /> },
   { path: "shipments/:sid/documents/:did", element: <Inspection /> },
+  { path: "exceptions", element: <ExceptionsPage /> },
   ...NAV.flatMap((s) => s.items)
-    .filter((i) => !i.devOnly && i.to !== "/" && i.to !== "/shipments")
+    .filter((i) => !i.devOnly && !["/", "/shipments", "/exceptions"].includes(i.to))
     .map((i) => ({ path: i.to, element: <Placeholder /> })),
   { path: "*", element: <Placeholder /> },
 ];

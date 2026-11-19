@@ -273,6 +273,10 @@
   --size-col-status: 8.5rem;
   --size-col-docs: 10rem;
   --size-col-count: 8.5rem;
+  --size-col-severity: 7rem;
+  --size-col-age: 6rem;
+  /* Room for a count of up to three digits, so a changing count never resizes its label */
+  --size-count-digits: 3ch;
   --size-col-time: 9rem;
   --size-col-pages: 4.5rem;
   --size-search: 18rem;

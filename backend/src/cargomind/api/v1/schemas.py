@@ -609,6 +609,14 @@ class ApprovalItemOut(BaseModel):
     status: str
     severity: str | None
     reason: str | None = None
+    #: Documents only: why the newest job waits (as in the queue view).
+    pause_reason: str | None = None
+    #: Exceptions only: what it is about (as in the exception rows).
+    exception_kind: str | None = None
+    fields: list[str] = []
+    page: int | None = None
+    rule_id: str | None = None
+    documents: list[str] = []
 
 
 class ApprovalBlockerOut(BaseModel):

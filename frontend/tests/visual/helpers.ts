@@ -42,15 +42,32 @@ export async function startCls(page: Page): Promise<void> {
         if (!entry.hadRecentInput) {
           w.__cls += entry.value;
           w.__shifts += 1;
+          const e = entry as unknown as {
+            sources?: {
+              node?: Node;
+              previousRect: DOMRectReadOnly;
+              currentRect: DOMRectReadOnly;
+            }[];
+          };
+          const ww = window as unknown as { __sources?: string[] };
+          ww.__sources = ww.__sources ?? [];
+          for (const src of e.sources ?? []) {
+            const el = src.node instanceof Element ? src.node : src.node?.parentElement;
+            ww.__sources.push(
+              `${el?.tagName ?? "?"}.${el?.className ?? ""} "${(el?.textContent ?? "").slice(0, 40)}" ${JSON.stringify(src.previousRect)} -> ${JSON.stringify(src.currentRect)}`,
+            );
+          }
         }
       }
     }).observe({ type: "layout-shift", buffered: true });
   });
 }
 
-export async function readCls(page: Page): Promise<{ cls: number; shifts: number }> {
+export async function readCls(
+  page: Page,
+): Promise<{ cls: number; shifts: number; sources: string[] }> {
   return page.evaluate(() => {
-    const w = window as unknown as { __cls: number; __shifts: number };
-    return { cls: w.__cls, shifts: w.__shifts };
+    const w = window as unknown as { __cls: number; __shifts: number; __sources?: string[] };
+    return { cls: w.__cls, shifts: w.__shifts, sources: w.__sources ?? [] };
   });
 }

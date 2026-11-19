@@ -75,7 +75,9 @@ export default defineConfig({
   expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.0002, animations: "disabled" } },
   use: { ...devices["Desktop Chrome"], baseURL: "http://127.0.0.1:5199" },
   projects: [{ name: "chromium", use: { browserName: "chromium" } }],
-  ...(withBackend ? {} : { testIgnore: ["**/home.spec.ts", "**/shipments.spec.ts"] }),
+  ...(withBackend
+    ? {}
+    : { testIgnore: ["**/home.spec.ts", "**/shipments.spec.ts", "**/triage.spec.ts"] }),
   webServer: [
     {
       command: "npx vite --port 5199 --strictPort",

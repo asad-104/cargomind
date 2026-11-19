@@ -208,7 +208,8 @@ for (const theme of THEMES) {
     release();
     await expect(page.getByRole("heading", { name: "dev-02" })).toBeVisible();
     await page.waitForTimeout(400);
-    expect((await readCls(page)).cls).toBeLessThan(0.001); // skeletons hold the layout
+    const cls = await readCls(page);
+    expect(cls.cls, cls.sources.join("\n")).toBeLessThan(0.001); // skeletons hold the layout
     await page.unrouteAll({ behavior: "ignoreErrors" });
 
     await page.route("**/api/v1/shipments/**", (route) => route.abort("connectionrefused"));

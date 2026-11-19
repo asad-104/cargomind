@@ -242,7 +242,7 @@ for (const theme of ["light", "dark"] as const) {
         deviceScaleFactor: vp.scale,
       });
       const page = await context.newPage();
-      await open(page, "/exceptions", theme);
+      await open(page, "/review", theme);
       await expect(page.getByText("Not available in this version")).toBeVisible();
       await expect(page).toHaveScreenshot(`shell-route-${theme}-${vp.name}.png`, {
         scale: await scaleOf(page),
@@ -367,7 +367,10 @@ test("reduced motion: reveals, inspector and route changes are instant", async (
   await expect(page.locator('aside[aria-label="Shipment"]')).toBeVisible();
   expect(await page.evaluate(() => (window as unknown as { __vt: number }).__vt)).toBe(0);
   // Route change: any View Transition React starts has no animation under reduced motion.
-  await page.getByRole("link", { name: "Exceptions", exact: true }).click();
+  await page
+    .getByRole("navigation", { name: "Main" })
+    .getByRole("link", { name: "Review queue" })
+    .click();
   await expect(page.getByText("Not available in this version")).toBeVisible();
   const running = await page.evaluate(
     () => document.getAnimations().filter((a) => a.playState === "running").length,

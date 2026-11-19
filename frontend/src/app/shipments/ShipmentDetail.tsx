@@ -1,17 +1,19 @@
-import { GitCompareArrows, History, Package, Pencil, TriangleAlert } from "lucide-react";
-import { useState } from "react";
+import { History, Package, Pencil } from "lucide-react";
 import type { ReactNode } from "react";
 import { useNavigate, useParams } from "react-router";
 import { ApiError, errorCode } from "../../api/client";
-import { useShipmentSummary } from "../../api/queries";
+import { useApprovalState, useShipmentSummary } from "../../api/queries";
 import { Button } from "../../components/Button/Button";
 import { EmptyState } from "../../components/EmptyState/EmptyState";
 import { ErrorState } from "../../components/ErrorState/ErrorState";
 import { Skeleton } from "../../components/Skeleton/Skeleton";
 import { StatusBadge } from "../../components/StatusBadge/StatusBadge";
 import { Tabs } from "../../components/Tabs/Tabs";
-import { dateTime, plural } from "../home/format";
 import { Page } from "../Page";
+import { ApprovalLine, ApproveButton } from "../review/Approval";
+import { ExceptionsView } from "../review/ExceptionsView";
+import { ReconciliationTab } from "../review/ReconciliationTab";
+import { mirrorParam, useMirroredParam } from "../review/useMirroredParam";
 import { DocumentsTab } from "./DocumentsTab";
 import { shipmentBadge } from "./labels";
 import { ShipmentSheet } from "./ShipmentSheet";
@@ -20,11 +22,21 @@ import { titleTransition } from "./ShipmentsList";
 import styles from "./Shipments.module.css";
 import { SyntheticTag } from "./SyntheticTag";
 
+const TABS = ["documents", "reconciliation", "exceptions", "audit"];
+
 export function ShipmentDetail() {
   const { id = "" } = useParams();
   const navigate = useNavigate();
   const summary = useShipmentSummary(id);
-  const [tab, setTab] = useState("documents");
+  const [tabParam, setTabParam] = useMirroredParam("tab");
+  const tab = TABS.includes(tabParam ?? "") ? (tabParam ?? "documents") : "documents";
+  const setTab = (next: string) => {
+    // A selection belongs to its tab: leaving the tab drops it from the URL.
+    mirrorParam("field", null);
+    mirrorParam("exception", null);
+    setTabParam(next === "documents" ? null : next);
+  };
+  const approval = useApprovalState(id);
   const sheet = useSheetState();
   const s = summary.data;
 
@@ -64,20 +76,21 @@ export function ShipmentDetail() {
   }
 
   const badge = s ? shipmentBadge(s.status) : null;
-  const subtitle = s ? (
-    <>
-      {badge ? <StatusBadge status={badge.tone} label={badge.label} dot /> : null}
-      <span className={styles.approval}>
-        {s.approved_at && s.approved_by
-          ? `Approved by ${s.approved_by} · ${dateTime(s.approved_at)}`
-          : "Not approved"}
-      </span>
-      {s.reference ? <span>Ref. {s.reference}</span> : null}
-      {s.synthetic_example ? <SyntheticTag /> : null}
-    </>
-  ) : (
-    <Skeleton shape="text" width="var(--size-search)" label="Loading shipment" />
-  );
+  // The whole line appears at once, when the summary and the approval state have both
+  // loaded (or approval failed to load), so nothing in it moves afterwards.
+  const subtitle =
+    s && !approval.isPending ? (
+      <>
+        {badge ? <StatusBadge status={badge.tone} label={badge.label} dot /> : null}
+        <span className={styles.approval}>
+          <ApprovalLine state={approval.data} />
+        </span>
+        {s.reference ? <span>Ref. {s.reference}</span> : null}
+        {s.synthetic_example ? <SyntheticTag /> : null}
+      </>
+    ) : (
+      <Skeleton shape="text" width="var(--size-search)" label="Loading shipment" />
+    );
 
   const later = (icon: ReactNode, title: string, text: string) => (
     <EmptyState icon={icon} title={title} text={text} />
@@ -90,16 +103,21 @@ export function ShipmentDetail() {
       transitionName={titleTransition(id)}
       subtitle={subtitle}
       actions={
-        <Button
-          variant="secondary"
-          icon={<Pencil />}
-          disabled={!s}
-          onClick={() => {
-            sheet.show();
-          }}
-        >
-          Edit
-        </Button>
+        <>
+          {/* Approve comes first: it appears once the approval state loads, and the actions
+              are right-aligned, so Edit never moves (no layout shift). */}
+          <ApproveButton shipmentId={id} />
+          <Button
+            variant="secondary"
+            icon={<Pencil />}
+            disabled={!s}
+            onClick={() => {
+              sheet.show();
+            }}
+          >
+            Edit
+          </Button>
+        </>
       }
     >
       {s?.notes ? <p className={styles.notesText}>{s.notes}</p> : null}
@@ -118,25 +136,13 @@ export function ShipmentDetail() {
             {
               id: "reconciliation",
               label: "Reconciliation",
-              content: later(
-                <GitCompareArrows />,
-                "Reconciliation is not shown here yet",
-                "Cross-document checks run when documents are processed. Showing their matches, mismatches and missing values for this shipment is the next step for this screen.",
-              ),
+              content: <ReconciliationTab shipmentId={id} />,
             },
             {
               id: "exceptions",
               label: "Exceptions",
               count: exceptions,
-              content: later(
-                <TriangleAlert />,
-                exceptions
-                  ? `${String(exceptions)} open ${plural(exceptions, "exception")} recorded`
-                  : "No open exceptions",
-                exceptions
-                  ? "Reviewing and resolving them on this screen is the next step. Their records are already kept with the shipment."
-                  : "Nothing needs attention for this shipment. Reviewing exceptions on this screen is the next step.",
-              ),
+              content: <ExceptionsView shipmentId={id} />,
             },
             {
               id: "audit",

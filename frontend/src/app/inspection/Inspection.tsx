@@ -1,5 +1,5 @@
 import { FileText } from "lucide-react";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { ApiError, errorCode } from "../../api/client";
@@ -100,6 +100,16 @@ export function Inspection() {
   const review = useReviewField(did, sid);
 
   const grouped = useMemo(() => (fields.data ? groupFields(fields.data) : null), [fields.data]);
+  // A link to a field (?field=…) lands with that row in view, once, when the rows render
+  // (the pane shows its skeleton until the document, pages and fields have loaded).
+  const linkedField = useRef(params.get("field"));
+  const rowsShown = Boolean(fields.data && doc.data && pages.data);
+  useEffect(() => {
+    const id = linkedField.current;
+    if (!id || !rowsShown) return;
+    linkedField.current = null;
+    document.getElementById(fieldDomId(id))?.scrollIntoView({ block: "center" });
+  }, [rowsShown]);
   const selected = fields.data?.find((f) => f.id === selectedId) ?? null;
   const evidence = useFieldEvidence(selected?.id ?? null);
   const title = doc.data?.original_filename ?? "Document";

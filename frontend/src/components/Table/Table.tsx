@@ -32,6 +32,12 @@ type Props<T> = {
   onRowClick?: (row: T) => void;
   /** Space on a row when the table is not selectable (e.g. Quick Look). */
   onSpace?: (row: T) => void;
+  /** The row shown in the inspector (macOS list selection); it is also the tab stop. */
+  currentId?: string | null;
+  /** A row received focus (arrow keys, click or Tab): selection follows focus. */
+  onRowFocus?: (row: T) => void;
+  /** Extra keys on a focused row (e.g. triage shortcuts); return true when handled. */
+  onRowKey?: (event: KeyboardEvent<HTMLTableRowElement>, row: T) => boolean;
   rowMenu?: (row: T) => MenuItem[];
   dense?: boolean;
   loading?: boolean;
@@ -58,6 +64,9 @@ export function Table<T>(props: Props<T>) {
     onActivate,
     onRowClick,
     onSpace,
+    currentId,
+    onRowFocus,
+    onRowKey,
     rowMenu,
     dense = false,
     loading = false,
@@ -67,7 +76,9 @@ export function Table<T>(props: Props<T>) {
     maxHeight,
     footer,
   } = props;
-  const [active, setActive] = useState(0);
+  const [focused, setActive] = useState(0);
+  const currentIndex = currentId ? rows.findIndex((r) => rowId(r) === currentId) : -1;
+  const active = currentIndex >= 0 ? currentIndex : Math.min(focused, Math.max(rows.length - 1, 0));
   const body = useRef<HTMLTableSectionElement>(null);
   const extra = (selectable ? 1 : 0) + (rowMenu ? 1 : 0);
   const span = columns.length + extra;
@@ -90,6 +101,10 @@ export function Table<T>(props: Props<T>) {
 
   const onKey = (e: KeyboardEvent<HTMLTableRowElement>, i: number, row: T) => {
     if (e.target !== e.currentTarget) return; // keys inside the row's controls
+    if (!e.metaKey && !e.ctrlKey && !e.altKey && onRowKey?.(e, row)) {
+      e.preventDefault();
+      return;
+    }
     const map: Record<string, () => void> = {
       ArrowDown: () => {
         focusRow(i + 1);
@@ -157,6 +172,7 @@ export function Table<T>(props: Props<T>) {
           role="row"
           aria-rowindex={i + 2}
           aria-selected={selectable ? isSelected : undefined}
+          aria-current={currentId !== undefined && id === currentId ? true : undefined}
           tabIndex={i === active ? 0 : -1}
           className={[styles.row, onRowClick ? styles.clickable : ""].join(" ")}
           onClick={(e) => {
@@ -164,8 +180,9 @@ export function Table<T>(props: Props<T>) {
             if (target.closest("a, button, input, [role=checkbox], [role=menu]")) return;
             onRowClick?.(row);
           }}
-          onFocus={() => {
+          onFocus={(e) => {
             setActive(i);
+            if (e.target === e.currentTarget && id !== currentId) onRowFocus?.(row);
           }}
           onKeyDown={(e) => {
             onKey(e, i, row);

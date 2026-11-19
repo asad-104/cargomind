@@ -85,3 +85,13 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+.count {
+  min-width: var(--size-count-digits);
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+.sm .segment {
+  gap: var(--space-1);
+}

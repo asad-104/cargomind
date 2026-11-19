@@ -127,7 +127,10 @@ def test_exception_rows_context_filters_and_order(e2e: Any) -> None:  # noqa: F8
     assert found["total"] >= 1 and all("gross_weight" in r["fields"] for r in found["items"])
     assert _get(client, f"/exception-rows?shipment_id={sid}&q=zzz-nothing")["total"] == 0
 
+    order = [r["id"] for r in page["items"]]
     move(client, rec["id"], "in_review")
+    # Starting a review does not move the row (keyboard triage keeps its place).
+    assert [r["id"] for r in _get(client, f"/exception-rows?shipment_id={sid}")["items"]] == order
     in_review = _get(client, f"/exception-rows?shipment_id={sid}&status=in_review")
     assert [r["id"] for r in in_review["items"]] == [rec["id"]]
     both = _get(client, f"/exception-rows?shipment_id={sid}&status=open&status=in_review")

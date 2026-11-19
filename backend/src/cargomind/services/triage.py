@@ -29,6 +29,7 @@ from cargomind.db.models import (
     AuditEvent,
     Document,
     ExtractedField,
+    ProcessingJob,
     ReconciliationResult,
     ReviewAction,
     Shipment,
@@ -271,7 +272,10 @@ def _row(
     data["fields"] = ctx["fields"]
     data["page"] = ctx.get("page")
     data["rule_id"] = ctx.get("rule_id")
-    data["documents"] = [{"id": d, "filename": names[d]} for d in ctx["documents"] if d in names]
+    data["documents"] = sorted(
+        ({"id": d, "filename": names[d]} for d in ctx["documents"] if d in names),
+        key=lambda d: d["filename"],
+    )
     data["shipment_name"] = shipment_name
     return data
 
@@ -299,7 +303,8 @@ def exception_rows(
     limit: int,
     offset: int,
 ) -> dict[str, Any]:
-    """Exceptions (one shipment, or all) with their context, worst and oldest first.
+    """Exceptions (one shipment, or all) with their context: active before closed, then worst
+    and oldest first.
 
     `counts` cover the whole scope (the shipment, or all) before filters, so filter chips
     can show how many each would show."""
@@ -333,9 +338,11 @@ def exception_rows(
         rows = [r for r in rows if r["severity"] in wanted]
     if q and q.strip():
         rows = [r for r in rows if _matches(r, q.strip())]
+    # Active (open or in review) first, then closed; within each, worst and oldest first. A
+    # row does not move when it is started, so keyboard triage keeps its place.
     rows.sort(
         key=lambda r: (
-            STATUS_FLOW.index(r["status"]),
+            r["status"] not in ("open", "in_review"),
             SEVERITY_ORDER.index(r["severity"]),
             r["created_at"],
             r["id"],
@@ -499,6 +506,7 @@ def approval_state(session: Session, shipment_id: str) -> dict[str, Any]:
         ),
         key=lambda e: (SEVERITY_ORDER.index(e.severity.value), e.created_at, e.id),
     )
+    ctx = _context(session, open_excs)
     for code, group in (
         ("open_exceptions", [e for e in open_excs if not e.source_changed]),
         ("source_changed", [e for e in open_excs if e.source_changed]),
@@ -514,12 +522,26 @@ def approval_state(session: Session, shipment_id: str) -> dict[str, Any]:
                             "label": _named(e.title, names),
                             "status": e.status.value,
                             "severity": e.severity.value,
+                            "exception_kind": ctx[e.id]["kind"],
+                            "fields": ctx[e.id]["fields"],
+                            "page": ctx[e.id].get("page"),
+                            "rule_id": ctx[e.id].get("rule_id"),
+                            "documents": sorted(
+                                names[d] for d in ctx[e.id]["documents"] if d in names
+                            ),
                         }
                         for e in group
                     ],
                 }
             )
     blocking_docs = [d for d in docs if d.status in BLOCKING_DOCUMENT_STATUSES]
+    pauses: dict[str, str | None] = {}
+    for job in session.scalars(
+        select(ProcessingJob)
+        .where(ProcessingJob.document_id.in_([d.id for d in blocking_docs]))
+        .order_by(ProcessingJob.created_at)
+    ):
+        pauses[job.document_id] = job.pause_reason  # the newest job wins
     if blocking_docs:
         blockers.append(
             {
@@ -532,6 +554,7 @@ def approval_state(session: Session, shipment_id: str) -> dict[str, Any]:
                         "status": d.status.value,
                         "severity": None,
                         "reason": d.failure_reason,
+                        "pause_reason": pauses.get(d.id),
                     }
                     for d in blocking_docs
                 ],

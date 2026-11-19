@@ -7,7 +7,13 @@ import {
 } from "@tanstack/react-query";
 import { api, uploadFile } from "./client";
 import type {
+  ApprovalState,
   AuditPage,
+  ExceptionDetail,
+  ExceptionRow,
+  ExceptionRows,
+  ExceptionStatus,
+  ReconciliationMatrix,
   DocumentDetail,
   DocumentPages,
   Field,
@@ -254,6 +260,102 @@ export function useReviewField(documentId: string, shipmentId: string) {
       );
       void client.invalidateQueries({ queryKey: ["field-history", field.id] });
       void client.invalidateQueries({ queryKey: ["shipment-summary", shipmentId] });
+    },
+  });
+}
+
+// --- Review triage (AC-94 to AC-96) ------------------------------------------------------
+
+export const useReconciliationMatrix = (shipmentId: string) =>
+  useQuery({
+    queryKey: ["reconciliation-matrix", shipmentId],
+    queryFn: () => api<ReconciliationMatrix>(`/shipments/${shipmentId}/reconciliation-matrix`),
+    refetchInterval: LIVE,
+  });
+
+export type ExceptionFilter = {
+  shipmentId?: string | undefined;
+  status?: ExceptionStatus[] | undefined;
+  severity?: string | undefined;
+  q?: string | undefined;
+};
+
+export const useExceptionRows = (filter: ExceptionFilter) =>
+  useQuery({
+    queryKey: ["exception-rows", filter],
+    queryFn: () => {
+      const params = new URLSearchParams({ limit: "200" });
+      if (filter.shipmentId) params.set("shipment_id", filter.shipmentId);
+      for (const s of filter.status ?? []) params.append("status", s);
+      if (filter.severity) params.set("severity", filter.severity);
+      if (filter.q?.trim()) params.set("q", filter.q.trim());
+      return api<ExceptionRows>(`/exception-rows?${params.toString()}`);
+    },
+    placeholderData: keepPreviousData,
+    refetchInterval: LIVE,
+  });
+
+export const useExceptionDetail = (id: string | null) =>
+  useQuery({
+    queryKey: ["exception-detail", id],
+    queryFn: () => api<ExceptionDetail>(`/exceptions/${id ?? ""}/detail`),
+    enabled: id !== null,
+  });
+
+export const useApprovalState = (shipmentId: string) =>
+  useQuery({
+    queryKey: ["approval", shipmentId],
+    queryFn: () => api<ApprovalState>(`/shipments/${shipmentId}/approval`),
+    refetchInterval: LIVE,
+  });
+
+/** Everything an exception or approval change can alter, refreshed after a write. */
+function invalidateReview(client: ReturnType<typeof useQueryClient>, shipmentId: string) {
+  for (const key of [
+    ["exception-rows"],
+    ["exception-detail"],
+    ["approval", shipmentId],
+    ["shipment-summary", shipmentId],
+    ["shipment-summaries"],
+    ["overview"],
+    ["audit"],
+  ]) {
+    void client.invalidateQueries({ queryKey: key });
+  }
+}
+
+export type ExceptionReviewBody = {
+  reviewer: string;
+  status: ExceptionStatus;
+  note?: string;
+  reason?: string;
+};
+
+/** One lifecycle step through the existing write endpoint; never retried automatically. */
+export function useReviewException() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, body }: { id: string; shipmentId: string; body: ExceptionReviewBody }) =>
+      api<ExceptionRow>(`/exceptions/${id}/review`, {
+        method: "POST",
+        body: JSON.stringify(body),
+      }),
+    onSettled: (_data, _error, vars) => {
+      invalidateReview(client, vars.shipmentId);
+    },
+  });
+}
+
+export function useApproveShipment(shipmentId: string) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (body: { reviewer: string; note?: string }) =>
+      api<Shipment>(`/shipments/${shipmentId}/approve`, {
+        method: "POST",
+        body: JSON.stringify(body),
+      }),
+    onSettled: () => {
+      invalidateReview(client, shipmentId);
     },
   });
 }

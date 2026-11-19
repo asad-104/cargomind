@@ -2,7 +2,15 @@ import { useRef } from "react";
 import type { CSSProperties, KeyboardEvent, ReactNode } from "react";
 import styles from "./SegmentedControl.module.css";
 
-export type Segment = { id: string; label: string; icon?: ReactNode; disabled?: boolean };
+export type Segment = {
+  id: string;
+  label: string;
+  icon?: ReactNode;
+  disabled?: boolean;
+  /** A live count after the label, in a fixed-width slot (no resize when it changes);
+      null reserves the slot while the count loads. */
+  count?: number | null;
+};
 
 /**
  * macOS-style segmented control: a radiogroup of equal-width segments. The selected thumb
@@ -92,6 +100,7 @@ export function SegmentedControl({
           >
             {s.icon}
             <span className={styles.label}>{s.label}</span>
+            {s.count !== undefined ? <span className={styles.count}>{s.count}</span> : null}
           </button>
         );
       })}

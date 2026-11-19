@@ -1,5 +1,7 @@
 .tabs {
   display: grid;
+  /* Panels never grow past the tabs' width: wide content scrolls inside its own frame. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
 }
 .list {
