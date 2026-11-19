@@ -120,6 +120,7 @@ def run_record(settings: Settings, split: str, listed: dict[str, str] | None) ->
         "settings": {
             "temperature": settings.model_temperature,
             "max_output_tokens": settings.model_max_output_tokens,
+            "max_output_tokens_whole_document_A-P": arms.EVAL_MAX_OUTPUT_TOKENS_WHOLE_DOCUMENT,
             "timeout_seconds": settings.model_timeout_seconds,
             "thinking": {
                 role: settings.thinking_for(getattr(settings, f"gemini_{role}_model"))
@@ -499,6 +500,11 @@ def live_dev(run_id: str, arm_list: list[str], caps_arg: dict[str, int]) -> int:
     if not settings.model_configured:
         print("model not configured; stop")
         return 2
+    try:
+        arms.check_frozen_model(settings)
+    except arms.FrozenModelMismatchError as exc:
+        print(f"{exc}; stop")
+        return 2
     primary, gemma = settings.gemini_primary_model, settings.gemini_second_arm_model
     needs = {"A": primary, "A-P": primary, "C": primary, "G": gemma}
     caps = {
@@ -523,7 +529,8 @@ def live_dev(run_id: str, arm_list: list[str], caps_arg: dict[str, int]) -> int:
     print(f"selected arms: {', '.join(arm_list)} (the cap check counts these arms only)")
     print(
         f"generation: temperature {settings.model_temperature}, max output tokens "
-        f"{settings.model_max_output_tokens}, thinking {settings.thinking_for(primary)} "
+        f"{settings.model_max_output_tokens} (A-P {arms.EVAL_MAX_OUTPUT_TOKENS_WHOLE_DOCUMENT}), "
+        f"thinking {settings.thinking_for(primary)} "
         f"(part of the response-cache key); request timeout {settings.model_timeout_seconds} s"
     )
     over = []

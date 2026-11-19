@@ -57,7 +57,9 @@ def test_evaluation_pins_8192_output_tokens_whatever_the_environment(tmp_path: P
 
 
 @pytest.mark.api
-def test_every_evaluation_model_request_asks_for_8192_output_tokens(tmp_path: Path) -> None:
+def test_evaluation_output_limits_per_arm(tmp_path: Path) -> None:
+    """A and C ask for 8,192 output tokens; whole-document (A-P) requests ask for 16,384
+    (Phase 4c, pre-registration §14), whatever the environment says."""
     from cargomind.services.processing import PipelineHandler
     from eval import arms, oracle
     from eval.fakes import TruthResponder
@@ -73,12 +75,19 @@ def test_every_evaluation_model_request_asks_for_8192_output_tokens(tmp_path: Pa
     )
     adapter = FakeModelAdapter(responder, provider="gemini", model_id=PRIMARY)
     ctx = arms.ArmContext(tmp_path / "run", "dev", folders, base, adapter, _listed)
-    arms.run_workflow_arm(ctx, "A", PRIMARY, "image")
-    arms.run_whole_document(ctx, PRIMARY)
-    arms.run_checker(ctx, PRIMARY)
-    sent = [c.request for c in adapter.calls if c.request is not None]
-    work = [r for r in sent if r.schema_name != CLASSIFY]
-    assert work and all(r.max_output_tokens == 8192 for r in work)
+
+    def limits(run: Any) -> set[int]:
+        start = len(adapter.calls)
+        run()
+        sent = [c.request for c in adapter.calls[start:] if c.request is not None]
+        work = [r for r in sent if r.schema_name != CLASSIFY]
+        assert work
+        return {r.max_output_tokens for r in work}
+
+    assert limits(lambda: arms.run_workflow_arm(ctx, "A", PRIMARY, "image")) == {8192}
+    assert limits(lambda: arms.run_whole_document(ctx, PRIMARY)) == {16384}
+    assert limits(lambda: arms.run_checker(ctx, PRIMARY)) == {8192}
+    assert arms.EVAL_MAX_OUTPUT_TOKENS_WHOLE_DOCUMENT == 16384
 
 
 def test_cache_key_changes_with_each_generation_setting() -> None:

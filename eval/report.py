@@ -1,4 +1,5 @@
-"""Summarise a dev run directory into one JSON (metrics, bootstrap CIs, usage). Dev only.
+"""Summarise a run directory into one JSON (metrics, bootstrap CIs, usage). Dev by default;
+the held-out split only with the held-out unlock (Phase 7, scored once; §15).
 
 Usage (repo root):
   PYTHONPATH=backend/src:. backend/.venv/bin/python -m eval.report --run-id dev-pass-1
@@ -101,16 +102,27 @@ def _count(values: Any) -> dict[str, int]:
     return out
 
 
-def build(run_dir: Path, settings: Settings, only: list[str] | None = None) -> dict[str, Any]:
-    folders = guard.bundle_folders(guard.split_dir("dev", None))
+def build(
+    run_dir: Path,
+    settings: Settings,
+    only: list[str] | None = None,
+    split: str = "dev",
+    heldout_unlock: str | None = None,
+) -> dict[str, Any]:
+    folders = guard.bundle_folders(guard.split_dir(split, heldout_unlock))
     if only is not None:
         folders = [f for f in folders if f.name in only]
     truths = {load_truth(f)["bundle_id"]: load_truth(f) for f in folders}
-    ctx = ArmContext(run_dir, "dev", folders, settings)
+    ctx = ArmContext(run_dir, split, folders, settings, heldout_unlock=heldout_unlock)
     rows = {arm: _rows(run_dir, arm) for arm in ARMS}
     complete = {arm: r for arm, r in rows.items() if len(r) == len(truths)}
     out: dict[str, Any] = {
-        "label": "dev pass - not an evaluation result",
+        "label": (
+            "dev pass - not an evaluation result"
+            if split == "dev"
+            else "held-out run - scored once with the frozen scorer"
+        ),
+        "split": split,
         "generated_at": datetime.now().astimezone().isoformat(timespec="seconds"),
         "bundles": len(truths),
         "arms_complete": sorted(complete),
@@ -161,10 +173,14 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--run-id", default="dev-pass-1")
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--split", choices=["dev", "heldout"], default="dev")
+    parser.add_argument(guard.FLAG, dest="heldout_unlock", default=None, help="Phase 7 only")
     args = parser.parse_args()
     from eval.runner import RUNS
 
-    report = build(RUNS / args.run_id, Settings())
+    report = build(
+        RUNS / args.run_id, Settings(), split=args.split, heldout_unlock=args.heldout_unlock
+    )
     text = json.dumps(report, indent=1, default=str)
     if args.out:
         args.out.write_text(text + "\n")

@@ -2,7 +2,7 @@
 
 Read this file fully at the start of every session. It is the source of truth for how work is done in this repo.
 
-**Current phase:** 4b — dev pass 3 done (2026-11-19; no new pipeline defect, so no dev pass 4 under the dev-iteration rule). 4c (freeze) and 5b-3b wait for explicit go-ahead.
+**Current phase:** 4c done — pre-registration frozen (tag `prereg-freeze-v1`, 2026-11-19). 5b-3b and Phase 7 wait for explicit go-ahead.
 
 ## Phases
 
@@ -49,6 +49,7 @@ Pipeline: ingest → extract text (PDF text layer or OCR) → classify document 
 11. **Licences.** Dependencies must be permissive (MIT, BSD, Apache, ISC) or LGPL-compatible. MPL-2.0 is allowed for unmodified dependencies. No AGPL (so no PyMuPDF; use pypdf). Check a package's licence and its transitive dependencies' licences BEFORE installing it, using the package index metadata; never install first and check after. External command-line tools invoked as separate processes (not linked, imported or redistributed by this project) may be GPL. Python and JavaScript dependencies stay permissive, LGPL-compatible or MPL-2.0. Never AGPL.
 12. **ADRs.** Changing an accepted ADR requires a new superseding ADR.
 13. **Commits.** `make check` must pass before every commit; never commit if it fails.
+14. **Frozen evaluation files.** After the freeze (tag `prereg-freeze-v1`), any change to the pre-registration or to a file listed in its §18 (prompts, schemas, pipeline rules and maps, baseline, arms, scorer, dataset manifest) requires a deviation-log entry in pre-registration §12 first (date, section, change, reason, impact), then the updated §18 hash. `backend/tests/test_prereg_freeze.py` fails `make check` until both are done. Never re-run the held-out set, and never read held-out outputs before the single scoring run (§16).
 
 ## Development environment
 

@@ -22,6 +22,7 @@ import time
 from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -86,6 +87,12 @@ VALIDATION_TYPES = {kind for kind, _ in RULE_TO_KEY.values()}
 #: generation settings are part of the code that the pre-registration freezes.
 EVAL_MAX_OUTPUT_TOKENS = 8192
 
+#: Output-token limit for whole-document (A-P) requests only (Phase 4c, pre-registration
+#: §14): dev pass 3's largest A-P answer used 7,135 of 8,192 tokens (87%), and a held-out
+#: document can be longer. A, A-R and C keep EVAL_MAX_OUTPUT_TOKENS. Within the model's
+#: listed outputTokenLimit (65,536 for gemini-3.5-flash-lite, models.list 2026-11-16).
+EVAL_MAX_OUTPUT_TOKENS_WHOLE_DOCUMENT = 16384
+
 
 #: Request timeout for every evaluation request: answers may now be up to 8,192 tokens.
 EVAL_TIMEOUT_SECONDS = 120.0
@@ -94,14 +101,61 @@ NO_USABLE_FIRST_ATTEMPT = "A-R: the first attempt gave no usable answer"
 NO_USABLE_WHOLE_ANSWER = "A-P: the whole-document request gave no usable answer"
 
 
+#: Every other setting that can change an evaluation prediction, frozen with the
+#: pre-registration (prereg-freeze-v1, §15). Pinned here, not read from .env, so an
+#: environment override can never change a held-out result. Equal to the app defaults.
+EVAL_FROZEN_SETTINGS: dict[str, Any] = {
+    "model_temperature": 0.0,
+    "gemini_primary_thinking": "MINIMAL",
+    "budget_classification_calls_per_document": 1,
+    "budget_attempts_per_page": 3,
+    "budget_hard_cap_per_document": 40,
+    "page_image_route": "image",
+    "render_dpi": 150,
+    "min_text_layer_chars": 20,
+    "validation_line_tolerance": Decimal("0.01"),
+    "validation_total_tolerance_per_line": Decimal("0.01"),
+    "reconciliation_weight_relative_tolerance": Decimal("0.005"),
+}
+
+#: The frozen primary model (pre-registration §15): stable ID, the version verified live
+#: and the dated version listed by models.list. A live run refuses any other.
+FROZEN_PRIMARY_MODEL = {
+    "id": "gemini-3.5-flash-lite",
+    "verified_version": "gemini-3.5-flash-lite",
+    "listed_version": "3.5-flash-lite-07-2026",
+}
+
+
+class FrozenModelMismatchError(Exception):
+    """The configured primary model differs from the frozen one: do not run; ask."""
+
+
 def pin_generation(settings: Settings) -> Settings:
-    """The evaluation's generation and request settings, whatever the environment says."""
+    """The evaluation's generation, request and pipeline settings, whatever the environment
+    says."""
     return settings.model_copy(
         update={
             "model_max_output_tokens": EVAL_MAX_OUTPUT_TOKENS,
             "model_timeout_seconds": EVAL_TIMEOUT_SECONDS,
+            **EVAL_FROZEN_SETTINGS,
         }
     )
+
+
+def check_frozen_model(settings: Settings) -> None:
+    """Refuse a live run whose configured primary model is not the frozen one. The listed
+    version seen at run start is checked separately (model_versions.check_for_evaluation)."""
+    configured = {
+        "id": settings.gemini_primary_model,
+        "verified_version": settings.gemini_primary_verified_version,
+        "listed_version": settings.gemini_primary_listed_version,
+    }
+    if configured != FROZEN_PRIMARY_MODEL:
+        raise FrozenModelMismatchError(
+            f"configured primary model {configured} differs from the frozen "
+            f"{FROZEN_PRIMARY_MODEL}; do not run: stop, ask, and log the decision as a deviation"
+        )
 
 
 class RunPausedError(Exception):
@@ -689,7 +743,7 @@ def _whole_extract(
             schema_name=schema_name(doc_type),
             json_schema=json_schema(model_cls),
             temperature=ws.settings.model_temperature,
-            max_output_tokens=ws.settings.model_max_output_tokens,
+            max_output_tokens=EVAL_MAX_OUTPUT_TOKENS_WHOLE_DOCUMENT,
             images=images,
         )
         call = CallContext(
