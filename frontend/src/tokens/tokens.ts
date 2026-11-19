@@ -125,6 +125,7 @@ export const SIZE_TOKENS = [
   "size-col-count",
   "size-col-severity",
   "size-col-age",
+  "size-settings",
   "size-count-digits",
   "size-col-time",
   "size-col-pages",

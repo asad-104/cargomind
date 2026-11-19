@@ -1,5 +1,6 @@
 import {
   AlertOctagon,
+  History,
   BarChart3,
   ClipboardCheck,
   FileText,
@@ -29,6 +30,7 @@ export const NAV: NavSection[] = [
       { label: "Documents", to: "/documents", icon: <FileText />, keys: ["G", "D"] },
       { label: "Exceptions", to: "/exceptions", icon: <AlertOctagon />, keys: ["G", "E"] },
       { label: "Review queue", to: "/review", icon: <ClipboardCheck />, keys: ["G", "R"] },
+      { label: "Activity", to: "/activity", icon: <History />, keys: ["G", "A"] },
     ],
   },
   {

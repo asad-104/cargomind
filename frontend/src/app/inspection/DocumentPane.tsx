@@ -79,6 +79,7 @@ export function DocumentPane({
   highlight,
   textFocus,
   onQuickLook,
+  initialPage = null,
 }: {
   documentId: string;
   title: string;
@@ -87,6 +88,8 @@ export function DocumentPane({
   highlight: Highlight;
   textFocus: TextFocus;
   onQuickLook: (page: number) => void;
+  /** A link to a page (?page=N, e.g. from the review queue) lands on it once. */
+  initialPage?: number | null;
 }) {
   const scroller = useRef<HTMLDivElement>(null);
   const pageEls = useRef(new Map<number, HTMLDivElement>());
@@ -149,6 +152,22 @@ export function DocumentPane({
       behavior: prefersReducedMotion() ? "instant" : "smooth",
     });
   }, []);
+
+  // A linked page is scrolled to once, when the page boxes have their size.
+  const linkedPage = useRef(initialPage);
+  useEffect(() => {
+    const page = linkedPage.current;
+    if (!page || !pages || fitWidth === 0 || !pageEls.current.has(page)) return;
+    linkedPage.current = null;
+    const el = scroller.current;
+    const node = pageEls.current.get(page);
+    if (el && node) {
+      el.scrollTo({
+        top: node.offsetTop - Number.parseFloat(getComputedStyle(el).paddingTop),
+        behavior: "instant",
+      });
+    }
+  }, [pages, fitWidth]);
 
   // Selecting a field scrolls the page so its excerpt is centred.
   useEffect(() => {

@@ -5,7 +5,7 @@ import { readCls, startCls } from "./helpers";
 /**
  * Reconciliation, Exceptions and Approve (spec AC-94 to AC-96) against the seeded backend:
  * recorded dev-pass results for DEV bundles plus the seed script's review fixtures (a
- * fixture reviewer's correction with a replayed run on dev-02; an approval removed by a
+ * fixture reviewer's correction with a replayed run on dev-08; an approval removed by a
  * later finalization on dev-01). No model key. This file runs after the other seeded specs
  * (alphabetical order, one worker) because it changes exception states and approves dev-01.
  */
@@ -41,8 +41,8 @@ test.beforeAll(async ({ request }) => {
     items: { id: string; name: string; synthetic_example: boolean }[];
   };
   for (const s of page.items.filter((x) => x.synthetic_example)) ids[s.name] = s.id;
-  if (ids["dev-02"]) {
-    const all = await rows(request, ids["dev-02"]);
+  if (ids["dev-08"]) {
+    const all = await rows(request, ids["dev-08"]);
     exc.changed = all.find((r) => r.source_changed)?.id ?? "";
     exc.proposal = all.find((r) => r.kind === "proposal")?.id ?? "";
   }
@@ -55,7 +55,7 @@ test.afterAll(async ({ request }) => {
 const requireSeed = () => {
   test.skip(
     !ids["dev-02"] || !exc.proposal,
-    "The recorded dev-pass-2 run is not on this machine, so the seeded backend started empty.",
+    "The recorded dev-pass-3 run is not on this machine, so the seeded backend started empty.",
   );
 };
 const masks = (page: Page) => [page.locator("td:has(time)"), page.locator("time")];
@@ -167,7 +167,7 @@ for (const theme of THEMES) {
       const page = await ctx.newPage();
       await open(
         page,
-        `/shipments/${ids["dev-02"] ?? ""}?tab=exceptions&exception=${exc.changed ?? ""}`,
+        `/shipments/${ids["dev-08"] ?? ""}?tab=exceptions&exception=${exc.changed ?? ""}`,
         theme,
       );
       await expect(
@@ -190,12 +190,12 @@ for (const theme of THEMES) {
     await page.setViewportSize({ width: 1440, height: 900 });
     await open(
       page,
-      `/shipments/${ids["dev-02"] ?? ""}?tab=exceptions&exception=${exc.proposal ?? ""}`,
+      `/shipments/${ids["dev-08"] ?? ""}?tab=exceptions&exception=${exc.proposal ?? ""}`,
       theme,
     );
     const panel = inspector(page);
     await expect(panel.getByText("AI proposal (not applied)")).toBeVisible();
-    await expect(panel.getByText("6,588.8 kg", { exact: true })).toBeVisible();
+    await expect(panel.getByText("Port Antwerp, Belgium", { exact: true })).toBeVisible();
     await settled(page);
     await expect(page).toHaveScreenshot(`exceptions-proposal-${theme}-1440.png`, {
       mask: masks(page),
@@ -209,7 +209,7 @@ test("exceptions tab at 2x", async ({ browser }) => {
   const page = await ctx.newPage();
   await open(
     page,
-    `/shipments/${ids["dev-02"] ?? ""}?tab=exceptions&exception=${exc.changed ?? ""}`,
+    `/shipments/${ids["dev-08"] ?? ""}?tab=exceptions&exception=${exc.changed ?? ""}`,
     "light",
   );
   await expect(inspector(page)).toBeVisible();
@@ -310,7 +310,7 @@ for (const theme of THEMES) {
       requireSeed();
       const ctx = await context(browser, vp.width, vp.height);
       const page = await ctx.newPage();
-      await open(page, `/shipments/${ids["dev-02"] ?? ""}`, theme);
+      await open(page, `/shipments/${ids["dev-08"] ?? ""}`, theme);
       await expect(page.getByTestId("approval-line")).toContainText("open exceptions");
       await page.getByTestId("approve-button").click();
       const dialog = page.getByRole("dialog", { name: "This shipment can't be approved yet" });
@@ -331,7 +331,7 @@ for (const theme of THEMES) {
 test("approve blocked: a reason links to the exception it names", async ({ page }) => {
   requireSeed();
   await page.setViewportSize({ width: 1440, height: 900 });
-  await open(page, `/shipments/${ids["dev-02"] ?? ""}`, "light");
+  await open(page, `/shipments/${ids["dev-08"] ?? ""}`, "light");
   await page.getByTestId("approve-button").click();
   const dialog = page.getByRole("dialog");
   const item = dialog.locator("[data-code=source_changed] button").first();
@@ -629,16 +629,17 @@ test("motion: a live list update (status change from another client) causes no s
 
 // ---------------------------------------------------------------- 5b-2 follow-ups: Inspection
 
-async function gross(request: APIRequestContext): Promise<{ doc: string; field: string }> {
-  const detail = (await (await request.get(`/api/v1/shipments/${ids["dev-02"] ?? ""}`)).json()) as {
+/** dev-08 doc6.pdf's destination: corrected by the fixture reviewer, AI proposal kept. */
+async function corrected(request: APIRequestContext): Promise<{ doc: string; field: string }> {
+  const detail = (await (await request.get(`/api/v1/shipments/${ids["dev-08"] ?? ""}`)).json()) as {
     documents: { id: string; original_filename: string }[];
   };
-  const doc = detail.documents.find((d) => d.original_filename === "doc3.pdf")?.id ?? "";
+  const doc = detail.documents.find((d) => d.original_filename === "doc6.pdf")?.id ?? "";
   const fields = (await (await request.get(`/api/v1/documents/${doc}/fields`)).json()) as {
     id: string;
     field_path: string;
   }[];
-  return { doc, field: fields.find((f) => f.field_path === "gross_weight")?.id ?? "" };
+  return { doc, field: fields.find((f) => f.field_path === "destination")?.id ?? "" };
 }
 
 for (const theme of THEMES) {
@@ -647,15 +648,15 @@ for (const theme of THEMES) {
     request,
   }) => {
     requireSeed();
-    const { doc, field } = await gross(request);
+    const { doc, field } = await corrected(request);
     await page.setViewportSize({ width: 1440, height: 900 });
-    await open(page, `/shipments/${ids["dev-02"] ?? ""}/documents/${doc}?field=${field}`, theme);
+    await open(page, `/shipments/${ids["dev-08"] ?? ""}/documents/${doc}?field=${field}`, theme);
     const row = page.locator(`[data-field="${field}"]`);
     await expect(row).toContainText("Human-confirmed");
-    await expect(row).toContainText("6,588.8 kg");
+    await expect(row).toContainText("Port Antwerp, Belgium");
     const panel = page.getByTestId("field-inspector");
     await expect(panel.getByText("AI proposal (not applied)")).toBeVisible();
-    await expect(panel.getByText("6,588.8", { exact: true })).toBeVisible();
+    await expect(panel.getByText("Ningbo", { exact: true })).toBeVisible();
     await settled(page);
     await expect(page).toHaveScreenshot(`inspect-proposal-${theme}-1440.png`, {
       mask: masks(page),
@@ -666,7 +667,7 @@ for (const theme of THEMES) {
     await expect(row).not.toHaveAttribute("aria-current", "true");
     await page.mouse.move(1, 1);
     await page.waitForTimeout(400);
-    await expect(page.getByRole("group", { name: "Totals and weights" })).toHaveScreenshot(
+    await expect(page.getByRole("group", { name: "Places" })).toHaveScreenshot(
       `inspect-human-row-${theme}.png`,
     );
   });

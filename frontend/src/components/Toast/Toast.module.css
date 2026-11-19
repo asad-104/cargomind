@@ -58,9 +58,12 @@
 }
 .title {
   font-weight: var(--weight-semibold);
+  overflow-wrap: anywhere;
 }
+/* Long unbroken values (file names, IDs) wrap inside the toast instead of overflowing. */
 .text {
   color: var(--text-2);
+  overflow-wrap: anywhere;
 }
 .close {
   color: inherit;

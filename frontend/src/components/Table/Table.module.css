@@ -58,6 +58,10 @@
 .dense .td {
   height: var(--size-row-dense);
 }
+/* Settings → Table density "Comfortable": dense tables use the standard row height. */
+:root[data-density="comfortable"] .dense .td {
+  height: var(--size-row);
+}
 /* Dense tables use the macOS chrome size (13px), like Finder and Mail lists. */
 .dense .table {
   font-size: var(--text-13);

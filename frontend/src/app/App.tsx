@@ -5,12 +5,16 @@ import type { RouteObject } from "react-router";
 import { queryRetry } from "../api/client";
 import { ToastProvider } from "../components/Toast/Toast";
 import { ThemeProvider } from "../theme/theme";
-import { NAV } from "./nav";
 import { Home } from "./home/Home";
 import { Placeholder } from "./Placeholder";
 import { ShellLayout } from "./ShellLayout";
 import { Inspection } from "./inspection/Inspection";
 import { ExceptionsPage } from "./review/ExceptionsPage";
+import { SettingsPage } from "./settings/SettingsPage";
+import { UsagePage } from "./settings/UsagePage";
+import { ActivityPage } from "./worklists/ActivityPage";
+import { DocumentsPage } from "./worklists/DocumentsPage";
+import { ReviewQueuePage } from "./worklists/ReviewQueuePage";
 import { ShipmentDetail } from "./shipments/ShipmentDetail";
 import { ShipmentsList } from "./shipments/ShipmentsList";
 
@@ -33,9 +37,11 @@ const shellRoutes: RouteObject[] = [
   { path: "shipments/:id", element: <ShipmentDetail /> },
   { path: "shipments/:sid/documents/:did", element: <Inspection /> },
   { path: "exceptions", element: <ExceptionsPage /> },
-  ...NAV.flatMap((s) => s.items)
-    .filter((i) => !i.devOnly && !["/", "/shipments", "/exceptions"].includes(i.to))
-    .map((i) => ({ path: i.to, element: <Placeholder /> })),
+  { path: "documents", element: <DocumentsPage /> },
+  { path: "review", element: <ReviewQueuePage /> },
+  { path: "activity", element: <ActivityPage /> },
+  { path: "usage", element: <UsagePage /> },
+  { path: "settings", element: <SettingsPage /> },
   { path: "*", element: <Placeholder /> },
 ];
 

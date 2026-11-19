@@ -55,23 +55,40 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
     if (response.status !== 429 || !isRead || attempt >= RATE_LIMIT_RETRIES) break;
     await wait(retryAfterMs(response.headers.get("Retry-After")));
   }
-  if (!response.ok) {
-    let code = `http_${String(response.status)}`;
-    let message = response.statusText || "Request failed";
-    let requestId: string | undefined;
-    try {
-      const body = (await response.json()) as {
-        error?: { code?: string; message?: string; request_id?: string };
-      };
-      if (body.error?.code) code = body.error.code;
-      if (body.error?.message) message = body.error.message;
-      requestId = body.error?.request_id;
-    } catch {
-      // Not JSON (e.g. the dev proxy's own error page): keep the HTTP status.
-    }
-    throw new ApiError(response.status, code, message, requestId);
-  }
+  if (!response.ok) throw await toError(response);
   return (await response.json()) as T;
+}
+
+/** The API's error shape (code, message, request ID), or the HTTP status if not JSON. */
+async function toError(response: Response): Promise<ApiError> {
+  let code = `http_${String(response.status)}`;
+  let message = response.statusText || "Request failed";
+  let requestId: string | undefined;
+  try {
+    const body = (await response.json()) as {
+      error?: { code?: string; message?: string; request_id?: string };
+    };
+    if (body.error?.code) code = body.error.code;
+    if (body.error?.message) message = body.error.message;
+    requestId = body.error?.request_id;
+  } catch {
+    // Not JSON (e.g. the dev proxy's own error page): keep the HTTP status.
+  }
+  return new ApiError(response.status, code, message, requestId);
+}
+
+/** A file from the API (e.g. an export): its bytes and the server's filename. */
+export async function download(path: string): Promise<{ blob: Blob; filename: string }> {
+  let response: Response;
+  try {
+    response = await fetch(`${BASE}${path}`);
+  } catch {
+    throw new ApiError(0, "network_error", "The CargoMind API could not be reached.");
+  }
+  if (!response.ok) throw await toError(response);
+  const disposition = response.headers.get("Content-Disposition") ?? "";
+  const filename = /filename="([^"]+)"/.exec(disposition)?.[1] ?? "export";
+  return { blob: await response.blob(), filename };
 }
 
 /**

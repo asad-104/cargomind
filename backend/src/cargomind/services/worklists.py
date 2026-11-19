@@ -252,20 +252,23 @@ def _queue_items(session: Session) -> list[dict[str, Any]]:
             )
         )
     )
-    rec_ids = {
-        e.source_id for e in excs if e.source_type == ExceptionSourceType.reconciliation_result
+    # A reconciliation exception's source key is "<document A>:<document B>:<field>" (the
+    # natural key, ADR 0025); only those whose current result is Needs review are queued.
+    rec_shipments = {
+        e.shipment_id for e in excs if e.source_type == ExceptionSourceType.reconciliation_result
     }
     recs = (
         {
-            r.id: r
+            f"{r.document_a_id}:{r.document_b_id}:{r.canonical_field}": r
             for r in session.scalars(
                 select(ReconciliationResult).where(
-                    ReconciliationResult.id.in_(rec_ids),
+                    ReconciliationResult.shipment_id.in_(rec_shipments),
+                    ReconciliationResult.pipeline_version == PIPELINE_VERSION,
                     ReconciliationResult.status == ReconciliationStatus.needs_review,
                 )
             )
         }
-        if rec_ids
+        if rec_shipments
         else {}
     )
 

@@ -93,7 +93,8 @@ function columns(global: boolean): Column<ExceptionRow>[] {
         const changed = r.source_changed && (r.status === "open" || r.status === "in_review");
         return (
           <span className={styles.statusCell}>
-            <StatusBadge status={b.tone} label={b.label} dot />
+            {/* A fixed slot before the badge: a status change (wider or narrower badge)
+                never moves the icon, and badges line up whether or not it is shown. */}
             {changed ? (
               <Tooltip content={SOURCE_CHANGED_TEXT}>
                 <span className={styles.changed} data-testid="source-changed">
@@ -101,7 +102,10 @@ function columns(global: boolean): Column<ExceptionRow>[] {
                   <span className="visually-hidden">{SOURCE_CHANGED_TEXT}</span>
                 </span>
               </Tooltip>
-            ) : null}
+            ) : (
+              <span className={styles.changed} aria-hidden="true" />
+            )}
+            <StatusBadge status={b.tone} label={b.label} dot />
           </span>
         );
       },

@@ -18,7 +18,7 @@ import { SHIPMENT_FILTERS, shipmentBadge } from "./labels";
 import { ShipmentSheet } from "./ShipmentSheet";
 import { useSheetState } from "./useSheetState";
 import styles from "./Shipments.module.css";
-import { SyntheticTag } from "./SyntheticTag";
+import { SimulatedFailureTag, SyntheticTag } from "./SyntheticTag";
 
 export const titleTransition = (id: string) => `shipment-title-${id}`;
 
@@ -45,6 +45,7 @@ const columns: Column<ShipmentSummary>[] = [
         </ViewTransition>
         {s.reference ? <span className={styles.secondary}>{s.reference}</span> : null}
         {s.synthetic_example ? <SyntheticTag /> : null}
+        {s.simulated_failure_fixture ? <SimulatedFailureTag /> : null}
       </span>
     ),
   },

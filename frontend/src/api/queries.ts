@@ -7,7 +7,11 @@ import {
 } from "@tanstack/react-query";
 import { api, uploadFile } from "./client";
 import type {
+  ActivityPage,
   ApprovalState,
+  DocumentRows,
+  ReviewQueue,
+  QueueKind,
   AuditPage,
   ExceptionDetail,
   ExceptionRow,
@@ -262,6 +266,10 @@ export function useReviewField(documentId: string, shipmentId: string) {
       );
       void client.invalidateQueries({ queryKey: ["field-history", field.id] });
       void client.invalidateQueries({ queryKey: ["shipment-summary", shipmentId] });
+      // A reviewed field leaves the review queue; the review is in the activity trail.
+      void client.invalidateQueries({ queryKey: ["review-queue"] });
+      void client.invalidateQueries({ queryKey: ["activity"] });
+      void client.invalidateQueries({ queryKey: ["document-rows"] });
     },
   });
 }
@@ -321,6 +329,9 @@ function invalidateReview(client: ReturnType<typeof useQueryClient>, shipmentId:
     ["shipment-summaries"],
     ["overview"],
     ["audit"],
+    ["activity"],
+    ["document-rows"],
+    ["review-queue"],
   ]) {
     void client.invalidateQueries({ queryKey: key });
   }
@@ -361,3 +372,55 @@ export function useApproveShipment(shipmentId: string) {
     },
   });
 }
+
+export type ActivityFilter = {
+  shipmentId?: string | undefined;
+  eventType?: string;
+  actor?: string;
+};
+export const useActivity = (filter: ActivityFilter) =>
+  useQuery({
+    queryKey: ["activity", filter],
+    queryFn: () => {
+      const params = new URLSearchParams({ limit: "200" });
+      if (filter.shipmentId) params.set("shipment_id", filter.shipmentId);
+      if (filter.eventType) params.set("event_type", filter.eventType);
+      if (filter.actor) params.set("actor", filter.actor);
+      return api<ActivityPage>(`/activity?${params.toString()}`);
+    },
+    placeholderData: keepPreviousData,
+    refetchInterval: LIVE,
+  });
+
+export type DocumentFilter = { status?: string[]; docType?: string; q?: string };
+export const useDocumentRows = (filter: DocumentFilter) =>
+  useQuery({
+    queryKey: ["document-rows", filter],
+    queryFn: () => {
+      const params = new URLSearchParams({ limit: "200" });
+      for (const st of filter.status ?? []) params.append("status", st);
+      if (filter.docType) params.set("doc_type", filter.docType);
+      if (filter.q?.trim()) params.set("q", filter.q.trim());
+      return api<DocumentRows>(`/document-rows?${params.toString()}`);
+    },
+    placeholderData: keepPreviousData,
+    refetchInterval: LIVE,
+  });
+
+export type QueueFilter = {
+  kind?: QueueKind | "";
+  shipmentId?: string | undefined;
+  limit?: number;
+};
+export const useReviewQueue = (filter: QueueFilter = {}) =>
+  useQuery({
+    queryKey: ["review-queue", filter],
+    queryFn: () => {
+      const params = new URLSearchParams({ limit: String(filter.limit ?? 200) });
+      if (filter.kind) params.set("kind", filter.kind);
+      if (filter.shipmentId) params.set("shipment_id", filter.shipmentId);
+      return api<ReviewQueue>(`/review-queue?${params.toString()}`);
+    },
+    placeholderData: keepPreviousData,
+    refetchInterval: LIVE,
+  });

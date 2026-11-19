@@ -1,5 +1,4 @@
-import { History, Package, Pencil } from "lucide-react";
-import type { ReactNode } from "react";
+import { Package, Pencil } from "lucide-react";
 import { useNavigate, useParams } from "react-router";
 import { ApiError, errorCode } from "../../api/client";
 import { useApprovalState, useShipmentSummary } from "../../api/queries";
@@ -14,13 +13,15 @@ import { ApprovalLine, ApproveButton } from "../review/Approval";
 import { ExceptionsView } from "../review/ExceptionsView";
 import { ReconciliationTab } from "../review/ReconciliationTab";
 import { mirrorParam, useMirroredParam } from "../review/useMirroredParam";
+import { ActivityView } from "../worklists/ActivityView";
 import { DocumentsTab } from "./DocumentsTab";
+import { ExportMenu } from "./ExportMenu";
 import { shipmentBadge } from "./labels";
 import { ShipmentSheet } from "./ShipmentSheet";
 import { useSheetState } from "./useSheetState";
 import { titleTransition } from "./ShipmentsList";
 import styles from "./Shipments.module.css";
-import { SyntheticTag } from "./SyntheticTag";
+import { SimulatedFailureTag, SyntheticTag } from "./SyntheticTag";
 
 const TABS = ["documents", "reconciliation", "exceptions", "audit"];
 
@@ -87,14 +88,12 @@ export function ShipmentDetail() {
         </span>
         {s.reference ? <span>Ref. {s.reference}</span> : null}
         {s.synthetic_example ? <SyntheticTag /> : null}
+        {s.simulated_failure_fixture ? <SimulatedFailureTag /> : null}
       </>
     ) : (
       <Skeleton shape="text" width="var(--size-search)" label="Loading shipment" />
     );
 
-  const later = (icon: ReactNode, title: string, text: string) => (
-    <EmptyState icon={icon} title={title} text={text} />
-  );
   const exceptions = s?.exceptions_open ?? 0;
 
   return (
@@ -107,6 +106,7 @@ export function ShipmentDetail() {
           {/* Approve comes first: it appears once the approval state loads, and the actions
               are right-aligned, so Edit never moves (no layout shift). */}
           <ApproveButton shipmentId={id} />
+          <ExportMenu shipmentId={id} disabled={!s} />
           <Button
             variant="secondary"
             icon={<Pencil />}
@@ -147,11 +147,7 @@ export function ShipmentDetail() {
             {
               id: "audit",
               label: "Audit",
-              content: later(
-                <History />,
-                "The audit trail is not shown here yet",
-                "Every upload, processing step and review action is recorded. Listing them for this shipment is the next step for this screen; Home shows recent activity across shipments.",
-              ),
+              content: <ActivityView shipmentId={id} />,
             },
           ]}
         />

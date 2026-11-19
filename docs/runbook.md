@@ -22,11 +22,12 @@ Additional optional settings (defaults in `backend/src/cargomind/config.py`): `M
 
 ## Synthetic example data (scratch database, for viewing and screenshots)
 
-`backend/scripts/seed_synthetic_examples.py` copies real recorded results for a few DEV bundles (default dev-02, dev-08, dev-14 and dev-16, from `eval/runs/dev-pass-2/A`) into a new, empty scratch directory.
+`backend/scripts/seed_synthetic_examples.py` copies real recorded results for a few DEV bundles (default dev-01, dev-02, dev-08, dev-14 and dev-16, from `eval/runs/dev-pass-3/A`) into a new, empty scratch directory.
 - **What it reads.** The run's database through a temporary copy, so the run directory is never written. It never reads held-out data.
 - **What it refuses.** The app's `data/` directory and any non-empty target.
-- **What it does not do.** It makes no model call and invents no value.
+- **What it does not do.** It makes no model call and invents no value. Model-call records are not copied, so the Usage page counts only calls this app makes.
 - **Labels.** Seeded shipments are labelled "Synthetic example" in the UI.
+- **Simulated failure fixture (dev-15).** Dev pass 3 had no failed page, so dev-15 is processed by the app's own pipeline instead of copied: every page is answered from dev pass 3's recorded model output, except doc2.pdf page 1, where a fake model returns unusable output until the page fails. It is labelled "Simulated failure (fixture)" and no value is invented.
 
 Seed a scratch database:
 
@@ -46,10 +47,11 @@ Then start `npm run dev` in `frontend/` and open http://localhost:5173/shipments
 - **Document Inspection.** Open a shipment, then a document row (`/shipments/<shipment id>/documents/<document id>`).
   - dev-02 has text-layer pages.
   - dev-08 has scanned (OCR) pages, so its evidence boxes come from Tesseract word boxes. Tesseract must be installed.
-  - dev-15 and dev-16 have pages whose extraction failed.
+  - dev-15 has a page whose extraction failed (the simulated failure fixture); dev-16 has multi-page scans.
   - dev-01 has a three-page document.
 - **Reconciliation, Exceptions, Approve.** The shipment's Reconciliation and Exceptions tabs, the global Exceptions page in the sidebar, and the Approve button in the shipment header.
-- **Review fixtures.** `--review-fixtures` adds states that no recorded run contains, made through the app's services by "Fixture reviewer (seed script)": on dev-02 a corrected gross weight with a separate AI proposal and source-changed exceptions; on dev-01 an approval removed by a later finalization. Playwright seeds with it; leave it off for a plain demo.
+- **Audit, Export, work lists.** The shipment's Audit tab and Export button; Documents, Review queue and Activity in the sidebar; Usage and Settings under System.
+- **Review fixtures.** `--review-fixtures` adds states that no recorded run contains, made through the app's services by "Fixture reviewer (seed script)": on dev-08 a corrected destination (recorded "Ningbo", printed "Port Antwerp, Belgium") with a separate AI proposal and source-changed exceptions; on dev-01 an approval removed by a later finalization. Playwright seeds with it; leave it off for a plain demo.
 - **Playwright.** It starts its own seeded backend (with `--review-fixtures`) on port 8798, with Vite on 5198, in a temporary directory.
 - **Without the recorded run.** If the recorded run is not on the machine (for example in a clean clone), that backend starts empty and the populated Shipments tests skip with that reason.
 - **Results.** Each Playwright run's JSON results are kept in `frontend/playwright-results/`, which is gitignored.

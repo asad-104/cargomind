@@ -31,7 +31,7 @@ test.beforeAll(async ({ request }) => {
 const requireSeed = () => {
   test.skip(
     !ids["dev-02"],
-    "The recorded dev-pass-2 run is not on this machine, so the seeded backend started empty.",
+    "The recorded dev-pass-3 run is not on this machine, so the seeded backend started empty.",
   );
 };
 

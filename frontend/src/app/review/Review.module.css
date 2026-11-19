@@ -77,6 +77,8 @@
 }
 .changed {
   display: inline-flex;
+  flex: none;
+  width: var(--size-icon-sm);
   color: var(--status-review-ink);
 }
 .changed svg {

@@ -1,0 +1,145 @@
+/* Settings and Usage (macOS Settings layout): grouped rows on a quiet surface, 13-size chrome
+   text, hairline separators. Only transform animates (the usage meters). */
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  max-width: var(--size-settings);
+  padding-top: var(--space-4);
+  font-size: var(--text-13);
+  line-height: var(--leading-13);
+}
+.subtitle {
+  color: var(--text-2);
+}
+.section {
+  display: grid;
+  gap: var(--space-2);
+}
+.sectionTitle {
+  margin: var(--space-2) 0 0;
+  color: var(--text-2);
+  font-size: var(--text-11);
+  line-height: var(--leading-11);
+  font-weight: var(--weight-semibold);
+}
+.group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 var(--hairline) var(--border-1);
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--size-control);
+}
+.row + .row {
+  padding-top: var(--space-3);
+  box-shadow: var(--hairline-top);
+}
+.rowText {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.rowLabel {
+  font-weight: var(--weight-semibold);
+}
+.rowHint {
+  color: var(--text-2);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+}
+.rowControl {
+  flex: none;
+}
+.reviewerForm {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+.reviewerForm > :first-child {
+  width: var(--size-col-docs);
+  margin-bottom: calc(-1 * var(--leading-12));
+}
+.note {
+  display: grid;
+  gap: var(--space-2);
+}
+.note p {
+  margin: 0;
+}
+.command {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+  overflow-wrap: anywhere;
+}
+
+/* --- usage --- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--size-search), 100%), 1fr));
+  gap: var(--space-4);
+}
+.cardHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.meterRow {
+  display: grid;
+  gap: var(--space-1);
+}
+.meterText {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.meterNumbers {
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+.meter {
+  position: relative;
+  height: var(--space-1);
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--surface-3);
+}
+.meterFill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  background: var(--accent);
+  transition: transform var(--duration-base) var(--ease-standard);
+}
+.meterFill[data-full] {
+  background: var(--status-failed-ink);
+}
+.facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+}
+.facts dt {
+  color: var(--text-2);
+}
+.facts dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

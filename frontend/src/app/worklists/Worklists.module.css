@@ -1,0 +1,131 @@
+/* Work lists (Activity, Documents, Review queue): macOS app language, dense and calm.
+   Chrome text at the 13 size; only transform and opacity animate. */
+
+.tab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  font-size: var(--text-13);
+  line-height: var(--leading-13);
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--size-control);
+}
+.toolbarNote {
+  flex: 1 1 var(--size-col-docs);
+  min-width: 0;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+/* Fields in the toolbar reserve a hint line; this toolbar has none. */
+.filter,
+.search {
+  margin-bottom: calc(-1 * var(--leading-12));
+}
+.filter {
+  width: var(--size-col-docs);
+}
+.search {
+  width: min(var(--size-search), 100%);
+}
+.subtitle {
+  color: var(--text-2);
+}
+.strong {
+  font-weight: var(--weight-semibold);
+}
+.secondary {
+  color: var(--text-2);
+}
+.failedText {
+  color: var(--status-failed-ink);
+}
+.eventCell {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  max-width: 100%;
+}
+.eventCell > * {
+  flex: none;
+}
+.eventCell > :last-child {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.statusWhy {
+  display: inline-flex;
+}
+.openLink,
+.primaryLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  border-radius: var(--radius-xs);
+  color: var(--accent-ink);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.openLink svg,
+.primaryLink svg {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+  stroke-width: 1.5;
+}
+.openLink:hover,
+.primaryLink:hover {
+  text-decoration: underline;
+}
+.openLink:focus-visible,
+.primaryLink:focus-visible {
+  outline: var(--line-2) solid var(--focus);
+  outline-offset: var(--line-2);
+}
+
+/* --- review queue inspector --- */
+.inspector {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--space-3);
+  font-size: var(--text-13);
+  line-height: var(--leading-13);
+}
+.inspector > p {
+  margin: 0;
+}
+.inspectorTitle {
+  margin: 0;
+  font-size: var(--text-16);
+  line-height: var(--leading-16);
+  font-weight: var(--weight-semibold);
+}
+.facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-1) var(--space-3);
+  width: 100%;
+  margin: 0;
+}
+.facts dt {
+  color: var(--text-2);
+}
+.facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.keyHelp {
+  color: var(--text-2);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+}

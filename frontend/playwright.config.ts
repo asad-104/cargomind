@@ -77,7 +77,14 @@ export default defineConfig({
   projects: [{ name: "chromium", use: { browserName: "chromium" } }],
   ...(withBackend
     ? {}
-    : { testIgnore: ["**/home.spec.ts", "**/shipments.spec.ts", "**/triage.spec.ts"] }),
+    : {
+        testIgnore: [
+          "**/home.spec.ts",
+          "**/shipments.spec.ts",
+          "**/triage.spec.ts",
+          "**/worklists.spec.ts",
+        ],
+      }),
   webServer: [
     {
       command: "npx vite --port 5199 --strictPort",

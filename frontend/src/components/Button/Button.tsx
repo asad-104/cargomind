@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ButtonHTMLAttributes, ReactNode, Ref } from "react";
 import { Spinner } from "../Spinner/Spinner";
 import styles from "./Button.module.css";
 
@@ -10,6 +10,8 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
   size?: "sm" | "md" | "lg";
   loading?: boolean;
   icon?: ReactNode;
+  /** For menus and dialogs that return focus to the button. */
+  ref?: Ref<HTMLButtonElement>;
 };
 
 /** Loading keeps the button's width (label hidden, not removed): no layout shift. */

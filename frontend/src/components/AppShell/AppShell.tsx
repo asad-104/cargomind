@@ -47,6 +47,8 @@ type Props = {
   /** Gallery only (Motion tuner): the selected item comes from here, and clicks report the
    * target instead of navigating, so the real selection pill can be tuned in place. */
   preview?: { path: string; onNavigate: (to: string) => void };
+  /** Live counts after sidebar items, by route (e.g. the review queue); 0 shows nothing. */
+  counts?: Record<string, number | undefined>;
 };
 
 /**
@@ -62,6 +64,7 @@ export function AppShell({
   initialSidebarHidden = false,
   inspector: inspectorProp,
   preview,
+  counts,
 }: Props) {
   const { resolved, setMode } = useTheme();
   const { pathname } = useLocation();
@@ -247,6 +250,12 @@ export function AppShell({
                         {item.icon}
                       </span>
                       <span className={styles.label}>{item.label}</span>
+                      {counts?.[item.to] ? (
+                        <span className={styles.count}>
+                          <span aria-hidden="true">{counts[item.to]}</span>
+                          <span className="visually-hidden">, {counts[item.to]} to review</span>
+                        </span>
+                      ) : null}
                     </>
                   );
                   return preview ? (

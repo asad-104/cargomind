@@ -25,7 +25,7 @@ import { StatusBadge } from "../../components/StatusBadge/StatusBadge";
 import { useToast } from "../../components/Toast/Toast";
 import { useReviewer } from "../reviewer";
 import { docTypeLabel, documentBadge, failureText } from "../shipments/labels";
-import { SyntheticTag } from "../shipments/SyntheticTag";
+import { SimulatedFailureTag, SyntheticTag } from "../shipments/SyntheticTag";
 import { DocumentPane, pageSrc } from "./DocumentPane";
 import type { Highlight, TextFocus } from "./DocumentPane";
 import { FieldInspector } from "./FieldInspector";
@@ -280,6 +280,7 @@ export function Inspection() {
           <span>{docTypeLabel(doc.data.doc_type)}</span>
           {badge ? <StatusBadge status={badge.tone} label={badge.label} dot /> : null}
           {summary.data.synthetic_example ? <SyntheticTag /> : null}
+          {summary.data.simulated_failure_fixture ? <SimulatedFailureTag /> : null}
         </>
       ) : null}
     </div>
@@ -299,6 +300,7 @@ export function Inspection() {
         loading={pages.isPending}
         highlight={highlight}
         textFocus={textFocus}
+        initialPage={Number(params.get("page")) || null}
         onQuickLook={(page) => {
           setLook({ open: true, index: page - 1 });
         }}

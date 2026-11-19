@@ -299,3 +299,6 @@
   height: var(--size-control);
   box-shadow: var(--hairline-bottom);
 }
+.exportMenu {
+  display: inline-flex;
+}

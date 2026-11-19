@@ -18,9 +18,15 @@ export type ModelUsage = {
   role: string;
   requests_today: number;
   requests_per_day_limit: number;
+  requests_last_minute: number;
+  requests_per_minute_limit: number;
+  input_tokens_last_minute: number;
+  input_tokens_per_minute_limit: number;
   input_tokens_today: number;
   output_tokens_today: number;
+  thought_tokens_today: number;
   cache_hits_today: number;
+  first_attempt_valid_today?: number;
   resets_at: string;
 };
 export type Usage = {
@@ -91,6 +97,72 @@ export type AuditEvent = {
 };
 export type AuditPage = { items: AuditEvent[]; total: number; limit: number; offset: number };
 
+/** GET /activity (AC-97): facet counts are taken before the type and actor filters. */
+export type ActivityEvent = AuditEvent & {
+  shipment_name: string | null;
+  document_name: string | null;
+};
+export type ActivityPage = {
+  items: ActivityEvent[];
+  total: number;
+  limit: number;
+  offset: number;
+  event_types: Record<string, number>;
+  actors: Record<string, number>;
+};
+
+/** GET /document-rows (AC-98). */
+export type DocumentRow = {
+  id: string;
+  shipment_id: string;
+  shipment_name: string;
+  original_filename: string;
+  detected_type: string;
+  doc_type: string | null;
+  status: string;
+  failure_reason: string | null;
+  pause_reason: string | null;
+  page_count: number | null;
+  fields_uncertain: number;
+  pages_failed: number;
+  created_at: string;
+};
+export type DocumentRows = {
+  items: DocumentRow[];
+  total: number;
+  limit: number;
+  offset: number;
+  by_status: Record<string, number>;
+  by_type: Record<string, number>;
+};
+
+/** GET /review-queue (AC-99), most urgent first. */
+export type QueueKind = "failed_page" | "proposal" | "needs_review" | "uncertain_field";
+export type QueueItem = {
+  id: string;
+  kind: QueueKind;
+  shipment_id: string;
+  shipment_name: string | null;
+  document_id: string | null;
+  document_name: string | null;
+  page: number | null;
+  field_id: string | null;
+  field_path: string | null;
+  exception_id: string | null;
+  exception_status: string | null;
+  severity: string | null;
+  reason: string | null;
+  created_at: string;
+};
+export type ReviewQueue = {
+  items: QueueItem[];
+  total: number;
+  limit: number;
+  offset: number;
+  counts: Record<QueueKind, number>;
+  counts_total: number;
+};
+
 export type ShipmentDocument = {
   id: string;
   shipment_id: string;
@@ -120,6 +192,8 @@ export type ShipmentSummary = Shipment & {
   last_activity_at: string | null;
   /** True only for shipments created by the synthetic-example seed script. */
   synthetic_example: boolean;
+  /** A seed-script fixture whose failed page was made by a fake model (labelled). */
+  simulated_failure_fixture: boolean;
   approved_by: string | null;
   approved_at: string | null;
 };

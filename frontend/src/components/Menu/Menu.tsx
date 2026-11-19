@@ -1,7 +1,8 @@
 import { MoreHorizontal } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
-import type { KeyboardEvent } from "react";
+import type { KeyboardEvent, MouseEvent as ReactMouseEvent, ReactNode } from "react";
 import { usePresence } from "../../motion/usePresence";
+import { Button } from "../Button/Button";
 import { IconButton } from "../IconButton/IconButton";
 import styles from "./Menu.module.css";
 
@@ -18,12 +19,19 @@ export function Menu({
   items,
   className,
   preview = false,
+  text,
+  icon,
+  disabled = false,
 }: {
   label: string;
   items: MenuItem[];
   className?: string;
   /** Gallery only: render the open menu in flow, second item highlighted, no focus capture. */
   preview?: boolean;
+  /** A labelled (secondary) button instead of the "More" icon button, e.g. "Export". */
+  text?: string;
+  icon?: ReactNode;
+  disabled?: boolean;
 }) {
   const id = useId();
   const [open, setOpen] = useState(false);
@@ -72,25 +80,50 @@ export function Menu({
         .join(" ")}
       onKeyDown={onKey}
     >
-      <IconButton
-        ref={button}
-        size="sm"
-        label={label}
-        icon={<MoreHorizontal />}
-        aria-haspopup="menu"
-        aria-expanded={open || preview}
-        aria-controls={open ? id : undefined}
-        onClick={(e) => {
-          e.stopPropagation();
-          setOpen((o) => !o);
-        }}
-        onKeyDown={(e) => {
-          if (e.key === "ArrowDown") {
-            e.preventDefault();
-            setOpen(true);
-          }
-        }}
-      />
+      {text ? (
+        <Button
+          ref={button}
+          variant="secondary"
+          icon={icon}
+          disabled={disabled}
+          aria-haspopup="menu"
+          aria-expanded={open || preview}
+          aria-controls={open ? id : undefined}
+          onClick={(e: ReactMouseEvent) => {
+            e.stopPropagation();
+            setOpen((o) => !o);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowDown") {
+              e.preventDefault();
+              setOpen(true);
+            }
+          }}
+        >
+          {text}
+        </Button>
+      ) : (
+        <IconButton
+          ref={button}
+          size="sm"
+          label={label}
+          icon={<MoreHorizontal />}
+          disabled={disabled}
+          aria-haspopup="menu"
+          aria-expanded={open || preview}
+          aria-controls={open ? id : undefined}
+          onClick={(e) => {
+            e.stopPropagation();
+            setOpen((o) => !o);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowDown") {
+              e.preventDefault();
+              setOpen(true);
+            }
+          }}
+        />
+      )}
       {mounted || preview ? (
         <div
           id={id}

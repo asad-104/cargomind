@@ -131,7 +131,8 @@ def test_review_queue_lists_every_kind_most_urgent_first(
             shipment_id=sid,
             document_id=None,
             source_type="reconciliation_result",
-            source_id=rec.id,
+            # The natural key, as exception generation writes it (ADR 0025).
+            source_id=f"{rec.document_a_id}:{rec.document_b_id}:{rec.canonical_field}",
             severity="low",
             status="open",
             title="Needs review: package_count",
@@ -168,3 +169,26 @@ def test_review_queue_failed_pages_and_empty(e2e: Any) -> None:  # noqa: F811
     assert [(i["document_id"], i["page"]) for i in failed] == [(ci, 1), (ci, 2)]
     assert all("budget exhausted" in (i["reason"] or "") for i in failed)
     assert client.get("/api/v1/review-queue?shipment_id=missing").status_code == 404
+
+
+def test_review_queue_needs_review_comes_from_the_pipeline(e2e: Any) -> None:  # noqa: F811
+    """A packing-list gross weight whose excerpt is not on its page is uncertain;
+    reconciliation stores Needs review and exception generation writes its natural key. The
+    queue must find it from that key."""
+    from tests.test_pipeline_e2e import lading_pages, packing_pages
+
+    def unverifiable(answer: dict[str, Any], text: str) -> dict[str, Any]:
+        if "PACKING LIST" in text and "gross_weight" in answer:
+            answer["gross_weight"] = {"value": "520.0 kg", "excerpt": "Gross 520.0 kg (elsewhere)"}
+        return answer
+
+    client, _ = e2e(HonestFake(override=unverifiable))
+    sid = create_shipment(client)
+    _, pl, _ = _upload_all(client, sid, [invoice_pages(), packing_pages(), lading_pages()])
+    queue = _get(client, f"/review-queue?shipment_id={sid}&kind=needs_review")
+    assert queue["counts"]["needs_review"] >= 1, queue["counts"]
+    item = queue["items"][0]
+    assert item["field_path"] == "gross_weight"
+    assert item["document_id"] == pl  # the uncertain side
+    gross = fields(client, pl)["gross_weight"]
+    assert item["field_id"] == gross["id"] and gross["uncertain"] is True

@@ -142,6 +142,16 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* A live count at the row's end (as in Mail's mailbox list): secondary, tabular, never
+   moving the label. */
+.count {
+  margin-left: auto;
+  padding-left: var(--space-2);
+  color: var(--text-2);
+  font-size: var(--text-11);
+  line-height: var(--leading-11);
+  font-variant-numeric: tabular-nums;
+}
 .sidebarFoot {
   padding: var(--space-3) var(--space-4);
   font-size: var(--text-11);

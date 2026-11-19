@@ -242,8 +242,9 @@ for (const theme of ["light", "dark"] as const) {
         deviceScaleFactor: vp.scale,
       });
       const page = await context.newPage();
-      await open(page, "/review", theme);
-      await expect(page.getByText("Not available in this version")).toBeVisible();
+      // Every sidebar route has a screen now; an unknown address shows the same shell state.
+      await open(page, "/no-such-page", theme);
+      await expect(page.getByText("This page does not exist")).toBeVisible();
       await expect(page).toHaveScreenshot(`shell-route-${theme}-${vp.name}.png`, {
         scale: await scaleOf(page),
       });
@@ -371,7 +372,7 @@ test("reduced motion: reveals, inspector and route changes are instant", async (
     .getByRole("navigation", { name: "Main" })
     .getByRole("link", { name: "Review queue" })
     .click();
-  await expect(page.getByText("Not available in this version")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Review queue", level: 1 })).toBeVisible();
   const running = await page.evaluate(
     () => document.getAnimations().filter((a) => a.playState === "running").length,
   );

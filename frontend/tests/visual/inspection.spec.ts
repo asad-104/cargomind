@@ -63,7 +63,7 @@ test.afterAll(async ({ request }) => {
 const requireSeed = () => {
   test.skip(
     !refs["dev-02/doc3.pdf"] || !refs["dev-08/doc1.pdf"],
-    "The recorded dev-pass-2 run is not on this machine, so the seeded backend started empty.",
+    "The recorded dev-pass-3 run is not on this machine, so the seeded backend started empty.",
   );
 };
 const url = (key: string, field?: string) => {
@@ -139,7 +139,8 @@ for (const theme of THEMES) {
   test(`failed page is shown honestly — ${theme}`, async ({ page }) => {
     requireSeed();
     await page.setViewportSize({ width: 1440, height: 900 });
-    await open(page, url("dev-16/doc4.pdf"), theme);
+    // dev-15 is the seed's simulated failure fixture: doc2.pdf page 1 was not read.
+    await open(page, url("dev-15/doc2.pdf"), theme);
     await expect(page.getByText("Not read — extraction failed on page 1.")).toBeVisible();
     await expect(
       page.getByRole("note").filter({ hasText: "Not read — extraction failed on page 1" }).first(),

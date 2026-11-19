@@ -117,3 +117,79 @@ describe("Table selection and extra keys", () => {
     expect(onKey).toHaveBeenCalledTimes(1);
   });
 });
+
+describe("activity labels", () => {
+  const base = {
+    id: "e1",
+    actor: "system",
+    job_id: null,
+    entity_type: null,
+    entity_id: null,
+    created_at: "2026-11-19T10:00:00Z",
+    document_name: null,
+  };
+  it("links an event to its entity only while the shipment exists", async () => {
+    const { eventLink, eventSummary } = await import("../app/worklists/labels");
+    const upload = {
+      ...base,
+      event_type: "upload_accepted",
+      shipment_id: "s1",
+      shipment_name: "dev-01",
+      document_id: "d1",
+      details: { page_count: 1 },
+    };
+    expect(eventLink(upload)).toEqual({ to: "/shipments/s1/documents/d1", label: "Document" });
+    expect(eventSummary(upload)).toBe("1 page");
+    expect(eventLink({ ...upload, shipment_name: null })).toBeNull();
+    const field = {
+      ...upload,
+      event_type: "field_reviewed",
+      entity_type: "field",
+      entity_id: "f1",
+      details: { field_path: "gross_weight", action: "correct" },
+    };
+    expect(eventLink(field)?.to).toBe("/shipments/s1/documents/d1?field=f1");
+    expect(eventSummary(field)).toBe("Gross weight · Correct");
+    const exc = {
+      ...upload,
+      entity_type: "exception",
+      entity_id: "x1",
+      event_type: "exception_status_changed",
+      details: { from: "open", to: "in_review" },
+    };
+    expect(eventLink(exc)?.to).toBe("/shipments/s1?tab=exceptions&exception=x1");
+    expect(eventSummary(exc)).toBe("Open → In review");
+  });
+
+  it("export notes never imply approval", async () => {
+    const { approvalNote } = await import("../app/shipments/ExportMenu");
+    expect(approvalNote(false, 3)).toBe(
+      "Not approved; 3 open exceptions included. An export is a data extract, not an approval.",
+    );
+    expect(approvalNote(true, 0)).toContain("not an approval");
+  });
+
+  it("queue links: a field, or the page that was not read", async () => {
+    const { queueHref } = await import("../app/worklists/labels");
+    const item = {
+      id: "i",
+      kind: "failed_page" as const,
+      shipment_id: "s",
+      shipment_name: "x",
+      document_id: "d",
+      document_name: "doc.pdf",
+      page: 2,
+      field_id: null,
+      field_path: null,
+      exception_id: "e",
+      exception_status: "open",
+      severity: "medium",
+      reason: null,
+      created_at: "2026-11-19T10:00:00Z",
+    };
+    expect(queueHref(item)).toBe("/shipments/s/documents/d?page=2");
+    expect(queueHref({ ...item, kind: "uncertain_field", field_id: "f" })).toBe(
+      "/shipments/s/documents/d?field=f",
+    );
+  });
+});
