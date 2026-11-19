@@ -6,6 +6,8 @@ Phase 4a: offline only. Two modes:
   --offline-smoke   run every arm end to end with the truth-answering fake model on the
                     given dev bundles (no API calls); prints scores.
   --live-dev        Phase 4b: approved live dev runs with hard caps (eval/live.py); dev only.
+  --live-heldout    Phase 7 only: the single held-out run (pre-registration §16); needs the
+                    full manifest hash and --confirm-single-heldout-run; prints no score.
 
 Usage (repo root):
   PYTHONPATH=backend/src:. backend/.venv/bin/python -m eval.runner --estimate
@@ -126,7 +128,16 @@ def run_record(settings: Settings, split: str, listed: dict[str, str] | None) ->
                 role: settings.thinking_for(getattr(settings, f"gemini_{role}_model"))
                 for role in ("primary", "second_arm")
             },
-            "page_image_route_A": "image",
+            # Base settings of every arm workspace; the route each arm actually used and
+            # every workspace it opened are added at the end of the run ("arm_settings").
+            "page_image_route_base": settings.page_image_route,
+            "page_image_route_A_passed": ARM_ROUTE["A"],
+            "render_dpi": settings.render_dpi,
+            "min_text_layer_chars": settings.min_text_layer_chars,
+            "budget_hard_cap_per_document": settings.budget_hard_cap_per_document,
+            "budget_classification_calls_per_document": (
+                settings.budget_classification_calls_per_document
+            ),
             "attempts_per_page": settings.budget_attempts_per_page,
             "tolerances": {
                 "line": str(settings.validation_line_tolerance),
@@ -431,6 +442,7 @@ def run_in_order(
     n_bundles: int,
     run_dir: Path,
     primary: str,
+    quiet: bool = False,
 ) -> dict[str, Any]:
     """Run arms in LIVE_ORDER. A cap, pause or circuit-breaker limit for one model stops
     only the arms that need that model; every arm ends up complete or incomplete with a
@@ -462,8 +474,11 @@ def run_in_order(
         status[arm] = {"state": state, "bundles": len(rows)}
         if state == "incomplete":
             status[arm]["reason"] = "depends on A, which did not finish every bundle"
-        tp, fp, fn = (sum(r[k] for r in rows) for k in ("tp", "fp", "fn"))
-        print(f"{arm:4} {state} bundles={len(rows)} TP={tp} FP={fp} FN={fn}", flush=True)
+        if quiet:  # held-out: no score is printed before the single scoring run
+            print(f"{arm:4} {state} bundles={len(rows)}", flush=True)
+        else:
+            tp, fp, fn = (sum(r[k] for r in rows) for k in ("tp", "fp", "fn"))
+            print(f"{arm:4} {state} bundles={len(rows)} TP={tp} FP={fp} FN={fn}", flush=True)
         (run_dir / "status.json").write_text(json.dumps(status, indent=1))
     return status
 
@@ -487,45 +502,100 @@ def selected_totals(
     return out
 
 
-def live_dev(run_id: str, arm_list: list[str], caps_arg: dict[str, int]) -> int:
-    """Dev split only, hard caps per model for the whole pass (eval/live.py). Hitting one
-    model's cap (or its daily quota, or the circuit-breaker limit) stops only the arms that
-    need that model; arms that cannot finish are reported as incomplete. Resumable."""
-    from cargomind.adapters.model.gemini import GeminiAdapter
-    from cargomind.main import build_adapter
-    from cargomind.services import model_versions
-    from eval.live import Cap, CappedAdapter, Usage
+#: Held-out run (pre-registration §16). One run ID: a crash is resumed under the same ID,
+#: and a finished run is never run again.
+HELDOUT_RUN_ID = "heldout-1"
+HELDOUT_ARMS = ["B", "A", "A-V", "A-R", "A-P", "C"]  # G dropped (§5)
+#: §16 caps for the whole held-out run. Gemma and the fallback get 0 requests.
+HELDOUT_PRIMARY_CAP = (420, 1_200_000)
+CONFIRM_FLAG = "--confirm-single-heldout-run"
+#: The page route each model arm passes to the frozen arm code (recorded as passed).
+ARM_ROUTE = {"A": "image", "G": "tesseract"}
 
-    settings = arms.pin_generation(Settings())
-    if not settings.model_configured:
-        print("model not configured; stop")
-        return 2
-    try:
-        arms.check_frozen_model(settings)
-    except arms.FrozenModelMismatchError as exc:
-        print(f"{exc}; stop")
-        return 2
+
+def measured_routes(run_dir: Path) -> dict[str, Any]:
+    """The page route each model arm actually used, read back from its run database:
+    for every page without a text layer, the prompt of each extraction call on it (image
+    prompt or text prompt); for A-P, whole-document requests by prompt. Counts only."""
+    import sqlite3
+
+    out: dict[str, Any] = {}
+    for arm in ("A", "G", "A-P"):
+        db_path = run_dir / arm / "eval.db"
+        if not db_path.exists():
+            continue
+        db = sqlite3.connect(db_path)
+        try:
+            prompts_used: dict[str, int] = {}
+            if arm == "A-P":
+                rows = db.execute(
+                    "select prompt_version, count(*) from model_calls "
+                    "where prompt_version like 'extract-whole%' group by 1"
+                ).fetchall()
+                prompts_used = {str(p): int(n) for p, n in rows}
+                out[arm] = {"whole_document_requests_by_prompt": prompts_used}
+                continue
+            pages = db.execute(
+                "select document_id, page_number from document_pages where source != 'text_layer'"
+            ).fetchall()
+            for doc_id, page in pages:
+                for (prompt,) in db.execute(
+                    "select prompt_version from model_calls where document_id = ? and page = ? "
+                    "and prompt_version not like 'classify%'",
+                    (doc_id, page),
+                ):
+                    prompts_used[str(prompt)] = prompts_used.get(str(prompt), 0) + 1
+            kinds = {"image" if "image" in p else "tesseract" for p in prompts_used}
+            out[arm] = {
+                "pages_without_text_layer": len(pages),
+                "extraction_calls_on_those_pages_by_prompt": prompts_used,
+                "route_used": (
+                    kinds.pop() if len(kinds) == 1 else ("none" if not kinds else "mixed")
+                ),
+            }
+        finally:
+            db.close()
+    return out
+
+
+def _live_run(
+    *,
+    split: str,
+    folders: list[Path],
+    settings: Settings,
+    inner: Any,
+    caps: dict[str, Any],
+    run_dir: Path,
+    arm_list: list[str],
+    version_models: list[str],
+    heldout_unlock: str | None,
+    quiet: bool,
+    caps_record: dict[str, int],
+) -> int:
+    """Shared live loop for --live-dev and --live-heldout. Checks the remaining estimate
+    against the caps (no request), then makes one models.list and runs the listed-version
+    check: on any mismatch it stops before any generation request. The run record stores
+    the route and DPI of every workspace each arm actually opened, and the route measured
+    from the run databases. With `quiet`, nothing about results is printed: progress
+    shows only finished-bundle counts, pauses and usage."""
+    from cargomind.services import model_versions
+    from eval.live import CappedAdapter, Usage
+
     primary, gemma = settings.gemini_primary_model, settings.gemini_second_arm_model
     needs = {"A": primary, "A-P": primary, "C": primary, "G": gemma}
-    caps = {
-        primary: Cap(caps_arg["primary_requests"], caps_arg["primary_tokens"]),
-        gemma: Cap(caps_arg["gemma_requests"], caps_arg["gemma_tokens"]),
-    }
-    run_dir = RUNS / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
-    folders = guard.bundle_folders(guard.split_dir("dev", None))
     usage = Usage.load(run_dir / "usage.json")
 
-    # 1. Remaining estimate (no calls) against the caps for the whole pass.
+    # 1. Remaining estimate (no calls) against the caps for the whole run.
     done = _done_bundles(run_dir)
     with tempfile.TemporaryDirectory() as tmp:
         est_settings = settings.model_copy(
             update={"data_dir": Path(tmp), "database_url": f"sqlite:///{tmp}/e.db"}
         )
-        est = estimate(est_settings, PageText(Workspace(est_settings)), done=done)
+        est = estimate(est_settings, PageText(Workspace(est_settings)), heldout_unlock, done)
     print("remaining work (bundles already finished per arm are excluded):")
     print_estimate(est)
-    totals = selected_totals(est["splits"]["dev"]["arms"], needs, arm_list)
+    totals = selected_totals(est["splits"][split]["arms"], needs, arm_list)
     print(f"selected arms: {', '.join(arm_list)} (the cap check counts these arms only)")
     print(
         f"generation: temperature {settings.model_temperature}, max output tokens "
@@ -548,19 +618,24 @@ def live_dev(run_id: str, arm_list: list[str], caps_arg: dict[str, int]) -> int:
         print(f"remaining estimate over cap for {over}; stop")
         return 2
 
-    # 2. One models.list for the whole invocation; evaluation-start version check.
-    inner = build_adapter(settings)
-    assert isinstance(inner, GeminiAdapter)  # noqa: S101
+    # 2. One models.list for the whole invocation; evaluation-start version check. On any
+    #    mismatch, stop here: no generation request has been sent.
     adapter = CappedAdapter(inner, caps, usage)
     models = adapter.list_models_once()
-    model_versions.check_for_evaluation(settings, models, [primary, gemma])
+    try:
+        model_versions.check_for_evaluation(settings, models, version_models)
+    except model_versions.EvaluationBlockedError as exc:
+        print(f"listed-version check failed: {exc}; stop (no generation request sent)")
+        (run_dir / "status.json").write_text(
+            json.dumps({"state": "stopped", "reason": f"listed-version check: {exc}"}, indent=1)
+        )
+        return 2
     listed = model_versions.listed_versions(models)
-    record = run_record(settings, "dev", {m: listed.get(m, "") for m in (primary, gemma)})
-    record["caps"] = caps_arg
+    record = run_record(settings, split, {m: listed.get(m, "") for m in (primary, gemma)})
+    record["caps"] = caps_record
     record["arms"] = arm_list
-    (run_dir / f"run-{len(list(run_dir.glob('run-*.json'))) + 1}.json").write_text(
-        json.dumps(record, indent=1)
-    )
+    record_path = run_dir / f"run-{len(list(run_dir.glob('run-*.json'))) + 1}.json"
+    record_path.write_text(json.dumps(record, indent=1))
 
     def usage_line() -> str:
         parts = []
@@ -572,8 +647,22 @@ def live_dev(run_id: str, arm_list: list[str], caps_arg: dict[str, int]) -> int:
             )
         return " | ".join(parts)
 
+    finished: dict[str, int] = {}
+
     def progress(message: str) -> None:
-        print(f"[progress] {message} || {usage_line()}", flush=True)
+        if not quiet:
+            print(f"[progress] {message} || {usage_line()}", flush=True)
+            return
+        # Held-out: never a score, bundle content or page detail; counts and pauses only.
+        if message.startswith("[pause]"):
+            print(f"{message} || {usage_line()}", flush=True)
+        elif " done:" in message:
+            arm = message.split()[0]
+            finished[arm] = finished.get(arm, 0) + 1
+            print(
+                f"[progress] {arm} {finished[arm]}/{len(folders)} bundles done || {usage_line()}",
+                flush=True,
+            )
 
     def on_pause(event: dict[str, Any]) -> None:
         usage.pauses.append(event)
@@ -581,30 +670,191 @@ def live_dev(run_id: str, arm_list: list[str], caps_arg: dict[str, int]) -> int:
 
     ctx = arms.ArmContext(
         run_dir,
-        "dev",
+        split,
         folders,
         settings,
         adapter,
         lambda: models,
+        heldout_unlock=heldout_unlock,
         progress=progress,
         on_pause=on_pause,
     )
     adapter.after_request = lambda: arms.tick(ctx)
+
+    # Record the settings of every workspace each arm actually opens (not fixed labels).
+    observed: dict[str, list[dict[str, Any]]] = {}
+    running: list[str] = []
+    open_workspace = ctx.workspace
+
+    def recording_workspace(name: str, **overrides: Any) -> Workspace:
+        ws = open_workspace(name, **overrides)
+        entry = {
+            "workspace": name,
+            "page_image_route": ws.settings.page_image_route,
+            "render_dpi": ws.settings.render_dpi,
+            "min_text_layer_chars": ws.settings.min_text_layer_chars,
+        }
+        seen = observed.setdefault(running[-1] if running else "-", [])
+        if entry not in seen:
+            seen.append(entry)
+        return ws
+
+    ctx.workspace = recording_workspace  # type: ignore[method-assign,assignment]
+
+    def as_arm(arm: str, run: Callable[[], list[dict[str, Any]]]) -> Callable[[], Any]:
+        def go() -> list[dict[str, Any]]:
+            running.append(arm)
+            try:
+                return run()
+            finally:
+                running.pop()
+
+        return go
+
     runners: dict[str, Callable[[], list[dict[str, Any]]]] = {
         "B": lambda: arms.run_baseline(ctx),
-        "A": lambda: arms.run_workflow_arm(ctx, "A", primary, "image"),
+        "A": lambda: arms.run_workflow_arm(ctx, "A", primary, ARM_ROUTE["A"]),
         "A-V": lambda: arms.run_no_validation(ctx),
         "A-R": lambda: arms.run_no_retry(ctx, primary),
         "A-P": lambda: arms.run_whole_document(ctx, primary),
         "C": lambda: arms.run_checker(ctx, primary),
-        "G": lambda: arms.run_workflow_arm(ctx, "G", gemma, "tesseract"),
+        "G": lambda: arms.run_workflow_arm(ctx, "G", gemma, ARM_ROUTE["G"]),
     }
-    status = run_in_order(arm_list, needs, runners, len(folders), run_dir, primary)
+    runners = {arm: as_arm(arm, run) for arm, run in runners.items()}
+    status = run_in_order(arm_list, needs, runners, len(folders), run_dir, primary, quiet)
     (run_dir / "status.json").write_text(json.dumps(status, indent=1))
+    record["arm_settings"] = {
+        "route_passed_by_runner": {a: r for a, r in ARM_ROUTE.items() if a in arm_list},
+        "workspaces_opened": observed,
+        "measured_from_run_databases": measured_routes(run_dir),
+    }
+    record_path.write_text(json.dumps(record, indent=1))
     print(
         json.dumps({k: v for k, v in usage.__dict__.items() if k != "path"}, indent=1, default=str)
     )
     return 0 if all(v.get("state") == "complete" for v in status.values()) else 3
+
+
+def live_dev(run_id: str, arm_list: list[str], caps_arg: dict[str, int]) -> int:
+    """Dev split only, hard caps per model for the whole pass (eval/live.py). Hitting one
+    model's cap (or its daily quota, or the circuit-breaker limit) stops only the arms that
+    need that model; arms that cannot finish are reported as incomplete. Resumable."""
+    from cargomind.adapters.model.gemini import GeminiAdapter
+    from cargomind.main import build_adapter
+    from eval.live import Cap
+
+    settings = arms.pin_generation(Settings())
+    if not settings.model_configured:
+        print("model not configured; stop")
+        return 2
+    try:
+        arms.check_frozen_model(settings)
+    except arms.FrozenModelMismatchError as exc:
+        print(f"{exc}; stop")
+        return 2
+    primary, gemma = settings.gemini_primary_model, settings.gemini_second_arm_model
+    caps = {
+        primary: Cap(caps_arg["primary_requests"], caps_arg["primary_tokens"]),
+        gemma: Cap(caps_arg["gemma_requests"], caps_arg["gemma_tokens"]),
+    }
+    inner = build_adapter(settings)
+    assert isinstance(inner, GeminiAdapter)  # noqa: S101
+    return _live_run(
+        split="dev",
+        folders=guard.bundle_folders(guard.split_dir("dev", None)),
+        settings=settings,
+        inner=inner,
+        caps=caps,
+        run_dir=RUNS / run_id,
+        arm_list=arm_list,
+        version_models=[primary, gemma],
+        heldout_unlock=None,
+        quiet=False,
+        caps_record=caps_arg,
+    )
+
+
+def heldout_caps(settings: Settings) -> dict[str, Any]:
+    """§16: primary 420 requests and 1,200,000 input tokens; Gemma and fallback 0."""
+    from eval.live import Cap
+
+    caps = {settings.gemini_primary_model: Cap(*HELDOUT_PRIMARY_CAP)}
+    for other in (settings.gemini_second_arm_model, settings.gemini_fallback_model):
+        if other and other not in caps:
+            caps[other] = Cap(0, 0)
+    return caps
+
+
+def heldout_refusal(heldout_unlock: str | None, confirmed: bool, run_dir: Path) -> str | None:
+    """Why the held-out run must not start, or None. Checked before any adapter exists."""
+    if not confirmed:
+        return f"the held-out run needs {CONFIRM_FLAG} (one run only, pre-registration §16)"
+    try:
+        guard.require_unlock([guard.HELDOUT], heldout_unlock)
+    except guard.HeldoutLockedError as exc:
+        return str(exc)
+    status_path = run_dir / "status.json"
+    if status_path.exists():
+        status = json.loads(status_path.read_text())
+        if status and all(
+            isinstance(v, dict) and v.get("state") == "complete" for v in status.values()
+        ):
+            return f"{run_dir.name} is already complete; the held-out set is never run again"
+    return None
+
+
+def live_heldout(heldout_unlock: str | None, confirmed: bool) -> int:
+    """Phase 7 only: the single held-out run (pre-registration §16) through the frozen arm
+    code. Refuses without the full manifest hash and the confirmation flag; refuses a
+    model other than the frozen one; stops before any generation request if the listed
+    version differs. Resumes the same run after a crash. Prints no held-out content or
+    score; scoring runs once afterwards with the frozen scorer (eval/report.py)."""
+    from cargomind.adapters.model.gemini import GeminiAdapter
+    from cargomind.main import build_adapter
+
+    run_dir = RUNS / HELDOUT_RUN_ID
+    refusal = heldout_refusal(heldout_unlock, confirmed, run_dir)
+    if refusal is not None:
+        print(f"{refusal}; stop")
+        return 2
+    settings = arms.pin_generation(Settings())
+    if not settings.model_configured:
+        print("model not configured; stop")
+        return 2
+    try:
+        arms.check_frozen_model(settings)
+    except arms.FrozenModelMismatchError as exc:
+        print(f"{exc}; stop")
+        return 2
+    if run_dir.exists():
+        print(f"resuming {HELDOUT_RUN_ID} from its run directory and cache (not a re-run)")
+    inner = build_adapter(settings)
+    assert isinstance(inner, GeminiAdapter)  # noqa: S101
+    code = _live_run(
+        split="heldout",
+        folders=guard.bundle_folders(guard.split_dir("heldout", heldout_unlock)),
+        settings=settings,
+        inner=inner,
+        caps=heldout_caps(settings),
+        run_dir=run_dir,
+        arm_list=HELDOUT_ARMS,
+        version_models=[settings.gemini_primary_model],
+        heldout_unlock=heldout_unlock,
+        quiet=True,
+        caps_record={
+            "primary_requests": HELDOUT_PRIMARY_CAP[0],
+            "primary_tokens": HELDOUT_PRIMARY_CAP[1],
+            "gemma_requests": 0,
+            "gemma_tokens": 0,
+            "fallback_requests": 0,
+        },
+    )
+    if code == 0:
+        print(
+            "held-out run complete. Score it once with the frozen scorer: python -m eval.report "
+            f"--run-id {HELDOUT_RUN_ID} --split heldout {guard.FLAG} <manifest hash> --out <file>"
+        )
+    return code
 
 
 def main() -> int:
@@ -614,6 +864,9 @@ def main() -> int:
     mode.add_argument("--estimate", action="store_true")
     mode.add_argument("--offline-smoke", action="store_true")
     mode.add_argument("--live-dev", action="store_true", help="Phase 4b: dev split, hard caps")
+    mode.add_argument(
+        "--live-heldout", action="store_true", help="Phase 7: the single held-out run (§16)"
+    )
     parser.add_argument("--run-id", default="dev-pass-1")
     parser.add_argument("--arms", default=",".join(LIVE_ORDER))
     parser.add_argument("--cap-primary-requests", type=int, default=0)
@@ -623,7 +876,10 @@ def main() -> int:
     parser.add_argument("--bundles", default="dev-02,dev-08")
     parser.add_argument("--json", action="store_true", help="print JSON instead of tables")
     parser.add_argument(guard.FLAG, dest="heldout_unlock", default=None, help="Phase 7 only")
+    parser.add_argument(CONFIRM_FLAG, dest="confirm_heldout", action="store_true")
     args = parser.parse_args()
+    if args.live_heldout:
+        return live_heldout(args.heldout_unlock, args.confirm_heldout)
     if args.live_dev:
         caps = {
             "primary_requests": args.cap_primary_requests,
