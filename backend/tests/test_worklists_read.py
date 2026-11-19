@@ -192,3 +192,25 @@ def test_review_queue_needs_review_comes_from_the_pipeline(e2e: Any) -> None:  #
     assert item["document_id"] == pl  # the uncertain side
     gross = fields(client, pl)["gross_weight"]
     assert item["field_id"] == gross["id"] and gross["uncertain"] is True
+
+
+def test_activity_orders_same_time_events_by_writing_order(
+    e2e: Any,  # noqa: F811
+    db_session: Session,
+) -> None:
+    """Events written in one transaction can share a timestamp; they list newest-written
+    first, never in the order of their random IDs."""
+    from datetime import UTC, datetime
+
+    from cargomind.services import audit
+
+    client, _ = e2e()
+    sid = create_shipment(client)
+    at = datetime(2026, 11, 20, 9, 0, tzinfo=UTC)
+    for n in range(6):
+        event = audit.record(db_session, f"tie_{n}", shipment_id=sid)
+        event.created_at = at
+    db_session.commit()
+    items = _get(client, f"/activity?shipment_id={sid}")["items"]
+    ties = [i["event_type"] for i in items if i["event_type"].startswith("tie_")]
+    assert ties == [f"tie_{n}" for n in reversed(range(6))]

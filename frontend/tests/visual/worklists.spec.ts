@@ -90,12 +90,7 @@ for (const theme of THEMES) {
         await expect(grid.locator("tr[data-row]").first()).toBeVisible();
         await settled(page);
         await expect(page).toHaveScreenshot(`${screen.name}-${theme}-${vp.name}.png`, {
-          // Seeded fixture events can share a timestamp, so their order (and with it the
-          // Document column) may differ between seeds; the rest of the row is identical.
-          mask:
-            "actor" in screen
-              ? [...masks(page), page.locator("tr[data-row] td:nth-child(5)")]
-              : masks(page),
+          mask: masks(page),
         });
         await ctx.close();
       });

@@ -12,7 +12,7 @@ from __future__ import annotations
 from collections import Counter
 from typing import Any
 
-from sqlalchemy import func, or_, select
+from sqlalchemy import func, literal_column, or_, select
 from sqlalchemy.orm import Session
 
 from cargomind.db.enums import (
@@ -81,7 +81,8 @@ def activity(
     limit: int,
     offset: int,
 ) -> dict[str, Any]:
-    """Audit events, newest first, filtered by event type and actor. The facet counts cover
+    """Audit events, newest first (events with the same timestamp in reverse order of
+    writing, via SQLite's rowid), filtered by event type and actor. The facet counts cover
     the whole scope (one shipment, or all) before the type and actor filters, so a filter
     never hides its own alternatives. Events of deleted shipments stay listed."""
     scope = select(AuditEvent)
@@ -110,7 +111,7 @@ def activity(
     total = session.scalar(select(func.count()).select_from(stmt.subquery())) or 0
     rows = list(
         session.scalars(
-            stmt.order_by(AuditEvent.created_at.desc(), AuditEvent.id.desc())
+            stmt.order_by(AuditEvent.created_at.desc(), literal_column("audit_events.rowid").desc())
             .limit(limit)
             .offset(offset)
         )
