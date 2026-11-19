@@ -117,6 +117,8 @@ class ShipmentSummaryOut(ShipmentOut):
     last_activity_at: datetime | None
     #: True only for shipments created by the synthetic-example seed script.
     synthetic_example: bool
+    #: A seed-script fixture: a page failed by a fake model (labelled in the UI).
+    simulated_failure_fixture: bool = False
     approved_by: str | None
     approved_at: datetime | None
 
@@ -648,3 +650,72 @@ class ApprovalStateOut(BaseModel):
     blockers: list[ApprovalBlockerOut]
     last_approval: LastApprovalOut | None
     approval_removed: ApprovalRemovedOut | None
+
+
+# --- Work lists across shipments (AC-97 to AC-99; read-only) ---
+
+
+class ActivityEventOut(AuditEventOut):
+    shipment_name: str | None
+    document_name: str | None
+
+
+class ActivityOut(BaseModel):
+    items: list[ActivityEventOut]
+    total: int
+    limit: int
+    offset: int
+    #: Counts in scope before the type and actor filters.
+    event_types: dict[str, int]
+    actors: dict[str, int]
+
+
+class DocumentRowOut(BaseModel):
+    id: str
+    shipment_id: str
+    shipment_name: str
+    original_filename: str
+    detected_type: str
+    doc_type: str | None
+    status: str
+    failure_reason: str | None
+    pause_reason: str | None
+    page_count: int | None
+    fields_uncertain: int
+    pages_failed: int
+    created_at: datetime
+
+
+class DocumentRowsOut(BaseModel):
+    items: list[DocumentRowOut]
+    total: int
+    limit: int
+    offset: int
+    by_status: dict[str, int]
+    by_type: dict[str, int]
+
+
+class QueueItemOut(BaseModel):
+    id: str
+    kind: Literal["failed_page", "proposal", "needs_review", "uncertain_field"]
+    shipment_id: str
+    shipment_name: str | None
+    document_id: str | None
+    document_name: str | None
+    page: int | None
+    field_id: str | None
+    field_path: str | None
+    exception_id: str | None
+    exception_status: str | None
+    severity: str | None
+    reason: str | None
+    created_at: datetime
+
+
+class ReviewQueueOut(BaseModel):
+    items: list[QueueItemOut]
+    total: int
+    limit: int
+    offset: int
+    counts: dict[str, int]
+    counts_total: int

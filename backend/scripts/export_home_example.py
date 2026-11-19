@@ -1,7 +1,8 @@
 """Export one DEV synthetic page and its real extracted fields for the Home product shot.
 
 The Home hero shows Document Inspection with a "Synthetic example": one page of a DEV
-bundle, the fields the model actually extracted from it during dev pass 1, and the evidence
+bundle, the fields the model actually extracted from it during a dev pass (`--run-label`,
+default "dev pass 3"), and the evidence
 excerpt highlighted where it really appears on the page. This script makes that a static,
 reproducible export of real data; nothing is invented.
 
@@ -15,7 +16,7 @@ reproducible export of real data; nothing is invented.
 - Makes no model calls and no network requests.
 
 Usage (repo root):
-  cp eval/runs/dev-pass-1/A/eval.db* /tmp/copy/ &&
+  cp eval/runs/dev-pass-3/A/eval.db* /tmp/copy/ &&
   PYTHONPATH=backend/src backend/.venv/bin/python backend/scripts/export_home_example.py \\
     --db /tmp/copy/eval.db --bundle dev-02 --file doc3.pdf
 """
@@ -74,6 +75,7 @@ def main() -> int:
     parser.add_argument("--bundle", required=True)
     parser.add_argument("--file", required=True)
     parser.add_argument("--page", type=int, default=1)
+    parser.add_argument("--run-label", default="dev pass 3")
     args = parser.parse_args()
 
     if not args.bundle.startswith("dev-"):
@@ -136,7 +138,7 @@ def main() -> int:
         "label": "Synthetic example",
         "note": (
             "Static export of real data: a DEV synthetic document and the fields the model "
-            "extracted from it in dev pass 1. Not customer data; not held-out data."
+            f"extracted from it in {args.run_label}. Not customer data; not held-out data."
         ),
         "source": {
             "split": "dev",

@@ -47,14 +47,14 @@ def test_review_fixtures_use_the_real_services(tmp_path: Path) -> None:
     seed = _script()
     if not (seed.DEFAULT_SOURCE / "eval.db").is_file():
         pytest.skip("the recorded dev-pass run is not in this checkout")
-    result = seed.seed(tmp_path / "s", seed.DEFAULT_SOURCE, ["dev-01", "dev-02"])
+    result = seed.seed(tmp_path / "s", seed.DEFAULT_SOURCE, ["dev-01", "dev-08"])
     seed.review_fixtures(result["url"], result["chosen"])
     db = sqlite3.connect(tmp_path / "s" / "cargomind.db")
     proposal = db.execute(
         "select p.raw_value, f.human_value from extracted_fields p "
         "join extracted_fields f on f.id = p.proposal_for_id where p.kind = 'proposal'"
     ).fetchall()
-    assert proposal == [("6,588.8", "6,588.8 kg")]
+    assert proposal == [("Ningbo", "Port Antwerp, Belgium")]
     changed = db.execute("select count(*) from exceptions where source_changed = 1").fetchone()
     assert changed[0] >= 1
     events = [
@@ -67,3 +67,50 @@ def test_review_fixtures_use_the_real_services(tmp_path: Path) -> None:
     assert events == ["shipment_approved", "shipment_approval_invalidated"]
     statuses = dict(db.execute("select name, status from shipments").fetchall())
     assert statuses["dev-01"] == "open"
+
+
+@pytest.mark.slow
+def test_failure_fixture_replays_recorded_answers_and_fails_one_page(tmp_path: Path) -> None:
+    """dev-15 through the app's pipeline: every value equals dev pass 3's recorded value,
+    exactly one page fails, it is labelled, and no model-call record is left behind."""
+    import json
+    import sqlite3
+
+    seed = _script()
+    if not (seed.DEFAULT_SOURCE / "eval.db").is_file():
+        pytest.skip("the recorded dev-pass run is not in this checkout")
+    seed.seed(tmp_path / "s", seed.DEFAULT_SOURCE, ["dev-02"])
+    db = sqlite3.connect(tmp_path / "s" / "cargomind.db")
+    src = sqlite3.connect(seed.DEFAULT_SOURCE / "eval.db")
+    sid = db.execute("select id from shipments where name = ?", (seed.FAILURE_BUNDLE,)).fetchone()[
+        0
+    ]
+    recorded_sid = json.loads(
+        (seed.DEFAULT_SOURCE / "bundles" / f"{seed.FAILURE_BUNDLE}.json").read_text()
+    )["shipment_id"]
+    query = (
+        "select d.original_filename, f.page_number, f.field_path, f.raw_value "
+        "from extracted_fields f join documents d on d.id = f.document_id "
+        "where d.shipment_id = ? and f.kind = 'extracted'"
+    )
+    got = set(db.execute(query, (sid,)).fetchall())
+    name, page = seed.FAILURE_PAGE
+    want = {r for r in src.execute(query, (recorded_sid,)) if (r[0], r[1]) != (name, page)}
+    assert got == want
+    failures = db.execute(
+        "select title from exceptions where shipment_id = ? "
+        "and source_type = 'page_extraction_failure'",
+        (sid,),
+    ).fetchall()
+    assert failures == [(f"Extraction failed on page {page}",)]
+    labels = {
+        r[0]
+        for r in db.execute("select event_type from audit_events where shipment_id = ?", (sid,))
+    }
+    assert {"synthetic_example_seeded", "fixture_simulated_failure"} <= labels
+    assert db.execute("select count(*) from model_calls").fetchone() == (0,)
+    assert db.execute("select count(*) from response_cache").fetchone() == (0,)
+    users = db.execute(
+        "select count(*) from audit_events where shipment_id = ? and actor = 'user'", (sid,)
+    ).fetchone()
+    assert users == (0,)

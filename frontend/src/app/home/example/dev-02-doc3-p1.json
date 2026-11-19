@@ -1,6 +1,6 @@
 {
   "label": "Synthetic example",
-  "note": "Static export of real data: a DEV synthetic document and the fields the model extracted from it in dev pass 1. Not customer data; not held-out data.",
+  "note": "Static export of real data: a DEV synthetic document and the fields the model extracted from it in dev pass 3. Not customer data; not held-out data.",
   "source": {
     "split": "dev",
     "bundle": "dev-02",
@@ -14,15 +14,30 @@
     "provider": "gemini",
     "model": "gemini-3.5-flash-lite",
     "model_version": "gemini-3.5-flash-lite",
-    "prompt_version": "extract-v1",
-    "pipeline_version": "p3a:extract-v1:schema-v1"
+    "prompt_version": "extract-v2",
+    "pipeline_version": "p4b:extract-v2:schema-v2"
   },
   "fields": [
     {
-      "path": "consignee",
-      "value": "Dunmore Supply LLC\n397 Dock Road\nHamburg 35864",
+      "path": "consignee.address",
+      "value": "397 Dock Road\nHamburg 35864",
       "value_kind": "ai_extracted",
-      "excerpt": "Dunmore Supply LLC\n397 Dock Road\nHamburg 35864",
+      "excerpt": "397 Dock Road\nHamburg 35864",
+      "excerpt_verified": true,
+      "boxes": [
+        {
+          "x": 0.0824,
+          "y": 0.3363,
+          "w": 0.1052,
+          "h": 0.0088
+        }
+      ]
+    },
+    {
+      "path": "consignee.name",
+      "value": "Dunmore Supply LLC",
+      "value_kind": "ai_extracted",
+      "excerpt": "Dunmore Supply LLC",
       "excerpt_verified": true,
       "boxes": [
         {
@@ -81,7 +96,7 @@
     {
       "path": "destination",
       "value": "Rotterdam, Netherlands",
-      "value_kind": "ai_extracted",
+      "value_kind": "validated",
       "excerpt": "Port of Discharge: Rotterdam, Netherlands",
       "excerpt_verified": true,
       "boxes": [
@@ -96,7 +111,7 @@
     {
       "path": "gross_weight",
       "value": "6,588.8 kg",
-      "value_kind": "ai_extracted",
+      "value_kind": "validated",
       "excerpt": "Gross Weight: 6,588.8 kg",
       "excerpt_verified": true,
       "boxes": [
@@ -126,7 +141,7 @@
     {
       "path": "invoice_number",
       "value": "INV-2026-8345",
-      "value_kind": "ai_extracted",
+      "value_kind": "validated",
       "excerpt": "Invoice No.: INV-2026-8345",
       "excerpt_verified": true,
       "boxes": [
@@ -624,7 +639,7 @@
     {
       "path": "net_weight",
       "value": "6,370.8 kg",
-      "value_kind": "ai_extracted",
+      "value_kind": "validated",
       "excerpt": "Net Weight: 6,370.8 kg",
       "excerpt_verified": true,
       "boxes": [
@@ -639,7 +654,7 @@
     {
       "path": "origin",
       "value": "Chennai, India",
-      "value_kind": "ai_extracted",
+      "value_kind": "validated",
       "excerpt": "Port of Loading: Chennai, India",
       "excerpt_verified": true,
       "boxes": [
@@ -654,7 +669,7 @@
     {
       "path": "package_count",
       "value": "158",
-      "value_kind": "ai_extracted",
+      "value_kind": "validated",
       "excerpt": "Total Packages: 158",
       "excerpt_verified": true,
       "boxes": [
@@ -669,7 +684,7 @@
     {
       "path": "po_number",
       "value": "PO-83628",
-      "value_kind": "ai_extracted",
+      "value_kind": "validated",
       "excerpt": "PO Number: PO-83628",
       "excerpt_verified": true,
       "boxes": [
@@ -682,10 +697,25 @@
       ]
     },
     {
-      "path": "shipper",
-      "value": "Glenrock Trading Co., Ltd\n41 Mill Street\nRotterdam 15271",
+      "path": "shipper.address",
+      "value": "41 Mill Street\nRotterdam 15271",
       "value_kind": "ai_extracted",
-      "excerpt": "Glenrock Trading Co., Ltd\n41 Mill Street\nRotterdam 15271",
+      "excerpt": "41 Mill Street\nRotterdam 15271",
+      "excerpt_verified": true,
+      "boxes": [
+        {
+          "x": 0.0819,
+          "y": 0.2544,
+          "w": 0.0903,
+          "h": 0.0089
+        }
+      ]
+    },
+    {
+      "path": "shipper.name",
+      "value": "Glenrock Trading Co., Ltd",
+      "value_kind": "validated",
+      "excerpt": "Glenrock Trading Co., Ltd",
       "excerpt_verified": true,
       "boxes": [
         {
@@ -699,7 +729,7 @@
     {
       "path": "total_quantity",
       "value": "3,847 pcs",
-      "value_kind": "ai_extracted",
+      "value_kind": "validated",
       "excerpt": "Total Quantity: 3,847 pcs",
       "excerpt_verified": true,
       "boxes": [

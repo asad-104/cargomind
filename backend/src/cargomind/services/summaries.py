@@ -33,6 +33,10 @@ from cargomind.services.shipments import get_shipment_model, shipment_dict
 #: Written only by backend/scripts/seed_synthetic_examples.py (never through the API), so
 #: a shipment carries the "Synthetic example" label only if that script created it.
 SYNTHETIC_EVENT = "synthetic_example_seeded"
+#: Written only by the seed script's failure fixture: a page failed by a fake model's
+#: unusable output (the UI labels it "Simulated failure (fixture)").
+SIMULATED_FAILURE_EVENT = "fixture_simulated_failure"
+SEED_EVENTS = (SYNTHETIC_EVENT, SIMULATED_FAILURE_EVENT)
 OPEN_EXCEPTIONS = (ExceptionStatus.open, ExceptionStatus.in_review)
 #: Pauses that hold every job until a known time (provider limits, budget, breaker).
 TIMED_GLOBAL_PAUSES = frozenset(
@@ -76,7 +80,7 @@ def _summaries(session: Session, shipments: list[Shipment]) -> list[dict[str, An
     activity = dict(
         session.execute(
             select(AuditEvent.shipment_id, func.max(AuditEvent.created_at))
-            .where(AuditEvent.shipment_id.in_(ids), AuditEvent.event_type != SYNTHETIC_EVENT)
+            .where(AuditEvent.shipment_id.in_(ids), AuditEvent.event_type.not_in(SEED_EVENTS))
             .group_by(AuditEvent.shipment_id)
         ).all()
     )
@@ -84,6 +88,13 @@ def _summaries(session: Session, shipments: list[Shipment]) -> list[dict[str, An
         session.scalars(
             select(AuditEvent.shipment_id).where(
                 AuditEvent.shipment_id.in_(ids), AuditEvent.event_type == SYNTHETIC_EVENT
+            )
+        )
+    )
+    simulated = set(
+        session.scalars(
+            select(AuditEvent.shipment_id).where(
+                AuditEvent.shipment_id.in_(ids), AuditEvent.event_type == SIMULATED_FAILURE_EVENT
             )
         )
     )
@@ -108,6 +119,7 @@ def _summaries(session: Session, shipments: list[Shipment]) -> list[dict[str, An
                 "exceptions_open": int(exceptions.get(s.id, 0)),
                 "last_activity_at": last,
                 "synthetic_example": s.id in synthetic,
+                "simulated_failure_fixture": s.id in simulated,
                 "approved_by": approval[0] if approval else None,
                 "approved_at": approval[1] if approval else None,
             }

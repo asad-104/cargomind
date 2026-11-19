@@ -11,7 +11,13 @@ from fastapi.responses import FileResponse, Response
 from cargomind.api.deps import ContainerDep, SessionDep
 from cargomind.api.v1 import schemas
 from cargomind.api.v1.uploads import stream_upload
-from cargomind.db.enums import ExceptionStatus, JobStatus, Severity, ShipmentStatus
+from cargomind.db.enums import (
+    DocumentStatus,
+    ExceptionStatus,
+    JobStatus,
+    Severity,
+    ShipmentStatus,
+)
 from cargomind.services import (
     export,
     fields,
@@ -24,6 +30,7 @@ from cargomind.services import (
     summaries,
     thumbnails,
     triage,
+    worklists,
 )
 from cargomind.services.errors import AppError
 
@@ -499,6 +506,44 @@ def shipment_audit(
 def recent_audit(session: SessionDep, limit: Limit = 50, offset: Offset = 0) -> dict[str, Any]:
     """Global audit feed, newest first (AC-86). Read-only."""
     return review.list_recent_audit(session, limit, offset)
+
+
+@router.get("/activity", response_model=schemas.ActivityOut, tags=["audit"])
+def list_activity(
+    session: SessionDep,
+    shipment_id: str | None = None,
+    event_type: Annotated[list[str] | None, Query(max_length=64)] = None,
+    actor: Annotated[list[str] | None, Query(max_length=100)] = None,
+    limit: Limit = 100,
+    offset: Offset = 0,
+) -> dict[str, Any]:
+    """Audit events, newest first, filtered by type and actor, with facet counts (AC-97)."""
+    return worklists.activity(session, shipment_id, event_type or [], actor or [], limit, offset)
+
+
+@router.get("/document-rows", response_model=schemas.DocumentRowsOut, tags=["documents"])
+def list_document_rows(
+    session: SessionDep,
+    status: Annotated[list[DocumentStatus] | None, Query()] = None,
+    doc_type: Annotated[list[str] | None, Query(max_length=64)] = None,
+    q: Annotated[str | None, Query(max_length=200)] = None,
+    limit: Limit = 100,
+    offset: Offset = 0,
+) -> dict[str, Any]:
+    """Every document across shipments with status, type, pages and review counts (AC-98)."""
+    return worklists.document_rows(session, status or [], doc_type or [], q, limit, offset)
+
+
+@router.get("/review-queue", response_model=schemas.ReviewQueueOut, tags=["review"])
+def get_review_queue(
+    session: SessionDep,
+    kind: Annotated[list[str] | None, Query(max_length=32)] = None,
+    shipment_id: str | None = None,
+    limit: Limit = 100,
+    offset: Offset = 0,
+) -> dict[str, Any]:
+    """Everything that needs a person across shipments, most urgent first (AC-99)."""
+    return worklists.review_queue(session, kind or [], shipment_id, limit, offset)
 
 
 @router.get("/overview", response_model=schemas.OverviewOut, tags=["overview"])
