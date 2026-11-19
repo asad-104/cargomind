@@ -362,7 +362,16 @@ for (const theme of THEMES) {
     await page.getByRole("textbox", { name: "Weight", exact: true }).fill("1,250");
     await page.getByRole("button", { name: "Save correction" }).click();
     await expect(page.getByText("This value can't be read without guessing.")).toBeVisible();
-    await page.waitForTimeout(400);
+    // The inspector scrolls the message into view; shoot once its scroll position is still.
+    await page.waitForFunction(async () => {
+      const tops = () =>
+        Array.from(document.querySelectorAll<HTMLElement>("aside *"))
+          .map((n) => n.scrollTop)
+          .join(",");
+      const before = tops();
+      await new Promise((r) => setTimeout(r, 250));
+      return tops() === before;
+    });
     await expect(page).toHaveScreenshot(`inspect-correct-422-${theme}-1440.png`, {
       mask: masks(page),
     });
