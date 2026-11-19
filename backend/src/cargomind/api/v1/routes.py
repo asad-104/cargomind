@@ -23,6 +23,7 @@ from cargomind.services import (
     shipments,
     summaries,
     thumbnails,
+    triage,
 )
 from cargomind.services.errors import AppError
 
@@ -382,6 +383,55 @@ def list_validations(shipment_id: str, session: SessionDep) -> list[dict[str, An
 )
 def list_reconciliation(shipment_id: str, session: SessionDep) -> list[dict[str, Any]]:
     return fields.shipment_reconciliation(session, shipment_id)
+
+
+# --- Review triage, read-only (AC-94 to AC-96; ADR 0039) ---
+
+
+@router.get(
+    "/shipments/{shipment_id}/reconciliation-matrix",
+    response_model=schemas.ReconciliationMatrixOut,
+    tags=["results"],
+)
+def get_reconciliation_matrix(shipment_id: str, session: SessionDep) -> dict[str, Any]:
+    """Compared fields x documents, each row with its worst pair status and every pair."""
+    return triage.reconciliation_matrix(session, shipment_id)
+
+
+@router.get("/exception-rows", response_model=schemas.ExceptionRowsOut, tags=["exceptions"])
+def list_exception_rows(
+    session: SessionDep,
+    shipment_id: str | None = None,
+    status: Annotated[list[ExceptionStatus] | None, Query()] = None,
+    severity: Annotated[list[Severity] | None, Query()] = None,
+    q: Annotated[str | None, Query(max_length=200)] = None,
+    limit: Limit = 100,
+    offset: Offset = 0,
+) -> dict[str, Any]:
+    """Exceptions with kind, fields, documents and shipment; worst and oldest first."""
+    return triage.exception_rows(
+        session, shipment_id, status or [], severity or [], q, limit, offset
+    )
+
+
+@router.get(
+    "/exceptions/{exception_id}/detail",
+    response_model=schemas.ExceptionDetailOut,
+    tags=["exceptions"],
+)
+def get_exception_detail(exception_id: str, session: SessionDep) -> dict[str, Any]:
+    """The exception, the stored result behind it (as it is now) and its lifecycle."""
+    return triage.exception_detail(session, exception_id)
+
+
+@router.get(
+    "/shipments/{shipment_id}/approval",
+    response_model=schemas.ApprovalStateOut,
+    tags=["review"],
+)
+def get_approval_state(shipment_id: str, session: SessionDep) -> dict[str, Any]:
+    """Whether approval would succeed now, and every reason it would not."""
+    return triage.approval_state(session, shipment_id)
 
 
 # --- Exception lifecycle and approval (AC-37, AC-41) ---

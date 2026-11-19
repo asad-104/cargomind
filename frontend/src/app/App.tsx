@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { lazy, Suspense } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router";
 import type { RouteObject } from "react-router";
+import { queryRetry } from "../api/client";
 import { ToastProvider } from "../components/Toast/Toast";
 import { ThemeProvider } from "../theme/theme";
 import { NAV } from "./nav";
@@ -13,7 +14,12 @@ import { ShipmentDetail } from "./shipments/ShipmentDetail";
 import { ShipmentsList } from "./shipments/ShipmentsList";
 
 const queryClient = new QueryClient({
-  defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: true } },
+  defaultOptions: {
+    queries: {
+      retry: queryRetry,
+      refetchOnWindowFocus: true,
+    },
+  },
 });
 
 // Dev-only gallery: `import.meta.env.DEV` is statically false in production builds, so the

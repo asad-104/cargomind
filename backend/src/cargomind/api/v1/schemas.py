@@ -467,3 +467,176 @@ class OverviewOut(BaseModel):
     fields_needing_review: int
     exceptions_open: OpenExceptionCounts
     reconciliation: CountsByStatus
+
+
+# --- Review triage (AC-94 to AC-96; read-only) ---
+
+
+class EvidenceOut(BaseModel):
+    """One stored field's value and evidence."""
+
+    field_id: str
+    document_id: str
+    document_name: str
+    page: int
+    field_path: str
+    value: str | None
+    normalized_value: str | None
+    raw_value: str | None
+    human_value: str | None
+    value_kind: str
+    review_status: str
+    source_excerpt: str | None
+    excerpt_verified: bool | None
+    excerpt_match_type: str | None
+    uncertain_reason: str | None
+
+
+class MatrixDocumentOut(BaseModel):
+    id: str
+    filename: str
+    doc_type: str | None
+    status: str
+
+
+class MatrixCellOut(BaseModel):
+    #: value | missing | not_comparable. Documents absent from a row were not compared on it.
+    state: str
+    evidence: EvidenceOut | None = None
+    reason: str | None = None
+
+
+class MatrixPairOut(BaseModel):
+    result_id: str
+    status: str
+    explanation: str
+    document_a_id: str
+    document_b_id: str
+    value_a: str | None
+    value_b: str | None
+    a: EvidenceOut | None
+    b: EvidenceOut | None
+
+
+class MatrixRowOut(BaseModel):
+    canonical_field: str
+    #: The worst status among the row's pairs.
+    status: str
+    counts: dict[str, int]
+    cells: dict[str, MatrixCellOut]
+    pairs: list[MatrixPairOut]
+
+
+class ReconciliationMatrixOut(BaseModel):
+    shipment_id: str
+    documents: list[MatrixDocumentOut]
+    rows: list[MatrixRowOut]
+
+
+class ExceptionDocumentOut(BaseModel):
+    id: str
+    filename: str
+
+
+class ExceptionRowOut(ExceptionOut):
+    #: validation | reconciliation | page_failure | proposal
+    kind: str
+    fields: list[str]
+    page: int | None
+    rule_id: str | None
+    documents: list[ExceptionDocumentOut]
+    shipment_name: str
+
+
+class ExceptionCountsOut(BaseModel):
+    status: dict[str, int]
+    severity: dict[str, int]
+    source_changed: int
+
+
+class ExceptionRowsOut(BaseModel):
+    items: list[ExceptionRowOut]
+    total: int
+    counts: ExceptionCountsOut
+
+
+class ExceptionHistoryOut(BaseModel):
+    at: datetime
+    #: created | status_changed | source_changed | source_restored
+    event: str
+    actor: str
+    note: str | None
+    from_status: str | None
+    to_status: str | None
+
+
+class ExceptionSourceOut(BaseModel):
+    #: validation | reconciliation | proposal | page_failure
+    kind: str
+    rule_id: str | None = None
+    rule_name: str | None = None
+    result: str | None = None
+    severity: str | None = None
+    explanation: str | None = None
+    expected: str | None = None
+    actual: str | None = None
+    fields: list[EvidenceOut] = []
+    canonical_field: str | None = None
+    status: str | None = None
+    value_a: str | None = None
+    value_b: str | None = None
+    document_a_id: str | None = None
+    document_b_id: str | None = None
+    a: EvidenceOut | None = None
+    b: EvidenceOut | None = None
+    field: EvidenceOut | None = None
+    proposal_value: str | None = None
+    document_id: str | None = None
+    document_name: str | None = None
+    page: int | None = None
+
+
+class ExceptionDetailOut(ExceptionRowOut):
+    #: None when the stored result behind it no longer exists.
+    source: ExceptionSourceOut | None
+    history: list[ExceptionHistoryOut]
+
+
+class ApprovalItemOut(BaseModel):
+    kind: str  # exception | document
+    id: str
+    label: str
+    status: str
+    severity: str | None
+    reason: str | None = None
+
+
+class ApprovalBlockerOut(BaseModel):
+    #: no_documents | open_exceptions | source_changed | documents_not_ready
+    code: str
+    items: list[ApprovalItemOut]
+
+
+class LastApprovalOut(BaseModel):
+    reviewer: str
+    at: datetime
+    note: str | None
+
+
+class ApprovalRemovedOut(BaseModel):
+    at: datetime
+    document_id: str | None
+    document_name: str | None
+    reason: str
+
+
+class ApprovalStateOut(BaseModel):
+    shipment_id: str
+    status: str
+    approved: bool
+    ready: bool
+    #: The 409 code an approve request would receive now; None if it would succeed.
+    api_code: str | None
+    blockers: list[ApprovalBlockerOut]
+    last_approval: LastApprovalOut | None
+    approval_removed: ApprovalRemovedOut | None

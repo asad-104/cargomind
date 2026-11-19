@@ -11,6 +11,7 @@ from cargomind.pipeline.types import DocType
 from eval import baseline, oracle
 from eval.pagetext import PageText
 from eval.workspace import Workspace, offline_settings
+from tests.helpers.datasets import bundle_folders
 
 pytestmark = pytest.mark.unit
 
@@ -59,7 +60,7 @@ def test_rule_count_is_recorded() -> None:
 def test_text_layer_dev_bundles_are_perfect_and_scans_run(tmp_path: Path) -> None:
     ws = Workspace(offline_settings(tmp_path))
     pt = PageText(ws, cache=tmp_path / "cache")
-    for folder in sorted((oracle.DATASETS / "dev").iterdir()):
+    for folder in bundle_folders(oracle.DATASETS / "dev"):
         truth = oracle.load_truth(folder)
         scored = ws.score_values(
             truth["bundle_id"], baseline.bundle_inputs(folder, truth, pt), baseline.BASELINE_PROV

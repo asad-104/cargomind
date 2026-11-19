@@ -16,7 +16,7 @@ export type Spring = { damping: number; response: number };
 
 export const SPRINGS = {
   /** Data, lists, counts, press feedback: critically damped (never overshoots). */
-  "ease-spring": { damping: 1, response: 8 },
+  "ease-spring": { damping: 1, response: 10 },
   /** Panels, sheets, the selection pill, tab and segment indicators, routes: ~1% overshoot. */
   "ease-spring-soft": { damping: 0.82, response: 9 },
   /** Drawers, toasts and the toggle knob only: gentle bounce, ~4.6% overshoot. */

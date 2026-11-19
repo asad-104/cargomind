@@ -18,6 +18,7 @@ from eval import arms, metrics, oracle, runner
 from eval.fakes import TruthResponder
 from eval.pagetext import PageText
 from eval.workspace import Workspace, offline_settings
+from tests.helpers.datasets import bundle_folders
 
 pytestmark = [
     pytest.mark.slow,
@@ -187,7 +188,7 @@ def test_run_record_and_estimate(tmp_path: Path) -> None:
     )
     dev_pages = sum(
         d["pages"]
-        for f in sorted((oracle.DATASETS / "dev").iterdir())
+        for f in bundle_folders(oracle.DATASETS / "dev")
         for d in oracle.load_truth(f)["documents"]
     )
     assert tallies["A"].requests >= dev_pages  # one request per page (+ any model classification)
@@ -414,3 +415,12 @@ def test_cap_on_one_model_stops_only_its_arms(tmp_path: Path) -> None:
     assert status["B"]["state"] == status["G"]["state"] == "complete"
     for arm in ("A", "A-V", "A-R", "A-P", "C"):
         assert status[arm]["state"] == "incomplete" and status[arm].get("reason"), arm
+
+
+def test_bundle_listing_ignores_hidden_files(tmp_path: Path) -> None:
+    (tmp_path / "dev-02").mkdir()
+    (tmp_path / "dev-01").mkdir()
+    (tmp_path / ".DS_Store").write_bytes(b"\x00")
+    (tmp_path / ".hidden").mkdir()
+    (tmp_path / "notes.txt").write_text("x")
+    assert [p.name for p in bundle_folders(tmp_path)] == ["dev-01", "dev-02"]

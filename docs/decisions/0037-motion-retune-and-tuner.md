@@ -1,6 +1,6 @@
 # ADR 0037 — Motion retune: soft spring for panels, faster response, dev-only Motion tuner
 
-**Status:** Proposed (2026-11-18). The defaults below are in tokens.css. The final values will be picked with the Motion tuner and recorded here, which moves the ADR to Accepted.
+**Status:** Accepted (2026-11-19), with the values picked in the Motion tuner (table below). Proposed 2026-11-18.
 
 ## Context
 The motion felt slightly stiff. Two causes:
@@ -18,13 +18,13 @@ The motion spec asks for a feel that is springy, interruptible and continuous, b
 
    | Token | Use | ζ | ωT | Overshoot |
    |---|---|---|---|---|
-   | `--ease-spring` | data, lists, counts, press | 1.00 | 8 (was 7) | 0 |
-   | `--ease-spring-soft` (new) | panels, sheets, dialog, inspector, sidebar selection pill, tab and segment indicators, route change, shared elements, the modal backdrop scale | 0.82 | 9 | ~1.1% |
-   | `--ease-spring-bounce` | drawer, toasts, toggle knob only | 0.70 | 10 | ~4.6% (unchanged) |
+   | `--ease-spring` | data, lists, counts, press | 1.00 | 10.0 (was 7; proposed 8) | 0.0% |
+   | `--ease-spring-soft` (new) | panels, sheets, dialog, inspector, sidebar selection pill, tab and segment indicators, route change, shared elements, the modal backdrop scale | 0.82 | 9.0 | 1.1% |
+   | `--ease-spring-bounce` | drawer, toasts, toggle knob only | 0.70 | 10.0 | 4.6% (unchanged) |
 
-   - **Faster start.** A higher ωT gives a faster initial response at the same duration. For example, at 5% of the duration the data spring has covered 6.2% of the distance, against 4.9% before.
+   - **Faster start.** A higher ωT gives a faster initial response at the same duration. For example, at 5% of the duration the data spring (ωT 10) has covered 9.0% of the distance, against 4.9% at ωT 7.
    - **Softer settle.** ζ < 1 settles softly on panels, while data stays critically damped.
-3. **Durations.** The spec scale is unchanged (fast 120, base 200, panel 280, emphasized 400 ms). `--duration-route` (280 ms, new) times the route change separately. Reduced motion sets it to 0.
+3. **Durations (tuner values).** fast 120 ms, base 200 ms, panel 280 ms and route 280 ms; emphasized stays 400 ms. The spec scale is unchanged. `--duration-route` (280 ms, new) times the route change separately. Reduced motion sets it to 0.
 4. **Sheet.** A new `sheet` overlay kind (macOS sheet) drops from under the toolbar on the soft spring and mirrors out on the standard curve. Like the others, it animates transform and opacity only.
 5. **Motion tuner (`/design`, development builds only).**
    - **Controls.** Live sliders for each spring's damping and response, and for the fast, base, panel and route durations.
@@ -36,3 +36,4 @@ The motion spec asks for a feel that is springy, interruptible and continuous, b
 ## Consequences
 - **Mechanics unchanged.** No motion library, and still CSS transitions (interruptible) with transform and opacity only.
 - **Final values.** Copying the tuner output into tokens.css also needs the parameters in `SPRINGS` updated, which the test enforces.
+- **Recorded values.** The tuner's final values are in `SPRINGS` and tokens.css, and a test pins them: ease-spring damping 1.00 and response 10.0 (overshoot 0.0%); ease-spring-soft 0.82 and 9.0 (1.1%); ease-spring-bounce 0.70 and 10.0 (4.6%); durations fast 120, base 200, panel 280 and route 280 ms. Only the data spring's response changed from the proposed defaults (8 to 10).

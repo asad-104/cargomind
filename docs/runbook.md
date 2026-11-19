@@ -48,7 +48,9 @@ Then start `npm run dev` in `frontend/` and open http://localhost:5173/shipments
   - dev-08 has scanned (OCR) pages, so its evidence boxes come from Tesseract word boxes. Tesseract must be installed.
   - dev-15 and dev-16 have pages whose extraction failed.
   - dev-01 has a three-page document.
-- **Playwright.** It starts its own seeded backend on port 8798, with Vite on 5198, in a temporary directory.
+- **Reconciliation, Exceptions, Approve.** The shipment's Reconciliation and Exceptions tabs, the global Exceptions page in the sidebar, and the Approve button in the shipment header.
+- **Review fixtures.** `--review-fixtures` adds states that no recorded run contains, made through the app's services by "Fixture reviewer (seed script)": on dev-02 a corrected gross weight with a separate AI proposal and source-changed exceptions; on dev-01 an approval removed by a later finalization. Playwright seeds with it; leave it off for a plain demo.
+- **Playwright.** It starts its own seeded backend (with `--review-fixtures`) on port 8798, with Vite on 5198, in a temporary directory.
 - **Without the recorded run.** If the recorded run is not on the machine (for example in a clean clone), that backend starts empty and the populated Shipments tests skip with that reason.
 - **Results.** Each Playwright run's JSON results are kept in `frontend/playwright-results/`, which is gitignored.
 

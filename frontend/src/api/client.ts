@@ -14,17 +14,46 @@ export class ApiError extends Error {
 
 const BASE = "/api/v1";
 
-export async function api<T>(path: string, init?: RequestInit): Promise<T> {
-  let response: Response;
-  try {
-    const headers = new Headers(init?.headers);
-    headers.set("Accept", "application/json");
-    if (init?.body && !(init.body instanceof FormData)) {
-      headers.set("Content-Type", "application/json");
+/** A rate-limited read is retried this many times, quietly, before the error state shows. */
+export const RATE_LIMIT_RETRIES = 3;
+/** Never wait longer than the API's own limit window for one retry. */
+const MAX_WAIT_MS = 60_000;
+
+/** Wait from a `Retry-After` header (delta-seconds or an HTTP date); 1 s if absent. */
+export function retryAfterMs(header: string | null, now = Date.now()): number {
+  if (header) {
+    const seconds = Number(header);
+    if (header.trim() !== "" && Number.isFinite(seconds) && seconds >= 0) {
+      return Math.min(seconds * 1000, MAX_WAIT_MS);
     }
-    response = await fetch(`${BASE}${path}`, { ...init, headers });
-  } catch {
-    throw new ApiError(0, "network_error", "The CargoMind API could not be reached.");
+    const date = Date.parse(header);
+    if (Number.isFinite(date)) return Math.min(Math.max(date - now, 0), MAX_WAIT_MS);
+  }
+  return 1000;
+}
+
+const wait = (ms: number) =>
+  new Promise<void>((resolve) => {
+    setTimeout(resolve, ms);
+  });
+
+export async function api<T>(path: string, init?: RequestInit): Promise<T> {
+  // Only reads are retried on HTTP 429; a write is never repeated automatically.
+  const isRead = (init?.method ?? "GET").toUpperCase() === "GET";
+  let response: Response;
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const headers = new Headers(init?.headers);
+      headers.set("Accept", "application/json");
+      if (init?.body && !(init.body instanceof FormData)) {
+        headers.set("Content-Type", "application/json");
+      }
+      response = await fetch(`${BASE}${path}`, { ...init, headers });
+    } catch {
+      throw new ApiError(0, "network_error", "The CargoMind API could not be reached.");
+    }
+    if (response.status !== 429 || !isRead || attempt >= RATE_LIMIT_RETRIES) break;
+    await wait(retryAfterMs(response.headers.get("Retry-After")));
   }
   if (!response.ok) {
     let code = `http_${String(response.status)}`;
@@ -43,6 +72,14 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
     throw new ApiError(response.status, code, message, requestId);
   }
   return (await response.json()) as T;
+}
+
+/**
+ * React Query's retry rule for reads: one more try for a failed read, except HTTP 429,
+ * because `api` has already waited out Retry-After RATE_LIMIT_RETRIES times.
+ */
+export function queryRetry(failures: number, error: unknown): boolean {
+  return failures < 1 && !(error instanceof ApiError && error.status === 429);
 }
 
 /** "HTTP 503 · service_unavailable" — shown with every error state. */

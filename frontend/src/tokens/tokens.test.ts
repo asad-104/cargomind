@@ -101,6 +101,21 @@ describe("spring tokens", () => {
     },
   );
 
+  it("records the values picked with the Motion tuner (ADR 0037, Accepted)", () => {
+    expect(SPRINGS).toEqual({
+      "ease-spring": { damping: 1, response: 10 },
+      "ease-spring-soft": { damping: 0.82, response: 9 },
+      "ease-spring-bounce": { damping: 0.7, response: 10 },
+    });
+    const light = themeVars(css, "light");
+    expect([
+      light["--duration-fast"],
+      light["--duration-base"],
+      light["--duration-panel"],
+      light["--duration-route"],
+    ]).toEqual(["120ms", "200ms", "280ms", "280ms"]);
+  });
+
   it("never overshoots on the data spring and stays gentle elsewhere", async () => {
     const { overshoot } = await import("./spring");
     expect(overshoot(SPRINGS["ease-spring"])).toBe(0);
