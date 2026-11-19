@@ -320,3 +320,5 @@ Dev pass 2 (`docs/evaluation/dev-pass-2.md`; dev only, not an evaluation result)
 - **b2:** one destination was taken from an address line, giving 3 FP in A. The same error occurred in dev pass 1.
 
 **Dev pass 3** re-runs A, A−P and C in full, because the cache key changed. A−V and A−R are computed from A's new results and cache. B is offline and unchanged. Dev pass 3 is the last dev pass unless it reveals a new pipeline defect.
+
+**Dev pass 3 outcome (2026-11-19; `docs/evaluation/dev-pass-3.md`; dev only, not an evaluation result).** All arms except the dropped G completed on dev, using 214 primary requests and 282,639 input tokens, with no pause. No new pipeline defect was found. The remaining errors are model extraction errors (b1, b2 and the new b3, plus b4 in A−P) and are not fixed under the dev-iteration rule. **By the rule, there is no dev pass 4.** No prompt, schema, tolerance, rule, baseline or ground-truth change was made after the pass. The next step is freezing (Phase 4c), after approval.
