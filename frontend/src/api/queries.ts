@@ -179,6 +179,8 @@ export function useUploadDocument(shipmentId: string) {
       void client.invalidateQueries({ queryKey: ["shipment-queue", shipmentId] });
       void client.invalidateQueries({ queryKey: ["shipment-summary", shipmentId] });
       void client.invalidateQueries({ queryKey: ["shipment-summaries"] });
+      // A new document changes what blocks approval (it is not processed yet).
+      void client.invalidateQueries({ queryKey: ["approval", shipmentId] });
     },
   });
 }

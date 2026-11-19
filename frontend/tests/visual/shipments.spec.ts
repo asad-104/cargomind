@@ -260,6 +260,7 @@ for (const theme of THEMES) {
     ).toBeVisible();
     await expect(page.getByTestId("doc-status").first()).toHaveText("Paused", { timeout: 20_000 });
     await expect(page.getByTestId("queue-line")).toContainText("No model set up");
+    await expect(page.getByTestId("approval-line")).toContainText("1 document not ready");
     // Answers and queue updates arrived after the input: nothing moved.
     expect((await readCls(page)).cls).toBeLessThan(0.001);
     await page.waitForTimeout(5_600); // toasts dismiss on their own
