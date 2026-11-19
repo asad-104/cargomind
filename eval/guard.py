@@ -42,3 +42,9 @@ def split_dir(split: str, unlock: str | None) -> Path:
     path = DATASETS / split
     require_unlock([path], unlock)
     return path
+
+
+def bundle_folders(path: Path) -> list[Path]:
+    """The bundle folders in a split directory, sorted. Hidden entries (names starting
+    with ".", such as macOS .DS_Store) are skipped: they are not bundles."""
+    return sorted(p for p in path.iterdir() if not p.name.startswith("."))

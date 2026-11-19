@@ -93,7 +93,7 @@ def run(
     out = []
     with tempfile.TemporaryDirectory() as tmp:
         ws = Workspace(offline_settings(Path(tmp)))
-        for folder in sorted((datasets / split).iterdir()):
+        for folder in guard.bundle_folders(datasets / split):
             truth = load_truth(folder)
             scored = ws.score_values(truth["bundle_id"], truth_inputs(folder, truth), ORACLE_PROV)
             gt = truth_keys(truth)

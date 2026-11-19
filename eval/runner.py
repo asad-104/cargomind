@@ -179,7 +179,7 @@ def estimate_split(
     primary, gemma = settings.gemini_primary_model, settings.gemini_second_arm_model
     tallies = {arm: Tally() for arm in ("A", "G", "A-P", "C")}
     finished = done or {}
-    for folder in sorted(guard.split_dir(split, heldout_unlock).iterdir()):
+    for folder in guard.bundle_folders(guard.split_dir(split, heldout_unlock)):
         truth = load_truth(folder)
         bundle = truth["bundle_id"]
 
@@ -507,7 +507,7 @@ def live_dev(run_id: str, arm_list: list[str], caps_arg: dict[str, int]) -> int:
     }
     run_dir = RUNS / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
-    folders = sorted(guard.split_dir("dev", None).iterdir())
+    folders = guard.bundle_folders(guard.split_dir("dev", None))
     usage = Usage.load(run_dir / "usage.json")
 
     # 1. Remaining estimate (no calls) against the caps for the whole pass.

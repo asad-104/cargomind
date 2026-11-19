@@ -102,7 +102,7 @@ def _count(values: Any) -> dict[str, int]:
 
 
 def build(run_dir: Path, settings: Settings, only: list[str] | None = None) -> dict[str, Any]:
-    folders = sorted(guard.split_dir("dev", None).iterdir())
+    folders = guard.bundle_folders(guard.split_dir("dev", None))
     if only is not None:
         folders = [f for f in folders if f.name in only]
     truths = {load_truth(f)["bundle_id"]: load_truth(f) for f in folders}

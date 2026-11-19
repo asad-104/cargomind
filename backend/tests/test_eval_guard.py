@@ -54,3 +54,19 @@ def test_estimate_oracle_and_simulation_refuse_heldout(tmp_path: Path) -> None:
 
 def test_cli_flag_name() -> None:
     assert guard.FLAG == "--heldout-manifest-sha256"
+
+
+def test_bundle_folders_skip_hidden_entries(tmp_path: Path) -> None:
+    (tmp_path / "dev-02").mkdir()
+    (tmp_path / "dev-01").mkdir()
+    (tmp_path / ".DS_Store").write_bytes(b"\x00")
+    (tmp_path / ".hidden-dir").mkdir()
+    assert [p.name for p in guard.bundle_folders(tmp_path)] == ["dev-01", "dev-02"]
+
+
+def test_eval_lists_bundle_folders_only_through_the_guard() -> None:
+    # Every split listing goes through guard.bundle_folders, so a hidden file in a split
+    # directory never reaches truth loading.
+    eval_dir = Path(guard.__file__).parent
+    for module in ("oracle", "report", "runner", "simulate"):
+        assert ".iterdir()" not in (eval_dir / f"{module}.py").read_text(), module

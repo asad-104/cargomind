@@ -48,7 +48,7 @@ DIFFERENCES = [
 def structure(split: str = "heldout", heldout_unlock: str | None = None) -> list[tuple[int, int]]:
     """(ground-truth keys, candidate checks) per bundle. Counts only."""
     out = []
-    for folder in sorted(guard.split_dir(split, heldout_unlock).iterdir()):
+    for folder in guard.bundle_folders(guard.split_dir(split, heldout_unlock)):
         truth = load_truth(folder)
         docs = truth["documents"]
         checks = 0
