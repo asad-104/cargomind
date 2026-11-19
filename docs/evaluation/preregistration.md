@@ -2,6 +2,8 @@
 
 > **FROZEN 2026-11-19 (Phase 4c), git tag `prereg-freeze-v1`.** This document, and every file listed in §18, is frozen before any held-out run. No held-out result exists. Every number below is a design choice, a labelled estimate, or a dev-only figure. **Any change to this document or to a file in §18 after the freeze is a deviation: it is logged in §12 with date, reason and impact, and both the original and changed results are reported where results are affected.**
 >
+> **Amended 2026-11-19, tag `prereg-freeze-v1.1`:** one deviation (§12), which corrects descriptive scanned-page counts in §4. No rule, metric or result is affected.
+>
 > The frozen specification is §15, the held-out run protocol §16, the dev history §17, and the SHA-256 of every frozen file §18. The draft-update notes below are kept as history.
 >
 > Draft update 2026-11-16 (before freezing): the provider is the Gemini API free tier (ADR 0026). The arms name their models. Request counts and run days are re-estimated from the feasibility test of 2026-11-16 (`docs/evaluation/feasibility-2026-11-16.md`), which is not an evaluation result.
@@ -111,8 +113,8 @@
 
     | Split | Bundles | Documents | Pages | Scanned pages | Ground-truth keys |
     |---|---|---|---|---|---|
-    | Dev | 20 | 92 | 101 | 5 | 63 (truth-v1: 70) |
-    | Held-out | 30 | 128 | 141 | 10 | 86 (truth-v1: 93) |
+    | Dev | 20 | 92 | 101 | 8 (in 6 documents; *corrected 2026-11-19, was 5*; §12) | 63 (truth-v1: 70) |
+    | Held-out | 30 | 128 | 141 | 7 (in 7 documents; *corrected 2026-11-19, was 10*; counts only; §12) | 86 (truth-v1: 93) |
 
   - Every category appears in both splits:
     - clean: 4 dev / 6 held-out;
@@ -297,7 +299,7 @@ The decision and the numbers behind it are logged as a pre-planned decision, not
 
 | Date | Section | Deviation | Reason | Impact |
 |---|---|---|---|---|
-| — | — | (none as of the freeze, 2026-11-19) | — | — |
+| 2026-11-19 (after `prereg-freeze-v1`; tag `prereg-freeze-v1.1`) | §4, dataset table | Scanned-page counts corrected: dev 5 → 8 (in 6 documents, 4 bundles), held-out 10 → 7 (in 7 documents, 6 bundles). Counted from the ground truth's `scanned` and `pages` fields; held-out in counts-only mode (integers only, no content read). Where the old figures came from is not recorded. The other columns (bundles, documents, pages, keys) and the bundles-with-scanned-pages counts (4 / 6) were rechecked the same way and are correct | Found during the `.env` check on 2026-11-19: the dev run databases hold 8 pages without a text layer, not 5 | **None.** These are descriptive counts. No rule, metric, estimate, decision rule, arm or dev result uses them: the estimator and the simulation read the dataset directly. The dataset and its manifest are unchanged |
 
 Arm G being dropped on 2026-11-18 is **not** a deviation: it applies the pre-planned stopping rule in §5, as that rule required. It is recorded in §5 "Outcome" so that it can be traced.
 
@@ -513,13 +515,18 @@ The pinned pipeline settings are:
 - **Not fixed under the dev-iteration rule:** two candidate changes for b3 (a prompt change, or setting aside unverified values) were reported and not proposed. Neither was made.
 
 <!-- FREEZE: the SHA-256 of this document is computed over the bytes before this line. -->
-## 18. Frozen files and their SHA-256 (prereg-freeze-v1)
+## 18. Frozen files and their SHA-256 (prereg-freeze-v1; amended v1.1)
 
 The pre-registration's own hash covers its bytes up to, but not including, the `FREEZE` marker line above. That keeps the hash table out of the hash. `backend/tests/test_prereg_freeze.py` recomputes every hash in `make check`. Any change to a frozen file therefore fails the check until this table is updated, and updating it requires a §12 deviation entry (CLAUDE.md).
 
+**Hash history:**
+- **Pre-registration at `prereg-freeze-v1`:** `ab6b9eabaf458f44b19f7c1c5e4e6d7640418c8550d6ed9b4e1791d1424b0531`.
+- **At `prereg-freeze-v1.1`:** the row below, after deviation 1 (§12).
+- **Other frozen files:** none has changed since v1.
+
 | File | Role | SHA-256 |
 |---|---|---|
-| `docs/evaluation/preregistration.md` | pre-registration (bytes before the FREEZE marker) | `ab6b9eabaf458f44b19f7c1c5e4e6d7640418c8550d6ed9b4e1791d1424b0531` |
+| `docs/evaluation/preregistration.md` | pre-registration (bytes before the FREEZE marker; v1.1) | `21d152de2c0c3647f88e4abfe44bd42697e9d20032e22d58dea9f7be3e538f66` |
 | `eval/datasets/manifest.json` | dataset manifest (hashes every bundle file and its ground truth) | `35109b6abd7e948d0a4210c6008f27cb195b176daf21f0c5822d607a9f11b89c` |
 | `backend/src/cargomind/pipeline/prompts/extraction_v2.py` | prompt: page text extraction | `6138681a6598f81aaa52fb8828559f6780182c0e43bd0b74a32c9fa6b8aa5241` |
 | `backend/src/cargomind/pipeline/prompts/extraction_image_v2.py` | prompt: page image extraction | `fd53527a69602f34e68b5cf053f5c07591946e4b85ebed2f27c448918c962b92` |

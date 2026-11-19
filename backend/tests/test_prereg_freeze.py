@@ -56,6 +56,30 @@ def test_every_frozen_file_matches_its_recorded_hash() -> None:
     )
 
 
+#: The pre-registration's hash at tag prereg-freeze-v1 (before any deviation).
+V1_PREREG_SHA256 = "ab6b9eabaf458f44b19f7c1c5e4e6d7640418c8550d6ed9b4e1791d1424b0531"
+#: Number of deviation-log rows at the current amendment (prereg-freeze-v1.1: one).
+DEVIATIONS_RECORDED = 1
+
+
+def deviation_rows() -> list[str]:
+    """Rows of the §12 deviation-log table, excluding the header and separator."""
+    text = PREREG.read_text()
+    section = text.split("## 12. Deviation log", 1)[1].split("\n## ", 1)[0]
+    rows = [line for line in section.splitlines() if line.startswith("| ")]
+    return [r for r in rows[1:] if not r.startswith("|---")]
+
+
+def test_every_change_since_v1_has_a_deviation_entry() -> None:
+    # The pre-registration differs from its v1 bytes only through logged deviations, and
+    # each amendment updates this count together with §12 and §18.
+    rows = deviation_rows()
+    assert file_hash(PREREG) != V1_PREREG_SHA256
+    assert len(rows) == DEVIATIONS_RECORDED, rows
+    assert all(re.match(r"^\| 20\d\d-\d\d-\d\d", r) for r in rows), rows
+    assert "prereg-freeze-v1.1" in rows[0]
+
+
 def test_the_frozen_table_covers_prompts_schemas_baseline_maps_and_scorer() -> None:
     table = frozen_table()
     for required in (
