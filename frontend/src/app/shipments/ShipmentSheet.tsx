@@ -7,6 +7,8 @@ import { Sheet } from "../../components/Sheet/Sheet";
 import { TextField } from "../../components/TextField/TextField";
 import { useToast } from "../../components/Toast/Toast";
 import { setReviewer, useReviewer } from "../reviewer";
+import { RECORDED } from "../../recorded/mode";
+import { ReadOnlyNote } from "../../recorded/ReadOnlyNote";
 import styles from "./Shipments.module.css";
 
 type Props = {
@@ -50,6 +52,7 @@ export function ShipmentSheet({ open, onClose, shipment, onCreated }: Props) {
     onClose();
   };
   const submit = () => {
+    if (RECORDED) return; // read-only demo: never sends a write
     setTouched(true);
     if (!name.trim()) return;
     if (who.trim() !== reviewer) setReviewer(who);
@@ -108,12 +111,18 @@ export function ShipmentSheet({ open, onClose, shipment, onCreated }: Props) {
           <Button variant="secondary" onClick={close}>
             Cancel
           </Button>
-          <Button type="submit" form="shipment-sheet" loading={mutation.isPending}>
+          <Button
+            type="submit"
+            form="shipment-sheet"
+            loading={mutation.isPending}
+            disabled={RECORDED}
+          >
             {shipment ? "Save" : "Create shipment"}
           </Button>
         </>
       }
     >
+      {RECORDED ? <ReadOnlyNote /> : null}
       <form
         id="shipment-sheet"
         className={styles.form}

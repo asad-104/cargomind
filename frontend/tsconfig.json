@@ -26,6 +26,7 @@
     "tests",
     "vite.config.ts",
     "playwright.config.ts",
+    "playwright.recorded.config.ts",
     "eslint.config.js"
   ]
 }

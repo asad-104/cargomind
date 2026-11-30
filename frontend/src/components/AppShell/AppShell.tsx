@@ -37,6 +37,10 @@ function storeWidth(n: number): void {
 
 type Props = {
   children: ReactNode;
+  /** Shown at the start of the toolbar's end group on every screen (the recorded label). */
+  toolbarBadge?: ReactNode;
+  /** The sidebar's last line (default "Local workspace"). */
+  footer?: ReactNode;
   /** Toolbar title (also set by pages through the shell context). */
   title?: string;
   /** Gallery only: a fixed-height frame instead of the full window. */
@@ -65,6 +69,8 @@ export function AppShell({
   inspector: inspectorProp,
   preview,
   counts,
+  toolbarBadge,
+  footer = "Local workspace",
 }: Props) {
   const { resolved, setMode } = useTheme();
   const { pathname } = useLocation();
@@ -285,7 +291,7 @@ export function AppShell({
               </div>
             ))}
           </nav>
-          <div className={styles.sidebarFoot}>Local workspace</div>
+          <div className={styles.sidebarFoot}>{footer}</div>
         </aside>
 
         <div className={styles.main}>
@@ -307,6 +313,7 @@ export function AppShell({
               {title}
             </div>
             <div className={styles.toolbarEnd}>
+              {toolbarBadge}
               <button
                 type="button"
                 className={styles.search}

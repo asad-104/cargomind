@@ -3,7 +3,17 @@ import reactHooks from "eslint-plugin-react-hooks";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist", "node_modules", "visual-baseline", "test-results", "playwright-report"] },
+  {
+    ignores: [
+      "dist",
+      "dist-recorded",
+      "recorded",
+      "node_modules",
+      "visual-baseline",
+      "test-results",
+      "playwright-report",
+    ],
+  },
   ...tseslint.configs.strictTypeChecked,
   {
     languageOptions: {

@@ -9,6 +9,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit -p . && vite build",
+    "build:recorded": "tsc --noEmit -p . && vite build --mode recorded && node scripts/finish-recorded.mjs",
+    "preview:recorded": "vite preview --mode recorded",
     "typecheck": "tsc --noEmit -p .",
     "lint": "eslint . && prettier --check . && node scripts/check-tokens.mjs",
     "format": "prettier --write .",

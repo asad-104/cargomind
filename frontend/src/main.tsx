@@ -2,6 +2,8 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./app/App";
 import { loadFonts } from "./fonts";
+import { RECORDED } from "./recorded/mode";
+import { loadRecorded } from "./recorded/source";
 import "./styles/global.css";
 import { applyPrefs } from "./app/prefs";
 import { applyTheme, readStoredMode } from "./theme/theme";
@@ -19,7 +21,11 @@ if (import.meta.env.DEV) {
 const root = document.getElementById("root");
 if (!root) throw new Error("missing #root");
 
-void loadFonts().then(() => {
+// Recorded demo (ADR 0042): the snapshot index loads before the first render, so every
+// read and image URL resolves synchronously against it.
+const ready = RECORDED ? Promise.all([loadFonts(), loadRecorded()]) : loadFonts();
+
+void ready.then(() => {
   createRoot(root).render(
     <StrictMode>
       <App />

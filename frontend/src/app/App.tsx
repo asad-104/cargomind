@@ -18,6 +18,9 @@ import { ReviewQueuePage } from "./worklists/ReviewQueuePage";
 import { ShipmentDetail } from "./shipments/ShipmentDetail";
 import { ShipmentsList } from "./shipments/ShipmentsList";
 
+/** The site path the app is served under: "/" locally, "/<repo>/" on GitHub Pages. */
+const BASENAME = import.meta.env.BASE_URL.replace(/\/$/, "") || "/";
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -63,7 +66,7 @@ const routes: RouteObject[] = [
 ];
 
 export function App({
-  router = createBrowserRouter(routes),
+  router = createBrowserRouter(routes, { basename: BASENAME }),
 }: {
   router?: ReturnType<typeof createBrowserRouter>;
 }) {

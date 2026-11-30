@@ -8,6 +8,7 @@ import { ErrorState } from "../../components/ErrorState/ErrorState";
 import { Skeleton } from "../../components/Skeleton/Skeleton";
 import { dateTime, humanize } from "../home/format";
 import { Page } from "../Page";
+import { RECORDED } from "../../recorded/mode";
 import styles from "./Settings.module.css";
 
 const ROLE_LABELS: Record<string, string> = {
@@ -102,6 +103,25 @@ function ModelCard({ m }: { m: ModelUsage }) {
  * the ones both actually share; each total is split into app and evaluation.
  */
 export function UsagePage() {
+  return RECORDED ? <RecordedUsage /> : <LiveUsage />;
+}
+
+/** The recorded demo calls no model, so it has no usage of its own to show (AC-48). */
+function RecordedUsage() {
+  return (
+    <Page title="Usage">
+      <div className={styles.page}>
+        <EmptyState
+          icon={<BarChart3 />}
+          title="No model is called in the recorded demo"
+          text="Every value shown was recorded by an evaluation run. Settings lists the runs and the model version that produced them."
+        />
+      </div>
+    </Page>
+  );
+}
+
+function LiveUsage() {
   const usage = useUsage();
   const u = usage.data;
   return (

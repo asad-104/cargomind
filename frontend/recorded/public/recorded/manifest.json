@@ -1,0 +1,495 @@
+{
+ "kind": "cargomind-recorded-demo",
+ "generator": "export_recorded_demo-v1",
+ "generated_at": "2026-11-30T16:28:00+00:00",
+ "repo_commit": "4afbe7c4918945a139e05fe8c797123ca10aa587",
+ "repo_dirty": true,
+ "note": "Real recorded outputs of the full workflow (arm A) on synthetic evaluation documents. No model is called and no value was edited or invented.",
+ "sources": [
+  {
+   "run_id": "dev-pass-3",
+   "arm": "A",
+   "split": "dev",
+   "run_git_commit": "ef8b27869bafffc89ab0403c7ab58a3db99d18f4",
+   "dataset_manifest_sha256": "ad7db9d0ec924702b94f2c752efab0537830c02e612da621974907d03a782c88",
+   "models": {
+    "primary": {
+     "id": "gemini-3.5-flash-lite",
+     "verified_version": "gemini-3.5-flash-lite",
+     "listed_version_expected": "3.5-flash-lite-07-2026",
+     "listed_version_seen": "3.5-flash-lite-07-2026"
+    },
+    "second_arm": {
+     "id": "gemma-4-31b-it",
+     "verified_version": "gemma-4-31b-it",
+     "listed_version_expected": "001",
+     "listed_version_seen": "001"
+    }
+   },
+   "bundles": [
+    {
+     "bundle": "dev-02",
+     "split": "dev",
+     "shipment_id": "55873a1e0d114d5fb70b8658bf53dbed",
+     "documents": [
+      {
+       "file": "doc1.pdf",
+       "sha256": "46e417a2b7d575d732f6d16d7393901930c038131fb08a50b8ca8d4f422486cb",
+       "pages": 1,
+       "response_cache_keys": [
+        "8b04193ab7d514c4941067ebeb65dc60dc2909d4873711dde318da805d151d37"
+       ],
+       "model_versions": [
+        "gemini-3.5-flash-lite"
+       ],
+       "prompt_versions": [
+        "extract-v2"
+       ]
+      },
+      {
+       "file": "doc2.pdf",
+       "sha256": "867ab197ab0c12aea63a772d0ce9df177fecac8889cc75b2b2d03b185bac14d4",
+       "pages": 1,
+       "response_cache_keys": [
+        "e046f4aba2b5a0a5ffd2f0e85208c6603771088ba038160db235b1c0777aa26e"
+       ],
+       "model_versions": [
+        "gemini-3.5-flash-lite"
+       ],
+       "prompt_versions": [
+        "extract-v2"
+       ]
+      },
+      {
+       "file": "doc3.pdf",
+       "sha256": "bbec06eeaa0f5951b82441dd2e935586023455df2e5e33133f11a5851d8847a9",
+       "pages": 1,
+       "response_cache_keys": [
+        "57fda8e1680a625c3f9d31741de8cc556dcf6074bce6a8912e8b8e001c41657f"
+       ],
+       "model_versions": [
+        "gemini-3.5-flash-lite"
+       ],
+       "prompt_versions": [
+        "extract-v2"
+       ]
+      },
+      {
+       "file": "doc4.pdf",
+       "sha256": "65232907c44e8ac53cc131057ab9a31a74f2fc27149718ff552acda05d4cd344",
+       "pages": 1,
+       "response_cache_keys": [
+        "5fa5c8b01de3d664eca5dd69f869c420c1d789b7d0f02178328d0ea819a750ce"
+       ],
+       "model_versions": [
+        "gemini-3.5-flash-lite"
+       ],
+       "prompt_versions": [
+        "extract-v2"
+       ]
+      },
+      {
+       "file": "doc5.pdf",
+       "sha256": "dbfecbe0a5747967849a6e26cfda14bbe31c077404ab52e9e5379aa55c0d6636",
+       "pages": 1,
+       "response_cache_keys": [
+        "b3b6fb922cc84ebf66d78707279d05808d8743c8328a8206d925f1d2ec7e6619"
+       ],
+       "model_versions": [
+        "gemini-3.5-flash-lite"
+       ],
+       "prompt_versions": [
+        "extract-v2"
+       ]
+      }
+     ]
+    },
+    {
+     "bundle": "dev-08",
+     "split": "dev",
+     "shipment_id": "6f30f181fb92428b97802f7a65761da8",
+     "documents": [
+      {
+       "file": "doc1.pdf",
+       "sha256": "f724089376911c98c1b1887e47dea54f56604ba04bdbb3ae55faeff10eefb973",
+       "pages": 1,
+       "response_cache_keys": [
+        "7f9945cd80b0e46012a0668d186eed4fdcfe049c3d1f93a38fd232f2a11f6e85"
+       ],
+       "model_versions": [
+        "gemini-3.5-flash-lite"
+       ],
+       "prompt_versions": [
+        "extract-image-v2"
+       ]
+      },
+      {
+       "file": "doc2.pdf",
+       "sha256": "80a3c0cedfb4182011bf985421f340863f2f0687042317c99fd9ae16338bca18",
+       "pages": 1,
+       "response_cache_keys": [
+        "802c2b009a90bc60e14de3000b47dc80b80e16ff2dce3b12b1867623034259cf"
+       ],
+       "model_versions": [
+        "gemini-3.5-flash-lite"
+       ],
+       "prompt_versions": [
+        "extract-v2"
+       ]
+      },
+      {
+       "file": "doc3.pdf",
+       "sha256": "c1b462f105bfa67f3943d743edf6a342c19a2fbe990484f9d1f7b7d70591bb89",
+       "pages": 1,
+       "response_cache_keys": [
+        "c70df23c38ebfb4bc405866f7cb32c6e3510a50f7a70fdc282ba04f2295e610c"
+       ],
+       "model_versions": [
+        "gemini-3.5-flash-lite"
+       ],
+       "prompt_versions": [
+        "extract-image-v2"
+       ]
+      },
+      {
+       "file": "doc4.pdf",
+       "sha256": "bc6f0dbad35bd08d6d6c1649f7a4e8dc5dde5c16cac4f195928d4f9229acf576",
+       "pages": 1,
+       "response_cache_keys": [
+        "1f25c801edc7f240b282a42da8f88847f15977051341a3a13b7efdb53bca4b80"
+       ],
+       "model_versions": [
+        "gemini-3.5-flash-lite"
+       ],
+       "prompt_versions": [
+        "extract-v2"
+       ]
+      },
+      {
+       "file": "doc5.pdf",
+       "sha256": "138c985a6c3c4c37a6365930d3ca9dce354464097eebb591b81b9153f70717d2",
+       "pages": 1,
+       "response_cache_keys": [
+        "414542cf0a05392856cb8faf00140a0f1575f9c4eb7f6a18808230d540643f3f"
+       ],
+       "model_versions": [
+        "gemini-3.5-flash-lite"
+       ],
+       "prompt_versions": [
+        "extract-v2"
+       ]
+      },
+      {
+       "file": "doc6.pdf",
+       "sha256": "0064e3195576c81d0702c4201f8fe8b6d4919310f2d52fa8060bddbf1a99aac1",
+       "pages": 1,
+       "response_cache_keys": [
+        "9b901c6dbfd1ff56bb0bc2d4b89b7f8b1acaf21831e61a2f7b0fd8157165c625"
+       ],
+       "model_versions": [
+        "gemini-3.5-flash-lite"
+       ],
+       "prompt_versions": [
+        "extract-v2"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "run_id": "heldout-1",
+   "arm": "A",
+   "split": "heldout",
+   "run_git_commit": "352dbbccf851b4b5e17b2e716a7711830f03560c",
+   "dataset_manifest_sha256": "ad7db9d0ec924702b94f2c752efab0537830c02e612da621974907d03a782c88",
+   "models": {
+    "primary": {
+     "id": "gemini-3.5-flash-lite",
+     "verified_version": "gemini-3.5-flash-lite",
+     "listed_version_expected": "3.5-flash-lite-07-2026",
+     "listed_version_seen": "3.5-flash-lite-07-2026"
+    },
+    "second_arm": {
+     "id": "gemma-4-31b-it",
+     "verified_version": "gemma-4-31b-it",
+     "listed_version_expected": "001",
+     "listed_version_seen": "001"
+    }
+   },
+   "bundles": [
+    {
+     "bundle": "ho-04",
+     "split": "heldout",
+     "shipment_id": "b7f8c6d999b648859a11df4b7530a2f1",
+     "documents": [
+      {
+       "file": "doc1.pdf",
+       "sha256": "c36bcee2615ed2115d49748efa4e7666f7f8c4a1c7c471c7f22b53b8590eb1a4",
+       "pages": 1,
+       "response_cache_keys": [
+        "10a37e260c41d917d1f73777b1cf44dcc3fb1b3495409319d096df580fe36250"
+       ],
+       "model_versions": [
+        "gemini-3.5-flash-lite"
+       ],
+       "prompt_versions": [
+        "extract-v2"
+       ]
+      },
+      {
+       "file": "doc2.pdf",
+       "sha256": "4e649dcd217a776339c0968ad567ece1505137be47e41753ab8cdc26a618d88f",
+       "pages": 1,
+       "response_cache_keys": [
+        "05124872523ffcdee85b1d5c380fdd348842670db02160ff7ef734fdaed2523b"
+       ],
+       "model_versions": [
+        "gemini-3.5-flash-lite"
+       ],
+       "prompt_versions": [
+        "extract-image-v2"
+       ]
+      },
+      {
+       "file": "doc3.pdf",
+       "sha256": "801e0c886a943d12bb6efb63fe88d98fdf4cdad29ae4ab01e762c811d8d66d79",
+       "pages": 1,
+       "response_cache_keys": [
+        "d557d617bd00939d59cb487466d52af09cf7c92f93cf8c4a01893b91824cf2be"
+       ],
+       "model_versions": [
+        "gemini-3.5-flash-lite"
+       ],
+       "prompt_versions": [
+        "extract-v2"
+       ]
+      },
+      {
+       "file": "doc4.pdf",
+       "sha256": "a9056e1a2e077fc55dca0e67e16d54a5bc949ef9ca005f1423dfada64de01d18",
+       "pages": 1,
+       "response_cache_keys": [
+        "f92f75fe2f65a63b31611caa929f36bfb96261333dda3b8a5e76e2ee784711f8"
+       ],
+       "model_versions": [
+        "gemini-3.5-flash-lite"
+       ],
+       "prompt_versions": [
+        "extract-v2"
+       ]
+      }
+     ]
+    },
+    {
+     "bundle": "ho-09",
+     "split": "heldout",
+     "shipment_id": "639429ad6e50426699f8c9a439253acd",
+     "documents": [
+      {
+       "file": "doc1.pdf",
+       "sha256": "bb34ca0694d9c978ecd148ccab9a91bc9e2e2b73644714d4a0ffa79ce1ccb366",
+       "pages": 1,
+       "response_cache_keys": [
+        "5b770c52dd16354df3bfcad826384171322d18a52382753fa426ac32b06fdb4c"
+       ],
+       "model_versions": [
+        "gemini-3.5-flash-lite"
+       ],
+       "prompt_versions": [
+        "extract-v2"
+       ]
+      },
+      {
+       "file": "doc2.pdf",
+       "sha256": "95c57b8540bd001285c95cb0e0a8e244523f051d46a15a46cb678dc650d31e68",
+       "pages": 1,
+       "response_cache_keys": [
+        "0e2a239fbe060509b52cf6a07d76a19316a41104dc41a0447f28ed068b77ffc3"
+       ],
+       "model_versions": [
+        "gemini-3.5-flash-lite"
+       ],
+       "prompt_versions": [
+        "extract-image-v2"
+       ]
+      },
+      {
+       "file": "doc3.pdf",
+       "sha256": "fb227a95cd69077402791e42bbd8e2e0e88b4198ec7981df747ceb74c4ec1422",
+       "pages": 1,
+       "response_cache_keys": [
+        "0753d49851ca7f49231ecb7392a1c264541d99940da130f9b27eb88aa648ad90"
+       ],
+       "model_versions": [
+        "gemini-3.5-flash-lite"
+       ],
+       "prompt_versions": [
+        "extract-v2"
+       ]
+      },
+      {
+       "file": "doc4.pdf",
+       "sha256": "a6558ee9579f008c977af348b6fd00ac6d19916c50490c43ea9544a11ca602df",
+       "pages": 1,
+       "response_cache_keys": [
+        "a0b04f386c94be6b23f269858c7fe90d1739c7321702da998cf1781be1a832b7"
+       ],
+       "model_versions": [
+        "gemini-3.5-flash-lite"
+       ],
+       "prompt_versions": [
+        "extract-v2"
+       ]
+      },
+      {
+       "file": "doc5.pdf",
+       "sha256": "18332036a3136acc64bdb6ad3a20a45bf4b4e07af2eb6d3ac8b5af67623a881f",
+       "pages": 1,
+       "response_cache_keys": [
+        "1cf215454ce5b86f849262d650aa57b3869f2c59a3f82d09751226fbdbf40fb7"
+       ],
+       "model_versions": [
+        "gemini-3.5-flash-lite"
+       ],
+       "prompt_versions": [
+        "extract-v2"
+       ]
+      }
+     ]
+    },
+    {
+     "bundle": "ho-11",
+     "split": "heldout",
+     "shipment_id": "15dd138e926b4205a1bd31e558973cfe",
+     "documents": [
+      {
+       "file": "doc1.pdf",
+       "sha256": "1e342d05025f678cb39948f075bc9516925f4198d0e3ff4f63fb2ed2706a1623",
+       "pages": 1,
+       "response_cache_keys": [
+        "e682653ebadb3e65b9a05aa069f8db27c4731001fa49d48a71d02daf62ee7538"
+       ],
+       "model_versions": [
+        "gemini-3.5-flash-lite"
+       ],
+       "prompt_versions": [
+        "extract-v2"
+       ]
+      },
+      {
+       "file": "doc2.pdf",
+       "sha256": "6222da7fe765e68237845f7646eabaad3bce3259ee3e54feb6b4a836f438dc56",
+       "pages": 1,
+       "response_cache_keys": [
+        "f1eb068f55d888ee30bb936fc8621dbe9ddd07e2a4902ef92829325ff63ae757"
+       ],
+       "model_versions": [
+        "gemini-3.5-flash-lite"
+       ],
+       "prompt_versions": [
+        "extract-v2"
+       ]
+      },
+      {
+       "file": "doc3.pdf",
+       "sha256": "228d25dbaeb09319fde9ec1787a7c04e5ccf33ab16c1c1cbbeb3f102cba5229b",
+       "pages": 1,
+       "response_cache_keys": [
+        "9ade80c4389b6b29dcaa662d3e095886641f3aca593510fd1a6cb01cf2c564bb"
+       ],
+       "model_versions": [
+        "gemini-3.5-flash-lite"
+       ],
+       "prompt_versions": [
+        "extract-v2"
+       ]
+      },
+      {
+       "file": "doc4.pdf",
+       "sha256": "27517fa41e8dbd975480a8de10db8bf5380a2a12d43730d90bbb441a26d2c57d",
+       "pages": 1,
+       "response_cache_keys": [
+        "4787508ede85d19d84eea186395a6251f7716f8b3f7463d239322b6134947a48"
+       ],
+       "model_versions": [
+        "gemini-3.5-flash-lite"
+       ],
+       "prompt_versions": [
+        "extract-v2"
+       ]
+      }
+     ]
+    },
+    {
+     "bundle": "ho-20",
+     "split": "heldout",
+     "shipment_id": "2f1725fe070f4a58b2cf0bdd929709e6",
+     "documents": [
+      {
+       "file": "doc1.pdf",
+       "sha256": "bf59f22be868454d4aa9124bff5223f1d00c0dffbdfa34d439e1556d1b2dc836",
+       "pages": 2,
+       "response_cache_keys": [
+        "2488e0ae15aa97d25809bac54467d1d01bcf1f37bf8b34189119b103e6b8136d",
+        "8cda3d7d5d62008fcf7ff12067f917e4e76ed91be7f6a01e68ee6299d33ad0ba"
+       ],
+       "model_versions": [
+        "gemini-3.5-flash-lite"
+       ],
+       "prompt_versions": [
+        "extract-v2"
+       ]
+      },
+      {
+       "file": "doc2.pdf",
+       "sha256": "736e2273cae3f34f2b3dd99f797321de5aa17dabab2f518331b81a596d46a43b",
+       "pages": 1,
+       "response_cache_keys": [
+        "2f48e067585983d3f860cd5738fa46c438ecd86409a270a621b2753f8eb5ba3c"
+       ],
+       "model_versions": [
+        "gemini-3.5-flash-lite"
+       ],
+       "prompt_versions": [
+        "extract-v2"
+       ]
+      },
+      {
+       "file": "doc3.pdf",
+       "sha256": "bc14f25b0ea75c433f1712152351329c1001c5050a2e36008ba6c720e165ff2f",
+       "pages": 2,
+       "response_cache_keys": [
+        "2b570dbcc3425d60478e2478c1a8ff1c270c5e7997e592c08042b4ee0068c256",
+        "372369405605cc50cc17ea4e2f49d0eefed7a7ad6dad092b80ca3717bef83ffe"
+       ],
+       "model_versions": [
+        "gemini-3.5-flash-lite"
+       ],
+       "prompt_versions": [
+        "extract-v2"
+       ]
+      },
+      {
+       "file": "doc4.pdf",
+       "sha256": "e4d45e963e3dd5937d16aae11f64bf2544a8d09d7eae64960bf17e0bbb1f9cf7",
+       "pages": 3,
+       "response_cache_keys": [
+        "49fd7bc0e133df14fe3562ab01622c2141c6faed32e9182a8b62ba3a920f56cc",
+        "97bffcafe93009bf5b6248ad94befb1ce885df51c7c8d5628243f3db08adf999",
+        "fb5e4b23a2f0aa50c651e0f0d3b575428dfff4aecda643dc664321471f80b73e"
+       ],
+       "model_versions": [
+        "gemini-3.5-flash-lite"
+       ],
+       "prompt_versions": [
+        "extract-v2"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "files": 1433
+}

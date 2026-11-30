@@ -1,4 +1,15 @@
-/** Thin fetch wrapper for `/api/v1`. Errors keep the API's code, message and request ID. */
+/**
+ * Thin fetch wrapper for `/api/v1`. Errors keep the API's code, message and request ID.
+ * In recorded mode (ADR 0042) nothing here touches the network API: reads come from the
+ * recorded snapshots and every write is refused before any request is made.
+ */
+import { READ_ONLY_REASON, RECORDED } from "../recorded/mode";
+import {
+  NotRecordedError,
+  recordedDownload,
+  recordedFileUrl,
+  recordedGet,
+} from "../recorded/source";
 
 export class ApiError extends Error {
   constructor(
@@ -37,9 +48,30 @@ const wait = (ms: number) =>
     setTimeout(resolve, ms);
   });
 
+/** The recorded demo is read-only: a write fails here, before any request is made. */
+export const readOnlyError = () => new ApiError(403, "recorded_read_only", READ_ONLY_REASON);
+
+async function recorded<T>(read: () => Promise<T>): Promise<T> {
+  try {
+    return await read();
+  } catch (e) {
+    if (e instanceof NotRecordedError) throw new ApiError(404, "not_recorded", e.message);
+    throw new ApiError(0, "recorded_file_missing", "A recorded demo file could not be loaded.");
+  }
+}
+
+/** URL for an API resource used directly by the browser (an `<img src>`). */
+export function apiUrl(path: string): string {
+  return RECORDED ? (recordedFileUrl(path) ?? "") : `${BASE}${path}`;
+}
+
 export async function api<T>(path: string, init?: RequestInit): Promise<T> {
   // Only reads are retried on HTTP 429; a write is never repeated automatically.
   const isRead = (init?.method ?? "GET").toUpperCase() === "GET";
+  if (RECORDED) {
+    if (!isRead) throw readOnlyError();
+    return recorded(() => recordedGet<T>(path));
+  }
   let response: Response;
   for (let attempt = 0; ; attempt++) {
     try {
@@ -79,6 +111,7 @@ async function toError(response: Response): Promise<ApiError> {
 
 /** A file from the API (e.g. an export): its bytes and the server's filename. */
 export async function download(path: string): Promise<{ blob: Blob; filename: string }> {
+  if (RECORDED) return recorded(() => recordedDownload(path));
   let response: Response;
   try {
     response = await fetch(`${BASE}${path}`);

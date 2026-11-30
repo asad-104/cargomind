@@ -4,3 +4,5 @@ visual-baseline
 test-results
 playwright-report
 package-lock.json
+dist-recorded
+recorded

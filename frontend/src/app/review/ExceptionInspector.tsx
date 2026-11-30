@@ -23,6 +23,8 @@ import {
   kindLabel,
   severityBadge,
 } from "./labels";
+import { RECORDED } from "../../recorded/mode";
+import { ReadOnlyNote } from "../../recorded/ReadOnlyNote";
 import styles from "./Review.module.css";
 
 export type TriageAction = "start" | "resolve" | "dismiss" | "reopen";
@@ -180,6 +182,7 @@ function Actions({
   const actions = allowed(row.status);
 
   const send = (action: TriageAction, value: string) => {
+    if (RECORDED) return; // the recorded demo never sends a write
     const name = (who || reviewer).trim();
     if (!name) {
       setError(LIFECYCLE_ERRORS.reviewer_required ?? "");
@@ -283,7 +286,7 @@ function Actions({
             >
               Cancel
             </Button>
-            <Button type="submit" loading={review.isPending} disabled={needsName}>
+            <Button type="submit" loading={review.isPending} disabled={needsName || RECORDED}>
               {ACTION_LABEL[mode]}
             </Button>
           </div>
@@ -297,7 +300,7 @@ function Actions({
                 variant={a === "reopen" ? "secondary" : "primary"}
                 {...(a === "reopen" ? { icon: <Undo2 /> } : {})}
                 loading={review.isPending && a === "start"}
-                disabled={needsName}
+                disabled={needsName || RECORDED}
                 onClick={() => {
                   begin(a);
                 }}
@@ -307,6 +310,7 @@ function Actions({
             ))}
           </div>
           {error ? <p className={styles.error}>{error}</p> : null}
+          {RECORDED ? <ReadOnlyNote /> : null}
           <p className={styles.meta}>
             An open exception is started (In review) before it is resolved or dismissed. Nothing is
             resolved automatically.

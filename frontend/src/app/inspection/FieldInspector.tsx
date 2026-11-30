@@ -27,6 +27,8 @@ import {
   fieldLabel,
   reconciliationBadge,
 } from "./fieldModel";
+import { RECORDED } from "../../recorded/mode";
+import { ReadOnlyNote } from "../../recorded/ReadOnlyNote";
 import styles from "./Inspection.module.css";
 
 const SOURCES: Record<string, string> = {
@@ -177,7 +179,7 @@ export function FieldInspector({
 
   const submit = (action: "confirm" | "correct") => {
     const name = (who || reviewer).trim();
-    if (!name) return;
+    if (!name || RECORDED) return; // the recorded demo never sends a write
     if (name !== reviewer) setReviewer(name);
     review.mutate(
       {
@@ -426,6 +428,7 @@ export function FieldInspector({
             }}
           />
         </label>
+        {RECORDED ? <ReadOnlyNote /> : null}
         <div className={styles.actions}>
           {editing ? (
             <>
@@ -440,7 +443,7 @@ export function FieldInspector({
               </Button>
               <Button
                 icon={<Check />}
-                disabled={needsName || !value.trim()}
+                disabled={needsName || !value.trim() || RECORDED}
                 loading={review.isPending}
                 onClick={() => {
                   submit("correct");
@@ -454,6 +457,7 @@ export function FieldInspector({
               <Button
                 variant="secondary"
                 icon={<Pencil />}
+                disabled={RECORDED}
                 onClick={() => {
                   onEditing(true);
                 }}
@@ -462,7 +466,7 @@ export function FieldInspector({
               </Button>
               <Button
                 icon={<Check />}
-                disabled={needsName || field.value === null}
+                disabled={needsName || field.value === null || RECORDED}
                 loading={review.isPending}
                 onClick={() => {
                   submit("confirm");

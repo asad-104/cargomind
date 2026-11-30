@@ -5,6 +5,7 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
+import { RECORDED } from "../recorded/mode";
 import { api, uploadFile } from "./client";
 import type {
   ActivityPage,
@@ -40,7 +41,8 @@ import type {
 } from "./types";
 
 /** Live counts refresh while the page is visible; values change only when the data does. */
-const LIVE = 10_000;
+// Recorded data never changes: no polling in the recorded demo (ADR 0042).
+const LIVE = RECORDED ? false : 10_000;
 
 export const useHealth = () =>
   useQuery({ queryKey: ["health"], queryFn: () => api<Health>("/health"), refetchInterval: LIVE });
@@ -120,7 +122,7 @@ export const useDocuments = (ids: string[]) =>
 
 /** While any document is moving, the queue is polled faster; values change only when the
  * API reports a change (no client-side progress). */
-const ACTIVE_POLL = 2_000;
+const ACTIVE_POLL = RECORDED ? false : 2_000;
 const ACTIVE_STATES = new Set(["uploaded", "queued", "processing", "paused"]);
 
 export type SummaryFilter = { status?: ShipmentStatus | undefined; q?: string | undefined };

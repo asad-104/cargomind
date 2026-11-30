@@ -24,12 +24,21 @@ Not yet available. The planned shape (subject to change in Phase 2):
 - `cp .env.example .env`, then fill in values locally (the Gemini API key comes from Google AI Studio, free tier only). Never commit `.env`.
 - `make setup`, then `make dev`, then `make test`.
 
+## Recorded demo (no key)
+
+A static, read-only build of the app on real recorded evaluation outputs for six synthetic bundles (ADR 0042). It never calls the API or a model.
+
+- `make demo-build` builds it into `frontend/dist-recorded/` for GitHub Pages (base path `/cargomind/`, set with `DEMO_BASE`). It is built only, not deployed.
+- `make demo-preview` serves it at http://127.0.0.1:4173/cargomind/.
+- `make demo-test` checks it with Playwright: no request leaves the static site, labels are on every screen, writes are disabled, there is no layout shift, and screenshots match in both themes.
+- `make demo-export` re-exports the snapshot from local recorded runs (`eval/runs`, not in git).
+
 ## Data and privacy
 
 - Send **only synthetic or public documents** through the live model path. CargoMind uses the Google Gemini API free tier, which may use inputs to improve Google's products (human reviewers may read them).
 - Uploaded files and the database stay on the local machine. Logs never contain document content or secrets.
 - v1 is single-user with no authentication. The reviewer name in the audit trail is not verified.
-- The recorded demo mode uses only cached outputs from synthetic evaluation documents and is labelled "Recorded".
+- The recorded demo mode uses only cached outputs from synthetic evaluation documents and is labelled "Recorded demo" on every screen.
 
 ## Licence
 

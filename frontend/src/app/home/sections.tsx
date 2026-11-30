@@ -48,6 +48,7 @@ import { Count } from "../../motion/Count";
 import { Reveal } from "../../motion/Reveal";
 import { humanize, pauseReason, plural, relativeTime } from "./format";
 import example from "./example/dev-02-doc3-p1.json";
+import { RECORDED } from "../../recorded/mode";
 import styles from "./Home.module.css";
 
 const EXAMPLE_FIELD = example.fields.find((f) => f.path === "gross_weight");
@@ -71,6 +72,15 @@ export function StatusLine({
   usage: Usage | undefined;
   error: boolean;
 }) {
+  if (RECORDED) {
+    // The demo has no API or model; its health snapshot would describe the export machine.
+    return (
+      <p className={styles.status} role="status">
+        <span className={styles.dot} data-tone="off" aria-hidden="true" />
+        Recorded demo — real recorded outputs on synthetic documents; no model is called
+      </p>
+    );
+  }
   if (error) {
     return (
       <p className={styles.status} role="status">

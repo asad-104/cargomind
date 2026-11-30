@@ -32,6 +32,7 @@ import { FieldInspector } from "./FieldInspector";
 import { FieldsPane, fieldDomId } from "./FieldsPane";
 import { fieldLabel, groupFields } from "./fieldModel";
 import { LOCATE_REASONS } from "./fieldModel";
+import { READ_ONLY_REASON, RECORDED } from "../../recorded/mode";
 import styles from "./Inspection.module.css";
 
 const WIDTH_KEY = "cargomind.inspection.docWidth";
@@ -135,6 +136,10 @@ export function Inspection() {
       : null;
 
   const confirm = (f: Field) => {
+    if (RECORDED) {
+      toast.show({ tone: "info", title: "Read-only", text: READ_ONLY_REASON });
+      return;
+    }
     if (!reviewer) {
       setInspectorOpen(true);
       toast.show({
@@ -259,17 +264,23 @@ export function Inspection() {
       />
     );
 
+  // Rendered all at once when the shipment's name has loaded, on the pane bar's fixed-height
+  // line: a placeholder name of another width would push the document title sideways.
   const header = (
     <div className={styles.fieldsHead}>
-      <Link to={`/shipments/${sid}`} className={styles.crumb}>
-        {summary.data?.name ?? "Shipment"}
-      </Link>
-      <span className={styles.crumbSep} aria-hidden="true">
-        ›
-      </span>
-      <span className={styles.docTitle} title={title}>
-        {title}
-      </span>
+      {summary.data ? (
+        <>
+          <Link to={`/shipments/${sid}`} className={styles.crumb}>
+            {summary.data.name}
+          </Link>
+          <span className={styles.crumbSep} aria-hidden="true">
+            ›
+          </span>
+          <span className={styles.docTitle} title={title}>
+            {title}
+          </span>
+        </>
+      ) : null}
     </div>
   );
   // Rendered all at once (when the document has loaded) on a reserved line: no shift.

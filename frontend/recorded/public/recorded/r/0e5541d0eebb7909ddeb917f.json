@@ -1,0 +1,1 @@
+{"shipments":{"total":6,"by_status":{"needs_review":5,"open":1}},"documents":{"total":28,"by_status":{"processed":28}},"fields_needing_review":126,"exceptions_open":{"total":57,"by_severity":{"low":24,"medium":11,"high":19,"critical":3}},"reconciliation":{"total":322,"by_status":{"match":278,"mismatch":16,"missing_value":4,"not_comparable":0,"needs_review":24}}}

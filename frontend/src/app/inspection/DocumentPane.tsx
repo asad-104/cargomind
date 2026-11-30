@@ -8,6 +8,9 @@ import { SegmentedControl } from "../../components/SegmentedControl/SegmentedCon
 import { Skeleton } from "../../components/Skeleton/Skeleton";
 import { Thumbnail } from "../../components/Thumbnail/Thumbnail";
 import { prefersReducedMotion } from "../../motion/motion";
+import { apiUrl } from "../../api/client";
+import { RECORDED } from "../../recorded/mode";
+import { recordedImageUrl } from "../../recorded/source";
 import styles from "./Inspection.module.css";
 
 /** Widths the API renders pages at (GET /documents/{id}/pages/{n}/image). */
@@ -16,8 +19,10 @@ const LETTER = { width: 816, height: 1056 };
 
 export function pageSrc(documentId: string, page: number, cssWidth: number): string {
   const need = cssWidth * (typeof window === "undefined" ? 1 : window.devicePixelRatio || 1);
+  // The recorded demo holds fewer widths; it takes the nearest one it has.
+  if (RECORDED) return recordedImageUrl(documentId, page, WIDTHS)(need) ?? "";
   const width = WIDTHS.find((w) => w >= need) ?? 2400;
-  return `/api/v1/documents/${documentId}/pages/${String(page)}/image?width=${String(width)}`;
+  return apiUrl(`/documents/${documentId}/pages/${String(page)}/image?width=${String(width)}`);
 }
 
 export type Zoom = "fit" | "100" | "200";

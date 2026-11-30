@@ -1,5 +1,6 @@
 import { FileText } from "lucide-react";
 import { useState } from "react";
+import { apiUrl } from "../../api/client";
 import styles from "./Thumbnail.module.css";
 
 /**
@@ -30,7 +31,7 @@ export function Thumbnail({
       {documentId && state !== "failed" ? (
         <img
           className={styles.image}
-          src={src ?? `/api/v1/documents/${documentId}/pages/${String(page)}/thumbnail`}
+          src={src ?? apiUrl(`/documents/${documentId}/pages/${String(page)}/thumbnail`)}
           alt={label}
           loading="lazy"
           decoding="async"

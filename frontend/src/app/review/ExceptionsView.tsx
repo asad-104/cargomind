@@ -28,6 +28,7 @@ import {
   kindLabel,
   severityBadge,
 } from "./labels";
+import { READ_ONLY_REASON, RECORDED } from "../../recorded/mode";
 import styles from "./Review.module.css";
 import { useMirroredParam } from "./useMirroredParam";
 
@@ -188,6 +189,10 @@ export function ExceptionsView({ shipmentId }: { shipmentId?: string }) {
           title: "Already started",
           text: `This exception is ${exceptionBadge(r.status).label.toLowerCase()}.`,
         });
+        return true;
+      }
+      if (RECORDED) {
+        toast.show({ tone: "info", title: "Read-only", text: READ_ONLY_REASON });
         return true;
       }
       if (!reviewer) {

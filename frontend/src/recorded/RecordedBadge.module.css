@@ -1,0 +1,31 @@
+/* "Recorded demo" in the toolbar of every screen (AC-49): the sky pastel pair (contrast
+   checked in both themes, tokens/pairs.ts), dot plus text. Hover changes tone only. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--size-control-sm);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--sky);
+  color: var(--sky-ink);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+.badge:hover {
+  opacity: 0.85;
+}
+.badge:focus-visible {
+  outline: var(--line-2) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+.dot {
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: currentColor;
+}

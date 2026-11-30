@@ -10,7 +10,7 @@ export PYTHONPATH := $(CURDIR)/$(BACKEND)/src
 
 .PHONY: help setup dev test test-all lint format typecheck migrate reset-db backup-db secrets-scan check clean-clone-check \
 	backend-test-all frontend-setup frontend-dev frontend-test frontend-lint frontend-typecheck frontend-build \
-	frontend-visual frontend-motion
+	frontend-visual frontend-motion demo-export demo-build demo-preview demo-test
 FRONTEND := frontend
 NPM := npm --prefix $(FRONTEND)
 
@@ -29,6 +29,7 @@ help:
 	@echo "backup-db  online SQLite backup to data/backups/"
 	@echo "secrets-scan  gitleaks over full git history and the working tree"
 	@echo "check      lint + typecheck + test + secrets-scan"
+	@echo "demo-export / demo-build / demo-preview / demo-test  recorded no-key demo (static, not deployed)"
 	@echo "clean-clone-check  fresh git clone of HEAD in /tmp/cargomind-clean-clone-check: setup + check, then delete it"
 
 setup: frontend-setup
@@ -53,6 +54,26 @@ frontend-typecheck:
 frontend-build:
 	$(NPM) run build
 
+# --- Recorded no-key demo (AC-48 to AC-50, ADR 0042) ---
+# demo-export: rewrite frontend/recorded/ from recorded evaluation runs (eval/runs, local only;
+#   no network, no model). The snapshot is committed, so demo-build works from a clean clone.
+# demo-build: static GitHub Pages site in frontend/dist-recorded (base DEMO_BASE, default
+#   /cargomind/). Build only: nothing is deployed.
+# demo-preview: serve the built demo at http://127.0.0.1:4173/cargomind/
+# demo-test: Playwright checks of the built demo (no request to /api or any model, labels,
+#   disabled writes, layout shift, light and dark screenshots).
+demo-export:
+	PYTHONPATH=$(BACKEND)/src $(BACKEND)/.venv/bin/python $(BACKEND)/scripts/export_recorded_demo.py
+
+demo-build:
+	$(NPM) run build:recorded
+
+demo-preview:
+	$(NPM) run preview:recorded
+
+demo-test: demo-build
+	cd $(FRONTEND) && npx playwright test --config playwright.recorded.config.ts
+
 # Playwright screenshots of the /design gallery, the app shell and Home against
 # frontend/visual-baseline (Chromium only), plus the motion checks. Home tests start a scratch
 # backend on an empty temporary database with no model API key (playwright.config.ts).
@@ -71,7 +92,7 @@ dev: migrate
 test:
 	cd $(BACKEND) && $(UV) run --frozen pytest -m "not slow and not integration"
 
-test-all: backend-test-all frontend-test frontend-visual
+test-all: backend-test-all frontend-test frontend-visual demo-test
 
 backend-test-all:
 	cd $(BACKEND) && $(UV) run --frozen pytest -m "not integration"

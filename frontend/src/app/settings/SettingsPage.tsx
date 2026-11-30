@@ -18,6 +18,8 @@ import { Page } from "../Page";
 import { setDensity, setMotion, useDensity, useMotionPref } from "../prefs";
 import type { Density, MotionPref } from "../prefs";
 import { setReviewer, useReviewer } from "../reviewer";
+import { RECORDED } from "../../recorded/mode";
+import { RecordedAbout } from "../../recorded/RecordedAbout";
 import styles from "./Settings.module.css";
 
 const MODEL_STATUS: Record<HealthModel["status"], { tone: Status; label: string; text: string }> = {
@@ -49,9 +51,9 @@ const ROLE_LABELS: Record<string, string> = {
   second_arm: "Evaluation second model",
 };
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+function Section({ title, id, children }: { title: string; id?: string; children: ReactNode }) {
   return (
-    <section className={styles.section} aria-label={title}>
+    <section className={styles.section} aria-label={title} id={id}>
       <h2 className={styles.sectionTitle}>{title}</h2>
       <div className={styles.group}>{children}</div>
     </section>
@@ -190,6 +192,11 @@ export function SettingsPage() {
   return (
     <Page title="Settings">
       <div className={styles.page}>
+        {RECORDED ? (
+          <Section title="Recorded demo" id="recorded-demo">
+            <RecordedAbout />
+          </Section>
+        ) : null}
         <Section title="Reviewer">
           <Row
             label="Name recorded with review actions"
@@ -246,33 +253,39 @@ export function SettingsPage() {
             />
           </Row>
         </Section>
-        <Section title="Your data">
-          <div className={styles.note}>
-            <p>
-              <strong>Upload synthetic or public documents only.</strong> Documents are read by the
-              Google Gemini API free tier, which may use inputs to improve Google&rsquo;s products,
-              and human reviewers may read them.
-            </p>
-            <p>
-              Uploaded files and the database stay on this computer. Nothing is sent anywhere else.
-            </p>
-            <p>
-              To delete a shipment and its files, run the command in the runbook (Delete a shipment)
-              with the shipment&rsquo;s ID, which is the last part of its address:
-            </p>
-            <code className={styles.command}>
-              curl -X DELETE http://127.0.0.1:8000/api/v1/shipments/&lt;shipment-id&gt;
-            </code>
-            <p>
-              The audit trail keeps a record of what happened until the whole database is reset
-              (make reset-db CONFIRM=yes).
-            </p>
-          </div>
-        </Section>
-        {/* Last on the page: its rows arrive from /health, so nothing below can move. */}
-        <Section title="Model status">
-          <ModelStatus />
-        </Section>
+        {RECORDED ? null : (
+          <Section title="Your data">
+            <div className={styles.note}>
+              <p>
+                <strong>Upload synthetic or public documents only.</strong> Documents are read by
+                the Google Gemini API free tier, which may use inputs to improve Google&rsquo;s
+                products, and human reviewers may read them.
+              </p>
+              <p>
+                Uploaded files and the database stay on this computer. Nothing is sent anywhere
+                else.
+              </p>
+              <p>
+                To delete a shipment and its files, run the command in the runbook (Delete a
+                shipment) with the shipment&rsquo;s ID, which is the last part of its address:
+              </p>
+              <code className={styles.command}>
+                curl -X DELETE http://127.0.0.1:8000/api/v1/shipments/&lt;shipment-id&gt;
+              </code>
+              <p>
+                The audit trail keeps a record of what happened until the whole database is reset
+                (make reset-db CONFIRM=yes).
+              </p>
+            </div>
+          </Section>
+        )}
+        {/* Last on the page: its rows arrive from /health, so nothing below can move. The
+            recorded demo has no model: its section above names the recorded versions. */}
+        {RECORDED ? null : (
+          <Section title="Model status">
+            <ModelStatus />
+          </Section>
+        )}
       </div>
     </Page>
   );

@@ -14,6 +14,8 @@ import { dateTime, plural } from "../home/format";
 import { setReviewer, useReviewer } from "../reviewer";
 import { documentBadge, failureText, pauseExplanation } from "../shipments/labels";
 import { BLOCKER_TEXT, exceptionBadge, headingFor, severityBadge } from "./labels";
+import { RECORDED } from "../../recorded/mode";
+import { ReadOnlyNote } from "../../recorded/ReadOnlyNote";
 import styles from "./Review.module.css";
 
 const SHOWN = 6;
@@ -188,7 +190,7 @@ export function ApproveButton({ shipmentId }: { shipmentId: string }) {
     setError(null);
   };
   const submit = () => {
-    if (!name) return;
+    if (!name || RECORDED) return; // the recorded demo never sends a write
     if (name !== reviewer) setReviewer(name);
     approve.mutate(note.trim() ? { reviewer: name, note: note.trim() } : { reviewer: name }, {
       onSuccess: () => {
@@ -241,13 +243,19 @@ export function ApproveButton({ shipmentId }: { shipmentId: string }) {
               <Button variant="secondary" onClick={close}>
                 Cancel
               </Button>
-              <Button type="submit" form={formId} loading={approve.isPending} disabled={!name}>
+              <Button
+                type="submit"
+                form={formId}
+                loading={approve.isPending}
+                disabled={!name || RECORDED}
+              >
                 Approve shipment
               </Button>
             </>
           )
         }
       >
+        {RECORDED && !blocked ? <ReadOnlyNote /> : null}
         <div className={styles.dialogBody}>
           {state.approval_removed ? (
             <p className={styles.notice} role="note">

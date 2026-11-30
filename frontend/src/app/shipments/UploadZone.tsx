@@ -6,6 +6,8 @@ import { Button } from "../../components/Button/Button";
 import { Spinner } from "../../components/Spinner/Spinner";
 import { useToast } from "../../components/Toast/Toast";
 import { failureText, uploadErrorText } from "./labels";
+import { RECORDED } from "../../recorded/mode";
+import { ReadOnlyNote } from "../../recorded/ReadOnlyNote";
 import styles from "./Shipments.module.css";
 
 type Item = {
@@ -35,6 +37,7 @@ export function UploadZone({ shipmentId }: { shipmentId: string }) {
   };
 
   const send = (files: File[]) => {
+    if (RECORDED) return; // read-only demo: nothing is uploaded
     const queued = files.map((f) => ({ file: f, id: next.current++ }));
     setItems((all) => [
       ...queued.map(({ file, id }) => ({ id, name: file.name, state: "waiting" as const })),
@@ -73,6 +76,7 @@ export function UploadZone({ shipmentId }: { shipmentId: string }) {
   const onDrop = (e: DragEvent<HTMLDivElement>) => {
     e.preventDefault();
     setOver(false);
+    if (RECORDED) return;
     const files = Array.from(e.dataTransfer.files);
     if (files.length) send(files);
   };
@@ -83,9 +87,10 @@ export function UploadZone({ shipmentId }: { shipmentId: string }) {
         className={styles.drop}
         data-over={over || undefined}
         data-testid="drop-zone"
+        data-disabled={RECORDED || undefined}
         onDragEnter={(e) => {
           e.preventDefault();
-          setOver(true);
+          if (!RECORDED) setOver(true);
         }}
         onDragOver={(e) => {
           e.preventDefault();
@@ -101,11 +106,18 @@ export function UploadZone({ shipmentId }: { shipmentId: string }) {
         </span>
         <div className={styles.dropText}>
           <strong>{over ? "Drop to upload" : "Drop documents here"}</strong>
-          <span className={styles.secondary}>PDF, PNG or JPEG · checked from the file content</span>
+          {RECORDED ? (
+            <ReadOnlyNote />
+          ) : (
+            <span className={styles.secondary}>
+              PDF, PNG or JPEG · checked from the file content
+            </span>
+          )}
         </div>
         <Button
           size="sm"
           variant="secondary"
+          disabled={RECORDED}
           onClick={() => {
             input.current?.click();
           }}

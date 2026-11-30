@@ -81,6 +81,8 @@ DEFAULT_SOURCE = REPO / "eval" / "runs" / "dev-pass-3" / "A"
 #: dev-16 multi-page scans; dev-14. dev-15 is the simulated failure fixture (not copied).
 DEFAULT_BUNDLES = ("dev-01", "dev-02", "dev-08", "dev-14", "dev-16")
 FAILURE_BUNDLE = "dev-15"
+#: The fixture's throwaway usage ledger (in the target directory; deleted after the fixture).
+FIXTURE_LEDGER = "fixture-usage-ledger.db"
 #: The page with no recorded answer: the fake model's unusable output fails it.
 FAILURE_PAGE = ("doc2.pdf", 1)
 APP_DATA = (REPO / "data").resolve()
@@ -214,6 +216,9 @@ def _failure_settings(out: Path, target_url: str) -> Any:
         _env_file=None,  # type: ignore[call-arg]
         database_url=target_url,
         data_dir=out / "data",
+        # The fixture's fake calls go to a throwaway ledger, deleted afterwards: they never
+        # reached a provider, so they are not usage (ADR 0041).
+        usage_ledger_path=out / FIXTURE_LEDGER,
         worker_enabled=False,
         ai_provider="gemini",
         gemini_api_key="fixture-offline-no-network",
@@ -333,6 +338,8 @@ def failure_fixture(out: Path, source: Path, target_url: str) -> None:
         doc_ids = list(session.scalars(select(Document.id).where(Document.shipment_id == sid)))
         session.execute(ModelCall.__table__.delete().where(ModelCall.document_id.in_(doc_ids)))
         session.execute(ResponseCache.__table__.delete())
+        for suffix in ("", "-wal", "-shm"):
+            (out / f"{FIXTURE_LEDGER}{suffix}").unlink(missing_ok=True)
         for event, details in (
             (
                 SYNTHETIC_EVENT,
@@ -459,10 +466,14 @@ def review_fixtures(target_url: str, chosen: dict[str, str]) -> None:
         # dev-01: approved, then a document finalized again -> the approval is removed.
         sid = by_bundle["dev-01"]
         for exc in session.scalars(
-            select(ShipmentException).where(
+            select(ShipmentException)
+            .where(
                 ShipmentException.shipment_id == sid,
                 ShipmentException.status == ExceptionStatus.open,
             )
+            # A fixed order, so the fixture's audit events (and screenshots) are the same on
+            # every seed.
+            .order_by(ShipmentException.created_at, ShipmentException.id)
         ).all():
             review.review_exception(session, exc.id, FIXTURE_REVIEWER, "in_review", None, None)
             review.review_exception(

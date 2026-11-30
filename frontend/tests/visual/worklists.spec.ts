@@ -105,7 +105,7 @@ for (const theme of THEMES) {
           page.getByRole("heading", { name: name === "settings" ? "Settings" : "Usage" }),
         ).toBeVisible();
         await expect(
-          page.getByText(name === "settings" ? "Processing worker" : "This month"),
+          page.getByText(name === "settings" ? "Processing worker" : "This month", { exact: true }),
         ).toBeVisible();
         await settled(page);
         await expect(page).toHaveScreenshot(`${name}-${theme}-${vp.name}.png`, {
