@@ -7,6 +7,7 @@ This log covers the evaluation run harness and the checks around runs, after the
 | 2026-11-19 | `.env` check: the dev passes ran the frozen page route and DPI | — (investigation only) |
 | 2026-11-19 | Deviation 1: scanned-page counts in §4 corrected | `23955fb`, tag `prereg-freeze-v1.1` |
 | 2026-11-19 | Held-out run mode and per-arm route and DPI in run records (harness) | `f519af7` |
+| 2026-11-30 | The single held-out run (`heldout-1`) and its one scoring | report: see below |
 
 ## 2026-11-19 — `.env` check
 
@@ -86,3 +87,18 @@ Added to `eval/runner.py`, which is not frozen. The run calls the frozen arm fun
    - **Re-scoring:** any later re-scoring of the held-out run must use the tagged files, checked out from the tag.
 4. **Log that change itself.** Record the date, the commit, and the fact that it doesn't affect the scored results, both here and as a dated note in pre-registration §12. That note is itself a logged change to a frozen file.
 5. **Never re-run the held-out set** after scoring. A bug found later is handled under §16, item 8: fixed with a test, logged, and both results reported.
+
+## 2026-11-30 — The single held-out run
+
+- **Preconditions:**
+  - `make check` passed at `352dbbc` (clean tree), including `test_prereg_freeze.py` (7 passed).
+  - Freeze tags: `prereg-freeze-v1` at `b36ef4d`; `prereg-freeze-v1.1` at `23955fb`.
+- **Command:** `--live-heldout` with the full manifest hash and `--confirm-single-heldout-run`.
+- **Version check:** the models.list version `3.5-flash-lite-07-2026` matched before any generation request.
+- **Arms:** B, A, A−V, A−R, A−P and C each completed 30 of 30 bundles in one session, with no resume and no pause.
+- **Usage:** 300 of 420 primary requests and 422,204 of 1,200,000 input tokens; Gemma 0, fallback 0; 0 HTTP 5xx; 1 HTTP 429, recovered.
+- **Output during the run:** progress counts and usage only; no score was printed.
+- **Scoring:** run once with the frozen scorer, `eval.report --split heldout`. The output is `docs/evaluation/heldout-1.json`, SHA-256 `955c15653d72dc776eccd539c18d33b30c827cceb03608bb8a58e1c24b0e7dcb`.
+- **Report:** `docs/evaluation/heldout-report.md`.
+- **Outcome:** A beats B under the decision rule. F1(A) − F1(B) = +0.848, 95% CI +0.727 to +0.953. B collapsed on the unseen layouts (F1 0.018).
+- **Not started:** the post-run unfreeze procedure (above) waits for explicit go-ahead.

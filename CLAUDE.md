@@ -2,7 +2,7 @@
 
 Read this file fully at the start of every session. It is the source of truth for how work is done in this repo.
 
-**Current phase:** 4c done — pre-registration frozen (tag `prereg-freeze-v1`, 2026-11-19). 5b-3b and Phase 7 wait for explicit go-ahead.
+**Current phase:** 7 — the single held-out run is done and scored (2026-11-30; `docs/evaluation/heldout-report.md`). The post-run unfreeze procedure (`docs/evaluation/run-log.md`) and anything after wait for explicit go-ahead. Never re-run the held-out set.
 
 ## Phases
 
