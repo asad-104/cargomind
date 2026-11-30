@@ -303,6 +303,15 @@ The decision and the numbers behind it are logged as a pre-planned decision, not
 
 Arm G being dropped on 2026-11-18 is **not** a deviation: it applies the pre-planned stopping rule in §5, as that rule required. It is recorded in §5 "Outcome" so that it can be traced.
 
+**Post-run note (2026-11-30; a logged change, not a deviation).** The single held-out run (`heldout-1`) was done under the tag in force, `prereg-freeze-v1.1`, and scored once. The output is `docs/evaluation/heldout-1.json`, SHA-256 `955c15653d72dc776eccd539c18d33b30c827cceb03608bb8a58e1c24b0e7dcb`, scored report in commit `22fb110`. With that, the freeze is complete.
+- **Changed:** the freeze protection now checks the tagged commits (`prereg-freeze-v1` and `prereg-freeze-v1.1`) instead of the working tree. Every file listed in §18 of each tagged commit must hash as recorded there, the tags must not move, and this deviation log stays append-only (`backend/tests/test_prereg_freeze.py`; CLAUDE.md rule 14).
+- **From here on:**
+  - Later changes to these paths, including this note, are ordinary work and do not alter the evaluation.
+  - The §18 table below remains the record of the v1.1 hashes. The working-tree copy of this file no longer hashes to its §18 row, by design.
+  - Any re-scoring of the held-out run uses the files from the tag.
+- **Impact on the scored results: none.** No frozen file had changed between `prereg-freeze-v1.1` and the run, and the held-out set is not re-run.
+- **Procedure followed:** `docs/evaluation/run-log.md`, "Post-run procedure".
+
 ## 13. Changes since dev pass 1 (2026-11-18, before freezing)
 
 Dev pass 1 (`docs/evaluation/dev-pass-1.md`; dev only, not an evaluation result) found pipeline defects that dominated arm A's dev result. They were fixed offline, with no model call, before the freeze. These are pre-freeze changes, not deviations. Each fix is a general rule with a test that failed before it, and none is keyed to a dev bundle (ADR 0034).

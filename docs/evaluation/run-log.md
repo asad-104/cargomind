@@ -8,6 +8,8 @@ This log covers the evaluation run harness and the checks around runs, after the
 | 2026-11-19 | Deviation 1: scanned-page counts in §4 corrected | `23955fb`, tag `prereg-freeze-v1.1` |
 | 2026-11-19 | Held-out run mode and per-arm route and DPI in run records (harness) | `f519af7` |
 | 2026-11-30 | The single held-out run (`heldout-1`) and its one scoring | report: see below |
+| 2026-11-30 | Counts-only diagnostic of arm B's held-out input: valid input, a genuine generalisation failure | `0641411`; script below |
+| 2026-11-30 | Post-run procedure: freeze marked complete; protection changed to a historical check | below |
 
 ## 2026-11-19 — `.env` check
 
@@ -102,3 +104,41 @@ Added to `eval/runner.py`, which is not frozen. The run calls the frozen arm fun
 - **Report:** `docs/evaluation/heldout-report.md`.
 - **Outcome:** A beats B under the decision rule. F1(A) − F1(B) = +0.848, 95% CI +0.727 to +0.953. B collapsed on the unseen layouts (F1 0.018).
 - **Not started:** the post-run unfreeze procedure (above) waits for explicit go-ahead.
+
+## 2026-11-30 — Arm B input diagnostic (after scoring)
+
+- **What:** a counts-only check of whether B received valid page text on held-out (`docs/evaluation/heldout-b-diagnostic.md`, commit `0641411`).
+- **Finding:** B received valid text and ran on the same input path as dev. It is a genuine generalisation failure of B's dev-written labels, not a run defect.
+- **Consequences:** nothing was re-run or changed, and §16 item 8 doesn't apply.
+- **Reproducing it:** `eval/diagnostics/heldout_b_counts.py` reproduces every figure. It prints numbers only, tested in `backend/tests/test_heldout_b_counts.py`.
+- **Report:** a threat-to-validity paragraph was added to `heldout-report.md`: B is label-anchored by design, and no layout-independent deterministic baseline was tested.
+
+## 2026-11-30 — Post-run procedure
+
+Steps 1–4 of the procedure above, done in one logged change. Step 5 stays in force.
+
+1. **Scored once:** `heldout-1` was scored with the frozen scorer, as the 2026-11-30 run entry records.
+2. **Freeze marked complete:**
+   - **Run ID:** `heldout-1`.
+   - **Scored report commit:** `22fb110`.
+   - **Tag in force:** `prereg-freeze-v1.1` (commit `23955fb`; `prereg-freeze-v1` at `b36ef4d` before it).
+   - **Scorer output:** `docs/evaluation/heldout-1.json`, SHA-256 `955c15653d72dc776eccd539c18d33b30c827cceb03608bb8a58e1c24b0e7dcb`.
+   - **Frozen files unchanged at the run:** none of the frozen files differed between the tag and the run's commit (`git diff prereg-freeze-v1.1 352dbbc` over the §18 paths is empty).
+3. **Protection changed to a historical check:**
+   - **Freeze test** (`backend/tests/test_prereg_freeze.py`). It now checks four things:
+     - each freeze tag still points at its recorded commit;
+     - every file listed in §18 of each tagged commit hashes as recorded there, read with `git show <commit>:<path>`;
+     - the pre-registration's own hash at each tag;
+     - the §12 deviation rows at `prereg-freeze-v1.1` are still the first rows of the working tree's log (append-only).
+
+     The settings, model and held-out-lock tests are unchanged. Later work on these paths, for example `services/processing.py` or the Gemini adapter, no longer fails the check.
+   - **CI:** the backend job checks out with `fetch-depth: 0`, so the history and the tags the test reads are present.
+   - **CLAUDE.md rule 14:** reworded. The files in the tagged freeze commit are the frozen record and are never changed in that commit or its tags. Later changes to those paths are ordinary work. Any re-scoring uses the tagged files, and the held-out set is never re-run.
+4. **This change logged:**
+   - here;
+   - as a dated post-run note in pre-registration §12. That note is itself a working-tree change to a frozen path, which the historical check now allows.
+
+   **Effect on the scored results: none.**
+5. **Standing rule:** never re-run the held-out set. A bug found later is handled under §16, item 8.
+
+**Publishing:** the tags must be pushed with the repository (`git push --tags`, after approval), or the freeze test fails in CI.

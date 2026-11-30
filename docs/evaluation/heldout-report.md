@@ -126,6 +126,10 @@ So the result says that **on document layouts it was not built for, the determin
 ## Threats to validity (§11), as they bear on this result
 
 - **Baseline generalisation (most important).** B's vocabulary was restricted to the dev families on purpose, and held-out uses unseen families. The decisive A − B margin therefore measures robustness to unseen layouts. It is not a comparison with a baseline written for these layouts.
+- **B is label-anchored by design.** The counts-only input diagnostic (`heldout-b-diagnostic.md`, after scoring) found that B received complete, valid page text on held-out. B extracts a value only after a dev-style label or table header.
+  - **Containers:** tokens shaped like container numbers are present in the held-out text (180 of 180 true container values), but B extracted none. None of its container labels occur in the held-out layouts.
+  - **Other anchors:** its label anchors matched 8.7% of attempts and its table headers 0%, against about 90% on dev.
+  - **Not tested:** a layout-independent deterministic baseline, for example one that searches for format-shaped tokens (container numbers, dates, currency codes) without labels. The result says nothing about how such a baseline would compare with A.
 - **Synthetic data, single author.** The same author wrote the generator (including the held-out families), the prompts and the baseline. The held-out family code was not read during development, but the knowledge cannot be removed.
 - **Small held-out set:** 30 bundles. The single-arm intervals are about ±0.11 for A.
 - **Single model, single run.** One model version, temperature 0, one pass. Dev passes showed that the same input can return different answers between passes (dev-19 in dev pass 3).

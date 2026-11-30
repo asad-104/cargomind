@@ -2,7 +2,7 @@
 
 Read this file fully at the start of every session. It is the source of truth for how work is done in this repo.
 
-**Current phase:** 7 — the single held-out run is done and scored (2026-11-30; `docs/evaluation/heldout-report.md`). The post-run unfreeze procedure (`docs/evaluation/run-log.md`) and anything after wait for explicit go-ahead. Never re-run the held-out set.
+**Current phase:** 7 — the single held-out run is done and scored (2026-11-30; `docs/evaluation/heldout-report.md`), arm B's input checked (`docs/evaluation/heldout-b-diagnostic.md`), and the post-run procedure done: the freeze is complete and protected historically (rule 14; `docs/evaluation/run-log.md`). Anything after waits for explicit go-ahead. Never re-run the held-out set.
 
 ## Phases
 
@@ -49,7 +49,7 @@ Pipeline: ingest → extract text (PDF text layer or OCR) → classify document 
 11. **Licences.** Dependencies must be permissive (MIT, BSD, Apache, ISC) or LGPL-compatible. MPL-2.0 is allowed for unmodified dependencies. No AGPL (so no PyMuPDF; use pypdf). Check a package's licence and its transitive dependencies' licences BEFORE installing it, using the package index metadata; never install first and check after. External command-line tools invoked as separate processes (not linked, imported or redistributed by this project) may be GPL. Python and JavaScript dependencies stay permissive, LGPL-compatible or MPL-2.0. Never AGPL.
 12. **ADRs.** Changing an accepted ADR requires a new superseding ADR.
 13. **Commits.** `make check` must pass before every commit; never commit if it fails.
-14. **Frozen evaluation files.** After the freeze (tag `prereg-freeze-v1`), any change to the pre-registration or to a file listed in its §18 (prompts, schemas, pipeline rules and maps, baseline, arms, scorer, dataset manifest) requires a deviation-log entry in pre-registration §12 first (date, section, change, reason, impact), then the updated §18 hash. `backend/tests/test_prereg_freeze.py` fails `make check` until both are done. Never re-run the held-out set, and never read held-out outputs before the single scoring run (§16).
+14. **Frozen evaluation files (historical record since 2026-11-30).** The files in the tagged freeze commit (`prereg-freeze-v1.1`, in force for the held-out run; `prereg-freeze-v1` before it) are the frozen record; they are never changed in that commit or its tags, and the tags are never moved. Later changes to those paths are ordinary work and do not alter the evaluation. `backend/tests/test_prereg_freeze.py` checks that every file in each tagged commit hashes as its §18 records, and that the §12 deviation log stays append-only. Any re-scoring of the held-out run uses the tagged files, checked out from the tag. Never re-run the held-out set; a bug found later is handled under pre-registration §16, item 8 (fixed with a test, logged, both results reported).
 
 ## Development environment
 

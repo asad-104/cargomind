@@ -1,18 +1,26 @@
-"""Pre-registration freeze (prereg-freeze-v1, pre-registration §15, §16, §18).
+"""Pre-registration freeze, as a historical record (pre-registration §12, §15, §16, §18).
 
-- Every frozen file's SHA-256 equals the table in pre-registration §18. The
-  pre-registration's own hash covers its bytes before the FREEZE marker line. A change to a
-  frozen file fails this test until the table is updated, and updating it requires a
-  deviation-log entry (§12, CLAUDE.md).
+The held-out run was done and scored once on 2026-11-30 (docs/evaluation/run-log.md). Since
+then the frozen files are protected as they are in the tagged freeze commits, not in the
+working tree:
+- Each freeze tag still points at its recorded commit, and every file in that commit's §18
+  table hashes as recorded there. The pre-registration's own hash covers its bytes before
+  the FREEZE marker line. Later changes to those paths are ordinary work and do not alter
+  the evaluation; re-scoring the held-out run uses the files from the tag.
+- The working tree's §12 deviation log still begins with the rows recorded at the tag
+  (append-only).
 - The evaluation pins every prediction-affecting setting, whatever the environment says.
 - A live run refuses a primary model other than the frozen one.
 - The scorer reads held-out only with the unlock. No held-out file is opened here.
+
+Needs the git history and tags (a full clone; CI checks out with fetch-depth 0).
 """
 
 from __future__ import annotations
 
 import hashlib
 import re
+import subprocess
 from decimal import Decimal
 from pathlib import Path
 
@@ -24,64 +32,99 @@ from eval import arms, guard, report
 pytestmark = pytest.mark.unit
 
 ROOT = Path(__file__).resolve().parents[2]
-PREREG = ROOT / "docs" / "evaluation" / "preregistration.md"
+PREREG = "docs/evaluation/preregistration.md"
 MARKER = (
     "<!-- FREEZE: the SHA-256 of this document is computed over the bytes before this line. -->"
 )
 ROW = re.compile(r"^\| `([^`]+)` \| [^|]+ \| `([0-9a-f]{64})` \|$")
 
+#: The freeze tags, the commits they must point at, and the pre-registration's own hash at
+#: each (v1: before any deviation; v1.1: after deviation 1, the version the held-out run used).
+TAGS = {
+    "prereg-freeze-v1": (
+        "b36ef4de57dd8ffbc9a6eb413b1898dade094b03",
+        "ab6b9eabaf458f44b19f7c1c5e4e6d7640418c8550d6ed9b4e1791d1424b0531",
+    ),
+    "prereg-freeze-v1.1": (
+        "23955fb3b1fe52034a8f16925af1a9a5150bbbf3",
+        "21d152de2c0c3647f88e4abfe44bd42697e9d20032e22d58dea9f7be3e538f66",
+    ),
+}
+#: The tag in force for the held-out run.
+IN_FORCE = "prereg-freeze-v1.1"
+#: Deviation-log rows at the tag in force (deviation 1).
+DEVIATIONS_AT_TAG = 1
 
-def file_hash(path: Path) -> str:
-    data = path.read_bytes()
+
+def _git(*args: str) -> bytes:
+    try:
+        return subprocess.run(
+            ["git", "-C", str(ROOT), *args], capture_output=True, check=True
+        ).stdout
+    except subprocess.CalledProcessError as exc:  # pragma: no cover - message only
+        pytest.fail(
+            f"git {' '.join(args)} failed: the freeze check needs the full history and the "
+            f"freeze tags ({exc.stderr.decode(errors='replace').strip()})"
+        )
+
+
+def at(commit: str, path: str) -> bytes:
+    """A file's bytes in a commit."""
+    return _git("show", f"{commit}:{path}")
+
+
+def file_hash(path: str, data: bytes) -> str:
     if path == PREREG:
         data = data[: data.index(MARKER.encode())]
     return hashlib.sha256(data).hexdigest()
 
 
-def frozen_table() -> dict[str, str]:
-    text = PREREG.read_text()
+def frozen_table(text: str) -> dict[str, str]:
     assert text.count(MARKER) == 1
     rows = [ROW.match(line) for line in text.split(MARKER, 1)[1].splitlines()]
     return {m.group(1): m.group(2) for m in rows if m}
 
 
-def test_every_frozen_file_matches_its_recorded_hash() -> None:
-    table = frozen_table()
-    assert len(table) >= 30
-    assert "docs/evaluation/preregistration.md" in table
-    changed = {p for p, h in table.items() if file_hash(ROOT / p) != h}
-    assert not changed, (
-        f"frozen files changed after prereg-freeze-v1: {sorted(changed)}; "
-        "log a deviation in pre-registration §12 before updating §18"
-    )
-
-
-#: The pre-registration's hash at tag prereg-freeze-v1 (before any deviation).
-V1_PREREG_SHA256 = "ab6b9eabaf458f44b19f7c1c5e4e6d7640418c8550d6ed9b4e1791d1424b0531"
-#: Number of deviation-log rows at the current amendment (prereg-freeze-v1.1: one).
-DEVIATIONS_RECORDED = 1
-
-
-def deviation_rows() -> list[str]:
+def deviation_rows(text: str) -> list[str]:
     """Rows of the §12 deviation-log table, excluding the header and separator."""
-    text = PREREG.read_text()
     section = text.split("## 12. Deviation log", 1)[1].split("\n## ", 1)[0]
     rows = [line for line in section.splitlines() if line.startswith("| ")]
     return [r for r in rows[1:] if not r.startswith("|---")]
 
 
-def test_every_change_since_v1_has_a_deviation_entry() -> None:
-    # The pre-registration differs from its v1 bytes only through logged deviations, and
-    # each amendment updates this count together with §12 and §18.
-    rows = deviation_rows()
-    assert file_hash(PREREG) != V1_PREREG_SHA256
-    assert len(rows) == DEVIATIONS_RECORDED, rows
-    assert all(re.match(r"^\| 20\d\d-\d\d-\d\d", r) for r in rows), rows
-    assert "prereg-freeze-v1.1" in rows[0]
+@pytest.mark.parametrize("tag", sorted(TAGS))
+def test_each_freeze_tag_points_at_its_recorded_commit(tag: str) -> None:
+    commit, _ = TAGS[tag]
+    assert _git("rev-parse", f"{tag}^{{commit}}").decode().strip() == commit
+
+
+@pytest.mark.parametrize("tag", sorted(TAGS))
+def test_every_file_in_the_tagged_commit_hashes_as_recorded(tag: str) -> None:
+    commit, prereg_hash = TAGS[tag]
+    table = frozen_table(at(commit, PREREG).decode())
+    assert len(table) >= 30
+    assert table[PREREG] == prereg_hash
+    changed = {p for p, h in table.items() if file_hash(p, at(commit, p)) != h}
+    assert not changed, f"files in {tag} do not hash as its §18 records: {sorted(changed)}"
+
+
+def test_the_deviation_log_is_append_only_since_the_tag_in_force() -> None:
+    commit, _ = TAGS[IN_FORCE]
+    tagged = deviation_rows(at(commit, PREREG).decode())
+    assert len(tagged) == DEVIATIONS_AT_TAG, tagged
+    assert all(re.match(r"^\| 20\d\d-\d\d-\d\d", r) for r in tagged), tagged
+    assert IN_FORCE in tagged[0]
+    current = deviation_rows((ROOT / PREREG).read_text())
+    assert current[: len(tagged)] == tagged, "a deviation row recorded at the tag was changed"
+    v1_commit, v1_hash = TAGS["prereg-freeze-v1"]
+    assert file_hash(PREREG, at(v1_commit, PREREG)) == v1_hash
+    # At v1 the log held only a "none as of the freeze" placeholder: no dated row.
+    v1_rows = deviation_rows(at(v1_commit, PREREG).decode())
+    assert not any(re.match(r"^\| 20\d\d-", r) for r in v1_rows), v1_rows
 
 
 def test_the_frozen_table_covers_prompts_schemas_baseline_maps_and_scorer() -> None:
-    table = frozen_table()
+    table = frozen_table(at(TAGS[IN_FORCE][0], PREREG).decode())
     for required in (
         "backend/src/cargomind/pipeline/prompts/extraction_v2.py",
         "backend/src/cargomind/pipeline/prompts/extraction_image_v2.py",

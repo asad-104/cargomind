@@ -108,7 +108,19 @@ The interpretation in `heldout-report.md` stands unchanged. The decisive A − B
 
 ## Method (reproducible)
 
-A local, uncommitted counting script ran with `backend/.venv/bin/python`, with `PYTHONPATH=backend/src:.`. It does the following:
+Every figure in this document comes from [`eval/diagnostics/heldout_b_counts.py`](../../eval/diagnostics/heldout_b_counts.py). Run it from the repository root:
+
+```
+PYTHONPATH=backend/src:. backend/.venv/bin/python -m eval.diagnostics.heldout_b_counts \
+    --heldout-manifest-sha256 <full manifest hash>
+```
+
+- **Output:** one row per key, with columns `dev-pass-3` and `heldout-1`.
+- **Mapping to this document:** the keys map one to one onto the tables above. For example, `label.label_found` gives the "label found" column, `truth_values_found_in_text_layer_text` gives the verbatim-presence row, and `b_fields_per_document.*` gives the fields-per-document row.
+- **Test:** `backend/tests/test_heldout_b_counts.py`, on dev bundles only, checks that the output is fixed keys and numbers, with no value, page-text line or file name. It also checks that held-out stays locked without the unlock.
+- **Script added:** 2026-11-30, after this document was first committed. The same counts were printed by its uncommitted first version.
+
+The script does the following:
 - **Page text:** reads each document's cached page text by the same key as `PageText.read`. It runs no OCR and writes nothing.
 - **B's code:** imports the frozen `eval/baseline.py` unchanged. It calls `classify_document`, `clean_line`, `_scalar`, `_party`, `_containers`, `_header` and `_lines`, and `flex` for the label-found counts.
 - **Output:** opens the B run databases read-only and prints counts only.
