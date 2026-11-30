@@ -5212,7 +5212,7 @@
 "items": [
 {
 "actor": "recorded-demo-export",
-"created_at": "2026-11-30T16:27:30.855414Z",
+"created_at": "2026-11-30T17:18:10.882670Z",
 "details": {
 "bundle": "ho-20",
 "source_run": "eval/runs/heldout-1/A"
@@ -5222,14 +5222,14 @@
 "entity_id": "2f1725fe070f4a58b2cf0bdd929709e6",
 "entity_type": "shipment",
 "event_type": "synthetic_example_seeded",
-"id": "1dfc63ea98264a988d49a54c6bd706fa",
+"id": "f8fa4d1447ef42ddaf473a03a2568d42",
 "job_id": null,
 "shipment_id": "2f1725fe070f4a58b2cf0bdd929709e6",
 "shipment_name": "ho-20"
 },
 {
 "actor": "recorded-demo-export",
-"created_at": "2026-11-30T16:27:30.855412Z",
+"created_at": "2026-11-30T17:18:10.882669Z",
 "details": {
 "bundle": "ho-11",
 "source_run": "eval/runs/heldout-1/A"
@@ -5239,14 +5239,14 @@
 "entity_id": "15dd138e926b4205a1bd31e558973cfe",
 "entity_type": "shipment",
 "event_type": "synthetic_example_seeded",
-"id": "07ab4d8d2b544e96aba3d2550a8e5ab5",
+"id": "f95bb7435da14219af76322101ef06f4",
 "job_id": null,
 "shipment_id": "15dd138e926b4205a1bd31e558973cfe",
 "shipment_name": "ho-11"
 },
 {
 "actor": "recorded-demo-export",
-"created_at": "2026-11-30T16:27:30.855410Z",
+"created_at": "2026-11-30T17:18:10.882667Z",
 "details": {
 "bundle": "ho-09",
 "source_run": "eval/runs/heldout-1/A"
@@ -5256,14 +5256,14 @@
 "entity_id": "639429ad6e50426699f8c9a439253acd",
 "entity_type": "shipment",
 "event_type": "synthetic_example_seeded",
-"id": "9b61c2ed5bb14fa093a80354ea4eb0f9",
+"id": "dac63fa438ce46ca8a9e43a05c361b38",
 "job_id": null,
 "shipment_id": "639429ad6e50426699f8c9a439253acd",
 "shipment_name": "ho-09"
 },
 {
 "actor": "recorded-demo-export",
-"created_at": "2026-11-30T16:27:30.855402Z",
+"created_at": "2026-11-30T17:18:10.882661Z",
 "details": {
 "bundle": "ho-04",
 "source_run": "eval/runs/heldout-1/A"
@@ -5273,14 +5273,14 @@
 "entity_id": "b7f8c6d999b648859a11df4b7530a2f1",
 "entity_type": "shipment",
 "event_type": "synthetic_example_seeded",
-"id": "96b8e905f1584a1bb228aa3b9194c070",
+"id": "c9bcc06565bd48749ed8be176b5146c5",
 "job_id": null,
 "shipment_id": "b7f8c6d999b648859a11df4b7530a2f1",
 "shipment_name": "ho-04"
 },
 {
 "actor": "recorded-demo-export",
-"created_at": "2026-11-30T16:27:30.742381Z",
+"created_at": "2026-11-30T17:18:10.772760Z",
 "details": {
 "bundle": "dev-08",
 "source_run": "eval/runs/dev-pass-3/A"
@@ -5290,14 +5290,14 @@
 "entity_id": "6f30f181fb92428b97802f7a65761da8",
 "entity_type": "shipment",
 "event_type": "synthetic_example_seeded",
-"id": "8656537cb1d04e3e8ec82a8602bc1261",
+"id": "3ccda12632bb493aa0833575ea7f192b",
 "job_id": null,
 "shipment_id": "6f30f181fb92428b97802f7a65761da8",
 "shipment_name": "dev-08"
 },
 {
 "actor": "recorded-demo-export",
-"created_at": "2026-11-30T16:27:30.742367Z",
+"created_at": "2026-11-30T17:18:10.772749Z",
 "details": {
 "bundle": "dev-02",
 "source_run": "eval/runs/dev-pass-3/A"
@@ -5307,7 +5307,7 @@
 "entity_id": "55873a1e0d114d5fb70b8658bf53dbed",
 "entity_type": "shipment",
 "event_type": "synthetic_example_seeded",
-"id": "bf1a9c8fa1354556baf76932b017db7e",
+"id": "24979759faea4e70b928ed1a6e75634f",
 "job_id": null,
 "shipment_id": "55873a1e0d114d5fb70b8658bf53dbed",
 "shipment_name": "dev-02"
