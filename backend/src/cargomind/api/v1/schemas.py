@@ -197,6 +197,8 @@ class ModelUsageOut(BaseModel):
     output_tokens_today: int
     thought_tokens_today: int
     cache_hits_today: int
+    #: Requests today per source kind (`app`, `evaluation`), from the shared ledger.
+    requests_today_by_source: dict[str, int] = {}
     #: Extraction output validity, first attempts only (ADR 0029).
     first_attempt_valid_today: int = 0
     first_attempt_valid_after_repair_today: int = 0
@@ -205,8 +207,24 @@ class ModelUsageOut(BaseModel):
     resets_at: datetime
 
 
+class SourceUsageOut(BaseModel):
+    requests: int
+    input_tokens: int
+    output_tokens: int
+    total_tokens: int
+
+
+class EvaluationRunUsageOut(BaseModel):
+    run_id: str
+    requests: int
+    input_tokens: int
+
+
 class UsageOut(BaseModel):
     models_today: list[ModelUsageOut] = []
+    #: App vs evaluation (ADR 0041: one ledger, written by both).
+    by_source: dict[str, SourceUsageOut] = {}
+    evaluation_runs: list[EvaluationRunUsageOut] = []
     period_start: datetime
     period_end: datetime
     requests: int

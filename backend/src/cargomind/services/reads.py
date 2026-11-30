@@ -6,7 +6,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from sqlalchemy import case, func, select, text
+from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session
 
 import cargomind
@@ -29,7 +29,7 @@ from cargomind.db.models import (
     Shipment,
     ShipmentException,
 )
-from cargomind.services import quota
+from cargomind.services import quota, usage_ledger
 from cargomind.services.container import WorkerStatus
 from cargomind.services.errors import NotFoundError
 from cargomind.services.fields import exception_dict
@@ -85,31 +85,39 @@ def _month_bounds(now: datetime) -> tuple[datetime, datetime]:
     return start, end
 
 
-def usage(session: Session, monthly_budget: int, now: datetime | None = None) -> dict[str, Any]:
-    """Computed only from the ModelCall table (ADR 0024). No rows → zeros from the query."""
+def _totals(t: usage_ledger.SourceTotals) -> dict[str, int]:
+    return {
+        "requests": t.requests,
+        "input_tokens": t.input_tokens,
+        "output_tokens": t.output_tokens,
+        "total_tokens": t.input_tokens + t.output_tokens,
+    }
+
+
+def usage(
+    ledger: usage_ledger.UsageLedger, monthly_budget: int, now: datetime | None = None
+) -> dict[str, Any]:
+    """This month's model use from the shared usage ledger (ADR 0041): every source, with an
+    app vs evaluation breakdown. No rows → zeros."""
     start, end = _month_bounds(now or datetime.now(UTC))
-    known = (ModelCall.input_tokens.is_not(None)) & (ModelCall.output_tokens.is_not(None))
-    row = session.execute(
-        select(
-            func.count(ModelCall.id),
-            func.coalesce(func.sum(ModelCall.input_tokens), 0),
-            func.coalesce(func.sum(ModelCall.output_tokens), 0),
-            func.coalesce(func.sum(case((known, 0), else_=1)), 0),
-        ).where(ModelCall.created_at >= start, ModelCall.created_at < end)
-    ).one()
-    requests, input_tokens, output_tokens, unknown = (int(v) for v in row)
+    kinds = ledger.totals_by_kind(start, end)
+    requests = sum(t.requests for t in kinds.values())
+    input_tokens = sum(t.input_tokens for t in kinds.values())
+    output_tokens = sum(t.output_tokens for t in kinds.values())
     total = input_tokens + output_tokens
     return {
         "period_start": start,
         "period_end": end,
         "requests": requests,
-        "requests_with_unknown_usage": unknown,
+        "requests_with_unknown_usage": sum(t.unknown_usage for t in kinds.values()),
         "input_tokens": input_tokens,
         "output_tokens": output_tokens,
         "total_tokens": total,
         "monthly_token_budget": monthly_budget,
         "budget_remaining": max(monthly_budget - total, 0),
-        "source": "model_calls",
+        "by_source": {kind: _totals(t) for kind, t in kinds.items()},
+        "evaluation_runs": ledger.evaluation_runs(start, end),
+        "source": "usage_ledger",
     }
 
 
@@ -140,7 +148,10 @@ def output_counts(session: Session, model: str, since: datetime) -> dict[str, in
 
 
 def models_today(
-    session: Session, settings: Settings, now: datetime | None = None
+    session: Session,
+    ledger: usage_ledger.UsageLedger,
+    settings: Settings,
+    now: datetime | None = None,
 ) -> list[dict[str, Any]]:
     """Per-model usage for the current Pacific-time day against the limits (AC-76)."""
     now = now or datetime.now(UTC)
@@ -149,16 +160,14 @@ def models_today(
         "fallback": settings.gemini_fallback_model,
         "second_arm": settings.gemini_second_arm_model,
     }
-    seen = set(
-        session.scalars(
-            select(ModelCall.model).where(ModelCall.created_at >= quota.day_start(now)).distinct()
-        )
-    )
+    day = quota.day_start(now)
+    seen = ledger.models_seen(day)
     models = {m for m in configured.values() if m} | seen
     out = []
     for model in sorted(models):
-        used = quota.usage_for(session, model, now)
+        used = ledger.usage(model, now)
         limits = quota.limits_for(settings, model)
+        kinds = ledger.totals_by_kind(day, quota.next_reset(now), model)
         out.append(
             {
                 "model": model,
@@ -173,6 +182,7 @@ def models_today(
                 "output_tokens_today": used.output_tokens_today,
                 "thought_tokens_today": used.thought_tokens_today,
                 "cache_hits_today": used.cache_hits_today,
+                "requests_today_by_source": {k: t.requests for k, t in kinds.items()},
                 **output_counts(session, model, quota.day_start(now)),
                 "resets_at": quota.next_reset(now),
             }

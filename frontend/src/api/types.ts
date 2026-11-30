@@ -26,11 +26,23 @@ export type ModelUsage = {
   output_tokens_today: number;
   thought_tokens_today: number;
   cache_hits_today: number;
+  /** Requests today by source kind, from the shared usage ledger (ADR 0041). */
+  requests_today_by_source?: Partial<Record<UsageSource, number>>;
   first_attempt_valid_today?: number;
   resets_at: string;
 };
+export type UsageSource = "app" | "evaluation";
+export type SourceUsage = {
+  requests: number;
+  input_tokens: number;
+  output_tokens: number;
+  total_tokens: number;
+};
 export type Usage = {
   models_today: ModelUsage[];
+  /** App vs evaluation this month (one ledger, written by both; ADR 0041). */
+  by_source?: Partial<Record<UsageSource, SourceUsage>>;
+  evaluation_runs?: { run_id: string; requests: number; input_tokens: number }[];
   requests: number;
   input_tokens: number;
   output_tokens: number;

@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import os
 import re
 from datetime import timedelta
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -12,9 +14,10 @@ from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
 from cargomind.api.middleware import SlidingWindowLimiter
-from cargomind.db.enums import ExceptionSourceType, ExceptionStatus, ModelCallStatus, Severity
-from cargomind.db.models import ModelCall, Shipment, ShipmentException
+from cargomind.db.enums import ExceptionSourceType, ExceptionStatus, Severity
+from cargomind.db.models import Shipment, ShipmentException
 from cargomind.db.types import utcnow
+from cargomind.services.usage_ledger import UsageLedger
 from tests.conftest import (
     ClientFactory,
     SettingsFactory,
@@ -137,10 +140,10 @@ def test_health_reports_db_worker_and_version(client: TestClient) -> None:
     assert re.fullmatch(r"\d+\.\d+\.\d+", body["version"])
 
 
-# --- AC-60 / AC-70: usage from ModelCall only ---
+# --- AC-60 / AC-70: usage from the shared usage ledger (ADR 0041) ---
 
 
-def test_usage_is_computed_from_model_calls(client: TestClient, db_session: Session) -> None:
+def test_usage_is_computed_from_the_shared_ledger(client: TestClient) -> None:
     empty = client.get("/api/v1/usage").json()
     assert (empty["requests"], empty["total_tokens"], empty["requests_with_unknown_usage"]) == (
         0,
@@ -148,33 +151,40 @@ def test_usage_is_computed_from_model_calls(client: TestClient, db_session: Sess
         0,
     )
     assert empty["budget_remaining"] == empty["monthly_token_budget"]
-    assert empty["source"] == "model_calls"
-
-    def call(**kw: Any) -> ModelCall:
-        values: dict[str, Any] = {
-            "provider": "test",
-            "model": "m",
-            "model_version": "v",
-            "prompt_version": "p",
-            "latency_ms": 5,
-            "status": ModelCallStatus.succeeded,
-        }
-        values.update(kw)
-        return ModelCall(**values)
-
-    db_session.add_all(
-        [
-            call(input_tokens=100, output_tokens=20),
-            call(input_tokens=None, output_tokens=None, status=ModelCallStatus.rate_limited),
-            call(input_tokens=999, output_tokens=999, created_at=utcnow() - timedelta(days=40)),
-        ]
+    assert empty["source"] == "usage_ledger"
+    assert (
+        empty["by_source"]["app"]["requests"] == empty["by_source"]["evaluation"]["requests"] == 0
     )
-    db_session.commit()
+
+    ledger = UsageLedger(Path(os.environ["USAGE_LEDGER_PATH"]))
+    now = utcnow()
+
+    def call(source: str, status: str = "succeeded", **kw: Any) -> None:
+        values: dict[str, Any] = {"input_tokens": None, "output_tokens": None}
+        values.update(kw)
+        when = values.pop("at", now)
+        ledger.record(source=source, provider="test", model="m", status=status, now=when, **values)
+
+    call("app", input_tokens=100, output_tokens=20)
+    call("app", status="rate_limited")
+    call("app", input_tokens=999, output_tokens=999, at=now - timedelta(days=40))
+    call("app", status="cache_hit")  # never counts
+    call("evaluation:dev-pass-9", input_tokens=50, output_tokens=5)
     body = client.get("/api/v1/usage").json()
-    assert body["requests"] == 2
-    assert (body["input_tokens"], body["output_tokens"], body["total_tokens"]) == (100, 20, 120)
+    assert body["requests"] == 3
+    assert (body["input_tokens"], body["output_tokens"], body["total_tokens"]) == (150, 25, 175)
     assert body["requests_with_unknown_usage"] == 1
-    assert body["budget_remaining"] == body["monthly_token_budget"] - 120
+    assert body["budget_remaining"] == body["monthly_token_budget"] - 175
+    assert body["by_source"]["app"] == {
+        "requests": 2,
+        "input_tokens": 100,
+        "output_tokens": 20,
+        "total_tokens": 120,
+    }
+    assert body["by_source"]["evaluation"]["requests"] == 1
+    assert body["evaluation_runs"] == [{"run_id": "dev-pass-9", "requests": 1, "input_tokens": 50}]
+    (model,) = [m for m in body["models_today"] if m["model"] == "m"]
+    assert model["requests_today_by_source"] == {"app": 2, "evaluation": 1}
 
 
 # --- AC-64: global exceptions filter ---

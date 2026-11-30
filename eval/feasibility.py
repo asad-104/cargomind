@@ -58,6 +58,7 @@ from cargomind.services.model_gateway import (
     estimate_input_tokens,
 )
 from cargomind.services.results import flatten
+from cargomind.services.usage_ledger import UsageLedger, evaluation_source
 
 CAPS = {
     "total_requests": 30,
@@ -567,7 +568,13 @@ def run(pages: dict[str, Page], settings: Settings, out_path: Path) -> int:
         thinking=lambda model: spec.get(model, "omit"),
         transport=transport,
     )
-    gateway = ModelGateway(adapter, live, make_session_factory(make_engine(live.database_url)))
+    gateway = ModelGateway(
+        adapter,
+        live,
+        make_session_factory(make_engine(live.database_url)),
+        ledger=UsageLedger(settings.ledger_path),  # shared with the app (ADR 0041)
+        source=evaluation_source("feasibility"),
+    )
 
     results: list[dict[str, Any]] = []
     for call in plan_calls(pages):

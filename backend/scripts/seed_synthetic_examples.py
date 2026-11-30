@@ -10,9 +10,10 @@ copies real, recorded outputs; it invents nothing and calls no model:
 - Each stored file is checked against its dev dataset file by SHA-256.
 - Copied per shipment: the shipment, its documents, pages, jobs, extracted fields,
   validation, reconciliation, exceptions, review actions and audit events. Model-call
-  records are NOT copied: the app's Usage page and its quota throttle count model calls,
-  and evaluation calls are not calls made by this app. The response cache (raw model
-  output) is not copied either, except for the failure fixture below.
+  records are NOT copied: those calls were made by an evaluation run, not by this app, and
+  the app's startup import into the shared usage ledger (ADR 0041) would count them as app
+  calls. The response cache (raw model output) is not copied either, except for the
+  failure fixture below.
 - Each seeded shipment gets one `synthetic_example_seeded` audit event naming its bundle and
   source run. The UI labels such shipments "Synthetic example"; nothing else creates that
   event.

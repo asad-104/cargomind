@@ -4,9 +4,11 @@ AC-70, AC-76 to AC-82).
 Per model attempt:
 1. response cache (a hit sends nothing and uses no quota; recorded as `cache_hit`)
 2. monthly token budget (overall guard)
-3. per-model RPM / input TPM / RPD from `model_calls` (wait, or daily exhausted)
+3. per-model RPM / input TPM / RPD from the shared usage ledger (ADR 0041): one request is
+   reserved atomically across the app and every evaluation run (wait, or daily exhausted)
 4. pacing limiter → adapter → one ModelCall row (provider-reported usage, thought
-   tokens, latency, finish reason, status, error code; never prompt or response text)
+   tokens, latency, finish reason, status, error code; never prompt or response text),
+   and the ledger row completed with the same usage and outcome
 5. returned model version checked against the verified version
 
 Outcomes:
@@ -37,7 +39,7 @@ from dataclasses import dataclass, replace
 from datetime import UTC, datetime, timedelta
 from typing import Any, Literal
 
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session, sessionmaker
 
 from cargomind.adapters.model.base import (
@@ -61,9 +63,10 @@ from cargomind.config import Settings
 from cargomind.db.enums import ModelCallStatus
 from cargomind.db.models import ModelCall, ResponseCache
 from cargomind.logging_config import log_event
-from cargomind.services import quota
+from cargomind.services import quota, usage_ledger
 from cargomind.services.circuit_breaker import CircuitBreaker
 from cargomind.services.ratelimit import RateLimiter
+from cargomind.services.usage_ledger import UsageLedger
 
 logger = logging.getLogger(__name__)
 
@@ -126,15 +129,9 @@ def month_start(now: datetime) -> datetime:
     return now.astimezone(UTC).replace(day=1, hour=0, minute=0, second=0, microsecond=0)
 
 
-def tokens_used_this_month(session: Session, now: datetime) -> int:
-    used = session.scalar(
-        select(
-            func.coalesce(func.sum(ModelCall.input_tokens), 0)
-            + func.coalesce(func.sum(ModelCall.output_tokens), 0)
-            + func.coalesce(func.sum(ModelCall.thought_tokens), 0)
-        ).where(ModelCall.created_at >= month_start(now))
-    )
-    return int(used or 0)
+def tokens_used_this_month(ledger: UsageLedger, now: datetime) -> int:
+    """Tokens of every source this month (ADR 0041: the budget covers app and evaluation)."""
+    return ledger.tokens_between(month_start(now), next_month_start(now))
 
 
 IMAGE_TILE_TOKENS = 258
@@ -219,9 +216,15 @@ class ModelGateway:
         sleep: Callable[[float], None] = time.sleep,
         rng: random.Random | None = None,
         breaker: CircuitBreaker | None = None,
+        ledger: UsageLedger | None = None,
+        source: str = usage_ledger.APP,
     ) -> None:
         self.adapter = adapter
         self.settings = settings
+        #: Shared with every other gateway and evaluation run on this machine (ADR 0041).
+        self.ledger = ledger or UsageLedger(settings.ledger_path)
+        #: `app`, or `evaluation:<run id>`.
+        self.source = source
         self._session_factory = session_factory
         self._limiter = limiter or RateLimiter(settings.model_rate_limit_rps, monotonic, sleep)
         self._now = now
@@ -320,6 +323,14 @@ class ModelGateway:
         call_id = self._record(
             ctx, model, ModelCallStatus.cache_hit, 0, None, None, row.api_model_version
         )
+        self.ledger.record(
+            source=self.source,
+            provider=self.adapter.provider,
+            model=model,
+            status=usage_ledger.CACHE_HIT,
+            now=self._now(),
+            ref=usage_ledger.model_call_ref(call_id),
+        )
         return replace(result, model_call_id=call_id)
 
     def _store(
@@ -359,7 +370,10 @@ class ModelGateway:
         result: ChatResult | None,
         returned_version: str | None = None,
         http_status: int | None = None,
+        reservation: int | None = None,
     ) -> str:
+        """One ModelCall row; with a ledger reservation, also completes that ledger row with
+        the same outcome and usage, linked by the call's ID."""
         version = returned_version or (result.provider_model if result else None) or "unknown"
         with self._session_factory() as session:
             row = ModelCall(
@@ -384,12 +398,23 @@ class ModelGateway:
             )
             session.add(row)
             session.commit()
-            return row.id
+            call_id = row.id
+        if reservation is not None:
+            self.ledger.complete(
+                reservation,
+                status=status.value,
+                now=self._now(),
+                ref=usage_ledger.model_call_ref(call_id),
+                input_tokens=result.input_tokens if result else None,
+                output_tokens=result.output_tokens if result else None,
+                thought_tokens=result.thought_tokens if result else None,
+                http_status=http_status,
+            )
+        return call_id
 
     def _check_budget(self, projected: int) -> None:
         now = self._now()
-        with self._session_factory() as session:
-            used = tokens_used_this_month(session, now)
+        used = tokens_used_this_month(self.ledger, now)
         if used + projected > self.settings.model_monthly_token_budget:
             log_event(
                 logger,
@@ -401,13 +426,21 @@ class ModelGateway:
             )
             raise PauseJob("budget_exhausted", next_month_start(now))
 
-    def _wait_for_quota(self, model: str, estimate: int) -> None:
+    def _reserve(self, model: str, estimate: int) -> int:
+        """Wait until the shared ledger allows one more request, and reserve it."""
+        limits = quota.limits_for(self.settings, model)
         for _ in range(100):
             now = self._now()
-            with self._session_factory() as session:
-                decision = quota.check(session, self.settings, model, estimate, now)
-            if decision.allowed:
-                return
+            decision = self.ledger.reserve(
+                source=self.source,
+                provider=self.adapter.provider,
+                model=model,
+                estimated_input_tokens=estimate,
+                limits=limits,
+                now=now,
+            )
+            if isinstance(decision, usage_ledger.Reservation):
+                return decision.id
             if decision.daily_exhausted:
                 raise _DailyExhausted(decision.reset_at or quota.next_reset(now))
             if decision.wait_seconds <= 0:
@@ -436,10 +469,10 @@ class ModelGateway:
         rate_retries = transient_retries = 0
         while True:
             self._check_budget(estimate + request.max_output_tokens)
-            self._wait_for_quota(model, estimate)
             paused_until = self.breaker.check(model)
             if paused_until is not None:
                 raise PauseJob(MODEL_UNAVAILABLE, paused_until)
+            reservation = self._reserve(model, estimate)
             self._limiter.acquire()
             started = self._monotonic()
             try:
@@ -456,7 +489,17 @@ class ModelGateway:
                     if isinstance(exc, ProviderTimeoutError)
                     else ModelCallStatus.failed
                 )
-                self._record(ctx, model, status, latency, exc.code, None, None, exc.http_status)
+                self._record(
+                    ctx,
+                    model,
+                    status,
+                    latency,
+                    exc.code,
+                    None,
+                    None,
+                    exc.http_status,
+                    reservation=reservation,
+                )
                 if isinstance(exc, DailyQuotaExceededError):
                     raise _DailyExhausted(quota.next_reset(self._now())) from exc
                 if isinstance(exc, RateLimitedError):
@@ -504,6 +547,16 @@ class ModelGateway:
                     )
                     raise PauseJob(MODEL_UNAVAILABLE, resume) from exc
                 raise AttemptFailed(exc.code) from exc
+            except BaseException as exc:
+                # Not a provider answer. A request refused before sending (an evaluation
+                # cap) does not count; anything else may have reached the provider.
+                if getattr(exc, "request_sent", True):
+                    self.ledger.complete(
+                        reservation, status=ModelCallStatus.failed.value, now=self._now()
+                    )
+                else:
+                    self.ledger.cancel(reservation)
+                raise
             latency = int((self._monotonic() - started) * 1000)
             self.breaker.record(model, False)
             returned = result.provider_model
@@ -516,11 +569,19 @@ class ModelGateway:
                     "model_version_changed",
                     result,
                     http_status=200,
+                    reservation=reservation,
                 )
                 log_event(logger, "model_version_changed", logging.ERROR, model=model)
                 raise PauseJob("model_version_changed", None)
             call_id = self._record(
-                ctx, model, ModelCallStatus.succeeded, latency, None, result, http_status=200
+                ctx,
+                model,
+                ModelCallStatus.succeeded,
+                latency,
+                None,
+                result,
+                http_status=200,
+                reservation=reservation,
             )
             result = replace(result, model_id=model, model_call_id=call_id)
             if key is not None:

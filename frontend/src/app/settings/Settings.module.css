@@ -138,6 +138,9 @@
 .facts dt {
   color: var(--text-2);
 }
+.facts dt.indent {
+  padding-left: var(--space-3);
+}
 .facts dd {
   margin: 0;
   text-align: right;

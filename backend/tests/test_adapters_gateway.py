@@ -367,22 +367,16 @@ def test_retry_after_on_final_429_sets_resume_time(gateway_env: Any) -> None:
 
 def test_budget_exhausted_pauses_before_calling(gateway_env: Any) -> None:  # AC-16
     fake = FakeModelAdapter(lambda r: ChatResult("{}", 1, 1))
-    gw, factory, _ = gateway_env(fake, model_monthly_token_budget=1000)
-    with factory() as session:
-        session.add(
-            ModelCall(
-                provider="x",
-                model="m",
-                model_version="v",
-                prompt_version="p",
-                input_tokens=900,
-                output_tokens=0,
-                latency_ms=1,
-                status=ModelCallStatus.succeeded,
-                created_at=datetime(2026, 11, 2, tzinfo=UTC),
-            )
-        )
-        session.commit()
+    gw, _, _ = gateway_env(fake, model_monthly_token_budget=1000)
+    gw.ledger.record(
+        source="app",
+        provider="x",
+        model="m",
+        status="succeeded",
+        now=datetime(2026, 11, 2, tzinfo=UTC),
+        input_tokens=900,
+        output_tokens=0,
+    )
     with pytest.raises(PauseJob) as info:
         gw.chat(_request(), CTX)
     assert info.value.reason == "budget_exhausted"
@@ -392,22 +386,16 @@ def test_budget_exhausted_pauses_before_calling(gateway_env: Any) -> None:  # AC
 
 def test_last_months_usage_does_not_count(gateway_env: Any) -> None:
     fake = FakeModelAdapter(lambda r: ChatResult("{}", 1, 1))
-    gw, factory, _ = gateway_env(fake, model_monthly_token_budget=1000)
-    with factory() as session:
-        session.add(
-            ModelCall(
-                provider="x",
-                model="m",
-                model_version="v",
-                prompt_version="p",
-                input_tokens=10_000,
-                output_tokens=0,
-                latency_ms=1,
-                status=ModelCallStatus.succeeded,
-                created_at=datetime(2026, 10, 31, 23, 59, tzinfo=UTC),
-            )
-        )
-        session.commit()
+    gw, _, _ = gateway_env(fake, model_monthly_token_budget=1000)
+    gw.ledger.record(
+        source="app",
+        provider="x",
+        model="m",
+        status="succeeded",
+        now=datetime(2026, 10, 31, 23, 59, tzinfo=UTC),
+        input_tokens=10_000,
+        output_tokens=0,
+    )
     gw.chat(_request(), CTX)
     assert len(fake.calls) == 1
 

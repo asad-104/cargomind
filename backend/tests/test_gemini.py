@@ -8,9 +8,11 @@ from __future__ import annotations
 import base64
 import json
 import math
+import os
 import random
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 from typing import Any
 
 import httpx
@@ -48,6 +50,7 @@ from cargomind.services.model_gateway import (
     PauseJob,
 )
 from cargomind.services.ratelimit import RateLimiter
+from cargomind.services.usage_ledger import UsageLedger
 from tests.conftest import SettingsFactory
 
 pytestmark = pytest.mark.unit
@@ -549,31 +552,31 @@ def _rows(factory: Any) -> list[ModelCall]:
         return list(session.query(ModelCall).order_by(ModelCall.created_at).all())
 
 
+def _ledger() -> UsageLedger:
+    """The test's shared usage ledger (conftest sets USAGE_LEDGER_PATH per test)."""
+    return UsageLedger(Path(os.environ["USAGE_LEDGER_PATH"]))
+
+
 def _add_calls(
     factory: Any,
     model: str,
     n: int,
     at: datetime,
     status: ModelCallStatus = ModelCallStatus.succeeded,
+    source: str = "app",
 ) -> None:
-    with factory() as session:
-        session.add_all(
-            [
-                ModelCall(
-                    provider="fake",
-                    model=model,
-                    model_version="v",
-                    prompt_version="p",
-                    input_tokens=10,
-                    output_tokens=1,
-                    latency_ms=1,
-                    status=status,
-                    created_at=at,
-                )
-                for _ in range(n)
-            ]
+    """Calls already in the shared usage ledger (ADR 0041), e.g. from before a restart."""
+    ledger = _ledger()
+    for _ in range(n):
+        ledger.record(
+            source=source,
+            provider="fake",
+            model=model,
+            status=status.value,
+            now=at,
+            input_tokens=10,
+            output_tokens=1,
         )
-        session.commit()
 
 
 def test_records_model_version_thought_tokens_and_finish(gw: Any) -> None:
@@ -775,8 +778,7 @@ def test_cache_hit_sends_nothing_and_uses_no_quota(gw: Any) -> None:  # AC-79
     assert len(fake.calls) == 1 and second.cache_hit and second.content == first.content
     statuses = [r.status for r in _rows(factory)]
     assert statuses == [ModelCallStatus.succeeded, ModelCallStatus.cache_hit]
-    with factory() as session:
-        used = quota.usage_for(session, PRIMARY, clock.now)
+    used = gateway.ledger.usage(PRIMARY, clock.now)
     assert (used.requests_today, used.cache_hits_today) == (1, 1)
     third = gateway.chat(_request(), _ctx(document_sha256="e" * 64, attempt=2))
     assert not third.cache_hit and len(fake.calls) == 2  # the attempt is part of the key

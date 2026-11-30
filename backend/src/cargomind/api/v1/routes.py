@@ -321,8 +321,8 @@ def list_exceptions(
 
 @router.get("/usage", response_model=schemas.UsageOut, tags=["usage"])
 def get_usage(session: SessionDep, container: ContainerDep) -> dict[str, Any]:
-    data = reads.usage(session, container.settings.model_monthly_token_budget)
-    data["models_today"] = reads.models_today(session, container.settings)
+    data = reads.usage(container.ledger, container.settings.model_monthly_token_budget)
+    data["models_today"] = reads.models_today(session, container.ledger, container.settings)
     return data
 
 

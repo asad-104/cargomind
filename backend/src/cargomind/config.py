@@ -45,6 +45,10 @@ class Settings(BaseSettings):
     # --- Storage ---
     data_dir: Path = Path("data")
     database_url: str = "sqlite:///data/cargomind.db"
+    #: Shared usage ledger (ADR 0041), written by the app and every evaluation run. Unset:
+    #: `<data_dir>/usage-ledger.db`. Evaluation workspaces pass the base value explicitly,
+    #: so their own data directories never split the ledger.
+    usage_ledger_path: Path | None = None
 
     # --- Upload limits (ADR 0016; configurable defaults) ---
     max_upload_bytes: int = Field(default=20 * 1024 * 1024, gt=0)
@@ -248,6 +252,10 @@ class Settings(BaseSettings):
     @property
     def backups_dir(self) -> Path:
         return self.data_dir / "backups"
+
+    @property
+    def ledger_path(self) -> Path:
+        return self.usage_ledger_path or self.data_dir / "usage-ledger.db"
 
     def secret_values(self) -> list[str]:
         """Secret strings that must never appear in logs or responses."""

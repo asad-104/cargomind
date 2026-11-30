@@ -73,6 +73,7 @@ from cargomind.services.model_gateway import (
 )
 from cargomind.services.processing import PipelineHandler, _Doc
 from cargomind.services.results import FlatValue, Provenance, flatten
+from cargomind.services.usage_ledger import UsageLedger, evaluation_source
 from cargomind.services.versions import PIPELINE_VERSION
 from eval import guard, prompts
 from eval.keys import RULE_TO_KEY, Key
@@ -218,12 +219,16 @@ class ArmContext:
 
     def gateway(self, ws: Workspace) -> ModelGateway:
         assert self.adapter is not None  # noqa: S101
+        # One shared usage ledger with the app (ADR 0041): this run's calls count against the
+        # same per-model quota, labelled with the run ID.
         return ModelGateway(
             self.adapter,
             ws.settings,
             ws.container.session_factory,
             now=self.now,
             breaker=self.breaker,
+            ledger=UsageLedger(self.settings.ledger_path),
+            source=evaluation_source(self.run_dir.name),
         )
 
     def arm_dir(self, arm: str) -> Path:
@@ -238,6 +243,8 @@ class ArmContext:
                 "data_dir": root / "data",
                 "database_url": f"sqlite:///{root / 'eval.db'}",
                 "worker_enabled": False,
+                # The base ledger, not one inside the arm's data directory (ADR 0041).
+                "usage_ledger_path": self.settings.ledger_path,
                 **overrides,
             }
         )

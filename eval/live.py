@@ -23,7 +23,10 @@ from cargomind.services.model_gateway import estimate_input_tokens
 
 class CapReachedError(Exception):
     """The next request would exceed an approved cap; arms that need this model stop
-    (resumable)."""
+    (resumable). Raised before anything is sent, so the shared usage ledger cancels the
+    reservation instead of counting it (ADR 0041)."""
+
+    request_sent = False
 
     def __init__(self, model: str, message: str) -> None:
         super().__init__(message)

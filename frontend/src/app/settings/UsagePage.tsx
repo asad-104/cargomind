@@ -1,7 +1,8 @@
 import { BarChart3 } from "lucide-react";
+import { Fragment } from "react";
 import { errorCode } from "../../api/client";
 import { useUsage } from "../../api/queries";
-import type { ModelUsage } from "../../api/types";
+import type { ModelUsage, UsageSource } from "../../api/types";
 import { EmptyState } from "../../components/EmptyState/EmptyState";
 import { ErrorState } from "../../components/ErrorState/ErrorState";
 import { Skeleton } from "../../components/Skeleton/Skeleton";
@@ -48,6 +49,12 @@ function Meter({ label, used, limit }: { label: string; used: number; limit: num
   );
 }
 
+/** "12 app · 30 evaluation": the shared ledger's split of a count (ADR 0041). */
+function bySource(counts: Partial<Record<UsageSource, number>> | undefined): string | null {
+  if (!counts) return null;
+  return `${num(counts.app ?? 0)} app · ${num(counts.evaluation ?? 0)} evaluation`;
+}
+
 function ModelCard({ m }: { m: ModelUsage }) {
   return (
     <section className={styles.group} aria-label={`${m.model} usage today`}>
@@ -67,6 +74,12 @@ function ModelCard({ m }: { m: ModelUsage }) {
         limit={m.input_tokens_per_minute_limit}
       />
       <dl className={styles.facts}>
+        {m.requests_today_by_source ? (
+          <>
+            <dt>Requests today by source</dt>
+            <dd>{bySource(m.requests_today_by_source)}</dd>
+          </>
+        ) : null}
         <dt>Input tokens today</dt>
         <dd>{num(m.input_tokens_today)}</dd>
         <dt>Output tokens today</dt>
@@ -83,10 +96,10 @@ function ModelCard({ m }: { m: ModelUsage }) {
 }
 
 /**
- * Model usage by this app (AC-76): today's calls per model against the configured free-tier
- * limits, and this month's tokens against the monthly budget. Every number is a count of
- * this app's recorded model calls; evaluation runs keep their own records and are not
- * counted here.
+ * Model usage (AC-76): today's calls per model against the configured free-tier limits, and
+ * this month's tokens against the monthly budget. Every number comes from the shared usage
+ * ledger (ADR 0041), which the app and every evaluation run write, so the limits shown are
+ * the ones both actually share; each total is split into app and evaluation.
  */
 export function UsagePage() {
   const usage = useUsage();
@@ -96,7 +109,7 @@ export function UsagePage() {
       title="Usage"
       subtitle={
         <span className={styles.subtitle}>
-          Calls made by this app — evaluation runs are not counted
+          Calls made by this app and by evaluation runs, from one shared record
         </span>
       }
     >
@@ -149,6 +162,34 @@ export function UsagePage() {
                 <dd>{num(u.budget_remaining)} tokens</dd>
               </dl>
             </section>
+            {u.by_source ? (
+              <>
+                <h2 className={styles.sectionTitle}>This month by source</h2>
+                <section className={styles.group} aria-label="This month by source">
+                  <dl className={styles.facts}>
+                    {(["app", "evaluation"] as const).map((k) => {
+                      const t = u.by_source?.[k];
+                      return (
+                        <Fragment key={k}>
+                          <dt>{k === "app" ? "This app" : "Evaluation runs"}</dt>
+                          <dd>
+                            {num(t?.requests ?? 0)} requests · {num(t?.total_tokens ?? 0)} tokens
+                          </dd>
+                        </Fragment>
+                      );
+                    })}
+                    {(u.evaluation_runs ?? []).map((r) => (
+                      <Fragment key={r.run_id}>
+                        <dt className={styles.indent}>Run {r.run_id}</dt>
+                        <dd>
+                          {num(r.requests)} requests · {num(r.input_tokens)} input tokens
+                        </dd>
+                      </Fragment>
+                    ))}
+                  </dl>
+                </section>
+              </>
+            ) : null}
           </>
         )}
       </div>

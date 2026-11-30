@@ -36,6 +36,13 @@ def alembic_config(db_path: Path) -> Config:
     return cfg
 
 
+@pytest.fixture(autouse=True)
+def _isolated_usage_ledger(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Every test gets its own usage ledger (ADR 0041); the real data/usage-ledger.db is
+    never written by a test."""
+    monkeypatch.setenv("USAGE_LEDGER_PATH", str(tmp_path / "usage-ledger.db"))
+
+
 @pytest.fixture(scope="session")
 def template_db(tmp_path_factory: pytest.TempPathFactory) -> Path:
     path = tmp_path_factory.mktemp("template") / "template.db"

@@ -8,7 +8,7 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
-from sqlalchemy import inspect
+from sqlalchemy import inspect, select
 
 import cargomind
 from cargomind.adapters.model.base import ModelAdapter, ModelError
@@ -25,10 +25,11 @@ from cargomind.api.middleware import (
 )
 from cargomind.api.v1.routes import router
 from cargomind.config import Settings, get_settings
+from cargomind.db.models import ModelCall
 from cargomind.db.session import make_engine, make_session_factory
 from cargomind.db.types import utcnow
 from cargomind.logging_config import configure_logging, log_event
-from cargomind.services import model_versions, queue
+from cargomind.services import model_versions, queue, usage_ledger
 from cargomind.services.container import Container, WorkerStatus
 from cargomind.services.job_outcomes import Handler
 from cargomind.services.model_gateway import ModelGateway, tokens_used_this_month
@@ -94,7 +95,9 @@ def build_gateway(container: Container, adapter: ModelAdapter | None) -> ModelGa
     adapter = adapter or build_adapter(container.settings)
     if adapter is None:
         return None
-    return ModelGateway(adapter, container.settings, container.session_factory)
+    return ModelGateway(
+        adapter, container.settings, container.session_factory, ledger=container.ledger
+    )
 
 
 def create_app(
@@ -132,6 +135,13 @@ def create_app(
             await asyncio.to_thread(check_listed_versions, gateway, settings)
             container.model_status = model_versions.status_table(settings, gateway.blocked)
         with container.session() as session:
+            # This app's calls made before the shared ledger existed (ADR 0041), once.
+            since = utcnow() - usage_ledger.IMPORT_WINDOW
+            usage_ledger.import_model_calls(
+                container.ledger,
+                list(session.scalars(select(ModelCall).where(ModelCall.created_at >= since))),
+                since,
+            )
             reset = queue.reset_stale_running(session)
             requeued: list[str] = []
             if gateway is not None:
@@ -141,7 +151,10 @@ def create_app(
                 if not gateway.blocked:
                     requeued += queue.requeue_paused(session, "model_version_changed")
                     requeued += queue.requeue_paused(session, "model_version_unverified")
-                if tokens_used_this_month(session, utcnow()) < settings.model_monthly_token_budget:
+                if (
+                    tokens_used_this_month(container.ledger, utcnow())
+                    < settings.model_monthly_token_budget
+                ):
                     requeued += queue.requeue_paused(session, "budget_exhausted")
             if pipeline.ocr.available():
                 requeued += queue.requeue_paused(session, OCR_UNAVAILABLE)
