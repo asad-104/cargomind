@@ -1,5 +1,5 @@
 import { Check, Pencil } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { ApiError, errorCode } from "../../api/client";
 import { useFieldHistory, useReviewField } from "../../api/queries";
@@ -11,6 +11,7 @@ import type {
   ValidationResult,
 } from "../../api/types";
 import { Button } from "../../components/Button/Button";
+import { fieldDomId } from "./FieldsPane";
 import { Select } from "../../components/Select/Select";
 import { Skeleton } from "../../components/Skeleton/Skeleton";
 import { StatusBadge } from "../../components/StatusBadge/StatusBadge";
@@ -161,6 +162,12 @@ export function FieldInspector({
   const [who, setWho] = useState(reviewer);
   const [note, setNote] = useState("");
   const [value, setValue] = useState(field.value ?? "");
+  // E (or the Correct button) opens the editor with focus in its value input, so a keyboard
+  // user types straight away instead of tabbing across from the field list.
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (editing) root.current?.querySelector<HTMLElement>("[data-autofocus]")?.focus();
+  }, [editing]);
   const history = useFieldHistory(field.id);
   const review = useReviewField(field.document_id, shipmentId);
   const kind = fieldKind(field.field_path);
@@ -176,6 +183,14 @@ export function FieldInspector({
     review.error instanceof ApiError && review.error.status === 422
       ? `This value can't be read without guessing. ${review.error.message}`
       : undefined;
+
+  // The editor's buttons disappear when it closes: focus goes back to the field's row in the
+  // list, never to <body> (keyboard users keep their place).
+  const returnFocus = () => {
+    if (root.current?.contains(document.activeElement)) {
+      document.getElementById(fieldDomId(field.id))?.focus();
+    }
+  };
 
   const submit = (action: "confirm" | "correct") => {
     const name = (who || reviewer).trim();
@@ -193,6 +208,7 @@ export function FieldInspector({
       },
       {
         onSuccess: () => {
+          returnFocus();
           toast.show({
             tone: "success",
             title: action === "confirm" ? "Value confirmed" : "Correction saved",
@@ -218,7 +234,7 @@ export function FieldInspector({
   const located = evidence?.occurrences.length ?? 0;
 
   return (
-    <div className={styles.inspector} data-testid="field-inspector">
+    <div ref={root} className={styles.inspector} data-testid="field-inspector">
       <header className={styles.inspHead}>
         <span className={styles.inspLabel}>{fieldLabel(field.field_path)}</span>
         <span className={styles.inspValue}>{field.value ?? "Not stated"}</span>
@@ -435,6 +451,7 @@ export function FieldInspector({
               <Button
                 variant="secondary"
                 onClick={() => {
+                  returnFocus();
                   onEditing(false);
                   review.reset();
                 }}

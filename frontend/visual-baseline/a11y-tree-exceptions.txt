@@ -1,0 +1,156 @@
+- tabpanel "Exceptions 14":
+  - radiogroup "Status":
+    - radio "Active 14" [checked]
+    - radio "Open 14"
+    - radio "In review 0"
+    - radio "Closed 0"
+    - radio "All 14"
+  - text: Severity
+  - combobox "Severity":
+    - option "All severities" [selected]
+    - option "Critical (0)"
+    - option "High (0)"
+    - option "Medium (4)"
+    - option "Low (10)"
+  - grid "Exceptions in this shipment":
+    - rowgroup:
+      - row "Severity Field · type Documents Status Age":
+        - columnheader "Severity"
+        - columnheader "Field · type"
+        - columnheader "Documents"
+        - columnheader "Status"
+        - columnheader "Age"
+    - rowgroup:
+      - row "Medium Destination (discharge) Mismatch doc1.pdf, doc6.pdf Condition no longer present — review to resolve Open <time>":
+        - gridcell "Medium"
+        - gridcell "Destination (discharge) Mismatch"
+        - gridcell "doc1.pdf, doc6.pdf"
+        - gridcell "Condition no longer present — review to resolve Open"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Medium Destination (discharge) Mismatch doc4.pdf, doc6.pdf Condition no longer present — review to resolve Open <time>":
+        - gridcell "Medium"
+        - gridcell "Destination (discharge) Mismatch"
+        - gridcell "doc4.pdf, doc6.pdf"
+        - gridcell "Condition no longer present — review to resolve Open"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Medium Destination (discharge) Mismatch doc2.pdf, doc6.pdf Condition no longer present — review to resolve Open <time>":
+        - gridcell "Medium"
+        - gridcell "Destination (discharge) Mismatch"
+        - gridcell "doc2.pdf, doc6.pdf"
+        - gridcell "Condition no longer present — review to resolve Open"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Medium Destination (discharge) Mismatch doc3.pdf, doc6.pdf Condition no longer present — review to resolve Open <time>":
+        - gridcell "Medium"
+        - gridcell "Destination (discharge) Mismatch"
+        - gridcell "doc3.pdf, doc6.pdf"
+        - gridcell "Condition no longer present — review to resolve Open"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Low Gross weight Needs review doc1.pdf, doc3.pdf Open <time>":
+        - gridcell "Low"
+        - gridcell "Gross weight Needs review"
+        - gridcell "doc1.pdf, doc3.pdf"
+        - gridcell "Open"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Low Net weight Needs review doc1.pdf, doc3.pdf Open <time>":
+        - gridcell "Low"
+        - gridcell "Net weight Needs review"
+        - gridcell "doc1.pdf, doc3.pdf"
+        - gridcell "Open"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Low Consignee Needs review doc1.pdf, doc3.pdf Open <time>":
+        - gridcell "Low"
+        - gridcell "Consignee Needs review"
+        - gridcell "doc1.pdf, doc3.pdf"
+        - gridcell "Open"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Low Consignee Needs review doc2.pdf, doc3.pdf Open <time>":
+        - gridcell "Low"
+        - gridcell "Consignee Needs review"
+        - gridcell "doc2.pdf, doc3.pdf"
+        - gridcell "Open"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Low Gross weight Needs review doc1.pdf, doc4.pdf Open <time>":
+        - gridcell "Low"
+        - gridcell "Gross weight Needs review"
+        - gridcell "doc1.pdf, doc4.pdf"
+        - gridcell "Open"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Low Net weight Needs review doc3.pdf, doc4.pdf Open <time>":
+        - gridcell "Low"
+        - gridcell "Net weight Needs review"
+        - gridcell "doc3.pdf, doc4.pdf"
+        - gridcell "Open"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Low Consignee Needs review doc3.pdf, doc4.pdf Open <time>":
+        - gridcell "Low"
+        - gridcell "Consignee Needs review"
+        - gridcell "doc3.pdf, doc4.pdf"
+        - gridcell "Open"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Low Consignee Needs review doc3.pdf, doc5.pdf Open <time>":
+        - gridcell "Low"
+        - gridcell "Consignee Needs review"
+        - gridcell "doc3.pdf, doc5.pdf"
+        - gridcell "Open"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Low Consignee Needs review doc3.pdf, doc6.pdf Open <time>":
+        - gridcell "Low"
+        - gridcell "Consignee Needs review"
+        - gridcell "doc3.pdf, doc6.pdf"
+        - gridcell "Open"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Low Destination (discharge) AI proposal doc6.pdf Open <time>":
+        - gridcell "Low"
+        - gridcell "Destination (discharge) AI proposal"
+        - gridcell "doc6.pdf"
+        - gridcell "Open"
+        - gridcell "<time>":
+          - time: <time>
+--- inspector
+- complementary "Exception":
+  - separator "Resize inspector"
+  - heading "Exception" [level=2]
+  - button "Close inspector"
+  - text: "Mismatch: Destination (discharge) Medium Open Mismatch"
+  - note:
+    - strong: Condition no longer present — review to resolve.
+    - text: A later run no longer shows this problem. It stays open until a person closes it.
+  - heading "Description" [level=3]
+  - paragraph: "different after normalization (values: 'Antwerp, Belgium' vs 'Ningbo')"
+  - heading "Evidence" [level=3]
+  - text: "Match equal after normalization doc1.pdf · page 1 Antwerp, Belgium Validated Normalized: antwerp belgium Port of Discharge: Antwerp, Belgium Found exactly as written on the page."
+  - link "Inspect doc1.pdf":
+    - /url: /shipments/6f30f181fb92428b97802f7a65761da8/documents/02688b7660394c45b635cd367433953d?field=f83b3ca124a240c0b334a8d4be626f81
+    - text: Inspect
+  - text: "doc6.pdf · page 1 Port Antwerp, Belgium Human-confirmed Normalized: ningbo AI read: Ningbo Ningbo 78211 Containers MAEU1182571 Found exactly as written on the page."
+  - link "Inspect doc6.pdf":
+    - /url: /shipments/6f30f181fb92428b97802f7a65761da8/documents/06b0a54e91d149808c1a11b176e61d0f?field=f787e3827b6b4c49a4f6ca4aa9d72569
+    - text: Inspect
+  - heading "Review" [level=3]
+  - text: Your name (reviewer)
+  - textbox "Your name (reviewer)"
+  - text: Recorded with every action. Kept in this browser.
+  - button "Start review" [disabled]
+  - paragraph: An open exception is started (In review) before it is resolved or dismissed. Nothing is resolved automatically.
+  - paragraph: S Start review R Resolve D Dismiss
+  - heading "History" [level=3]
+  - list:
+    - listitem:
+      - text: Created by the pipeline
+      - time: <date>
+    - listitem:
+      - text: Condition no longer present (a later run)
+      - time: <date>

@@ -125,7 +125,7 @@ for (const theme of THEMES) {
     await expect(inspector(page).getByText("Mismatch").first()).toBeVisible();
     await expect(
       inspector(page)
-        .getByRole("link", { name: /^Open .* in Inspection$/ })
+        .getByRole("link", { name: /^Inspect .+/ })
         .first(),
     ).toBeVisible();
     await settled(page);
@@ -150,7 +150,7 @@ test("reconciliation: keyboard moves the selection; Open in Inspection lands wit
   // The URL keeps the selection, so a reload or a shared link opens the same row.
   expect(new URL(page.url()).searchParams.get("field")).toBeTruthy();
   await inspector(page)
-    .getByRole("link", { name: /^Open .* in Inspection$/ })
+    .getByRole("link", { name: /^Inspect .+/ })
     .first()
     .click();
   await expect(page).toHaveURL(/\/documents\/[0-9a-f]+\?field=/);

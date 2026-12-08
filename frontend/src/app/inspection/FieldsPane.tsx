@@ -105,7 +105,7 @@ function FieldRow({
           type="button"
           tabIndex={-1}
           className={styles.expand}
-          aria-label={open ? "Hide raw and normalized values" : "Show raw and normalized values"}
+          aria-label={`${open ? "Hide" : "Show"} raw and normalized values: ${fieldLabel(field.field_path)}`}
           aria-expanded={open}
           onClick={() => {
             setOpen((o) => !o);
@@ -132,11 +132,19 @@ function FieldRow({
   );
 }
 
+/** "unit_price" → "Unit price": sentence case like every other header. */
+const humanizeColumn = (c: string) => {
+  const words = c.replace(/_/g, " ");
+  return words.charAt(0).toUpperCase() + words.slice(1);
+};
 const COLUMN_LABELS: Record<string, string> = {
   description: "Description",
   quantity: "Quantity",
   unit_price: "Unit price",
   line_total: "Line total",
+  gross_weight: "Gross weight",
+  net_weight: "Net weight",
+  package_count: "Packages",
 };
 
 /**
@@ -202,7 +210,7 @@ export function FieldsPane({
           <>
             {grouped.groups.map((g) => (
               <div key={g.id} className={styles.group} role="group" aria-label={g.title}>
-                <h3 className={styles.groupTitle}>{g.title}</h3>
+                <h2 className={styles.groupTitle}>{g.title}</h2>
                 {g.fields.map((f) => (
                   <FieldRow
                     key={f.id}
@@ -216,7 +224,7 @@ export function FieldsPane({
             ))}
             {grouped.lines.rows.length ? (
               <div className={styles.group} role="group" aria-label="Line items">
-                <h3 className={styles.groupTitle}>Line items</h3>
+                <h2 className={styles.groupTitle}>Line items</h2>
                 <table className={styles.lines}>
                   <thead>
                     <tr>
@@ -226,7 +234,7 @@ export function FieldsPane({
                           key={c}
                           className={c === "description" ? undefined : styles.numericHead}
                         >
-                          {COLUMN_LABELS[c] ?? c.replace(/_/g, " ")}
+                          {COLUMN_LABELS[c] ?? humanizeColumn(c)}
                         </th>
                       ))}
                     </tr>

@@ -315,6 +315,11 @@
 .approvalLine {
   color: var(--text-2);
 }
+.approvalLine:focus-visible {
+  border-radius: var(--radius-xs);
+  outline: var(--line-2) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
 .approvalLine[data-tone="removed"] {
   color: var(--status-review-ink);
 }

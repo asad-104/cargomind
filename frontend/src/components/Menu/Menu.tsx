@@ -144,6 +144,9 @@ export function Menu({
               onClick={(e) => {
                 e.stopPropagation();
                 setOpen(false);
+                // The menu item is about to disappear: focus goes back to the menu button
+                // (as on Escape), never to <body>.
+                button.current?.focus();
                 item.onSelect();
               }}
             >

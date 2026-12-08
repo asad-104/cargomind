@@ -47,6 +47,7 @@ export function ExportMenu({ shipmentId, disabled }: { shipmentId: string; disab
   const [busy, setBusy] = useState(false);
 
   const run = async (format: "json" | "csv") => {
+    if (busy) return; // one export at a time
     setBusy(true);
     try {
       const file = await download(`/shipments/${shipmentId}/export?format=${format}`);
@@ -95,7 +96,8 @@ export function ExportMenu({ shipmentId, disabled }: { shipmentId: string; disab
         label="Export"
         text="Export"
         icon={<Download />}
-        disabled={disabled || busy}
+        // Not disabled while busy: disabling the focused button would drop keyboard focus.
+        disabled={disabled}
         items={[
           {
             label: `JSON (${EXPORT_SCHEMA_VERSION})`,

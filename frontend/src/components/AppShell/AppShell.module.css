@@ -309,8 +309,46 @@
   box-shadow: inset calc(-1 * var(--line-2)) 0 0 var(--focus);
 }
 
+/* Narrow: the word is hidden visually but still names the button (no aria-label: axe
+   label-content-name-mismatch counts the visible keycaps). */
 @container shell (width < 40rem) {
   .searchLabel {
-    display: none;
+    position: absolute;
+    width: var(--line-1);
+    height: var(--line-1);
+    margin: calc(-1 * var(--line-1));
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
+}
+/* On the selection pill the secondary grey falls under 4.5:1 (axe, 5c-2): primary text. */
+.link[aria-current="page"] .count {
+  color: var(--text-1);
+}
+/* Skip link: off-screen until focused, then slides in at the top left (transform only). */
+.skipLink {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: var(--z-tooltip);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--text-13);
+  line-height: var(--leading-13);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  transform: translateY(calc(-100% - var(--space-4)));
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+.skipLink:focus-visible {
+  transform: none;
+  outline: var(--line-2) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+/* Focus moved here by the skip link: no ring around the whole content area. */
+.scroller:focus {
+  outline: none;
 }

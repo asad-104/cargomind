@@ -1,0 +1,192 @@
+- main:
+  - region "Document pages":
+    - text: Page 1 of 1
+    - button "Previous page" [disabled]
+    - button "Next page" [disabled]
+    - radiogroup "Zoom":
+      - radio "Fit" [checked]
+      - radio "100%"
+      - radio "200%"
+    - button "Quick Look (Space)"
+    - navigation "Pages":
+      - button "Page 1": "1"
+    - region "doc3.pdf, page images. Press Space for Quick Look.":
+      - img "Page 1 of doc3.pdf"
+  - separator "Resize the document pane"
+  - region "Extracted fields":
+    - link "dev-08":
+      - /url: /shipments/6f30f181fb92428b97802f7a65761da8
+    - heading "doc3.pdf" [level=1]
+    - text: Packing list Processed Synthetic example
+    - group "Document":
+      - heading "Document" [level=2]
+      - button "Invoice number Validated INV-2026-5197 Matches"
+      - 'button "Show raw and normalized values: Invoice number"'
+      - button "Packing list number AI-extracted PL-5461"
+      - 'button "Show raw and normalized values: Packing list number"'
+      - button "PO number Validated PO-88214 Matches"
+      - 'button "Show raw and normalized values: PO number"'
+    - group "Parties":
+      - heading "Parties" [level=2]
+      - button "Shipper Validated Quayside Engineering Pte Ltd Matches"
+      - 'button "Show raw and normalized values: Shipper"'
+      - button "Shipper address Uncertain 272 Dock Road Busan 36850"
+      - 'button "Show raw and normalized values: Shipper address"'
+      - button "Consignee Uncertain Fairhaven Hardware Inc Needs review"
+      - 'button "Show raw and normalized values: Consignee"'
+      - button "Consignee address Uncertain 418 Mill Street Ningbo 78211"
+      - 'button "Show raw and normalized values: Consignee address"'
+    - group "Places":
+      - heading "Places" [level=2]
+      - button "Origin (loading) Validated Gdansk, Poland Matches"
+      - 'button "Show raw and normalized values: Origin (loading)"'
+      - button "Destination (discharge) Validated Antwerp, Belgium Matches"
+      - 'button "Show raw and normalized values: Destination (discharge)"'
+    - group "Totals and weights":
+      - heading "Totals and weights" [level=2]
+      - button "Total quantity Validated 7,059 Matches"
+      - 'button "Show raw and normalized values: Total quantity"'
+      - button "Packages Validated 353 Matches"
+      - 'button "Show raw and normalized values: Packages"'
+      - button "Gross weight AI-extracted 14,579.3 kg Needs review"
+      - 'button "Show raw and normalized values: Gross weight"'
+      - button "Net weight Uncertain 14,014.0 kg Needs review"
+      - 'button "Show raw and normalized values: Net weight"'
+    - group "Containers":
+      - heading "Containers" [level=2]
+      - button "Container 1 Validated MAEU1182571 Rules passed Matches"
+      - 'button "Show raw and normalized values: Container 1"'
+    - group "Line items":
+      - heading "Line items" [level=2]
+      - table:
+        - rowgroup:
+          - row "# Description Quantity Gross weight Net weight Packages":
+            - columnheader "#"
+            - columnheader "Description"
+            - columnheader "Quantity"
+            - columnheader "Gross weight"
+            - columnheader "Net weight"
+            - columnheader "Packages"
+        - rowgroup:
+          - row "1 Glass jar 500 ml 442 1,057.9 kg 972.4 kg 45":
+            - cell "1"
+            - cell "Glass jar 500 ml":
+              - button "Glass jar 500 ml"
+            - cell "442":
+              - button "442"
+            - cell "1,057.9 kg":
+              - button "1,057.9 kg"
+            - cell "972.4 kg":
+              - button "972.4 kg"
+            - cell "45":
+              - button "45"
+          - row "2 Aluminium profile 2 m 888 2,016.4 kg 1,971.4 kg 18":
+            - cell "2"
+            - cell "Aluminium profile 2 m":
+              - button "Aluminium profile 2 m"
+            - cell "888":
+              - button "888"
+            - cell "2,016.4 kg":
+              - button "2,016.4 kg"
+            - cell "1,971.4 kg":
+              - button "1,971.4 kg"
+            - cell "18":
+              - button "18"
+          - row "3 Garden hose 15 m 184 644.4 kg 616.4 kg 10":
+            - cell "3"
+            - cell "Garden hose 15 m":
+              - button "Garden hose 15 m"
+            - cell "184":
+              - button "184"
+            - cell "644.4 kg":
+              - button "644.4 kg"
+            - cell "616.4 kg":
+              - button "616.4 kg"
+            - cell "10":
+              - button "10"
+          - row "4 Nylon rope 12 mm 1,191 3,436.2 kg 3,418.2 kg 12":
+            - cell "4"
+            - cell "Nylon rope 12 mm":
+              - button "Nylon rope 12 mm"
+            - cell "1,191":
+              - button "1,191"
+            - cell "3,436.2 kg":
+              - button "3,436.2 kg"
+            - cell "3,418.2 kg":
+              - button "3,418.2 kg"
+            - cell "12":
+              - button "12"
+          - row "5 Stainless sink 50 cm 659 1,461.0 kg 1,449.8 kg 14":
+            - cell "5"
+            - cell "Stainless sink 50 cm":
+              - button "Stainless sink 50 cm"
+            - cell "659":
+              - button "659"
+            - cell "1,461.0 kg":
+              - button "1,461.0 kg"
+            - cell "1,449.8 kg":
+              - button "1,449.8 kg"
+            - cell "14":
+              - button "14"
+          - row "6 Plastic crate 40 L 1,327 445.2 kg 305.2 kg 56":
+            - cell "6"
+            - cell "Plastic crate 40 L":
+              - button "Plastic crate 40 L"
+            - cell "1,327":
+              - button "1,327"
+            - cell "445.2 kg":
+              - button "445.2 kg"
+            - cell "305.2 kg":
+              - button "305.2 kg"
+            - cell "56":
+              - button "56"
+          - row "7 Solar cell 5 W 2,368 5,518.2 kg 5,280.6 kg 198":
+            - cell "7"
+            - cell "Solar cell 5 W":
+              - button "Solar cell 5 W"
+            - cell "2,368":
+              - button "2,368"
+            - cell "5,518.2 kg":
+              - button "5,518.2 kg"
+            - cell "5,280.6 kg":
+              - button "5,280.6 kg"
+            - cell "198":
+              - button "198"
+      - paragraph: "Cell outlines show the value kind: dashed AI-extracted, solid validated, dotted uncertain, filled human-confirmed. Select a cell for its evidence."
+--- inspector
+- text: Invoice number INV-2026-5197 Validated
+- heading "Evidence" [level=3]
+- blockquote: INV-2026-5197
+- paragraph: Page 1 · OCR (Tesseract)
+- text: Excerpt verified Found exactly as written on the page.
+- paragraph: Highlighted on page 1 (OCR word boxes).
+- heading "Provenance" [level=3]
+- term: Provider
+- definition: gemini
+- term: Model
+- definition: gemini-3.5-flash-lite
+- term: Model version
+- definition: gemini-3.5-flash-lite
+- term: Prompt
+- definition: extract-image-v2
+- term: Pipeline
+- definition: p4b:extract-v2:schema-v2
+- term: Schema
+- definition: Valid on the first attempt
+- heading "Validation" [level=3]
+- paragraph: No deterministic rule reads this field.
+- heading "Across documents" [level=3]
+- list:
+  - listitem:
+    - text: "Matches doc4.pdf:"
+    - strong: INV-2026-5197
+    - text: equal after normalization
+- heading "Review history" [level=3]
+- paragraph: Not reviewed yet.
+- heading "Review" [level=3]
+- text: Your name (reviewer)
+- textbox "Your name (reviewer)"
+- text: Required for review actions. Kept in this browser; not verified. Note (optional)
+- textbox "Note (optional)"
+- button "Correct (E)"
+- button "Confirm (C)" [disabled]

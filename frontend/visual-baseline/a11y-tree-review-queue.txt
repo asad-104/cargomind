@@ -1,0 +1,667 @@
+- main:
+  - heading "Review queue" [level=1]
+  - text: 81 items need a person, most urgent first
+  - radiogroup "Show":
+    - radio "All 81" [checked]
+    - radio "Page not read 1"
+    - radio "AI proposal 1"
+    - radio "Needs review 26"
+    - radio "Uncertain value 53"
+  - grid "Review queue":
+    - rowgroup:
+      - row "Needs Field or page Document Shipment Severity Age":
+        - columnheader "Needs"
+        - columnheader "Field or page"
+        - columnheader "Document"
+        - columnheader "Shipment"
+        - columnheader "Severity"
+        - columnheader "Age"
+    - rowgroup:
+      - 'row "Page not read Page 1 page attempt budget exhausted (3); last error: invalid_json: invalid JSON doc2.pdf · p. 1 dev-15 Medium <time>"':
+        - gridcell "Page not read"
+        - 'gridcell "Page 1 page attempt budget exhausted (3); last error: invalid_json: invalid JSON"'
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-15"
+        - gridcell "Medium"
+        - gridcell "<time>":
+          - time: <time>
+      - 'row "AI proposal Destination (discharge) AI proposal differs from a human-confirmed value: destination doc6.pdf · p. 1 dev-08 Low <time>"':
+        - gridcell "AI proposal"
+        - 'gridcell "Destination (discharge) AI proposal differs from a human-confirmed value: destination"'
+        - gridcell "doc6.pdf · p. 1"
+        - gridcell "dev-08"
+        - gridcell "Low"
+        - gridcell "<time>":
+          - time: <time>
+      - 'row "Needs review Gross weight cannot compare reliably: normalization: inconsistent separators doc1.pdf · p. 1 dev-08 Low <time>"':
+        - gridcell "Needs review"
+        - 'gridcell "Gross weight cannot compare reliably: normalization: inconsistent separators"'
+        - gridcell "doc1.pdf · p. 1"
+        - gridcell "dev-08"
+        - gridcell "Low"
+        - gridcell "<time>":
+          - time: <time>
+      - 'row "Needs review Gross weight cannot compare reliably: normalization: inconsistent separators doc1.pdf · p. 1 dev-08 Low <time>"':
+        - gridcell "Needs review"
+        - 'gridcell "Gross weight cannot compare reliably: normalization: inconsistent separators"'
+        - gridcell "doc1.pdf · p. 1"
+        - gridcell "dev-08"
+        - gridcell "Low"
+        - gridcell "<time>":
+          - time: <time>
+      - 'row "Needs review Consignee cannot compare reliably: excerpt not found on the cited page doc3.pdf · p. 1 dev-08 Low <time>"':
+        - gridcell "Needs review"
+        - 'gridcell "Consignee cannot compare reliably: excerpt not found on the cited page"'
+        - gridcell "doc3.pdf · p. 1"
+        - gridcell "dev-08"
+        - gridcell "Low"
+        - gridcell "<time>":
+          - time: <time>
+      - 'row "Needs review Consignee cannot compare reliably: excerpt not found on the cited page doc3.pdf · p. 1 dev-08 Low <time>"':
+        - gridcell "Needs review"
+        - 'gridcell "Consignee cannot compare reliably: excerpt not found on the cited page"'
+        - gridcell "doc3.pdf · p. 1"
+        - gridcell "dev-08"
+        - gridcell "Low"
+        - gridcell "<time>":
+          - time: <time>
+      - 'row "Needs review Consignee cannot compare reliably: excerpt not found on the cited page doc3.pdf · p. 1 dev-08 Low <time>"':
+        - gridcell "Needs review"
+        - 'gridcell "Consignee cannot compare reliably: excerpt not found on the cited page"'
+        - gridcell "doc3.pdf · p. 1"
+        - gridcell "dev-08"
+        - gridcell "Low"
+        - gridcell "<time>":
+          - time: <time>
+      - 'row "Needs review Consignee cannot compare reliably: excerpt not found on the cited page doc3.pdf · p. 1 dev-08 Low <time>"':
+        - gridcell "Needs review"
+        - 'gridcell "Consignee cannot compare reliably: excerpt not found on the cited page"'
+        - gridcell "doc3.pdf · p. 1"
+        - gridcell "dev-08"
+        - gridcell "Low"
+        - gridcell "<time>":
+          - time: <time>
+      - 'row "Needs review Consignee cannot compare reliably: excerpt not found on the cited page doc3.pdf · p. 1 dev-08 Low <time>"':
+        - gridcell "Needs review"
+        - 'gridcell "Consignee cannot compare reliably: excerpt not found on the cited page"'
+        - gridcell "doc3.pdf · p. 1"
+        - gridcell "dev-08"
+        - gridcell "Low"
+        - gridcell "<time>":
+          - time: <time>
+      - 'row "Needs review Net weight cannot compare reliably: excerpt not found on the cited page doc3.pdf · p. 1 dev-08 Low <time>"':
+        - gridcell "Needs review"
+        - 'gridcell "Net weight cannot compare reliably: excerpt not found on the cited page"'
+        - gridcell "doc3.pdf · p. 1"
+        - gridcell "dev-08"
+        - gridcell "Low"
+        - gridcell "<time>":
+          - time: <time>
+      - 'row "Needs review Net weight cannot compare reliably: excerpt not found on the cited page doc3.pdf · p. 1 dev-08 Low <time>"':
+        - gridcell "Needs review"
+        - 'gridcell "Net weight cannot compare reliably: excerpt not found on the cited page"'
+        - gridcell "doc3.pdf · p. 1"
+        - gridcell "dev-08"
+        - gridcell "Low"
+        - gridcell "<time>":
+          - time: <time>
+      - 'row "Needs review Gross weight cannot compare reliably: normalization: weight has no recognised unit doc2.pdf · p. 2 dev-15 Low <time>"':
+        - gridcell "Needs review"
+        - 'gridcell "Gross weight cannot compare reliably: normalization: weight has no recognised unit"'
+        - gridcell "doc2.pdf · p. 2"
+        - gridcell "dev-15"
+        - gridcell "Low"
+        - gridcell "<time>":
+          - time: <time>
+      - 'row "Needs review Gross weight cannot compare reliably: normalization: weight has no recognised unit doc2.pdf · p. 2 dev-15 Low <time>"':
+        - gridcell "Needs review"
+        - 'gridcell "Gross weight cannot compare reliably: normalization: weight has no recognised unit"'
+        - gridcell "doc2.pdf · p. 2"
+        - gridcell "dev-15"
+        - gridcell "Low"
+        - gridcell "<time>":
+          - time: <time>
+      - 'row "Needs review Net weight cannot compare reliably: normalization: weight has no recognised unit doc2.pdf · p. 2 dev-15 Low <time>"':
+        - gridcell "Needs review"
+        - 'gridcell "Net weight cannot compare reliably: normalization: weight has no recognised unit"'
+        - gridcell "doc2.pdf · p. 2"
+        - gridcell "dev-15"
+        - gridcell "Low"
+        - gridcell "<time>":
+          - time: <time>
+      - 'row "Needs review Net weight cannot compare reliably: normalization: weight has no recognised unit doc2.pdf · p. 2 dev-15 Low <time>"':
+        - gridcell "Needs review"
+        - 'gridcell "Net weight cannot compare reliably: normalization: weight has no recognised unit"'
+        - gridcell "doc2.pdf · p. 2"
+        - gridcell "dev-15"
+        - gridcell "Low"
+        - gridcell "<time>":
+          - time: <time>
+      - 'row "Needs review Container numbers cannot compare reliably: excerpt not found on the cited page doc2.pdf · p. 1 dev-16 Low <time>"':
+        - gridcell "Needs review"
+        - 'gridcell "Container numbers cannot compare reliably: excerpt not found on the cited page"'
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-16"
+        - gridcell "Low"
+        - gridcell "<time>":
+          - time: <time>
+      - 'row "Needs review Container numbers cannot compare reliably: excerpt not found on the cited page doc2.pdf · p. 1 dev-16 Low <time>"':
+        - gridcell "Needs review"
+        - 'gridcell "Container numbers cannot compare reliably: excerpt not found on the cited page"'
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-16"
+        - gridcell "Low"
+        - gridcell "<time>":
+          - time: <time>
+      - 'row "Needs review Gross weight cannot compare reliably: conflicting values across pages (page 1: ''15,225.5 kg''; page 2: ''18,926.7 kg'') doc2.pdf · p. 1 dev-16 Low <time>"':
+        - gridcell "Needs review"
+        - 'gridcell "Gross weight cannot compare reliably: conflicting values across pages (page 1: ''15,225.5 kg''; page 2: ''18,926.7 kg'')"'
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-16"
+        - gridcell "Low"
+        - gridcell "<time>":
+          - time: <time>
+      - 'row "Needs review Gross weight cannot compare reliably: conflicting values across pages (page 1: ''15,225.5 kg''; page 2: ''18,926.7 kg'') doc2.pdf · p. 1 dev-16 Low <time>"':
+        - gridcell "Needs review"
+        - 'gridcell "Gross weight cannot compare reliably: conflicting values across pages (page 1: ''15,225.5 kg''; page 2: ''18,926.7 kg'')"'
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-16"
+        - gridcell "Low"
+        - gridcell "<time>":
+          - time: <time>
+      - 'row "Needs review Net weight cannot compare reliably: conflicting values across pages (page 1: ''14,354.3 kg''; page 2: ''17,475.8 kg'') doc2.pdf · p. 1 dev-16 Low <time>"':
+        - gridcell "Needs review"
+        - 'gridcell "Net weight cannot compare reliably: conflicting values across pages (page 1: ''14,354.3 kg''; page 2: ''17,475.8 kg'')"'
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-16"
+        - gridcell "Low"
+        - gridcell "<time>":
+          - time: <time>
+      - 'row "Needs review Net weight cannot compare reliably: conflicting values across pages (page 1: ''14,354.3 kg''; page 2: ''17,475.8 kg'') doc2.pdf · p. 1 dev-16 Low <time>"':
+        - gridcell "Needs review"
+        - 'gridcell "Net weight cannot compare reliably: conflicting values across pages (page 1: ''14,354.3 kg''; page 2: ''17,475.8 kg'')"'
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-16"
+        - gridcell "Low"
+        - gridcell "<time>":
+          - time: <time>
+      - 'row "Needs review Packages cannot compare reliably: conflicting values across pages (page 1: ''349''; page 2: ''468'') doc2.pdf · p. 1 dev-16 Low <time>"':
+        - gridcell "Needs review"
+        - 'gridcell "Packages cannot compare reliably: conflicting values across pages (page 1: ''349''; page 2: ''468'')"'
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-16"
+        - gridcell "Low"
+        - gridcell "<time>":
+          - time: <time>
+      - 'row "Needs review Packages cannot compare reliably: conflicting values across pages (page 1: ''349''; page 2: ''468'') doc2.pdf · p. 1 dev-16 Low <time>"':
+        - gridcell "Needs review"
+        - 'gridcell "Packages cannot compare reliably: conflicting values across pages (page 1: ''349''; page 2: ''468'')"'
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-16"
+        - gridcell "Low"
+        - gridcell "<time>":
+          - time: <time>
+      - 'row "Needs review PO number cannot compare reliably: excerpt not found on the cited page doc2.pdf · p. 1 dev-16 Low <time>"':
+        - gridcell "Needs review"
+        - 'gridcell "PO number cannot compare reliably: excerpt not found on the cited page"'
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-16"
+        - gridcell "Low"
+        - gridcell "<time>":
+          - time: <time>
+      - 'row "Needs review PO number cannot compare reliably: excerpt not found on the cited page doc2.pdf · p. 1 dev-16 Low <time>"':
+        - gridcell "Needs review"
+        - 'gridcell "PO number cannot compare reliably: excerpt not found on the cited page"'
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-16"
+        - gridcell "Low"
+        - gridcell "<time>":
+          - time: <time>
+      - 'row "Needs review PO number cannot compare reliably: excerpt not found on the cited page doc2.pdf · p. 1 dev-16 Low <time>"':
+        - gridcell "Needs review"
+        - 'gridcell "PO number cannot compare reliably: excerpt not found on the cited page"'
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-16"
+        - gridcell "Low"
+        - gridcell "<time>":
+          - time: <time>
+      - 'row "Needs review Total quantity cannot compare reliably: conflicting values across pages (page 1: ''6,446 pcs''; page 2: ''8,202 pcs'') doc2.pdf · p. 1 dev-16 Low <time>"':
+        - gridcell "Needs review"
+        - 'gridcell "Total quantity cannot compare reliably: conflicting values across pages (page 1: ''6,446 pcs''; page 2: ''8,202 pcs'')"'
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-16"
+        - gridcell "Low"
+        - gridcell "<time>":
+          - time: <time>
+      - 'row "Needs review Total quantity cannot compare reliably: conflicting values across pages (page 1: ''6,446 pcs''; page 2: ''8,202 pcs'') doc2.pdf · p. 1 dev-16 Low <time>"':
+        - gridcell "Needs review"
+        - 'gridcell "Total quantity cannot compare reliably: conflicting values across pages (page 1: ''6,446 pcs''; page 2: ''8,202 pcs'')"'
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-16"
+        - gridcell "Low"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Gross weight excerpt not found on the cited page doc2.pdf · p. 1 dev-01 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Gross weight excerpt not found on the cited page"
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-01"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Net weight excerpt not found on the cited page doc2.pdf · p. 1 dev-01 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Net weight excerpt not found on the cited page"
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-01"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Packages excerpt not found on the cited page doc2.pdf · p. 1 dev-01 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Packages excerpt not found on the cited page"
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-01"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Shipper address excerpt not found on the cited page doc2.pdf · p. 1 dev-01 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Shipper address excerpt not found on the cited page"
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-01"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Total quantity excerpt not found on the cited page doc2.pdf · p. 1 dev-01 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Total quantity excerpt not found on the cited page"
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-01"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Shipper address excerpt not found on the cited page doc2.pdf · p. 1 dev-02 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Shipper address excerpt not found on the cited page"
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-02"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Shipper address excerpt not found on the cited page doc4.pdf · p. 1 dev-02 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Shipper address excerpt not found on the cited page"
+        - gridcell "doc4.pdf · p. 1"
+        - gridcell "dev-02"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value B/L number excerpt not found on the cited page doc1.pdf · p. 1 dev-08 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "B/L number excerpt not found on the cited page"
+        - gridcell "doc1.pdf · p. 1"
+        - gridcell "dev-08"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - 'row "Uncertain value Gross weight normalization: inconsistent separators doc1.pdf · p. 1 dev-08 — <time>"':
+        - gridcell "Uncertain value"
+        - 'gridcell "Gross weight normalization: inconsistent separators"'
+        - gridcell "doc1.pdf · p. 1"
+        - gridcell "dev-08"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Consignee address excerpt not found on the cited page doc3.pdf · p. 1 dev-08 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Consignee address excerpt not found on the cited page"
+        - gridcell "doc3.pdf · p. 1"
+        - gridcell "dev-08"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Consignee excerpt not found on the cited page doc3.pdf · p. 1 dev-08 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Consignee excerpt not found on the cited page"
+        - gridcell "doc3.pdf · p. 1"
+        - gridcell "dev-08"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Line 1 · Description excerpt not found on the cited page doc3.pdf · p. 1 dev-08 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Line 1 · Description excerpt not found on the cited page"
+        - gridcell "doc3.pdf · p. 1"
+        - gridcell "dev-08"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Line 2 · Description excerpt not found on the cited page doc3.pdf · p. 1 dev-08 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Line 2 · Description excerpt not found on the cited page"
+        - gridcell "doc3.pdf · p. 1"
+        - gridcell "dev-08"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Line 4 · Net weight excerpt not found on the cited page doc3.pdf · p. 1 dev-08 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Line 4 · Net weight excerpt not found on the cited page"
+        - gridcell "doc3.pdf · p. 1"
+        - gridcell "dev-08"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Line 6 · Description excerpt not found on the cited page doc3.pdf · p. 1 dev-08 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Line 6 · Description excerpt not found on the cited page"
+        - gridcell "doc3.pdf · p. 1"
+        - gridcell "dev-08"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Line 7 · Description excerpt not found on the cited page doc3.pdf · p. 1 dev-08 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Line 7 · Description excerpt not found on the cited page"
+        - gridcell "doc3.pdf · p. 1"
+        - gridcell "dev-08"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Net weight excerpt not found on the cited page doc3.pdf · p. 1 dev-08 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Net weight excerpt not found on the cited page"
+        - gridcell "doc3.pdf · p. 1"
+        - gridcell "dev-08"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Shipper address excerpt not found on the cited page doc3.pdf · p. 1 dev-08 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Shipper address excerpt not found on the cited page"
+        - gridcell "doc3.pdf · p. 1"
+        - gridcell "dev-08"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Consignee address excerpt not found on the cited page doc4.pdf · p. 1 dev-08 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Consignee address excerpt not found on the cited page"
+        - gridcell "doc4.pdf · p. 1"
+        - gridcell "dev-08"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Shipper address excerpt not found on the cited page doc4.pdf · p. 1 dev-08 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Shipper address excerpt not found on the cited page"
+        - gridcell "doc4.pdf · p. 1"
+        - gridcell "dev-08"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Shipper address excerpt not found on the cited page doc5.pdf · p. 1 dev-08 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Shipper address excerpt not found on the cited page"
+        - gridcell "doc5.pdf · p. 1"
+        - gridcell "dev-08"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Shipper address excerpt not found on the cited page doc2.pdf · p. 1 dev-14 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Shipper address excerpt not found on the cited page"
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-14"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - 'row "Uncertain value Gross weight normalization: weight has no recognised unit doc2.pdf · p. 2 dev-15 — <time>"':
+        - gridcell "Uncertain value"
+        - 'gridcell "Gross weight normalization: weight has no recognised unit"'
+        - gridcell "doc2.pdf · p. 2"
+        - gridcell "dev-15"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - 'row "Uncertain value Net weight normalization: weight has no recognised unit doc2.pdf · p. 2 dev-15 — <time>"':
+        - gridcell "Uncertain value"
+        - 'gridcell "Net weight normalization: weight has no recognised unit"'
+        - gridcell "doc2.pdf · p. 2"
+        - gridcell "dev-15"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Shipper address excerpt not found on the cited page doc3.pdf · p. 1 dev-15 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Shipper address excerpt not found on the cited page"
+        - gridcell "doc3.pdf · p. 1"
+        - gridcell "dev-15"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Shipper address excerpt not found on the cited page doc4.pdf · p. 1 dev-15 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Shipper address excerpt not found on the cited page"
+        - gridcell "doc4.pdf · p. 1"
+        - gridcell "dev-15"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Line 2 · Description excerpt not found on the cited page doc1.pdf · p. 1 dev-16 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Line 2 · Description excerpt not found on the cited page"
+        - gridcell "doc1.pdf · p. 1"
+        - gridcell "dev-16"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Line 2 · Unit price excerpt not found on the cited page doc1.pdf · p. 1 dev-16 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Line 2 · Unit price excerpt not found on the cited page"
+        - gridcell "doc1.pdf · p. 1"
+        - gridcell "dev-16"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Line 3 · Quantity excerpt not found on the cited page doc1.pdf · p. 1 dev-16 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Line 3 · Quantity excerpt not found on the cited page"
+        - gridcell "doc1.pdf · p. 1"
+        - gridcell "dev-16"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Line 3 · Unit price excerpt not found on the cited page doc1.pdf · p. 1 dev-16 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Line 3 · Unit price excerpt not found on the cited page"
+        - gridcell "doc1.pdf · p. 1"
+        - gridcell "dev-16"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Line 6 · Description excerpt not found on the cited page doc1.pdf · p. 1 dev-16 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Line 6 · Description excerpt not found on the cited page"
+        - gridcell "doc1.pdf · p. 1"
+        - gridcell "dev-16"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Line 7 · Description excerpt not found on the cited page doc1.pdf · p. 1 dev-16 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Line 7 · Description excerpt not found on the cited page"
+        - gridcell "doc1.pdf · p. 1"
+        - gridcell "dev-16"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Total amount excerpt not found on the cited page doc1.pdf · p. 2 dev-16 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Total amount excerpt not found on the cited page"
+        - gridcell "doc1.pdf · p. 2"
+        - gridcell "dev-16"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Container 1 excerpt not found on the cited page doc2.pdf · p. 1 dev-16 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Container 1 excerpt not found on the cited page"
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-16"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Gross weight no source excerpt doc2.pdf · p. 1 dev-16 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Gross weight no source excerpt"
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-16"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Line 1 · Quantity excerpt not found on the cited page doc2.pdf · p. 1 dev-16 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Line 1 · Quantity excerpt not found on the cited page"
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-16"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Line 3 · Quantity excerpt not found on the cited page doc2.pdf · p. 1 dev-16 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Line 3 · Quantity excerpt not found on the cited page"
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-16"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Line 5 · Quantity excerpt not found on the cited page doc2.pdf · p. 1 dev-16 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Line 5 · Quantity excerpt not found on the cited page"
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-16"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Line 6 · Quantity excerpt not found on the cited page doc2.pdf · p. 1 dev-16 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Line 6 · Quantity excerpt not found on the cited page"
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-16"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Line 7 · Net weight excerpt not found on the cited page doc2.pdf · p. 1 dev-16 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Line 7 · Net weight excerpt not found on the cited page"
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-16"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Line 7 · Quantity excerpt not found on the cited page doc2.pdf · p. 1 dev-16 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Line 7 · Quantity excerpt not found on the cited page"
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-16"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Line 8 · Quantity excerpt not found on the cited page doc2.pdf · p. 1 dev-16 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Line 8 · Quantity excerpt not found on the cited page"
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-16"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Net weight no source excerpt doc2.pdf · p. 1 dev-16 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Net weight no source excerpt"
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-16"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Packages no source excerpt doc2.pdf · p. 1 dev-16 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Packages no source excerpt"
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-16"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value PO number excerpt not found on the cited page doc2.pdf · p. 1 dev-16 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "PO number excerpt not found on the cited page"
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-16"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Shipper address excerpt not found on the cited page doc2.pdf · p. 1 dev-16 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Shipper address excerpt not found on the cited page"
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-16"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Total quantity no source excerpt doc2.pdf · p. 1 dev-16 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Total quantity no source excerpt"
+        - gridcell "doc2.pdf · p. 1"
+        - gridcell "dev-16"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Gross weight excerpt not found on the cited page doc2.pdf · p. 2 dev-16 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Gross weight excerpt not found on the cited page"
+        - gridcell "doc2.pdf · p. 2"
+        - gridcell "dev-16"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Line 1 · Quantity excerpt not found on the cited page doc2.pdf · p. 2 dev-16 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Line 1 · Quantity excerpt not found on the cited page"
+        - gridcell "doc2.pdf · p. 2"
+        - gridcell "dev-16"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Line 2 · Description excerpt not found on the cited page doc2.pdf · p. 2 dev-16 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Line 2 · Description excerpt not found on the cited page"
+        - gridcell "doc2.pdf · p. 2"
+        - gridcell "dev-16"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Line 2 · Quantity excerpt not found on the cited page doc2.pdf · p. 2 dev-16 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Line 2 · Quantity excerpt not found on the cited page"
+        - gridcell "doc2.pdf · p. 2"
+        - gridcell "dev-16"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Line 3 · Description excerpt not found on the cited page doc2.pdf · p. 2 dev-16 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Line 3 · Description excerpt not found on the cited page"
+        - gridcell "doc2.pdf · p. 2"
+        - gridcell "dev-16"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>
+      - row "Uncertain value Total quantity excerpt not found on the cited page doc2.pdf · p. 2 dev-16 — <time>":
+        - gridcell "Uncertain value"
+        - gridcell "Total quantity excerpt not found on the cited page"
+        - gridcell "doc2.pdf · p. 2"
+        - gridcell "dev-16"
+        - gridcell "—"
+        - gridcell "<time>":
+          - time: <time>

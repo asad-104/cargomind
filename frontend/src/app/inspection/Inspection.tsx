@@ -276,9 +276,9 @@ export function Inspection() {
           <span className={styles.crumbSep} aria-hidden="true">
             ›
           </span>
-          <span className={styles.docTitle} title={title}>
+          <h1 className={styles.docTitle} title={title}>
             {title}
-          </span>
+          </h1>
         </>
       ) : null}
     </div>

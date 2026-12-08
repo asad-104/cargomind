@@ -233,6 +233,17 @@ export function AppShell({
           .join(" ")}
         style={vars}
       >
+        {/* First stop for Tab on every screen: past the sidebar and toolbar to the content. */}
+        <a
+          href="#main-content"
+          className={styles.skipLink}
+          onClick={(e) => {
+            e.preventDefault();
+            document.getElementById("main-content")?.focus();
+          }}
+        >
+          Skip to content
+        </a>
         <aside className={styles.sidebar} aria-label="Sidebar" inert={sidebarHidden}>
           <div className={styles.brand}>
             <LogoMark />
@@ -317,14 +328,15 @@ export function AppShell({
               <button
                 type="button"
                 className={styles.search}
-                aria-label="Search and go to (Command K)"
+                aria-keyshortcuts="Meta+K"
+                title="Search and go to (⌘K)"
                 onClick={() => {
                   setPaletteOpen(true);
                 }}
               >
                 <Search aria-hidden="true" />
                 <span className={styles.searchLabel}>Search</span>
-                <Kbd keys={["⌘", "K"]} />
+                <Kbd keys={["⌘", "K"]} decorative />
               </button>
               <IconButton
                 size="sm"
@@ -336,7 +348,13 @@ export function AppShell({
               />
             </div>
           </header>
-          <main ref={setScroller} className={styles.scroller} data-shell-scroller="">
+          <main
+            ref={setScroller}
+            id="main-content"
+            tabIndex={-1}
+            className={styles.scroller}
+            data-shell-scroller=""
+          >
             {children}
           </main>
         </div>

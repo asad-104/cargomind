@@ -22,13 +22,13 @@ export function InspectLink({
   documentId,
   fieldId,
   label = "Inspect",
-  name = "Open in Inspection",
+  name = "Inspect in Inspection",
 }: {
   shipmentId: string;
   documentId: string;
   fieldId?: string | null;
   label?: string;
-  /** Accessible name (the visible label is short to fit narrow cards). */
+  /** Accessible name; it starts with the visible label (WCAG 2.5.3 label in name). */
   name?: string;
 }) {
   return (
@@ -100,7 +100,7 @@ export function EvidenceCard({
         shipmentId={shipmentId}
         documentId={ev.document_id}
         fieldId={ev.field_id}
-        name={`Open ${ev.document_name} in Inspection`}
+        name={`Inspect ${ev.document_name}`}
       />
     </div>
   );

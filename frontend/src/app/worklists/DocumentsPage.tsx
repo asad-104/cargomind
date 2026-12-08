@@ -40,7 +40,8 @@ function reviewText(r: DocumentRow): string {
 const COLUMNS: Column<DocumentRow>[] = [
   {
     key: "thumb",
-    header: "",
+    header: "Page preview",
+    hiddenHeader: true,
     width: "var(--size-control-lg)",
     render: (r) => (
       <Thumbnail

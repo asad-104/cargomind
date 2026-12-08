@@ -66,6 +66,15 @@ const seeded = {
   timeout: 180_000,
 };
 
+/** Specs that need a backend; CI's motion job (CARGOMIND_E2E_BACKEND=0) skips them. */
+const BACKEND_SPECS = [
+  "**/a11y.spec.ts",
+  "**/home.spec.ts",
+  "**/shipments.spec.ts",
+  "**/triage.spec.ts",
+  "**/worklists.spec.ts",
+];
+
 /** Every run keeps its JSON results (gitignored folder playwright-results/). */
 const RUN_STAMP = new Date().toISOString().replace(/[:.]/g, "-");
 
@@ -77,17 +86,25 @@ export default defineConfig({
   reporter: [["list"], ["json", { outputFile: `playwright-results/run-${RUN_STAMP}.json` }]],
   expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.0002, animations: "disabled" } },
   use: { ...devices["Desktop Chrome"], baseURL: "http://127.0.0.1:5199" },
-  projects: [{ name: "chromium", use: { browserName: "chromium" } }],
-  ...(withBackend
-    ? {}
-    : {
-        testIgnore: [
-          "**/home.spec.ts",
-          "**/shipments.spec.ts",
-          "**/triage.spec.ts",
-          "**/worklists.spec.ts",
-        ],
-      }),
+  projects: [
+    // The keyboard flow writes to the seeded database (confirms, corrects, resolves, approves),
+    // so it runs after every other test: its own project, depending on the main one.
+    {
+      name: "chromium",
+      use: { browserName: "chromium" },
+      testIgnore: ["**/keyboard-flow.spec.ts", ...(withBackend ? [] : BACKEND_SPECS)],
+    },
+    ...(withBackend
+      ? [
+          {
+            name: "keyboard-flow",
+            use: { browserName: "chromium" as const },
+            testMatch: "**/keyboard-flow.spec.ts",
+            dependencies: ["chromium"],
+          },
+        ]
+      : []),
+  ],
   webServer: [
     {
       command: "npx vite --port 5199 --strictPort",

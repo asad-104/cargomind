@@ -148,7 +148,8 @@ function QueueLine({ rows, queue }: { rows: Row[]; queue: ShipmentQueue | undefi
 const columnsFor = (queue: ShipmentQueue | undefined, thumbnails: boolean): Column<Row>[] => [
   {
     key: "thumb",
-    header: "",
+    header: "Page preview",
+    hiddenHeader: true,
     width: "var(--size-control-lg)",
     render: (r) => (
       <Thumbnail

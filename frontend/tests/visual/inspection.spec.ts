@@ -366,16 +366,16 @@ for (const theme of THEMES) {
     // is aria-disabled, not disabled). Before 5c-2 it fell to <body> only when the pending
     // state painted, which made this screenshot alternate between two states.
     await expect(page.getByRole("button", { name: "Save correction" })).toBeFocused();
-    // The inspector scrolls the message into view; shoot once its scroll position is still.
-    await page.waitForFunction(async () => {
-      const tops = () =>
-        Array.from(document.querySelectorAll<HTMLElement>("aside *"))
-          .map((n) => n.scrollTop)
-          .join(",");
-      const before = tops();
-      await new Promise((r) => setTimeout(r, 250));
-      return tops() === before;
+    // Where the inspector ends up scrolled depends on how it got there (focus moving into the
+    // value input, Playwright scrolling the Save button into view, the message growing the
+    // form) and on what earlier tests left in the shared database. The shot is about the
+    // message, so it is taken at a defined position: the inspector scrolled to its end.
+    await page.getByTestId("field-inspector").evaluate((el) => {
+      let node: Element | null = el;
+      while (node && !(node.scrollHeight > node.clientHeight + 1)) node = node.parentElement;
+      if (node) node.scrollTop = node.scrollHeight;
     });
+    await page.waitForTimeout(200);
     await expect(page).toHaveScreenshot(`inspect-correct-422-${theme}-1440.png`, {
       mask: masks(page),
     });

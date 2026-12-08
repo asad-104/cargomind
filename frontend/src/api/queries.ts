@@ -347,14 +347,41 @@ export type ExceptionReviewBody = {
 };
 
 /** One lifecycle step through the existing write endpoint; never retried automatically. */
+/** What POST /exceptions/{id}/review answers (ExceptionOut): the stored exception, not the
+ * enriched list row; only its lifecycle fields are merged into cached lists. */
+type ExceptionLifecycle = Pick<ExceptionRow, "id" | "status" | "reviewer" | "status_changed_at"> & {
+  resolution_note?: string | null;
+  dismiss_reason?: string | null;
+};
+
 export function useReviewException() {
   const client = useQueryClient();
   return useMutation({
     mutationFn: ({ id, body }: { id: string; shipmentId: string; body: ExceptionReviewBody }) =>
-      api<ExceptionRow>(`/exceptions/${id}/review`, {
+      api<ExceptionLifecycle>(`/exceptions/${id}/review`, {
         method: "POST",
         body: JSON.stringify(body),
       }),
+    // The API's answer is the row as it now is: put it in every cached list at once, so a
+    // shortcut pressed right after (S, then R) acts on the new status, not a stale one. The
+    // refetch below still brings counts and order up to date.
+    onSuccess: (saved) => {
+      const lifecycle = {
+        status: saved.status,
+        reviewer: saved.reviewer,
+        status_changed_at: saved.status_changed_at,
+        resolution_note: saved.resolution_note ?? null,
+        dismiss_reason: saved.dismiss_reason ?? null,
+      };
+      client.setQueriesData<ExceptionRows>({ queryKey: ["exception-rows"] }, (old) =>
+        old
+          ? {
+              ...old,
+              items: old.items.map((r) => (r.id === saved.id ? { ...r, ...lifecycle } : r)),
+            }
+          : old,
+      );
+    },
     onSettled: (_data, _error, vars) => {
       invalidateReview(client, vars.shipmentId);
     },

@@ -1,5 +1,5 @@
 import { CheckCircle2, Lock } from "lucide-react";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { ApiError } from "../../api/client";
 import { useApprovalState, useApproveShipment } from "../../api/queries";
@@ -40,7 +40,7 @@ export function ApprovalLine({ state }: { state: ApprovalState | undefined }) {
   if (!state) return <span className={styles.approvalLine}>Checking approval…</span>;
   if (state.approved && state.last_approval) {
     return (
-      <span className={styles.approvalLine} data-testid="approval-line">
+      <span className={styles.approvalLine} data-testid="approval-line" tabIndex={-1}>
         Approved by {state.last_approval.reviewer} ·{" "}
         <time dateTime={state.last_approval.at}>{dateTime(state.last_approval.at)}</time>
       </span>
@@ -181,6 +181,15 @@ export function ApproveButton({ shipmentId }: { shipmentId: string }) {
   const [error, setError] = useState<string | null>(null);
   const formId = useId();
   const state = approval.data;
+  // Approving removes this button (the header then says who approved): focus moves to that
+  // line instead of falling to <body>, so a keyboard user keeps their place.
+  const justApproved = useRef(false);
+  useEffect(() => {
+    if (state?.approved && justApproved.current) {
+      justApproved.current = false;
+      document.querySelector<HTMLElement>('[data-testid="approval-line"]')?.focus();
+    }
+  }, [state?.approved]);
   if (!state || state.approved) return null;
   const blocked = !state.ready;
   const name = (who || reviewer).trim();
@@ -194,6 +203,7 @@ export function ApproveButton({ shipmentId }: { shipmentId: string }) {
     if (name !== reviewer) setReviewer(name);
     approve.mutate(note.trim() ? { reviewer: name, note: note.trim() } : { reviewer: name }, {
       onSuccess: () => {
+        justApproved.current = true;
         close();
         toast.show({ tone: "success", title: "Shipment approved", text: `Recorded for ${name}.` });
       },

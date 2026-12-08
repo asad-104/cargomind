@@ -141,7 +141,7 @@ function Source({ detail }: { detail: ExceptionDetail }) {
           shipmentId={sid}
           documentId={src.document_id}
           label="Open the document"
-          name={`Open ${src.document_name ?? "the document"} in Inspection`}
+          name={`Open the document ${src.document_name ?? ""} in Inspection`.replace("  ", " ")}
         />
       ) : null}
     </div>

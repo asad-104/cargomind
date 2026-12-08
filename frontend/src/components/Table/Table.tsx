@@ -10,6 +10,8 @@ import styles from "./Table.module.css";
 export type Column<T> = {
   key: string;
   header: string;
+  /** The header is for screen readers only (e.g. a thumbnail column): never an empty th. */
+  hiddenHeader?: boolean;
   /** Width as a token expression, e.g. "var(--space-20)"; omitted = share the rest. */
   width?: string;
   numeric?: boolean;
@@ -271,7 +273,7 @@ export function Table<T>(props: Props<T>) {
                   scope="col"
                   className={[styles.th, c.numeric ? styles.right : ""].join(" ")}
                 >
-                  {c.header}
+                  {c.hiddenHeader ? <span className="visually-hidden">{c.header}</span> : c.header}
                 </th>
               ))}
               {rowMenu ? (
