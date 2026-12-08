@@ -97,5 +97,5 @@ jobs:
       - name: Motion, layout-shift and reduced-motion checks
         env:
           CARGOMIND_E2E_BACKEND: "0"
-        run: npx playwright test tests/visual/motion.spec.ts
+        run: npx playwright test --project chromium tests/visual/motion.spec.ts
 

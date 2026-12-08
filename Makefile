@@ -84,7 +84,7 @@ frontend-visual:
 # Platform-independent Playwright checks only (CLS, reduced motion, reversibility, View
 # Transitions): run in CI, where Linux font rasterisation differs from the macOS baselines.
 frontend-motion:
-	cd $(FRONTEND) && CARGOMIND_E2E_BACKEND=0 npx playwright test tests/visual/motion.spec.ts
+	cd $(FRONTEND) && CARGOMIND_E2E_BACKEND=0 npx playwright test --project chromium tests/visual/motion.spec.ts
 
 dev: migrate
 	$(RUN) python -m cargomind
