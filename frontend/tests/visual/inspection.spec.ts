@@ -362,6 +362,10 @@ for (const theme of THEMES) {
     await page.getByRole("textbox", { name: "Weight", exact: true }).fill("1,250");
     await page.getByRole("button", { name: "Save correction" }).click();
     await expect(page.getByText("This value can't be read without guessing.")).toBeVisible();
+    // Focus stays on the button while the save is pending and after the 422 (a loading button
+    // is aria-disabled, not disabled). Before 5c-2 it fell to <body> only when the pending
+    // state painted, which made this screenshot alternate between two states.
+    await expect(page.getByRole("button", { name: "Save correction" })).toBeFocused();
     // The inspector scrolls the message into view; shoot once its scroll position is still.
     await page.waitForFunction(async () => {
       const tops = () =>

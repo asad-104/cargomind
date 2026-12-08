@@ -22,8 +22,10 @@ export type RecordedSource = {
 };
 export type RecordedManifest = {
   generator: string;
-  generated_at: string;
-  repo_commit: string;
+  /** SHA-256 of the export script: with the sources, it fixes every file byte for byte. */
+  generator_sha256: string;
+  /** The snapshot's time: the latest recorded event, not the time of the export. */
+  as_of: string;
   note: string;
   sources: RecordedSource[];
 };

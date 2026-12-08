@@ -14,7 +14,12 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
   ref?: Ref<HTMLButtonElement>;
 };
 
-/** Loading keeps the button's width (label hidden, not removed): no layout shift. */
+/**
+ * Loading keeps the button's width (label hidden, not removed): no layout shift. A loading
+ * button stays focusable (aria-disabled, clicks ignored) rather than `disabled`: browsers
+ * drop focus from a focused control that becomes disabled, which would lose a keyboard
+ * user's place on every save.
+ */
 export function Button({
   variant = "primary",
   size = "md",
@@ -24,8 +29,10 @@ export function Button({
   className,
   disabled,
   type = "button",
+  onClick,
   ...rest
 }: Props) {
+  const busy = loading && disabled !== true;
   const classes = [
     styles.button,
     styles[variant],
@@ -37,8 +44,17 @@ export function Button({
     <button
       type={type}
       className={classes.filter(Boolean).join(" ")}
-      disabled={disabled === true || loading}
+      disabled={disabled === true}
+      aria-disabled={busy || undefined}
       aria-busy={loading || undefined}
+      onClick={(e) => {
+        // Busy: no second click and no second form submit while the first is pending.
+        if (busy) {
+          e.preventDefault();
+          return;
+        }
+        onClick?.(e);
+      }}
       {...rest}
     >
       <span className={styles.label}>

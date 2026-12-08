@@ -45,11 +45,11 @@ import argparse
 import hashlib
 import json
 import shutil
-import subprocess
 import sys
 import tempfile
-from collections.abc import Iterable
-from datetime import UTC, datetime
+from collections.abc import Iterable, Iterator
+from contextlib import contextmanager
+from datetime import UTC, datetime, timedelta, tzinfo
 from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qsl, urlencode, urlsplit
@@ -260,12 +260,26 @@ def copy_run(
 
 
 def label(target_url: str, bundles: list[dict[str, Any]], run: str) -> None:
+    """One `synthetic_example_seeded` event per shipment. Its ID and time are derived from
+    the source run, not the clock, so re-exporting unchanged inputs gives identical files:
+    the ID is a hash of run and bundle, the time one second after the shipment's last
+    recorded event."""
+    from sqlalchemy import func
+
+    from cargomind.db.models import AuditEvent
     from cargomind.db.session import make_engine, make_session_factory
     from cargomind.services import audit
 
     with make_session_factory(make_engine(target_url))() as session:
         for b in bundles:
-            audit.record(
+            last = session.scalar(
+                select(func.max(AuditEvent.created_at)).where(
+                    AuditEvent.shipment_id == b["shipment_id"]
+                )
+            )
+            if last is None:
+                raise Refused(f"{b['bundle']}: no recorded audit event to date the label by")
+            event = audit.record(
                 session,
                 SYNTHETIC_EVENT,
                 actor="recorded-demo-export",
@@ -274,6 +288,8 @@ def label(target_url: str, bundles: list[dict[str, Any]], run: str) -> None:
                 entity_id=b["shipment_id"],
                 details={"bundle": b["bundle"], "source_run": f"eval/runs/{run}/A"},
             )
+            event.id = _sha(f"{GENERATOR}:{run}:{b['bundle']}:label".encode())[:32]
+            event.created_at = last + timedelta(seconds=1)
         session.commit()
 
 
@@ -423,24 +439,44 @@ def probes(snap: Snapshot, shipment_ids: list[str]) -> None:
 # --- main --------------------------------------------------------------------------------------
 
 
-def _git(*args: str) -> str:
-    out = subprocess.run(  # noqa: S603 - fixed git arguments from this script
-        ["git", "-C", str(REPO), *args],  # noqa: S607 - fixed command
-        capture_output=True,
-        text=True,
-        check=True,
-    )
-    return out.stdout.strip()
+#: Modules whose answers read the clock (found by exporting twice and comparing): the JSON
+#: export's `generated_at` and the usage period. The export runs them on a fixed clock.
+CLOCKED_MODULES = ("cargomind.services.export", "cargomind.services.reads")
 
 
-def _repo_state() -> tuple[str, bool]:
-    """HEAD and whether the code (anything but this script's own output) is uncommitted."""
-    dirty = [
-        line
-        for line in _git("status", "--porcelain").splitlines()
-        if "frontend/recorded/" not in line
-    ]
-    return _git("rev-parse", "HEAD"), bool(dirty)
+def _as_of(target_url: str) -> datetime:
+    """The snapshot's time: its latest recorded event (the last label), never the clock."""
+    from sqlalchemy import func
+
+    from cargomind.db.models import AuditEvent
+
+    with create_engine(target_url).connect() as conn:
+        latest = conn.scalar(select(func.max(AuditEvent.__table__.c.created_at)))
+    if latest is None:
+        raise Refused("no recorded event to date the snapshot by")
+    when = latest if isinstance(latest, datetime) else datetime.fromisoformat(str(latest))
+    return when.replace(tzinfo=UTC) if when.tzinfo is None else when.astimezone(UTC)
+
+
+@contextmanager
+def _clock(as_of: datetime) -> Iterator[None]:
+    """`datetime.now()` returns `as_of` in the clocked modules while the API is snapshotted."""
+    import importlib
+
+    class Fixed(datetime):
+        @classmethod
+        def now(cls, tz: tzinfo | None = None) -> datetime:  # type: ignore[override]
+            return as_of.astimezone(tz) if tz else as_of.replace(tzinfo=None)
+
+    modules = [importlib.import_module(m) for m in CLOCKED_MODULES]
+    saved = [m.datetime for m in modules]
+    try:
+        for m in modules:
+            m.datetime = Fixed  # type: ignore[attr-defined]
+        yield
+    finally:
+        for m, original in zip(modules, saved, strict=True):
+            m.datetime = original  # type: ignore[attr-defined]
 
 
 def _replace_out(out: Path) -> None:
@@ -463,7 +499,6 @@ def export(out: Path, sources: tuple[tuple[str, tuple[str, ...]], ...]) -> dict[
     from cargomind.config import Settings
     from cargomind.main import create_app
 
-    commit, dirty = _repo_state()
     _replace_out(out)
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -505,7 +540,8 @@ def export(out: Path, sources: tuple[tuple[str, tuple[str, ...]], ...]) -> dict[
         )
         if settings.model_configured:
             raise Refused("a model is configured; the export must run without a key")
-        with TestClient(create_app(settings, configure_logs=False)) as client:
+        as_of = _as_of(url)
+        with _clock(as_of), TestClient(create_app(settings, configure_logs=False)) as client:
             snap = Snapshot(client, out)
             crawl(snap, shipment_ids)
             probes(snap, shipment_ids)
@@ -515,9 +551,9 @@ def export(out: Path, sources: tuple[tuple[str, tuple[str, ...]], ...]) -> dict[
     manifest = {
         "kind": MARKER,
         "generator": GENERATOR,
-        "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
-        "repo_commit": commit,
-        "repo_dirty": dirty,
+        # Deterministic: the same inputs and the same script give byte-identical files.
+        "generator_sha256": _sha(Path(__file__).read_bytes()),
+        "as_of": as_of.isoformat().replace("+00:00", "Z"),
         "note": (
             "Real recorded outputs of the full workflow (arm A) on synthetic evaluation "
             "documents. No model is called and no value was edited or invented."

@@ -1,9 +1,8 @@
 {
  "kind": "cargomind-recorded-demo",
  "generator": "export_recorded_demo-v1",
- "generated_at": "2026-11-30T17:18:40+00:00",
- "repo_commit": "87ad028bff081b153878473d9054218e02785329",
- "repo_dirty": false,
+ "generator_sha256": "b6757a275cfce309dfbbceb9d984bf41500d213d70a8a36ddaa47b5f503dc11a",
+ "as_of": "2026-11-30T10:57:54.419478Z",
  "note": "Real recorded outputs of the full workflow (arm A) on synthetic evaluation documents. No model is called and no value was edited or invented.",
  "sources": [
   {

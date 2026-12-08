@@ -56,7 +56,17 @@ function assertOnlyStatic(seen: Request[]): void {
   expect(bad, "requests outside the static demo").toEqual([]);
 }
 
+/** The browser clock is fixed one day after the snapshot's time (manifest `as_of`), so
+ * relative times ("1 day ago") are the same on every run. */
+async function fixClock(page: Page): Promise<void> {
+  const manifest = (await (await page.request.get(`${BASE}recorded/manifest.json`)).json()) as {
+    as_of: string;
+  };
+  await page.clock.setFixedTime(new Date(Date.parse(manifest.as_of) + 24 * 3600 * 1000));
+}
+
 async function open(page: Page, path: string, theme: (typeof THEMES)[number] = "light") {
+  await fixClock(page);
   await page.addInitScript((t) => {
     window.localStorage.setItem("cargomind.theme", t);
   }, theme);
@@ -162,10 +172,10 @@ test.describe("recorded demo", () => {
         await page.waitForTimeout(600); // reveal and fade-in transitions settle
         const { cls, sources } = await readCls(page);
         expect(cls, `${name} CLS: ${sources.join("\n")}`).toBe(0);
-        // Relative times ("6 hours ago") and the export date and commit change: masked.
+        // Relative times are fixed by the clock; the generator hash line changes with the script.
         await expect(page).toHaveScreenshot(`${name}-${theme}.png`, {
           fullPage: false,
-          mask: [page.locator("time"), page.locator("[data-volatile]")],
+          mask: [page.locator("[data-volatile]")],
         });
       }
     });

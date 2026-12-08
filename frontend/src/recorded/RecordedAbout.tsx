@@ -38,11 +38,11 @@ export function RecordedAbout() {
           <dd>{versions.join(", ") || "None recorded"}</dd>
         </div>
         <div className={styles.fact}>
-          <dt>Exported</dt>
-          {/* Changes with every export: masked in screenshots. */}
+          <dt>Snapshot</dt>
+          {/* Changes when the export script changes: masked in screenshots. */}
           <dd data-volatile="">
-            {m.generated_at.slice(0, 10)} by {m.generator} at commit{" "}
-            <code>{m.repo_commit.slice(0, 7)}</code>
+            as of {m.as_of.slice(0, 10)}, by {m.generator} (
+            <code>{m.generator_sha256.slice(0, 12)}</code>)
           </dd>
         </div>
       </dl>

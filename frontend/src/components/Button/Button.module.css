@@ -35,7 +35,7 @@
   line-height: var(--leading-16);
 }
 
-.button:active:not(:disabled),
+.button:active:not(:disabled):not([aria-disabled="true"]),
 .button[data-demo="active"] {
   transform: scale(var(--press-scale));
 }
@@ -53,7 +53,7 @@
   background: var(--accent);
   color: var(--on-accent);
 }
-.primary:hover:not(:disabled),
+.primary:hover:not(:disabled):not([aria-disabled="true"]),
 .primary[data-demo="hover"] {
   background: var(--accent-hover);
 }
@@ -62,7 +62,7 @@
   background: var(--primary);
   color: var(--on-primary);
 }
-.contrast:hover:not(:disabled),
+.contrast:hover:not(:disabled):not([aria-disabled="true"]),
 .contrast[data-demo="hover"] {
   background: var(--primary-hover);
 }
@@ -72,7 +72,7 @@
   color: var(--text-1);
   border-color: var(--border-1);
 }
-.secondary:hover:not(:disabled),
+.secondary:hover:not(:disabled):not([aria-disabled="true"]),
 .secondary[data-demo="hover"] {
   background: var(--surface-3);
 }
@@ -81,7 +81,7 @@
   background: transparent;
   color: var(--text-1);
 }
-.ghost:hover:not(:disabled),
+.ghost:hover:not(:disabled):not([aria-disabled="true"]),
 .ghost[data-demo="hover"] {
   background: var(--hover);
 }
@@ -90,7 +90,7 @@
   background: var(--rose-ink);
   color: var(--n-inverse);
 }
-.danger:hover:not(:disabled),
+.danger:hover:not(:disabled):not([aria-disabled="true"]),
 .danger[data-demo="hover"] {
   background: color-mix(in srgb, var(--rose-ink) 86%, var(--n-inverse));
 }
