@@ -122,7 +122,7 @@ for (const theme of THEMES) {
       const { cls, sources } = await readCls(page);
       expect(cls, `${name}: ${sources.join("\n")}`).toBe(0);
       await expect(page).toHaveScreenshot(`${name}-${theme}-1440.png`, {
-        mask: [page.locator("time"), page.locator("td:has(time)")],
+        mask: [page.locator("td:has(time)"), page.locator("time:not(td time)")],
       });
     }
   });

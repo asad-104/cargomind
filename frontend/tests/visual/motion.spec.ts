@@ -97,20 +97,29 @@ test("drawer transition reverses mid-way without jumping", async ({ page }) => {
   await page.getByRole("button", { name: "Open drawer" }).click();
   const drawer = page.locator('[role="dialog"][aria-modal="true"]');
   await page.waitForTimeout(140); // mid-way through the 400ms entrance
-  const left = () => drawer.evaluate((el) => el.getBoundingClientRect().left);
-  const midway = await left();
+  // Position and the page's own clock, read together: under a loaded run more time passes
+  // between reads, so a fixed distance limit flaked (81 px against 80); speed does not.
+  const read = () =>
+    drawer.evaluate((el) => ({ x: el.getBoundingClientRect().left, t: performance.now() }));
+  const midway = await read();
   await page.keyboard.press("Escape"); // reverse mid-way
-  const samples: number[] = [];
+  const samples: { x: number; t: number }[] = [];
   for (let i = 0; i < 6; i++) {
-    samples.push(await left());
+    samples.push(await read());
     await page.waitForTimeout(30);
   }
   const viewport = page.viewportSize()?.width ?? 1440;
   // Not snapped to the fully open position, and moving back out (monotonic, no jump).
-  expect(midway).toBeGreaterThan(viewport - 26 * 16 - 8 + 10);
-  expect(Math.abs((samples[0] ?? 0) - midway)).toBeLessThan(80);
+  expect(midway.x).toBeGreaterThan(viewport - 26 * 16 - 8 + 10);
+  // No jump: never faster than the transition can move. The 416 px drawer averages about
+  // 1 px/ms; its curve peaks at a few times that, and positions update once per frame, so
+  // a reading just after a frame boundary has measured up to 4.4 px/ms. A snap moves the
+  // ~250 px still on screen within one frame: about 15 px/ms.
+  const first = samples[0] ?? midway;
+  const speed = Math.abs(first.x - midway.x) / Math.max(first.t - midway.t, 1);
+  expect(speed).toBeLessThan(8);
   for (let i = 1; i < samples.length; i++)
-    expect(samples[i] ?? 0).toBeGreaterThanOrEqual((samples[i - 1] ?? 0) - 1);
+    expect(samples[i]?.x ?? 0).toBeGreaterThanOrEqual((samples[i - 1]?.x ?? 0) - 1);
 });
 
 /** The browser's own frame interval on an idle page (ms). Headless Chromium paints at 60 Hz
