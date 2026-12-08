@@ -362,6 +362,11 @@ export function useReviewException() {
         method: "POST",
         body: JSON.stringify(body),
       }),
+    // A list refetch already in flight (the 10 s poll) could land after this save and put
+    // the old status back: cancel it; the refetch after the save brings everything current.
+    onMutate: async () => {
+      await client.cancelQueries({ queryKey: ["exception-rows"] });
+    },
     // The API's answer is the row as it now is: put it in every cached list at once, so a
     // shortcut pressed right after (S, then R) acts on the new status, not a stale one. The
     // refetch below still brings counts and order up to date.

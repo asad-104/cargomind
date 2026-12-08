@@ -391,7 +391,11 @@ test("keyboard: table rows move with arrows and open with Enter; upload by keybo
     await page.keyboard.press("Tab");
   }
   await expect(choose).toBeFocused();
-  const chooser = page.waitForEvent("filechooser");
+  // Data still arriving could re-render the tab: wait for the page to settle, then check the
+  // button still has focus before Enter (a failure says so, instead of a silent timeout).
+  await page.waitForLoadState("networkidle");
+  await expect(choose).toBeFocused();
+  const chooser = page.waitForEvent("filechooser", { timeout: 10_000 });
   await page.keyboard.press("Enter");
   await (await chooser).setFiles(DEV_PDF);
   await expect(page.getByRole("list", { name: "Uploads" }).getByText("doc1.pdf added")).toBeVisible(
