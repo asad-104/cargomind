@@ -173,6 +173,10 @@ export function ExceptionsView({ shipmentId }: { shipmentId?: string }) {
   const focusRow = () => {
     acted.current = true;
     requestAnimationFrame(() => {
+      // Only when focus is still in the list (or was lost): if the user has already moved on,
+      // e.g. pressed R and is typing the note, this must not pull focus back to the row.
+      const at = document.activeElement;
+      if (at && at !== document.body && !wrap.current?.contains(at)) return;
       wrap.current?.querySelector<HTMLElement>('tr[data-row][tabindex="0"]')?.focus();
     });
   };
