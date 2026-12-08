@@ -9,6 +9,7 @@ import {
   fieldLabel,
   groupFields,
   validationBadge,
+  withoutRedundantEmpty,
   worstReconciliation,
 } from "../app/inspection/fieldModel";
 import { Splitter } from "../components/Splitter/Splitter";
@@ -146,5 +147,37 @@ describe("Splitter", () => {
     expect(screen.getByText("480")).toBeInTheDocument();
     await userEvent.keyboard("{Home}");
     expect(sep).toHaveAttribute("aria-valuenow", "320");
+  });
+});
+
+describe("multi-page documents", () => {
+  const empty = (path: string, page: number, extra: Partial<Field> = {}) =>
+    field(path, { id: `${path}@${String(page)}`, page_number: page, value: null, ...extra });
+
+  it("leaves out empty rows of a field stated on another page", () => {
+    const kept = withoutRedundantEmpty([
+      field("invoice_number"),
+      empty("invoice_number", 2),
+      empty("invoice_number", 3),
+    ]).map((f) => f.id);
+    expect(kept).toEqual(["invoice_number"]);
+  });
+
+  it("keeps one empty row for a field stated on no page", () => {
+    const kept = withoutRedundantEmpty([empty("po_number", 1), empty("po_number", 2)]);
+    expect(kept.map((f) => f.id)).toEqual(["po_number@1"]);
+  });
+
+  it("always keeps a row a person reviewed, even when empty", () => {
+    const kept = withoutRedundantEmpty([
+      field("currency"),
+      empty("currency", 2, { review_status: "confirmed" }),
+    ]);
+    expect(kept).toHaveLength(2);
+  });
+
+  it("is applied before grouping", () => {
+    const g = groupFields([field("invoice_number"), empty("invoice_number", 2)]);
+    expect(g.order.map((f) => f.id)).toEqual(["invoice_number"]);
   });
 });

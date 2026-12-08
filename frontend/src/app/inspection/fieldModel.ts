@@ -131,7 +131,26 @@ export type Grouped = {
 
 const LINE_COLUMNS = ["description", "quantity", "unit_price", "line_total"];
 
-export function groupFields(fields: Field[]): Grouped {
+/**
+ * A field read on every page of a multi-page document has one row per page, and the pages
+ * that do not state it say "Not stated". When another page states the value, those empty
+ * rows are left out (they repeated the label two or three times with nothing to check); a
+ * field stated on no page keeps one "Not stated" row, and any row a person has reviewed
+ * always stays. The API still holds every page's row.
+ */
+export function withoutRedundantEmpty(fields: Field[]): Field[] {
+  const stated = new Set(fields.filter((f) => f.value !== null).map((f) => f.field_path));
+  const keptEmpty = new Set<string>();
+  return fields.filter((f) => {
+    if (f.value !== null || f.review_status !== "unreviewed") return true;
+    if (stated.has(f.field_path) || keptEmpty.has(f.field_path)) return false;
+    keptEmpty.add(f.field_path);
+    return true;
+  });
+}
+
+export function groupFields(all: Field[]): Grouped {
+  const fields = withoutRedundantEmpty(all);
   const byGroup = new Map<GroupId, Field[]>();
   for (const f of fields) {
     const g = groupOf(f.field_path);

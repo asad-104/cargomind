@@ -102,6 +102,8 @@ kbd {
    only the theme switch crossfades everything. */
 ::view-transition-old(root) {
   display: none;
+  /* WebKit still starts its default fade on a hidden old root (Safari-specific; 5c-2). */
+  animation: none;
 }
 ::view-transition-new(root) {
   animation: none;

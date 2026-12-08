@@ -113,8 +113,33 @@ test("drawer transition reverses mid-way without jumping", async ({ page }) => {
     expect(samples[i] ?? 0).toBeGreaterThanOrEqual((samples[i - 1] ?? 0) - 1);
 });
 
+/** The browser's own frame interval on an idle page (ms). Headless Chromium paints at 60 Hz
+ * (16.7 ms); headless WebKit at 30 Hz (33 ms) even on an empty page. Frame timing is judged
+ * against this, so a 30 Hz test browser is not mistaken for dropped frames. */
+async function idleFrameMs(page: import("@playwright/test").Page): Promise<number> {
+  return page.evaluate(
+    () =>
+      new Promise<number>((resolve) => {
+        const t: number[] = [];
+        const tick = (n: number) => {
+          t.push(n);
+          if (t.length < 40) requestAnimationFrame(tick);
+          else {
+            const d = t
+              .slice(1)
+              .map((v, i) => v - (t[i] ?? v))
+              .sort((a, b) => a - b);
+            resolve(d[Math.floor(d.length / 2)] ?? 16.7);
+          }
+        };
+        requestAnimationFrame(tick);
+      }),
+  );
+}
+
 test("frame pacing during a drawer transition (informational)", async ({ page }) => {
   await openGallery(page, "light");
+  const idle = await idleFrameMs(page);
   const deltas = await page.evaluate(async () => {
     const times: number[] = [];
     const button = [...document.querySelectorAll("button")].find(
@@ -134,9 +159,10 @@ test("frame pacing during a drawer transition (informational)", async ({ page })
   const sorted = [...deltas].sort((a, b) => a - b);
   test.info().annotations.push({
     type: "frame-ms",
-    description: `median ${String(sorted[Math.floor(sorted.length / 2)])}, max ${String(sorted.at(-1))}`,
+    description: `median ${String(sorted[Math.floor(sorted.length / 2)])}, max ${String(sorted.at(-1))}, idle ${idle.toFixed(1)}`,
   });
-  expect(sorted[Math.floor(sorted.length / 2)]).toBeLessThan(20);
+  // No slower than the browser's idle frame (60 Hz: < 20 ms; 30 Hz WebKit: < 40 ms).
+  expect(sorted[Math.floor(sorted.length / 2)]).toBeLessThan(idle * 1.2);
 });
 
 const rootScale = (page: import("@playwright/test").Page) =>
@@ -200,6 +226,7 @@ test("materials: backdrop filter active; reduced-transparency fallback rule pres
 
 test("scrolling the gallery stays smooth (frame timing)", async ({ page }) => {
   await openGallery(page, "light");
+  const idle = await idleFrameMs(page);
   const deltas = await page.evaluate(async () => {
     const times: number[] = [];
     const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -219,10 +246,11 @@ test("scrolling the gallery stays smooth (frame timing)", async ({ page }) => {
   const p95 = sorted[Math.floor(sorted.length * 0.95)] ?? 0;
   test.info().annotations.push({
     type: "scroll-frame-ms",
-    description: `median ${median.toFixed(1)}, p95 ${p95.toFixed(1)}, max ${String(sorted.at(-1))}`,
+    description: `median ${median.toFixed(1)}, p95 ${p95.toFixed(1)}, max ${String(sorted.at(-1))}, idle ${idle.toFixed(1)}`,
   });
-  expect(median).toBeLessThan(20);
-  expect(p95).toBeLessThan(34);
+  // Relative to the idle frame: at 60 Hz the same limits as before (20 ms, 34 ms).
+  expect(median).toBeLessThan(idle * 1.2);
+  expect(p95).toBeLessThan(idle * 2.05);
 });
 
 // ---------------------------------------------------------------- app shell (no API needed)

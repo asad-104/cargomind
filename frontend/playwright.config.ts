@@ -92,7 +92,22 @@ export default defineConfig({
     {
       name: "chromium",
       use: { browserName: "chromium" },
-      testIgnore: ["**/keyboard-flow.spec.ts", ...(withBackend ? [] : BACKEND_SPECS)],
+      testIgnore: [
+        "**/keyboard-flow.spec.ts",
+        "**/webkit.spec.ts",
+        ...(withBackend ? [] : BACKEND_SPECS),
+      ],
+    },
+    // Safari's engine (Phase 5c-2): the motion checks and the key screens. Its screenshots
+    // are separate baselines (font rendering and materials differ from Chromium's).
+    {
+      name: "webkit",
+      use: { ...devices["Desktop Safari"], baseURL: "http://127.0.0.1:5199" },
+      testMatch: ["**/motion.spec.ts", ...(withBackend ? ["**/webkit.spec.ts"] : [])],
+      snapshotPathTemplate: "visual-baseline/webkit/{arg}{ext}",
+      // After Chromium (whose specs write to the seeded database), so its screenshots always
+      // see the same data.
+      ...(withBackend ? { dependencies: ["chromium"] } : {}),
     },
     ...(withBackend
       ? [
@@ -100,7 +115,7 @@ export default defineConfig({
             name: "keyboard-flow",
             use: { browserName: "chromium" as const },
             testMatch: "**/keyboard-flow.spec.ts",
-            dependencies: ["chromium"],
+            dependencies: ["chromium", "webkit"],
           },
         ]
       : []),

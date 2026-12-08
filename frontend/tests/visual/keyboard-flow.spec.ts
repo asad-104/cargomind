@@ -203,10 +203,16 @@ test("the main flow works with the keyboard only", async ({ page, request }) => 
     await page.keyboard.press("Enter");
     await expect(tab).toHaveAttribute("aria-selected", "true");
     const grid = page.getByRole("grid", { name: /Exceptions/ });
+    await expect(grid.locator("tr[data-row]").first()).toBeVisible();
     await tabTo(page, grid.locator('tr[data-row][tabindex="0"]'));
+    // Other specs work on dev-16 too: arrow down to an exception that is still Open.
+    const focused = grid.locator("tr[data-row]:focus");
+    for (let i = 0; i < 30 && !/\bOpen\b/.test((await focused.textContent()) ?? ""); i++) {
+      await page.keyboard.press("ArrowDown");
+    }
+    await expect(focused).toContainText("Open");
     await page.keyboard.press("s");
-    await expect(page.getByText("Exception in review").first()).toBeVisible();
-    await tabTo(page, grid.locator('tr[data-row][tabindex="0"]'), { back: true });
+    await expect(focused).toContainText("In review");
     await page.keyboard.press("r");
     const note = page.getByRole("textbox", { name: "Note (optional)" });
     await expect(note).toBeFocused();
