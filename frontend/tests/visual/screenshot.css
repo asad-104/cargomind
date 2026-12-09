@@ -1,0 +1,14 @@
+/*
+ * Applied only while Playwright takes a screenshot (expect.toHaveScreenshot.stylePath).
+ * Masked timestamps that sit inline in a sentence get a fixed box, so the text after them
+ * does not move when the date's length changes (9 Dec -> 10 Dec, Dec -> Sept). The time
+ * itself is masked in every screenshot; this changes nothing the app renders.
+ */
+[data-testid="approval-line"] time,
+[role="note"] time {
+  display: inline-block;
+  width: 10em;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+}

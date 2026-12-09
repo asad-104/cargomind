@@ -91,7 +91,13 @@ export default defineConfig({
   workers: 1,
   outputDir: `${RUN_DIR}/artifacts`,
   reporter: [["list"], ["json", { outputFile: `${RUN_DIR}/results.json` }]],
-  expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.0002, animations: "disabled" } },
+  expect: {
+    toHaveScreenshot: {
+      maxDiffPixelRatio: 0.0002,
+      animations: "disabled",
+      stylePath: "./tests/visual/screenshot.css",
+    },
+  },
   use: {
     ...devices["Desktop Chrome"],
     baseURL: "http://127.0.0.1:5199",
