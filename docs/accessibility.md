@@ -51,7 +51,9 @@ On the way, the test checks that each screen has one `main`, one `banner`, the `
   - after choosing a menu item, focus returns to the menu button.
 - **The Export button** was disabled while busy, which dropped focus. It now ignores a second request instead.
 - **E opened the correction without focusing its input.**
-- **S, then R, acted on a stale status.** The exception list now takes the saved status from the API's answer at once.
+- **R or E right after selecting a row left focus on the row.** The inspector panel is still hidden for a frame after a row is selected, and focusing inside a hidden panel does nothing. The note and correction inputs now take focus as soon as the panel can accept it (`src/lib/focus.ts`). Found with a focus trace of an intermittent keyboard-flow failure.
+- **Returning focus to the row after an action could take it from the inspector** when the next key came within the same frame. Fixed.
+- **S, then R, acted on a stale status.** The exception list now takes the saved status from the API's answer at once, and cancels a list poll already in flight so it cannot put the old status back.
 - **There was no skip link.** It was added.
 - **Inspection had no `h1`.** The document's name is now the `h1`, and the field groups became `h2`.
 - **Accessible names didn't contain the visible text** (WCAG 2.5.3):
