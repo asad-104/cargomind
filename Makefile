@@ -10,7 +10,8 @@ export PYTHONPATH := $(CURDIR)/$(BACKEND)/src
 
 .PHONY: help setup dev test test-all lint format typecheck migrate reset-db backup-db secrets-scan check clean-clone-check \
 	backend-test-all frontend-setup frontend-dev frontend-test frontend-lint frontend-typecheck frontend-build \
-	frontend-visual frontend-motion demo-export demo-build demo-preview demo-test
+	frontend-visual frontend-motion demo-export demo-build demo-preview demo-test \
+	audit licences licences-check
 FRONTEND := frontend
 NPM := npm --prefix $(FRONTEND)
 
@@ -28,7 +29,9 @@ help:
 	@echo "reset-db   delete DB, uploads and temp files (requires CONFIRM=yes)"
 	@echo "backup-db  online SQLite backup to data/backups/"
 	@echo "secrets-scan  gitleaks over full git history and the working tree"
-	@echo "check      lint + typecheck + test + secrets-scan"
+	@echo "check      lint + typecheck + test + licences-check + secrets-scan"
+	@echo "audit      vulnerability audit: pip-audit (locked backend set) + npm audit (network)"
+	@echo "licences   regenerate docs/licences.md; licences-check verifies policy and freshness"
 	@echo "demo-export / demo-build / demo-preview / demo-test  recorded no-key demo (static, not deployed)"
 	@echo "clean-clone-check  fresh git clone of HEAD in /tmp/cargomind-clean-clone-check: setup + check, then delete it"
 
@@ -84,7 +87,7 @@ frontend-visual:
 # Platform-independent Playwright checks only (CLS, reduced motion, reversibility, View
 # Transitions): run in CI, where Linux font rasterisation differs from the macOS baselines.
 frontend-motion:
-	cd $(FRONTEND) && CARGOMIND_E2E_BACKEND=0 npx playwright test --project chromium tests/visual/motion.spec.ts
+	cd $(FRONTEND) && CARGOMIND_E2E_BACKEND=0 npx playwright test --project=chromium tests/visual/motion.spec.ts
 
 dev: migrate
 	$(RUN) python -m cargomind
@@ -124,11 +127,27 @@ reset-db:
 backup-db:
 	$(RUN) python -m cargomind.cli backup-db
 
+# Vulnerability audit of the locked dependency sets. Sends package names and versions only
+# (PyPI vulnerability API, npm registry); never source or data. Network, so not in `check`.
+AUDIT_REQ := $(or $(TMPDIR),/tmp)/cargomind-audit-requirements.txt
+audit:
+	cd $(BACKEND) && $(UV) export --frozen --all-groups --no-emit-project --no-header -o $(AUDIT_REQ) >/dev/null
+	cd $(BACKEND) && $(UV) run --frozen pip-audit -r $(AUDIT_REQ) --require-hashes --disable-pip --progress-spinner off
+	rm -f $(AUDIT_REQ)
+	$(NPM) audit --audit-level=low
+
+# Licence report (docs/licences.md) and policy check: no AGPL/GPL/SSPL, no unknown licences.
+licences:
+	$(RUN) python $(BACKEND)/scripts/licence_report.py
+
+licences-check:
+	$(RUN) python $(BACKEND)/scripts/licence_report.py --check
+
 secrets-scan:
 	gitleaks git . --no-banner --redact
 	gitleaks dir . --no-banner --redact
 
-check: lint typecheck test frontend-lint frontend-typecheck frontend-test frontend-build secrets-scan
+check: lint typecheck test licences-check frontend-lint frontend-typecheck frontend-test frontend-build secrets-scan
 
 # Proves the committed tree is complete: ignored or uncommitted files are absent in the clone.
 # Fixed literal path (approved); PYTHONPATH is cleared so nothing resolves to this working tree.

@@ -1,0 +1,11 @@
+# Only backend sources, migrations and the lockfile go into the build context.
+*
+!backend/pyproject.toml
+!backend/uv.lock
+!backend/alembic.ini
+!backend/src/
+!backend/migrations/
+**/__pycache__
+**/*.pyc
+.env
+.env.*

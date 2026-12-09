@@ -75,17 +75,29 @@ const BACKEND_SPECS = [
   "**/worklists.spec.ts",
 ];
 
-/** Every run keeps its JSON results (gitignored folder playwright-results/). */
-const RUN_STAMP = new Date().toISOString().replace(/[:.]/g, "-");
+/**
+ * Every run keeps its own folder (gitignored playwright-results/run-<UTC stamp>/): the JSON
+ * results, and for each failed test its trace, screenshot and screenshot diffs. Nothing from
+ * an earlier run is overwritten. Workers load this file again, so the stamp is fixed once in
+ * the main process and passed to them through the environment.
+ */
+process.env.CARGOMIND_PW_RUN ??= new Date().toISOString().replace(/[:.]/g, "-");
+const RUN_DIR = `playwright-results/run-${process.env.CARGOMIND_PW_RUN}`;
 
 export default defineConfig({
   testDir: "./tests/visual",
   snapshotPathTemplate: "visual-baseline/{arg}{ext}",
   fullyParallel: false,
   workers: 1,
-  reporter: [["list"], ["json", { outputFile: `playwright-results/run-${RUN_STAMP}.json` }]],
+  outputDir: `${RUN_DIR}/artifacts`,
+  reporter: [["list"], ["json", { outputFile: `${RUN_DIR}/results.json` }]],
   expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.0002, animations: "disabled" } },
-  use: { ...devices["Desktop Chrome"], baseURL: "http://127.0.0.1:5199" },
+  use: {
+    ...devices["Desktop Chrome"],
+    baseURL: "http://127.0.0.1:5199",
+    trace: "retain-on-failure",
+    screenshot: "only-on-failure",
+  },
   projects: [
     // The keyboard flow writes to the seeded database (confirms, corrects, resolves, approves),
     // so it runs after every other test: its own project, depending on the main one.

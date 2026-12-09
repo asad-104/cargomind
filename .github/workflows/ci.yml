@@ -50,6 +50,10 @@ jobs:
       - name: Type check
         run: make typecheck UV_PYTHON_DOWNLOADS=automatic
 
+      # Fails on AGPL, GPL (not LGPL), SSPL, unknown licences or a stale docs/licences.md.
+      - name: Licence policy
+        run: make licences-check UV_PYTHON_DOWNLOADS=automatic
+
       # Fast and slow tiers (slow includes the Linux-only RLIMIT_AS test); never integration.
       - name: All tests (fast + slow)
         run: make backend-test-all UV_PYTHON_DOWNLOADS=automatic
@@ -97,5 +101,112 @@ jobs:
       - name: Motion, layout-shift and reduced-motion checks
         env:
           CARGOMIND_E2E_BACKEND: "0"
-        run: npx playwright test --project chromium tests/visual/motion.spec.ts
+        run: npx playwright test --project=chromium tests/visual/motion.spec.ts
 
+      # Each run's results, and the trace and screenshot of every failed test, are kept
+      # (playwright-results/run-<stamp>/; playwright.config.ts) and uploaded when a test fails.
+      - name: Keep Playwright failure artefacts
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-results-${{ github.run_id }}-${{ github.run_attempt }}
+          path: frontend/playwright-results/
+          retention-days: 14
+          if-no-files-found: ignore
+
+
+  # Vulnerability audit of the locked dependency sets (sends package names and versions only).
+  audit:
+    name: dependency audit (pip-audit, npm audit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      UV_PYTHON_DOWNLOADS: automatic
+      UV_PYTHON: "3.12"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: frontend/.nvmrc
+
+      - name: Install locked backend environment (pip-audit is a locked dev dependency)
+        run: uv sync --project backend --locked
+
+      - name: pip-audit and npm audit
+        run: make audit UV_PYTHON_DOWNLOADS=automatic
+
+  # Full-history secret scan. gitleaks is downloaded at a pinned version and checked against
+  # the SHA-256 published with that release before it runs.
+  secrets:
+    name: gitleaks (full history)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GITLEAKS_VERSION: "8.30.1"
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Install gitleaks (pinned, checksum verified)
+        run: |
+          curl -sSfL -o gitleaks.tar.gz \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tar.gz" | sha256sum --check --strict
+          tar -xzf gitleaks.tar.gz gitleaks
+          rm gitleaks.tar.gz
+
+      - name: Scan full history and working tree
+        run: |
+          ./gitleaks git . --no-banner --redact
+          ./gitleaks dir . --no-banner --redact
+
+  # Backend image: built and smoke-tested here only (never on the development Mac) and never
+  # pushed or published (Tesseract and GPL components in the image; ADR 0026). No registry
+  # login, no push, and no repository secrets are used.
+  docker:
+    name: docker build and smoke test (not published)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build
+        run: docker build --pull --tag cargomind-backend:ci .
+
+      - name: Smoke test (health, database, worker, Tesseract, upload, no model key)
+        run: |
+          docker run -d --name cargomind -p 127.0.0.1:8000:8000 cargomind-backend:ci
+          for i in $(seq 1 60); do
+            curl -sf http://127.0.0.1:8000/api/v1/health > health.json && break
+            sleep 1
+          done
+          cat health.json
+          python3 -c "import json; h = json.load(open('health.json')); assert h['status'] == 'ok', h; assert h['database']['reachable'] is True, h; assert h['worker']['state'] == 'running', h"
+          docker exec cargomind tesseract --version
+          docker exec cargomind id -u | grep -qx 10001
+          sid=$(curl -sf -X POST http://127.0.0.1:8000/api/v1/shipments -H 'Content-Type: application/json' -d '{"name":"CI smoke"}' | python3 -c "import json,sys; print(json.load(sys.stdin)['id'])")
+          printf '%s' 'MZ not a pdf' > not.pdf
+          test "$(curl -s -o /dev/null -w '%{http_code}' -F "file=@not.pdf;type=application/pdf" http://127.0.0.1:8000/api/v1/shipments/$sid/documents)" = 415
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/api/docs)" = 404
+
+      - name: Container logs
+        if: always()
+        run: docker logs cargomind || true
+
+      - name: Remove container and image
+        if: always()
+        run: |
+          docker rm -f cargomind || true
+          docker image rm cargomind-backend:ci || true

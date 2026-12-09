@@ -47,7 +47,24 @@ def probe_pdf(payload: dict[str, Any]) -> dict[str, Any]:
                 return {"status": "decompression_limit", "pages": page_count}
     except Exception as exc:  # noqa: BLE001 - any parse failure means unreadable
         name = type(exc).__name__
-        if "Limit" in name:  # pypdf.errors.LimitReachedError and similar
+        if "Limit" in name and _is_decompression_limit(exc):
             return {"status": "decompression_limit"}
+        # Structural limits (page-tree depth, cycles, token counts) mean malformed, not a bomb.
         return {"status": "malformed", "error": name}
     return {"status": "ok", "pages": page_count, "decompressed_bytes": total}
+
+
+def _is_decompression_limit(exc: BaseException) -> bool:
+    """pypdf raises LimitReachedError for decompression caps and for structural limits alike;
+    tell them apart by where it was raised (its filters and codecs) or by the message."""
+    message = str(exc).lower()
+    if "decompress" in message or "stream length" in message or "output length" in message:
+        return True
+    tb = exc.__traceback__
+    innermost = None
+    while tb is not None:
+        innermost = tb.tb_frame.f_code.co_filename
+        tb = tb.tb_next
+    return innermost is not None and (
+        innermost.endswith(("filters.py", "_image_xobject.py")) or "_codecs" in innermost
+    )
