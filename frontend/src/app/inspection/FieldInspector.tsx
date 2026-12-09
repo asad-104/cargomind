@@ -30,6 +30,7 @@ import {
 } from "./fieldModel";
 import { RECORDED } from "../../recorded/mode";
 import { ReadOnlyNote } from "../../recorded/ReadOnlyNote";
+import { focusWhenVisible } from "../../lib/focus";
 import styles from "./Inspection.module.css";
 
 const SOURCES: Record<string, string> = {
@@ -166,7 +167,10 @@ export function FieldInspector({
   // user types straight away instead of tabbing across from the field list.
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (editing) root.current?.querySelector<HTMLElement>("[data-autofocus]")?.focus();
+    if (!editing) return;
+    return focusWhenVisible(
+      () => root.current?.querySelector<HTMLElement>("[data-autofocus]") ?? null,
+    );
   }, [editing]);
   const history = useFieldHistory(field.id);
   const review = useReviewField(field.document_id, shipmentId);

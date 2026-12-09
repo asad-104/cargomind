@@ -25,6 +25,7 @@ import {
 } from "./labels";
 import { RECORDED } from "../../recorded/mode";
 import { ReadOnlyNote } from "../../recorded/ReadOnlyNote";
+import { focusWhenVisible } from "../../lib/focus";
 import styles from "./Review.module.css";
 
 export type TriageAction = "start" | "resolve" | "dismiss" | "reopen";
@@ -230,8 +231,10 @@ function Actions({
     }
   };
 
+  // The note takes focus when the action opens (also when the panel is still appearing).
   useEffect(() => {
-    if (mode) document.getElementById(inputId)?.focus();
+    if (!mode) return;
+    return focusWhenVisible(() => document.getElementById(inputId));
   }, [mode, inputId]);
 
   const needsName = !(who || reviewer).trim();
