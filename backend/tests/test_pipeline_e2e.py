@@ -190,7 +190,7 @@ def test_consistent_shipment_end_to_end(e2e: Any, db_session: Session) -> None:
         sent = page_text_of(request)
         assert sum(all(line in sent for line in page) for page in all_pages) == 1
 
-    # AC-19: provenance on every field row.
+    # AC-19: provenance on every field row. AC-25: evidence components stored separately.
     fields = _fields(db_session, ci)
     total = fields["invoice_total"]
     assert (total.raw_value, total.normalized_value, total.page_number) == ("245.00", "245", 2)
@@ -289,6 +289,7 @@ def test_invalid_output_is_retried_then_accepted(e2e: Any, db_session: Session) 
     assert _exceptions(db_session, sid) == []
 
 
+# AC-84
 def test_fenced_output_repaired_and_recorded(e2e: Any, db_session: Session) -> None:
     honest = HonestFake()
     client, _ = e2e(HonestFake(content=lambda r, n: f"```json\n{honest(r).content}\n```"))

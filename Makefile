@@ -11,7 +11,7 @@ export PYTHONPATH := $(CURDIR)/$(BACKEND)/src
 .PHONY: help setup dev test test-all lint format typecheck migrate reset-db backup-db secrets-scan check clean-clone-check \
 	backend-test-all frontend-setup frontend-dev frontend-test frontend-lint frontend-typecheck frontend-build \
 	frontend-visual frontend-motion demo-export demo-build demo-preview demo-test \
-	audit licences licences-check
+	audit licences licences-check perf-frames ac-coverage ac-coverage-check
 FRONTEND := frontend
 NPM := npm --prefix $(FRONTEND)
 
@@ -89,6 +89,15 @@ frontend-visual:
 frontend-motion:
 	cd $(FRONTEND) && CARGOMIND_E2E_BACKEND=0 npx playwright test --project=chromium tests/visual/motion.spec.ts
 
+# Frame timings of the motion checks in Chromium and WebKit (headless, local), written to
+# docs/performance/ui-frames-<UTC date>.json and cited by docs/performance.md.
+PERF_DAY = $(shell date -u +%Y-%m-%d)
+perf-frames:
+	cd $(FRONTEND) && CARGOMIND_E2E_BACKEND=0 CARGOMIND_PW_RUN=perf-$(PERF_DAY) \
+		npx playwright test tests/visual/motion.spec.ts
+	cd $(FRONTEND) && node scripts/frame-summary.mjs \
+		playwright-results/run-perf-$(PERF_DAY)/results.json ../docs/performance/ui-frames-$(PERF_DAY).json
+
 dev: migrate
 	$(RUN) python -m cargomind
 
@@ -143,11 +152,18 @@ licences:
 licences-check:
 	$(RUN) python $(BACKEND)/scripts/licence_report.py --check
 
+# Acceptance-criteria coverage (docs/ac-coverage.md) from the AC citations in the tests.
+ac-coverage:
+	$(RUN) python $(BACKEND)/scripts/ac_coverage.py
+
+ac-coverage-check:
+	$(RUN) python $(BACKEND)/scripts/ac_coverage.py --check
+
 secrets-scan:
 	gitleaks git . --no-banner --redact
 	gitleaks dir . --no-banner --redact
 
-check: lint typecheck test licences-check frontend-lint frontend-typecheck frontend-test frontend-build secrets-scan
+check: lint typecheck test licences-check ac-coverage-check frontend-lint frontend-typecheck frontend-test frontend-build secrets-scan
 
 # Proves the committed tree is complete: ignored or uncommitted files are absent in the clone.
 # Fixed literal path (approved); PYTHONPATH is cleared so nothing resolves to this working tree.

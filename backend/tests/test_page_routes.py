@@ -260,6 +260,7 @@ def test_route_b_sends_image_and_verifies_against_ocr(app: Any, db_session: Sess
     assert gross.excerpt_verified and not gross.uncertain
 
 
+# AC-84
 def test_route_b_is_the_default_and_trailing_fence_repair_is_recorded(
     app: Any, db_session: Session
 ) -> None:
@@ -298,6 +299,7 @@ def test_route_b_is_the_default_and_trailing_fence_repair_is_recorded(
     assert usage[PRIMARY]["retry_calls_today"] == 0
 
 
+# AC-84; AC-25 (schema validity: first attempt vs after retry, stored per call)
 def test_invalid_first_attempt_and_retry_are_counted(app: Any, db_session: Session) -> None:
     base = honest()
     answers: list[str] = []

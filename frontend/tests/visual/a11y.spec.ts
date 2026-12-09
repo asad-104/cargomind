@@ -7,7 +7,7 @@ import type { Page } from "@playwright/test";
  * every screen and every overlay state, in light and dark, against the seeded backend
  * (recorded dev-pass-3 results; docs/accessibility.md). Any violation fails the test, except
  * the documented exceptions in ALLOWED (each with its reason). Runs first (alphabetical
- * order, one worker), on the freshly seeded database.
+ * order, one worker), on the freshly seeded database. AC-56 (automated part).
  */
 test.use({ baseURL: "http://127.0.0.1:5198" });
 

@@ -45,11 +45,13 @@ def test_matching_versions_block_nothing(make_settings: SettingsFactory) -> None
     assert mv.blocked_models(_settings(make_settings), LISTED) == {}
 
 
+# AC-83
 def test_changed_version_blocks_that_model_only(make_settings: SettingsFactory) -> None:
     s = _settings(make_settings, gemini_primary_listed_version="3.5-flash-lite-05-2026")
     assert mv.blocked_models(s, LISTED) == {PRIMARY: mv.CHANGED}
 
 
+# AC-83
 def test_model_missing_from_list_counts_as_changed(make_settings: SettingsFactory) -> None:
     listed = [m for m in LISTED if m["name"] != f"models/{GEMMA}"]
     assert mv.blocked_models(_settings(make_settings), listed) == {GEMMA: mv.CHANGED}
@@ -64,11 +66,13 @@ def test_incomplete_list_never_reports_changed(make_settings: SettingsFactory) -
     assert mv.blocked_models(wrong, partial, complete=False)[PRIMARY] == mv.CHANGED
 
 
+# AC-83
 def test_no_stored_value_is_unverified(make_settings: SettingsFactory) -> None:
     s = _settings(make_settings, gemini_fallback_model=FALLBACK)  # no fallback listed version
     assert mv.blocked_models(s, LISTED) == {FALLBACK: mv.UNVERIFIED}
 
 
+# AC-83
 def test_unreadable_list_blocks_every_configured_model(make_settings: SettingsFactory) -> None:
     assert mv.blocked_models(_settings(make_settings), None) == {
         PRIMARY: mv.UNVERIFIED,
@@ -94,6 +98,7 @@ class _Gateway:
         self.blocked: dict[str, str] = {}
 
 
+# AC-83
 def test_startup_check_sets_gateway_blocked(make_settings: SettingsFactory) -> None:
     from cargomind.adapters.model.gemini import GeminiAdapter
 

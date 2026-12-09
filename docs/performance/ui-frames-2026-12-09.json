@@ -1,0 +1,65 @@
+{
+  "source": "Playwright motion checks (frontend/tests/visual/motion.spec.ts), headless",
+  "run_started": "2026-12-09T15:27:04.915Z",
+  "playwright": "Version 1.65.1",
+  "machine": "Darwin 25.6.0 arm64, 8 GB",
+  "units": "frame-ms, scroll-frame-ms: milliseconds between animation frames (median, p95, max); idle: the browser's own frame interval on an idle page. drawer-reverse: midway_at is ms from the click to the reversal frame, x the drawer's left edge in px.",
+  "tests_passed": 28,
+  "tests_failed": 0,
+  "measurements": [
+    {
+      "browser": "chromium",
+      "test": "drawer transition reverses mid-way without jumping",
+      "measure": "drawer-reverse",
+      "status": "passed",
+      "midway_at": 101,
+      "x": 1347.5
+    },
+    {
+      "browser": "webkit",
+      "test": "drawer transition reverses mid-way without jumping",
+      "measure": "drawer-reverse",
+      "status": "passed",
+      "midway_at": 293,
+      "x": 1301
+    },
+    {
+      "browser": "chromium",
+      "test": "frame pacing during a drawer transition (informational)",
+      "measure": "frame-ms",
+      "status": "passed",
+      "median": 16.7,
+      "max": 33.3,
+      "idle": 16.7
+    },
+    {
+      "browser": "webkit",
+      "test": "frame pacing during a drawer transition (informational)",
+      "measure": "frame-ms",
+      "status": "passed",
+      "median": 33,
+      "max": 121,
+      "idle": 33
+    },
+    {
+      "browser": "chromium",
+      "test": "scrolling the gallery stays smooth (frame timing)",
+      "measure": "scroll-frame-ms",
+      "status": "passed",
+      "median": 16.7,
+      "p95": 16.7,
+      "max": 16.8,
+      "idle": 16.7
+    },
+    {
+      "browser": "webkit",
+      "test": "scrolling the gallery stays smooth (frame timing)",
+      "measure": "scroll-frame-ms",
+      "status": "passed",
+      "median": 33,
+      "p95": 49,
+      "max": 62,
+      "idle": 33
+    }
+  ]
+}

@@ -7,7 +7,7 @@ import type { Locator, Page } from "@playwright/test";
  * an exception → approve (blocked, then allowed after closing every exception) → export. No mouse event is sent: every
  * step is Tab, arrows, Enter, Escape or a documented shortcut, and every Tab stop must show
  * a visible focus indicator. Landmarks, one h1 per screen and focus return after dialogs,
- * sheets and menus are checked on the way.
+ * sheets and menus are checked on the way (AC-56).
  *
  * Runs on the seeded backend in its own Playwright project, after every other test: it
  * writes (confirms, corrects, resolves, approves), and the screenshots must not see that.

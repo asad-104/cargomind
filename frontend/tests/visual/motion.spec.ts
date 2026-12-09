@@ -44,6 +44,7 @@ test("no layout shift during transitions and state changes", async ({ page }) =>
   expect(cls).toBe(0);
 });
 
+// AC-57: computed styles under prefers-reduced-motion.
 test("reduced motion: durations are zero and View Transitions are skipped", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.addInitScript(() => {
@@ -94,23 +95,50 @@ test("with motion allowed, theme and collapse use View Transitions", async ({ pa
 
 test("drawer transition reverses mid-way without jumping", async ({ page }) => {
   await openGallery(page, "light");
-  await page.getByRole("button", { name: "Open drawer" }).click();
-  const drawer = page.locator('[role="dialog"][aria-modal="true"]');
-  await page.waitForTimeout(140); // mid-way through the 400ms entrance
-  // Position and the page's own clock, read together: under a loaded run more time passes
-  // between reads, so a fixed distance limit flaked (81 px against 80); speed does not.
-  const read = () =>
-    drawer.evaluate((el) => ({ x: el.getBoundingClientRect().left, t: performance.now() }));
-  const midway = await read();
-  await page.keyboard.press("Escape"); // reverse mid-way
-  const samples: { x: number; t: number }[] = [];
-  for (let i = 0; i < 6; i++) {
-    samples.push(await read());
-    await page.waitForTimeout(30);
-  }
-  const viewport = page.viewportSize()?.width ?? 1440;
-  // Not snapped to the fully open position, and moving back out (monotonic, no jump).
+  // Reverse on the first frame where the drawer is visibly between closed and open: a
+  // state, not a time. A fixed 140 ms wait flaked: the spring reaches the open position in
+  // about 200 ms in Chromium (so a delayed read found it settled at 1014 px), and WebKit's
+  // first frame after the click can arrive 240 ms later (so it had not moved yet).
+  const viewportWidth = page.viewportSize()?.width ?? 1440;
+  const { midway, samples } = await page.evaluate(async (width) => {
+    const closedX = width + 8;
+    const openX = width - 26 * 16 - 8;
+    const frame = () => new Promise<number>((resolve) => requestAnimationFrame(resolve));
+    const button = [...document.querySelectorAll("button")].find(
+      (b) => b.textContent === "Open drawer",
+    );
+    button?.click();
+    const opened = performance.now();
+    let mid: { x: number; t: number; elapsed: number } | null = null;
+    let el: Element | null = null;
+    while (mid === null && performance.now() - opened < 3000) {
+      await frame();
+      el = document.querySelector('[role="dialog"][aria-modal="true"]');
+      const x = el?.getBoundingClientRect().left ?? closedX;
+      if (x < closedX - 40 && x > openX + 40)
+        mid = { x, t: performance.now(), elapsed: performance.now() - opened };
+    }
+    if (mid === null || el === null) return { midway: null, samples: [] };
+    const dialog = el;
+    dialog.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    const out: { x: number; t: number }[] = [];
+    const mounted = () => dialog.isConnected; // the exit ends by unmounting the dialog
+    for (let i = 0; i < 8; i++) {
+      await frame();
+      if (!mounted()) break;
+      out.push({ x: dialog.getBoundingClientRect().left, t: performance.now() });
+    }
+    return { midway: mid, samples: out };
+  }, viewportWidth);
+  if (midway === null) throw new Error("the drawer never passed mid-way (snapped open?)");
+  const viewport = viewportWidth;
+  test.info().annotations.push({
+    type: "drawer-reverse",
+    description: `midway at ${midway.elapsed.toFixed(0)} ms, x ${midway.x.toFixed(1)}`,
+  });
+  // Mid-way, not yet at the fully open position (viewport − 26rem − 8px).
   expect(midway.x).toBeGreaterThan(viewport - 26 * 16 - 8 + 10);
+  expect(samples.length).toBeGreaterThan(2);
   // No jump: never faster than the transition can move. The 416 px drawer averages about
   // 1 px/ms; its curve peaks at a few times that, and positions update once per frame, so
   // a reading just after a frame boundary has measured up to 4.4 px/ms. A snap moves the
@@ -118,8 +146,10 @@ test("drawer transition reverses mid-way without jumping", async ({ page }) => {
   const first = samples[0] ?? midway;
   const speed = Math.abs(first.x - midway.x) / Math.max(first.t - midway.t, 1);
   expect(speed).toBeLessThan(8);
+  // Moving back out: monotonic, never back towards open.
   for (let i = 1; i < samples.length; i++)
     expect(samples[i]?.x ?? 0).toBeGreaterThanOrEqual((samples[i - 1]?.x ?? 0) - 1);
+  expect(samples.at(-1)?.x ?? 0).toBeGreaterThan(midway.x);
 });
 
 /** The browser's own frame interval on an idle page (ms). Headless Chromium paints at 60 Hz
@@ -197,6 +227,7 @@ test("app content recedes behind an open modal and restores on close", async ({ 
   expect(await rootScale(page)).toBe(1);
 });
 
+// AC-57
 test("reduced motion: no background scale behind a modal", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await openGallery(page, "light");

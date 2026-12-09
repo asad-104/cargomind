@@ -1,3 +1,4 @@
+/** Contrast computed from the token file in both themes (AC-54). */
 import { describe, expect, it } from "vitest";
 import { PAIRS } from "./pairs";
 import { contrast, parseColor, tokenContrast } from "./parse";

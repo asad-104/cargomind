@@ -45,6 +45,7 @@ def test_match_finds_the_excerpt_across_lines_case_and_spacing() -> None:
 
 
 @pytest.mark.unit
+# AC-68
 def test_match_never_invents_a_box() -> None:
     glyphs = _chars("Gross Weight: 520.0 kg", 0.4)
     assert match_excerpt(glyphs, "Gross Weight: 521.0 kg") == []
@@ -114,6 +115,7 @@ def test_page_image_widths_cache_and_errors(app: Any) -> None:
     assert client.post(f"/api/v1/documents/{doc_id}/pages/1/image").status_code == 405
 
 
+# AC-68
 def test_text_layer_evidence_boxes_land_on_the_excerpt(app: Any, db_session: Session) -> None:
     client, doc_id = _processed_text_doc(app)
     gross = _fields(db_session, doc_id)["gross_weight"]
@@ -129,6 +131,7 @@ def test_text_layer_evidence_boxes_land_on_the_excerpt(app: Any, db_session: Ses
     assert 0 < box["w"] < 0.5 and 0 < box["h"] < 0.03
 
 
+# AC-68
 def test_unverified_excerpt_gets_no_box(app: Any, db_session: Session) -> None:
     client, doc_id = _processed_text_doc(app)
     gross = _fields(db_session, doc_id)["gross_weight"]
@@ -155,6 +158,7 @@ def test_field_history_lists_review_actions(app: Any, db_session: Session) -> No
 
 @pytest.mark.slow
 @pytest.mark.skipif(not TESSERACT.available(), reason="Tesseract binary not found")
+# AC-68
 def test_ocr_page_evidence_uses_tesseract_word_boxes(app: Any, db_session: Session) -> None:
     client, _ = app(honest(), ocr=TESSERACT, page_image_route="tesseract")
     sid = create_shipment(client)

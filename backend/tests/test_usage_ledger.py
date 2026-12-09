@@ -84,6 +84,7 @@ def test_counting_rules(tmp_path: Path) -> None:
         ledger.complete(held.id, status="reserved", now=NOON)
 
 
+# AC-100
 def test_rpm_and_rpd_are_shared_by_every_source(tmp_path: Path) -> None:
     ledger = UsageLedger(tmp_path / "l.db")
     limits = quota.ModelLimits(rpm=3, tpm=250_000, rpd=5)
@@ -104,6 +105,7 @@ def test_rpm_and_rpd_are_shared_by_every_source(tmp_path: Path) -> None:
     assert isinstance(_reserve(ledger, quota.next_reset(later), limits=limits), Reservation)
 
 
+# AC-100
 def test_reservation_is_atomic_across_processes(tmp_path: Path) -> None:
     """Four processes race for a 40-request day: exactly 40 are granted, never more."""
     path = str(tmp_path / "l.db")
@@ -138,6 +140,7 @@ def _gateway(
     )
 
 
+# AC-100
 def test_simulated_day_app_and_runner_never_exceed_the_daily_quota_together(
     tmp_path: Path, make_settings: SettingsFactory
 ) -> None:
@@ -220,6 +223,7 @@ def test_a_cap_refusal_before_sending_does_not_count(
     assert gateway.ledger.usage(MODEL, NOON).requests_today == 0
 
 
+# AC-100
 def test_history_import_is_idempotent_and_never_double_counts(
     tmp_path: Path, make_settings: SettingsFactory
 ) -> None:
@@ -252,6 +256,7 @@ def test_history_import_is_idempotent_and_never_double_counts(
     assert (used.requests_today, used.input_tokens_today) == (2, 12)
 
 
+# AC-100
 def test_evaluation_workspaces_write_the_base_ledger(
     tmp_path: Path, make_settings: SettingsFactory, monkeypatch: pytest.MonkeyPatch
 ) -> None:

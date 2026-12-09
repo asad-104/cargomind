@@ -1,150 +1,251 @@
-# CargoMind — Runbook (backend, Phase 2)
+# CargoMind — Runbook
 
-All commands run from the repository root. Python comes only from `uv` using Homebrew `python3.12` (`UV_PYTHON_DOWNLOADS=never`); the system `python3` (3.9) is never used.
+How to set up, run, debug, back up, recover and reproduce CargoMind. Every command runs from the repository root.
 
-## Setup and running
+- **Python** comes only from `uv`, using Homebrew `python3.12` (`UV_PYTHON_DOWNLOADS=never`). The system `python3` (3.9) is never used.
+- **Docker** is never run on the development Mac; the image is built only in CI (section 10).
+- **Model API calls** happen only in live mode, after an upload, within the configured budget. Any test or evaluation run that calls the API needs approval first (CLAUDE.md rule 3).
+
+Related documents:
+- [failure-modes.md](failure-modes.md): what each failure does and the test that proves it.
+- [threat-model.md](threat-model.md): threats, mitigations and tests.
+- [limitations.md](limitations.md): known limitations.
+- [performance.md](performance.md): measured latency, calls and tokens.
+- [data-card.md](data-card.md): the datasets.
+
+## 1. Setup
 
 | Task | Command | Notes |
 |---|---|---|
-| Install locked environment | `make setup` | `uv sync --locked` against `backend/uv.lock` |
+| Install everything (locked) | `make setup` | `uv sync --locked` against `backend/uv.lock`, then `npm ci` in `frontend/` |
 | Apply migrations | `make migrate` | `alembic upgrade head`; creates `data/cargomind.db` |
-| Run the API | `make dev` | Migrates first, then serves on `127.0.0.1:8000`. `CARGOMIND_RELOAD=1 make dev` enables auto-reload (spawns a second process). |
-| Fast tests | `make test` | Excludes `slow` and `integration` |
-| All tests except real-API ones | `make test-all` | `integration` tests (real Gemini calls) never run without approval |
-| Lint / format / types | `make lint`, `make format`, `make typecheck` | ruff, mypy (strict for `src/`) |
-| Everything CI runs | `make check` | lint + typecheck + fast tests |
+| Tesseract (OCR) | `brew install tesseract` (macOS); `apt install tesseract-ocr tesseract-ocr-eng` (Debian, CI, Dockerfile) | Separate process, GPL, not redistributed (ADR 0026). Tests that need it skip with a reason when it is missing. |
+| Playwright browsers | `cd frontend && npx playwright install chromium webkit` | Downloads browsers: approval needed on the development Mac (rule 3) |
 
-Configuration comes from the environment or `.env` (copy `.env.example`; never commit `.env`). Paths such as `DATA_DIR=data` and `DATABASE_URL=sqlite:///data/cargomind.db` are relative to the repository root, and `data/` is gitignored and not served by anything.
+### Configuration
 
-Model, budget and tolerance settings (defaults in `config.py`; design choices, not measurements): `MODEL_MAX_RATE_LIMIT_RETRIES` (5), `MODEL_BACKOFF_BASE_SECONDS` (1), `MODEL_BACKOFF_CAP_SECONDS` (60), `BUDGET_CLASSIFICATION_CALLS_PER_DOCUMENT` (1), `BUDGET_ATTEMPTS_PER_PAGE` (3), `BUDGET_HARD_CAP_PER_DOCUMENT` (40), `VALIDATION_LINE_TOLERANCE` (0.01), `VALIDATION_TOTAL_TOLERANCE_PER_LINE` (0.01), `RECONCILIATION_WEIGHT_RELATIVE_TOLERANCE` (0.005), `MIN_TEXT_LAYER_CHARS` (20).
+- **Sources:** configuration comes from the environment or `.env`. Copy `.env.example`; `.env` is gitignored and must never be committed, printed or logged.
+- **The model key:** `GEMINI_API_KEY` is the only secret, and it lives only in `.env`. Without it the app runs, and uploads pause with `model_unconfigured`.
+- **Paths:** `DATA_DIR=data` and `DATABASE_URL=sqlite:///data/cargomind.db` are relative to the repository root. `data/` is gitignored and not served by anything.
+- **Defaults:** every default is in `backend/src/cargomind/config.py`, and none of them is a measurement. They include:
+  - **Model calls and budgets:** `MODEL_MAX_RATE_LIMIT_RETRIES` 5, `MODEL_BACKOFF_BASE_SECONDS` 1, `MODEL_BACKOFF_CAP_SECONDS` 60, `BUDGET_CLASSIFICATION_CALLS_PER_DOCUMENT` 1, `BUDGET_ATTEMPTS_PER_PAGE` 3, `BUDGET_HARD_CAP_PER_DOCUMENT` 40.
+  - **Validation and reconciliation tolerances:** `VALIDATION_LINE_TOLERANCE` 0.01, `VALIDATION_TOTAL_TOLERANCE_PER_LINE` 0.01, `RECONCILIATION_WEIGHT_RELATIVE_TOLERANCE` 0.005.
+  - **Uploads:** `MAX_UPLOAD_BYTES` 20 MB, `MAX_PDF_PAGES` 50, `MAX_IMAGE_PIXELS` 50,000,000, `PDF_PARSE_TIMEOUT_SECONDS` 30, `PDF_PARSE_MEMORY_MB` 512, `PDF_DECOMPRESSION_LIMIT_BYTES` 200 MB.
+  - **Worker and logging:** `MIN_TEXT_LAYER_CHARS` 20, `WORKER_ENABLED` true, `WORKER_POLL_SECONDS` 1, `LOG_LEVEL` INFO.
+- **Server:** the API binds to `127.0.0.1` by default; there is no authentication (single user, ADR 0023). Never expose it on a shared network.
 
-Additional optional settings (defaults in `backend/src/cargomind/config.py`): `MAX_UPLOAD_BYTES` (20 MB), `MAX_PDF_PAGES` (50), `MAX_IMAGE_PIXELS` (50,000,000), `PDF_PARSE_TIMEOUT_SECONDS` (30), `PDF_PARSE_MEMORY_MB` (512), `PDF_DECOMPRESSION_LIMIT_BYTES` (200 MB), `WORKER_ENABLED` (true), `WORKER_POLL_SECONDS` (1), `LOG_LEVEL` (INFO). These defaults are design choices, not measurements.
+## 2. Run
 
-## Synthetic example data (scratch database, for viewing and screenshots)
+| Task | Command |
+|---|---|
+| API (port 8000) | `make dev` (migrates first; `CARGOMIND_RELOAD=1 make dev` enables auto-reload, which spawns a second process) |
+| Frontend (port 5173) | `make frontend-dev`, then open http://127.0.0.1:5173/ (the design gallery is at `/design`, dev only) |
+| Recorded demo, no key | `make demo-build && make demo-preview`, then open http://127.0.0.1:4173/cargomind/ |
 
-`backend/scripts/seed_synthetic_examples.py` copies real recorded results for a few DEV bundles (default dev-01, dev-02, dev-08, dev-14 and dev-16, from `eval/runs/dev-pass-3/A`) into a new, empty scratch directory.
-- **What it reads.** The run's database through a temporary copy, so the run directory is never written. It never reads held-out data.
-- **What it refuses.** The app's `data/` directory and any non-empty target.
-- **What it does not do.** It makes no model call and invents no value. Model-call records are not copied, so the Usage page counts only calls this app makes.
-- **Labels.** Seeded shipments are labelled "Synthetic example" in the UI.
-- **Simulated failure fixture (dev-15).** Dev pass 3 had no failed page, so dev-15 is processed by the app's own pipeline instead of copied: every page is answered from dev pass 3's recorded model output, except doc2.pdf page 1, where a fake model returns unusable output until the page fails. It is labelled "Simulated failure (fixture)" and no value is invented.
+### Example data without model calls
 
-Seed a scratch database:
+`backend/scripts/seed_synthetic_examples.py` copies real recorded results for a few DEV bundles into a new, empty scratch directory. By default it uses dev-01, dev-02, dev-08, dev-14 and dev-16, from `eval/runs/dev-pass-3/A`, which exists only locally.
+- **Read-only.** It reads the run database through a temporary copy and never reads held-out data. It refuses the app's `data/` directory and any non-empty target.
+- **Nothing invented.** It makes no model call and invents no value. Seeded shipments are labelled "Synthetic example".
+- **dev-15 (simulated failure).** It is processed by the app's own pipeline from dev pass 3's recorded output. On doc2.pdf page 1 a fake model returns unusable output until the page fails. It is labelled "Simulated failure (fixture)".
+- **`--review-fixtures`** adds review states made through the app's services by "Fixture reviewer (seed script)": a corrected destination on dev-08, and a removed approval on dev-01. Playwright uses it.
 
 ```bash
 PYTHONPATH=backend/src backend/.venv/bin/python backend/scripts/seed_synthetic_examples.py --out /tmp/cargomind-scratch
-```
-
-Run the app on it with no model key, so uploads pause with "No model set up":
-
-```bash
 cd /tmp/cargomind-scratch && env -u GEMINI_API_KEY -u MISTRAL_API_KEY \
   DATABASE_URL=sqlite:////tmp/cargomind-scratch/cargomind.db DATA_DIR=/tmp/cargomind-scratch/data \
   API_PORT=8000 PYTHONPATH=$OLDPWD/backend/src uv run --project $OLDPWD/backend python -m cargomind
 ```
 
-Then start `npm run dev` in `frontend/` and open http://localhost:5173/shipments.
-- **Document Inspection.** Open a shipment, then a document row (`/shipments/<shipment id>/documents/<document id>`).
+Then start the frontend. Where to look:
+- **Document Inspection.** Open a shipment and a document row.
   - dev-02 has text-layer pages.
-  - dev-08 has scanned (OCR) pages, so its evidence boxes come from Tesseract word boxes. Tesseract must be installed.
-  - dev-15 has a page whose extraction failed (the simulated failure fixture); dev-16 has multi-page scans.
+  - dev-08 has scanned pages, with evidence boxes from Tesseract word boxes.
+  - dev-15 has a failed page.
+  - dev-16 has multi-page scans.
   - dev-01 has a three-page document.
-- **Reconciliation, Exceptions, Approve.** The shipment's Reconciliation and Exceptions tabs, the global Exceptions page in the sidebar, and the Approve button in the shipment header.
-- **Audit, Export, work lists.** The shipment's Audit tab and Export button; Documents, Review queue and Activity in the sidebar; Usage and Settings under System.
-- **Review fixtures.** `--review-fixtures` adds states that no recorded run contains, made through the app's services by "Fixture reviewer (seed script)": on dev-08 a corrected destination (recorded "Ningbo", printed "Port Antwerp, Belgium") with a separate AI proposal and source-changed exceptions; on dev-01 an approval removed by a later finalization. Playwright seeds with it; leave it off for a plain demo.
-- **Playwright.** It starts its own seeded backend (with `--review-fixtures`) on port 8798, with Vite on 5198, in a temporary directory.
-- **Without the recorded run.** If the recorded run is not on the machine (for example in a clean clone), that backend starts empty and the populated Shipments tests skip with that reason.
-- **Results.** Each Playwright run's JSON results are kept in `frontend/playwright-results/`, which is gitignored.
 
-## OCR (Tesseract)
+## 3. Tests and checks
 
-Pages without a text layer are rendered with pypdfium2 and read with Tesseract, which runs as a separate process (ADR 0026, CLAUDE.md rule 11). Install it with `brew install tesseract` (macOS) or `apt install tesseract-ocr` (CI, Debian/Ubuntu). Tests that need the real binary skip with a stated reason when it is missing. By default (`PAGE_IMAGE_ROUTE=image`, ADR 0027) the page image goes to the model and Tesseract text is used only to verify excerpts; values Tesseract cannot confirm stay uncertain. `PAGE_IMAGE_ROUTE=tesseract` sends the OCR text to the model instead (route a).
+| Task | Command | What it runs |
+|---|---|---|
+| Commit gate | `make check` | ruff, mypy, fast backend tests, licence policy, AC coverage freshness, frontend lint, types, unit tests and build, gitleaks (history and working tree). Must pass before every commit. |
+| Fast backend tests | `make test` | Excludes `slow` and `integration` |
+| Everything but real-API tests | `make test-all` | All backend tests except `integration`; frontend unit tests; Playwright visual, flow and motion suites; built recorded-demo checks |
+| Fresh-clone proof | `make clean-clone-check` | Clones HEAD into `/tmp/cargomind-clean-clone-check`, runs `setup check`, deletes the clone |
+| Vulnerability audit | `make audit` | pip-audit on the exported locked set (hashes required) and `npm audit`. Sends package names and versions only. Needs the network, so it is not in `check`; CI runs it. |
+| Licence report | `make licences` / `make licences-check` | Regenerates or verifies [licences.md](licences.md). Fails on AGPL, GPL, SSPL or unknown licences. |
+| AC coverage | `make ac-coverage` / `make ac-coverage-check` | Regenerates or verifies [ac-coverage.md](ac-coverage.md) from the AC citations in tests |
+| UI frame timings | `make perf-frames` | Motion checks in Chromium and WebKit, summarised to `docs/performance/ui-frames-<UTC date>.json` |
+| Secrets | `make secrets-scan` | gitleaks over the full git history and the working tree, redacted |
 
-## Database backup
+- **Integration tests** (`-m integration`) call the real Gemini API. They never run without approval.
+- **Playwright results** are kept per run and never overwritten:
+  - **Folder:** `frontend/playwright-results/run-<UTC stamp>/` holds `results.json`, plus a trace and screenshot for every failed test under `artifacts/`. The folder is gitignored.
+  - **Viewing:** open a trace with `npx playwright show-trace <path>/trace.zip`.
+  - **Naming a run:** set `CARGOMIND_PW_RUN=<name>`.
+  - **In CI:** the folder is uploaded as an artifact when the frontend job fails.
 
-```
-make backup-db
-```
+## 4. Debug
 
-Uses SQLite's online backup API (`sqlite3.Connection.backup`), so it is consistent even while the app is running. Output: `data/backups/cargomind-<UTC timestamp>.db`. A custom path: `uv run --project backend python -m cargomind.cli backup-db --out <path>` (with `PYTHONPATH=backend/src`, which the Makefile sets).
+- **Service state:**
 
-Restore: stop the app, then copy the backup over `data/cargomind.db` and delete any `data/cargomind.db-wal` and `data/cargomind.db-shm` files.
+  ```bash
+  curl -s http://127.0.0.1:8000/api/v1/health   # database reachable, worker running, pause state
+  curl -s http://127.0.0.1:8000/api/v1/queue    # queued, running and paused jobs, pause_reason, resume_at
+  curl -s http://127.0.0.1:8000/api/v1/usage    # calls and tokens per model, budget remaining
+  ```
 
-## Database reset (destructive)
-
-```
-make reset-db CONFIRM=yes
-```
-
-Deletes the database (including WAL/SHM files), `data/uploads/` and `data/tmp/`, then re-runs migrations. Backups in `data/backups/` are kept. Without `CONFIRM=yes` the target refuses and exits with status 2. This is the only operation that removes audit events.
-
-## Deleting a shipment (data retention)
-
-```
-curl -X DELETE http://127.0.0.1:8000/api/v1/shipments/<shipment_id>
-```
-
-Deletes the shipment, its documents, jobs and stored files. Audit events are kept (spec AC-43). Returns HTTP 409 if one of its documents is being processed at that moment.
-
-## Review, reprocess and export (Phase 3b)
-
-- Reprocess a document (reuses stored page text; add `"force_ocr": true` to repeat OCR):
-  `curl -X POST http://127.0.0.1:8000/api/v1/documents/<id>/reprocess -H 'Content-Type: application/json' -d '{"reviewer": "Name"}'`
-- Delete a failed document (only `failed`/`rejected`; reviewer and reason required):
-  `curl -X DELETE http://127.0.0.1:8000/api/v1/documents/<id> -H 'Content-Type: application/json' -d '{"reviewer": "Name", "reason": "unreadable scan"}'`
-- Export: `GET /api/v1/shipments/<id>/export?format=json|csv`. An export is never an approval: check `approval.approved` and the exception list.
-- The export JSON Schema lives in `docs/schemas/export-v1.schema.json` and is generated from the export models. After changing them, regenerate it with
-  `PYTHONPATH=backend/src uv run --project backend python -m cargomind.cli export-schema`. A test fails if the committed file is out of date.
-
-## Checking the service
-
-```
-curl -s http://127.0.0.1:8000/api/v1/health
-curl -s http://127.0.0.1:8000/api/v1/queue
-curl -s http://127.0.0.1:8000/api/v1/usage
-```
-
-From Phase 3a the worker runs the pipeline. Pause reasons shown by `/queue` and `/health`:
+- **Logs** are JSON lines on stderr, with `request_id` (API) or `job_id` (worker). They never contain document text or secrets. To follow one job, filter on its `job_id`.
+- **Per-call records:** each model call is stored in the `model_calls` table, with model, returned version, prompt and schema version, tokens, latency and outcome. Per-document records are under Usage in the app.
+- **A stuck `running` job** after a crash is reset to `queued` on the next start (`job_reset_on_startup` event). Pages already completed are kept and skipped.
+- **A document that failed** shows its reason in the UI and in `GET /api/v1/documents/<id>`. Reprocess it, or delete it (section 6).
+- **Pause reasons** shown by `/queue` and `/health`:
 
 | `pause_reason` | Meaning | Resumes |
 |---|---|---|
-| `model_unconfigured` | `GEMINI_API_KEY`, `GEMINI_PRIMARY_MODEL` or `GEMINI_PRIMARY_VERIFIED_VERSION` not set | At the next app start once configured |
+| `model_unconfigured` | `GEMINI_API_KEY`, `GEMINI_PRIMARY_MODEL` or `GEMINI_PRIMARY_VERIFIED_VERSION` is not set | At the next app start once configured |
 | `rate_limited` | HTTP 429 persisted after `MODEL_MAX_RATE_LIMIT_RETRIES` | Automatically at `resume_at` |
-| `budget_exhausted` | The next call would exceed `MODEL_MONTHLY_TOKEN_BUDGET` | Next calendar month (UTC), or at app start if the budget was raised |
-| `provider_quota` | Provider reported quota exhaustion | At `Retry-After`, else next month |
-| `provider_auth` | Provider rejected the key (401/403) | Manual (fix the key, reprocess in 3b) |
 | `daily_quota_exhausted` | A model's daily request quota (RPD) is used up and no fallback is available (always the case in evaluation mode) | Automatically at the next midnight America/Los_Angeles |
-| `model_version_changed` | The API returned a model version different from `GEMINI_*_VERIFIED_VERSION`, or at app start `models.list` showed a `version` different from `GEMINI_*_LISTED_VERSION`, or the model is missing from the list (ADR 0028) | At the next app start after a person checks the change and updates the stored version |
-| `model_unavailable` | Circuit breaker: more than half of the last 10 requests to a model ended in HTTP 5xx, after the gateway's own backoff (`MODEL_BREAKER_*` settings) | Automatically after the 10-minute pause; one probe request is sent, and a 5xx on it pauses again |
-| `model_version_unverified` | At app start, no `GEMINI_*_LISTED_VERSION` is stored for a model the job needs, or `models.list` could not be read (ADR 0028) | At the next app start once the value is set and the list is readable |
-| `ocr_unavailable` | A page has no text layer, route `tesseract` is configured and the Tesseract binary is missing | At the next app start once Tesseract is installed |
-| `free_tier_verification_required` | Google requires the project to be verified for free-tier use | Manual: verify the project in AI Studio (never add billing), then reprocess |
-| `billing_required` | The provider asks for payment or billing (HTTP 402, or a billing precondition) | Never automatic: billing is never enabled (CLAUDE.md rule 4); report it |
+| `budget_exhausted` | The next call would exceed `MODEL_MONTHLY_TOKEN_BUDGET` | Next calendar month (UTC), or at app start if the budget was raised |
+| `provider_quota` | The provider reported quota exhaustion | At `Retry-After`, else next month |
+| `provider_auth` | The provider rejected the key (401/403) | Manual: fix the key, restart, reprocess |
+| `model_unavailable` | Circuit breaker: more than half of the last 10 requests to a model ended in 5xx or a connection error, after backoff | Automatically after 10 minutes; one probe request, and a failure pauses again |
+| `model_version_changed` | The returned or listed model version differs from the stored one, or the model is missing from `models.list` (ADR 0028) | At the next app start after a person updates the stored version (section 8) |
+| `model_version_unverified` | No `GEMINI_*_LISTED_VERSION` is stored for a needed model, or `models.list` could not be read | At the next app start once set and readable |
+| `ocr_unavailable` | Route `tesseract` is configured, a page has no text layer, and Tesseract is missing | At the next app start once Tesseract is installed |
+| `database_busy` | The database stayed locked past the busy timeout | Automatically after 30 s |
+| `storage_full` | The disk is full (ENOSPC) while writing | Automatically after 10 minutes; free disk space |
+| `free_tier_verification_required` | Google requires the project to be verified for free-tier use | Manual: verify in AI Studio (never add billing), then reprocess |
+| `billing_required` | The provider asks for payment or billing | Never automatic: billing is never enabled (rule 4); report it |
 
-A paused job writes no placeholder fields. Pages already completed are kept and skipped on resume.
+A paused job writes no placeholder fields. Failure behaviour, row by row, with the tests that prove it, is in [failure-modes.md](failure-modes.md). While the database is locked, the API answers 503 `database_busy` with `Retry-After: 30`. When the disk is full, an upload answers 507 `insufficient_storage` and stores nothing.
 
-Logs are JSON lines on stderr with `request_id` (API) or `job_id` (worker). They never contain document text or secrets.
+## 5. Back up, restore and reset
 
-## Known limitations (measured on the development Mac)
+- **Back up:**
+  - `make backup-db` uses SQLite's online backup API, so it is consistent while the app runs. It writes `data/backups/cargomind-<UTC timestamp>.db`.
+  - To choose the output path, run `uv run --project backend python -m cargomind.cli backup-db --out <path>` with `PYTHONPATH=backend/src`.
+  - Uploaded files live in `data/uploads/`. Copy that folder with the database for a complete backup.
+- **Restore:** stop the app, copy the backup over `data/cargomind.db`, and delete any `data/cargomind.db-wal` and `data/cargomind.db-shm`. Restore `data/uploads/` from the same point in time.
+- **Reset (destructive):** `make reset-db CONFIRM=yes`.
+  - It deletes the database (with its WAL and SHM files), `data/uploads/` and `data/tmp/`, then re-runs migrations.
+  - Backups are kept. Without `CONFIRM=yes` it refuses (exit 2).
+  - This is the only operation that removes audit events.
 
-- **PDF parser memory cap on macOS.** `setrlimit(RLIMIT_AS / RLIMIT_DATA / RLIMIT_RSS)` raises `ValueError` on this macOS version, so the OS cannot enforce the cap. The cap is enforced instead by:
-  - a watchdog thread in the parser subprocess, which exits when peak RSS exceeds the cap
-  - the parent, which polls the child's RSS with `/bin/ps` every 50 ms and kills it
+## 6. Data retention, review, reprocess and export
 
-  Single observations on 2026-11-09 with a 256 MB cap:
-  - Gradual allocation was stopped by the child watchdog (peak ~228 MB).
-  - A single 1.5 GB allocation was killed by the parent watch at an observed RSS of ~311 MB.
+- **Delete a shipment:** `curl -X DELETE http://127.0.0.1:8000/api/v1/shipments/<id>` removes the shipment, its documents, jobs and stored files. Audit events are kept (AC-43). Returns 409 while one of its documents is processing.
+- **Delete a failed document** (only `failed` or `rejected`; a reviewer and reason are required):
 
-  The cap is therefore enforced with a detection delay and can be overshot by a fast allocation. Where `setrlimit` works (e.g. Linux CI), it is also applied. The tests in `backend/tests/test_sandbox_and_probe.py` (marker `slow`) check this behaviour.
-- **Tesseract memory cap.** Tesseract runs as a separate process under the same parent-side limits as the parse sandbox: a wall-clock timeout (`TESSERACT_TIMEOUT_SECONDS`) and an RSS cap (`TESSERACT_MEMORY_MB`, default 512) polled with `/bin/ps` every 50 ms.
-  - What remains: there is no OS-level limit on macOS (`setrlimit` is refused), and polling means a fast allocation can overshoot the cap before the kill.
-  - Unlike the Python parse sandbox, Tesseract has no in-process watchdog.
-- **Failed documents cannot be removed individually.** A document that fails upload checks (e.g. `unreadable_pdf`) stays in its shipment. Removing it currently requires deleting the shipment. Spec AC-41 blocks approval while a document is failed, so a per-document delete or dismiss action is needed before Phase 5 (open question).
-- **Rate limits are in memory.** They are per process and reset on restart, which is acceptable for a single-user local app.
-- **Reviewer identity is not authenticated** (ADR 0023).
+  ```bash
+  curl -X DELETE http://127.0.0.1:8000/api/v1/documents/<id> \
+    -H 'Content-Type: application/json' -d '{"reviewer": "Name", "reason": "unreadable scan"}'
+  ```
 
-## Model version checks (ADR 0028)
+- **Reprocess a document:** reuses stored page text. Add `"force_ocr": true` to repeat OCR.
 
-- At app start the backend reads `GET /v1beta/models` once (no tokens) and compares each configured model's dated `version` with `GEMINI_*_LISTED_VERSION`. Every call also compares the returned `modelVersion` with `GEMINI_*_VERIFIED_VERSION`.
-- The fallback model is used only when both `GEMINI_FALLBACK_VERIFIED_VERSION` and `GEMINI_FALLBACK_LISTED_VERSION` are set. Otherwise a primary daily-quota exhaustion pauses until Pacific midnight.
-- **Limitation:** this only detects changes that Google exposes in `models.list`. A change behind the same listed `version` is not detectable (the per-call `modelVersion` echoes the model ID).
+  ```bash
+  curl -X POST http://127.0.0.1:8000/api/v1/documents/<id>/reprocess \
+    -H 'Content-Type: application/json' -d '{"reviewer": "Name"}'
+  ```
+
+  A cached response is reused when every cache-key part matches (AC-79), so reprocessing an unchanged document uses no quota.
+- **Export:** `GET /api/v1/shipments/<id>/export?format=json|csv`.
+  - An export is never an approval: check `approval.approved` and the exception list.
+  - The JSON Schema in `docs/schemas/export-v1.schema.json` is generated from the export models. Regenerate it with `PYTHONPATH=backend/src uv run --project backend python -m cargomind.cli export-schema`; a test fails when it is stale.
+
+## 7. Quota exhaustion recovery
+
+Limits are per model, per project, on the free tier, as recorded in CLAUDE.md on 2026-11-13. They are configuration (`GEMINI_*_RPM`, `_TPM`, `_RPD`), not code.
+
+1. **Per-minute limit (429):** the gateway backs off exponentially and resumes by itself. Nothing to do. If `rate_limited` persists, lower `GEMINI_PRIMARY_RPM` to slow the throttle.
+2. **Daily quota (`daily_quota_exhausted`):**
+   - The job waits until midnight America/Los_Angeles and resumes on its own; completed pages are kept.
+   - The app falls back to the fallback model only if both `GEMINI_FALLBACK_VERIFIED_VERSION` and `GEMINI_FALLBACK_LISTED_VERSION` are set. The fallback has not been verified live, so it is disabled by default.
+   - The evaluation runner never falls back.
+3. **Monthly token budget (`budget_exhausted`):**
+   - Check `GET /api/v1/usage`.
+   - Either wait for the next UTC month, or raise `MODEL_MONTHLY_TOKEN_BUDGET` deliberately and restart. Raising it is a decision, not a fix.
+4. **Never** add billing or a payment method to get more quota (rule 4). `billing_required` is reported, never worked around.
+
+## 8. Model version change procedure
+
+Detection follows ADR 0028:
+- **At start:** the app reads `GET /v1beta/models` once (no tokens) and compares each configured model's dated `version` with `GEMINI_*_LISTED_VERSION`.
+- **On every call:** it compares the returned `modelVersion` with `GEMINI_*_VERIFIED_VERSION`.
+- **Result:** a mismatch pauses jobs with `model_version_changed`. A missing value or an unreadable list pauses them with `model_version_unverified`.
+
+When this happens:
+1. Do not edit the stored version just to clear the pause.
+2. Confirm the change. Read the listed version in the pause detail or the `model_version_changed` log event, and check Google's release notes for that model.
+3. Decide whether the new version is acceptable. A version change means new outputs are not comparable with recorded evaluation results, and the recorded demo and reports keep naming the version they used.
+4. If it is acceptable, re-verify. A short live check on synthetic pages is a model call and needs approval (rule 3).
+5. Update `GEMINI_*_VERIFIED_VERSION` and `GEMINI_*_LISTED_VERSION` in `.env` yourself (never paste the file anywhere), then restart. Paused jobs resume.
+6. Record the change and the date in an ADR or the evaluation run log, if it affects evaluation.
+
+Limitation: only changes that Google exposes in `models.list` are detectable. The per-call `modelVersion` echoes the model ID.
+
+## 9. Recorded demo: re-export and build
+
+The recorded demo is a static, read-only snapshot of real recorded runs (ADR 0042; AC-48 to AC-50). It is never deployed without approval.
+
+| Step | Command | Notes |
+|---|---|---|
+| Re-export the snapshot | `make demo-export` | Reads `eval/runs/dev-pass-3` and `eval/runs/heldout-1` (local only) through the app's read endpoints. Rewrites `frontend/recorded/`. No network, no model. Unchanged inputs give byte-identical output. |
+| Build | `make demo-build` | Static site in `frontend/dist-recorded/` (base `DEMO_BASE`, default `/cargomind/`). Works from a clean clone, because the snapshot is committed. |
+| Preview | `make demo-preview` | http://127.0.0.1:4173/cargomind/ |
+| Test | `make demo-test` | Builds, then checks with Playwright: no request to `/api` or any model, "Recorded" labels, disabled writes, no layout shift, both themes |
+
+- **Bundles shown:** dev-02 and dev-08 (DEV), and ho-04, ho-09, ho-11 and ho-20 (held-out, from the single run).
+- **Other bundles:** adding any needs a decision first. Held-out data is never re-run to produce them.
+
+## 10. CI and the Docker image
+
+- **Workflow:** `.github/workflows/ci.yml`. It has run only once pushed, and pushing needs approval.
+- **Jobs:**
+  - backend: lint, types, tests, licence policy;
+  - frontend: lint, types, unit tests, build, motion checks, with the Playwright results uploaded on failure;
+  - audit: pip-audit and npm audit;
+  - secrets: gitleaks 8.30.1 over full history, with a checksum-verified binary;
+  - docker: build and smoke test.
+- **Hardening:**
+  - every action is pinned by commit SHA, with a version comment;
+  - the top-level permission is `contents: read`;
+  - credentials are not persisted, there is no `pull_request_target`, and no secrets are used;
+  - `backend/tests/test_ci_supply_chain.py` enforces all of this.
+- **The Docker image:**
+  - The `Dockerfile` builds a non-root (uid 10001) backend image with Tesseract, with base images pinned by digest.
+  - CI builds it and smoke-tests health, the database, the worker, Tesseract, upload rejection and that API docs are off.
+  - It is **never pushed or published**, because Tesseract (GPL) would then be redistributed (ADR 0026). Never run it on the development Mac (rule 7).
+
+## 11. Evaluation reproduction
+
+All commands are run from the repository root with `PYTHONPATH=backend/src:.` and `backend/.venv/bin/python`.
+
+| Step | Command | Model calls |
+|---|---|---|
+| Regenerate the dataset into a scratch folder and compare with the manifest | `-m eval.generator.build --out <scratch dir> --seed 20261117`, then compare file SHA-256s with `eval/datasets/manifest.json` | None |
+| Oracle check (truth → F1 = 1.0) | `-m eval.oracle --split dev` | None |
+| Estimate a run | `-m eval.runner --estimate` | None (prints calls, tokens and minimum days) |
+| End-to-end smoke with the fake model | `-m eval.runner --offline-smoke --bundles dev-02,dev-08` | None |
+| Score a recorded dev run | `-m eval.report --run-id dev-pass-3 --out <file>` | None; reads the local `eval/runs/dev-pass-3` |
+| A new live dev run | `-m eval.runner --live-dev --run-id <id> --cap-primary-requests N --cap-primary-tokens T ...` | **Yes**; needs approval with the call count, tokens, model and time stated first |
+| The held-out run | — | **Never re-run.** It was run once, on 2026-11-30. |
+
+- **Regenerating the dataset:** only a generator at the commit recorded in the manifest (`a727796`) is expected to reproduce it byte for byte. Never regenerate into `eval/datasets/` itself.
+- **Re-scoring the held-out run** (only if a scorer bug is found, pre-registration §16 item 8):
+  - check out the frozen files from tag `prereg-freeze-v1.1`;
+  - read the local `eval/runs/heldout-1` cache;
+  - pass the full manifest hash with the unlock flag;
+  - report both results and log the deviation.
+  - The tags are never moved and the tagged files never change (rule 14).
+- **The arm B diagnostic:** `eval/diagnostics/heldout_b_counts.py` reproduces every figure in [evaluation/heldout-b-diagnostic.md](evaluation/heldout-b-diagnostic.md), counts only.
+- **Committed results:** they live in `docs/evaluation/` (`dev-pass-*.json`, `heldout-1.json`, reports). The run workspaces and caches in `eval/runs/` are local and not committed, so a fresh clone can rebuild the demo but cannot re-score.
+
+## 12. OCR route
+
+Pages without a text layer are rendered with pypdfium2.
+- **Default (`PAGE_IMAGE_ROUTE=image`, ADR 0027):** the page image goes to the model, and Tesseract text is used only to verify excerpts. Values that Tesseract cannot confirm stay uncertain.
+- **Alternative (`PAGE_IMAGE_ROUTE=tesseract`):** the OCR text is sent instead.
+- **Tesseract limits:** it runs as a separate process, with a wall-clock timeout (`TESSERACT_TIMEOUT_SECONDS`) and an RSS cap (`TESSERACT_MEMORY_MB`, default 512) polled every 50 ms.

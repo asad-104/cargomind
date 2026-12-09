@@ -102,6 +102,8 @@ for (const theme of THEMES) {
     { name: "1440", width: 1440, height: 900 },
     { name: "1280", width: 1280, height: 800 },
   ]) {
+    // AC-25: the inspector shows each confidence component (evidence, schema attempt,
+    // validation) with its source; checked by the inspected screenshot.
     test(`text-layer page, field selected — ${theme} ${vp.name}`, async ({ browser }) => {
       requireSeed();
       const ctx = await context(browser, vp.width, vp.height);
@@ -232,6 +234,7 @@ test("text-layer page at 2x", async ({ browser }) => {
 // ---------------------------------------------------------------- highlight placement
 
 for (const kind of ["text", "ocr"] as const) {
+  // AC-68: the box drawn is the one the API located.
   test(`highlight lands on the API's located excerpt — ${kind} page`, async ({ page, request }) => {
     requireSeed();
     const key = kind === "text" ? "dev-02/doc3.pdf" : "dev-08/doc1.pdf";
