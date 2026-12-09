@@ -30,10 +30,12 @@ from cargomind.services import audit, queue
 from cargomind.services.errors import (
     AppError,
     ConflictError,
+    InsufficientStorageError,
     PayloadTooLargeError,
     UnprocessableError,
     UnsupportedMediaTypeError,
 )
+from cargomind.services.resource_errors import is_storage_full
 from cargomind.services.shipments import document_dict, get_shipment_model
 
 logger = logging.getLogger(__name__)
@@ -83,10 +85,21 @@ class UploadSink:
         if len(self.head) < HEAD_BYTES:
             self.head += chunk[: HEAD_BYTES - len(self.head)]
         self._hash.update(chunk)
-        self._fh.write(chunk)
+        try:
+            self._fh.write(chunk)
+        except OSError as exc:
+            if is_storage_full(exc):
+                raise InsufficientStorageError("The disk is full; the file was not stored") from exc
+            raise
 
     def finish(self) -> str:
-        self._fh.close()
+        try:
+            self._fh.close()
+        except OSError as exc:
+            self.closed = True
+            if is_storage_full(exc):
+                raise InsufficientStorageError("The disk is full; the file was not stored") from exc
+            raise
         self.closed = True
         return str(self._hash.hexdigest())
 
@@ -216,6 +229,36 @@ def ingest(
                 failure_reason = _PDF_FAILURES.get(probe_status, "unreadable_pdf")
 
     stored_name = storage.commit(sink.path, detected.value)
+    try:
+        return _record_document(
+            session,
+            sink,
+            shipment_id,
+            original_filename,
+            stored_name,
+            detected,
+            sha256,
+            page_count,
+            failure_reason,
+        )
+    except BaseException:
+        # A database failure (locked, disk full) must not leave an orphan file in storage.
+        session.rollback()
+        storage.delete(stored_name)
+        raise
+
+
+def _record_document(
+    session: Session,
+    sink: UploadSink,
+    shipment_id: str,
+    original_filename: str | None,
+    stored_name: str,
+    detected: DetectedFileType,
+    sha256: str,
+    page_count: int | None,
+    failure_reason: str | None,
+) -> dict[str, Any]:
     document = Document(
         shipment_id=shipment_id,
         original_filename=sanitize_filename(original_filename),

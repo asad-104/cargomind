@@ -10,15 +10,40 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import logging
+import time
+from datetime import UTC, datetime, timedelta
 
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
 
 from cargomind.logging_config import job_id_var, log_event
 from cargomind.services import queue
 from cargomind.services.container import WorkerStatus
+from cargomind.services.resource_errors import (
+    DATABASE_BUSY_RETRY_SECONDS,
+    STORAGE_FULL_RETRY_SECONDS,
+    is_database_busy,
+    is_storage_full,
+)
 from cargomind.worker.handlers import Failed, Handler, JobContext, Outcome, Paused, Succeeded
 
 logger = logging.getLogger(__name__)
+
+#: Attempts to record a job's outcome when the database is briefly locked; each attempt
+#: already waits up to SQLite's busy timeout (5 s).
+RECORD_ATTEMPTS = 4
+RECORD_BACKOFF_SECONDS = 0.5
+
+
+def resource_outcome(exc: BaseException) -> Paused | None:
+    """A locked database or a full disk pauses the job and retries it later; it is not a
+    failure of the document (docs/failure-modes.md)."""
+    now = datetime.now(UTC)
+    if is_database_busy(exc):
+        return Paused("database_busy", now + timedelta(seconds=DATABASE_BUSY_RETRY_SECONDS))
+    if is_storage_full(exc):
+        return Paused("storage_full", now + timedelta(seconds=STORAGE_FULL_RETRY_SECONDS))
+    return None
 
 
 class Worker:
@@ -89,18 +114,39 @@ class Worker:
             try:
                 outcome: Outcome = self._handler(ctx)
             except Exception as exc:  # noqa: BLE001 - isolate handler failures
-                outcome = Failed(error_code=f"handler_error:{type(exc).__name__}"[:64])
+                paused = resource_outcome(exc)
+                outcome = paused or Failed(error_code=f"handler_error:{type(exc).__name__}"[:64])
                 log_event(
                     logger,
                     "job_handler_error",
-                    logging.ERROR,
+                    logging.WARNING if paused else logging.ERROR,
                     document_id=claimed.document_id,
                     error_type=type(exc).__name__,
+                    pause_reason=paused.reason if paused else None,
                 )
-            self._record(claimed, outcome)
+            self._record_with_retry(claimed, outcome)
         finally:
             job_id_var.reset(token)
         return True
+
+    def _record_with_retry(self, claimed: queue.ClaimedJob, outcome: Outcome) -> None:
+        """Record the outcome, retrying while the database is briefly locked. If it still
+        cannot be written, the job stays `running` and is re-queued at the next start (AC-10)."""
+        for attempt in range(1, RECORD_ATTEMPTS + 1):
+            try:
+                self._record(claimed, outcome)
+                return
+            except SQLAlchemyError as exc:
+                if attempt == RECORD_ATTEMPTS or not is_database_busy(exc):
+                    log_event(
+                        logger,
+                        "job_outcome_unrecorded",
+                        logging.ERROR,
+                        document_id=claimed.document_id,
+                        error_type=type(exc).__name__,
+                    )
+                    raise
+                time.sleep(RECORD_BACKOFF_SECONDS * attempt)
 
     def _record(self, claimed: queue.ClaimedJob, outcome: Outcome) -> None:
         with self._session_factory() as session:

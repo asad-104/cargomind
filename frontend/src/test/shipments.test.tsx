@@ -56,6 +56,8 @@ describe("Shipments labels", () => {
   it("explains pause reasons in plain words and never invents one", () => {
     expect(pauseExplanation("daily_quota_exhausted").title).toBe("Daily model limit reached");
     expect(pauseExplanation("model_unavailable").text).toContain("nothing has failed");
+    expect(pauseExplanation("database_busy").text).toContain("nothing has failed");
+    expect(pauseExplanation("storage_full").title).toBe("Disk full");
     expect(pauseExplanation("brand_new_reason").title).toBe("Brand new reason");
   });
 

@@ -17,7 +17,7 @@ from starlette.middleware.cors import CORSMiddleware
 from starlette.responses import JSONResponse, Response
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
-from cargomind.api.errors import error_body
+from cargomind.api.errors import error_body, resource_error
 from cargomind.logging_config import log_event, request_id_var
 
 logger = logging.getLogger("cargomind.access")
@@ -60,27 +60,33 @@ class RequestIdMiddleware:
             await self.app(scope, receive, send_wrapper)
         except Exception as exc:
             # Render unhandled errors here so they carry X-Request-ID and the error shape.
-            log_event(
-                logger,
-                "unhandled_error",
-                logging.ERROR,
-                error_type=type(exc).__name__,
-                path=scope.get("path"),
-            )
+            # Errors raised after the route returns (e.g. the session commit in a dependency's
+            # teardown) arrive here rather than at the app's exception handlers.
+            resource = resource_error(exc)
+            if resource is None:
+                log_event(
+                    logger,
+                    "unhandled_error",
+                    logging.ERROR,
+                    error_type=type(exc).__name__,
+                    path=scope.get("path"),
+                )
             if status_holder.get("started"):
                 raise
-            body = json.dumps(
-                error_body("internal_error", "Internal server error", request_id)
-            ).encode()
+            status, code, message, extra = resource or (
+                500,
+                "internal_error",
+                "Internal server error",
+                None,
+            )
+            body = json.dumps(error_body(code, message, request_id)).encode()
+            headers = [
+                (b"content-type", b"application/json"),
+                (b"content-length", str(len(body)).encode()),
+            ]
+            headers += [(k.lower().encode(), v.encode()) for k, v in (extra or {}).items()]
             await send_wrapper(
-                {
-                    "type": "http.response.start",
-                    "status": 500,
-                    "headers": [
-                        (b"content-type", b"application/json"),
-                        (b"content-length", str(len(body)).encode()),
-                    ],
-                }
+                {"type": "http.response.start", "status": status, "headers": headers}
             )
             await send_wrapper({"type": "http.response.body", "body": body})
         finally:

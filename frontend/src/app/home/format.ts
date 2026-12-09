@@ -13,6 +13,8 @@ const PAUSE_REASONS: Record<string, string> = {
   daily_quota_exhausted: "Daily model quota reached",
   budget_exhausted: "Monthly token budget reached",
   rate_limited: "Rate limited",
+  database_busy: "Database busy",
+  storage_full: "Disk full",
 };
 export const pauseReason = (code: string | null): string =>
   code ? (PAUSE_REASONS[code] ?? humanize(code)) : "No reason recorded";

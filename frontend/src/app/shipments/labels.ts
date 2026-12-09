@@ -103,6 +103,14 @@ const PAUSES: Record<string, { title: string; text: string }> = {
     title: "Document text needs a look",
     text: "The document's text could not be safely wrapped for the model. A person should check it.",
   },
+  database_busy: {
+    title: "Database busy",
+    text: "The database was locked by another task. CargoMind tries again in about 30 seconds; nothing has failed.",
+  },
+  storage_full: {
+    title: "Disk full",
+    text: "The disk is full, so results could not be saved. Free some space; CargoMind tries again every 10 minutes.",
+  },
   worker_disabled: {
     title: "Processing is switched off",
     text: "The background worker is not enabled for this workspace, so documents stay queued.",

@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import logging
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Query, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, Response
+from sqlalchemy.exc import SQLAlchemyError
 
 from cargomind.api.deps import ContainerDep, SessionDep
 from cargomind.api.v1 import schemas
@@ -18,6 +20,7 @@ from cargomind.db.enums import (
     Severity,
     ShipmentStatus,
 )
+from cargomind.logging_config import log_event
 from cargomind.services import (
     export,
     fields,
@@ -33,6 +36,8 @@ from cargomind.services import (
     worklists,
 )
 from cargomind.services.errors import AppError
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/v1")
 
@@ -148,14 +153,25 @@ async def upload_document(
         parsed = await stream_upload(request, sink, settings.max_upload_bytes)
     except AppError as exc:
         sink.discard()
-        with container.session() as session:
-            await run_in_threadpool(
-                ingestion.record_rejection,
-                session,
-                shipment_id,
-                exc.code,
-                exc.status_code,
-                sink.size,
+        try:
+            with container.session() as session:
+                await run_in_threadpool(
+                    ingestion.record_rejection,
+                    session,
+                    shipment_id,
+                    exc.code,
+                    exc.status_code,
+                    sink.size,
+                )
+        except SQLAlchemyError as audit_exc:
+            # The rejection still reaches the client when its audit row cannot be written
+            # (a full disk or a locked database); the log records that the event is missing.
+            log_event(
+                logger,
+                "audit_write_failed",
+                logging.ERROR,
+                event_type="upload_rejected",
+                error_type=type(audit_exc).__name__,
             )
         raise
 

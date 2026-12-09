@@ -37,3 +37,10 @@ class PayloadTooLargeError(AppError):
 class UnsupportedMediaTypeError(AppError):
     status_code = 415
     code = "unsupported_media_type"
+
+
+class InsufficientStorageError(AppError):
+    """The disk filled up while a file was being written; nothing was stored."""
+
+    status_code = 507
+    code = "insufficient_storage"

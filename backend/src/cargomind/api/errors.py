@@ -16,6 +16,11 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from cargomind.logging_config import log_event
 from cargomind.services.errors import AppError
+from cargomind.services.resource_errors import (
+    DATABASE_BUSY_RETRY_SECONDS,
+    is_database_busy,
+    is_storage_full,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -66,6 +71,23 @@ def _validation_message(exc: RequestValidationError) -> str:
     return "Invalid request: " + "; ".join(parts) if parts else "Invalid request"
 
 
+def resource_error(exc: BaseException) -> tuple[int, str, str, dict[str, str] | None] | None:
+    """A locked database (503 with Retry-After) or a full disk (507): resource conditions,
+    not bugs (docs/failure-modes.md). None for anything else."""
+    if is_database_busy(exc):
+        log_event(logger, "database_busy", logging.WARNING)
+        return (
+            503,
+            "database_busy",
+            "The database is busy; try again shortly",
+            {"Retry-After": str(DATABASE_BUSY_RETRY_SECONDS)},
+        )
+    if is_storage_full(exc):
+        log_event(logger, "storage_full", logging.ERROR)
+        return 507, "insufficient_storage", "The disk is full; nothing was stored", None
+    return None
+
+
 def install_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(AppError)
     async def _app_error(request: Request, exc: AppError) -> JSONResponse:
@@ -86,6 +108,10 @@ def install_error_handlers(app: FastAPI) -> None:
 
     @app.exception_handler(Exception)
     async def _unhandled(request: Request, exc: Exception) -> JSONResponse:
+        resource = resource_error(exc)
+        if resource is not None:
+            status, code, message, headers = resource
+            return error_response(status, code, message, request_id_of(request), headers)
         log_event(
             logger,
             "unhandled_error",
