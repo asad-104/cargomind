@@ -43,7 +43,7 @@ Pipeline: ingest → extract text (PDF text layer or OCR) → classify document 
 5. **No local LLMs or generative models.** The only AI provider is the Google Gemini API free tier (ADR 0026), called from the backend through the provider adapter. The frontend never talks to the model API. The Mistral adapter is kept only as a dormant, unverified option. OCR: Tesseract, allowed as a local non-generative OCR engine, run as a separate process.
 6. **Only synthetic or public documents** are ever sent to the model API (the Gemini free tier may use inputs to improve Google's products, and human reviewers may read them).
 7. **Docker is never run on the development Mac.** A `Dockerfile` may exist; it is built only in GitHub Actions.
-8. **Repo content is project material only.** No career, job-search, CV, interview or recruiter text in code, docs, comments or commit messages.
+8. **Repository content is project material only.**
 9. **Scope.** Do not cut scope to save time and do not add unrequested scope. If something is too large, propose options and stop for a decision.
 10. **Every milestone ends with a written report and stops.** Do not start the next milestone without explicit go-ahead.
 11. **Licences.** Dependencies must be permissive (MIT, BSD, Apache, ISC) or LGPL-compatible. MPL-2.0 is allowed for unmodified dependencies. No AGPL (so no PyMuPDF; use pypdf). Check a package's licence and its transitive dependencies' licences BEFORE installing it, using the package index metadata; never install first and check after. External command-line tools invoked as separate processes (not linked, imported or redistributed by this project) may be GPL. Python and JavaScript dependencies stay permissive, LGPL-compatible or MPL-2.0. Never AGPL.

@@ -46,10 +46,9 @@ An audit of what is public, done after the repository was made public and the re
 | Databases, logs, run caches | None committed: no `*.db`, no `eval/runs/`, no `data/`. |
 | Held-out scratch files | None. The held-out bundles exist only as the generated `eval/datasets/heldout/` (hashed in the pre-registration) and the four approved demo bundles. |
 | Reference screenshots, design-kit files | None. The images outside test baselines are the README `assets/` (our banner SVGs and demo screenshots) and the demo page images. |
-| Career, CV or job-search wording | None in code, docs or commit messages. The words "career" and "recruiter" appear only in `CLAUDE.md` rule 8, the rule that forbids such text. "resume" occurs only as in "resume a paused job". |
+| Wording that is not project material (`CLAUDE.md` rule 8) | None in code, docs or commit messages. The only matches were in the wording of rule 8 itself, which listed what it excluded; the rule now reads "Repository content is project material only." (history is not rewritten). "resume" occurs only as in "resume a paused job". |
 
 **Findings left as they are:**
-- **The `CLAUDE.md` rule 8 wording** (it names career and recruiter text in order to forbid it) is public. This is the author's call: keep it, or reword it as "project material only".
 - **Commit `896176b`'s message** says the hostile corpus has 50 cases. It has 49. History is not rewritten; the docs say 49, and a test now pins that number to the corpus.
 - **ADR 0022, line 24** says no remote exists until approved. This is true of when it was written; accepted ADRs are not edited (rule 12).
 

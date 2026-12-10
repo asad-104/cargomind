@@ -163,7 +163,7 @@ Python 3.12, FastAPI, Pydantic, SQLAlchemy, Alembic, SQLite and pytest; the Goog
 
 ## How this was built
 
-The author designed and directed this project. Development used an AI coding assistant, Claude Code (Anthropic), under the author's direction; every commit it contributed to carries a `Co-Authored-By` trailer. The assistant is not part of the product or of the evaluated system, which calls only the Gemini API.
+I designed and directed CargoMind: the product scope, architecture, evaluation design (pre-registration, frozen held-out set, single run) and every review decision. The implementation was written with an AI coding assistant (Claude Code) working under my direction, with each milestone reviewed against written acceptance criteria before the next began. The assistant is not part of the product or the evaluated system, which calls only the Gemini API.
 
 ## Licence
 
