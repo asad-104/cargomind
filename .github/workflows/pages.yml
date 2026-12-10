@@ -1,0 +1,67 @@
+name: pages
+
+# Builds the recorded no-key demo from source and deploys it to GitHub Pages
+# (docs/runbook.md, "Recorded demo"). Manual only: it never runs on push or pull request.
+# The build job has a read-only token and no secrets. Only the deploy job may write, and only
+# to Pages: it checks out nothing and runs no project code, only the official deploy action
+# on the artifact the build job uploaded.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: build the recorded demo
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: frontend/.nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+
+      # The committed snapshot (frontend/recorded/) is built as is; nothing is re-exported,
+      # no API or model is called. Output: frontend/dist-recorded (with 404.html for deep links).
+      - name: Build the recorded demo
+        env:
+          DEMO_BASE: /cargomind/
+        run: npm run build:recorded
+
+      - name: Check the build has no source maps
+        run: test -z "$(find dist-recorded -name '*.map' -print -quit)"
+
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: frontend/dist-recorded
+
+  deploy:
+    name: deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

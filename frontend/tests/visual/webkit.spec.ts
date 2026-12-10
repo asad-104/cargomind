@@ -1,6 +1,12 @@
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
 import { readCls, startCls } from "./helpers";
+import { resetBackends } from "./reset";
+
+// Every test starts from the seeded (or empty) state, whatever ran before it.
+test.beforeEach(async ({ request }) => {
+  await resetBackends(request);
+});
 
 /**
  * Safari's engine (WebKit, Phase 5c-2): the key screens on the seeded backend, with the

@@ -30,9 +30,16 @@ def test_every_action_is_pinned_by_full_sha(workflow: Path) -> None:
         assert re.search(r"#\s*v\d", comment), f"no version comment for {ref}"
 
 
+# The only write permission anywhere: the Pages deploy job (pages.yml), checked below.
+PAGES_DEPLOY_PERMISSIONS = "    permissions:\n      pages: write\n      id-token: write\n"
+
+
 @pytest.mark.parametrize("workflow", WORKFLOWS, ids=lambda p: p.name)
 def test_token_is_read_only_and_never_persisted(workflow: Path) -> None:
     text = workflow.read_text()
+    if workflow.name == "pages.yml":
+        assert text.count(PAGES_DEPLOY_PERMISSIONS) == 1
+        text = text.replace(PAGES_DEPLOY_PERMISSIONS, "")
     assert re.search(r"^permissions:\n  contents: read\n(?!  \w)", text, flags=re.M), (
         "top-level permissions must be exactly `contents: read`"
     )
@@ -42,6 +49,18 @@ def test_token_is_read_only_and_never_persisted(workflow: Path) -> None:
     assert checkouts == text.count("persist-credentials: false"), "a checkout persists the token"
     assert "${{ secrets" not in text, "CI needs no secrets (integration tests never run in CI)"
     assert "pull_request_target" not in text
+
+
+def test_pages_deploy_is_manual_and_the_writing_job_runs_no_project_code() -> None:
+    """Pages may only be deployed by hand, and the job that can write checks out nothing."""
+    text = (ROOT / ".github" / "workflows" / "pages.yml").read_text()
+    triggers = re.search(r"^on:\n((?:  .*\n)+)", text, flags=re.M)
+    assert triggers and triggers.group(1).strip() == "workflow_dispatch:", "manual dispatch only"
+    deploy = text.split("\n  deploy:\n", 1)[1]
+    assert "needs: build" in deploy and "name: github-pages" in deploy
+    assert "actions/checkout" not in deploy and "run:" not in deploy
+    assert re.findall(r"uses: (\S+)@", deploy) == ["actions/deploy-pages"]
+    assert "npm run build:recorded" in text and "*.map" in text
 
 
 def test_image_is_built_and_smoke_tested_but_never_pushed() -> None:

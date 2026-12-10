@@ -1,6 +1,12 @@
 import { expect, test } from "@playwright/test";
 import type { Browser, Page } from "@playwright/test";
 import { readCls, startCls } from "./helpers";
+import { resetBackends } from "./reset";
+
+// Every test starts from the seeded (or empty) state, whatever ran before it.
+test.beforeEach(async ({ request }) => {
+  await resetBackends(request);
+});
 
 /**
  * Phase 5b-3b screens against the seeded backend (recorded dev pass 3 results for DEV
@@ -10,7 +16,6 @@ import { readCls, startCls } from "./helpers";
  * counts are read from the API, never assumed.
  */
 test.use({ baseURL: "http://127.0.0.1:5198" });
-test.describe.configure({ mode: "serial" });
 
 type Theme = "light" | "dark";
 const THEMES = ["light", "dark"] as const;
@@ -58,8 +63,8 @@ async function context(browser: Browser, width: number, height: number, scale = 
 const SCREENS = [
   { name: "documents", path: () => "/documents", ready: "Documents in all shipments" },
   { name: "review", path: () => "/review", ready: "Review queue" },
-  // The global list also holds other spec files' events, whose number depends on timing;
-  // the shot shows one actor's events (the seed's fixture reviewer), which never change.
+  // The shot is filtered to one actor (the seed's fixture reviewer), which also checks the
+  // actor filter.
   {
     name: "activity",
     path: () => "/activity",

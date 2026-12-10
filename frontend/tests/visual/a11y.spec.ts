@@ -1,6 +1,12 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
+import { resetBackends } from "./reset";
+
+// Every test starts from the seeded (or empty) state, whatever ran before it.
+test.beforeEach(async ({ request }) => {
+  await resetBackends(request);
+});
 
 /**
  * Automated accessibility checks (axe-core, WCAG 2.2 A and AA plus axe best practices) on

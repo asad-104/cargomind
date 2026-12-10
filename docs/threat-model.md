@@ -196,5 +196,5 @@ See TB6. In summary:
 2. **Real documents cannot be detected** before they are sent to the free-tier API (§7).
 3. **Parser memory cap on macOS** is polled, not enforced by the OS ([limitations.md](limitations.md)).
 4. **TLS and endpoint configuration** have no test; a wrong `GEMINI_BASE_URL` is trusted.
-5. **CI has not run yet.** No remote push has been approved. The audit, gitleaks, licence and Docker jobs are verified locally (`make audit`, `make secrets-scan`, `make licences-check`) or by text checks only (`test_ci_supply_chain.py`), and the Dockerfile has never been built.
-6. **Dependency advisories** are checked when `make audit` runs, not continuously; Dependabot needs a public repo and approval (ADR 0022).
+5. **The Docker image is checked only in CI.** CI runs on every push and pull request. Run #27 (commit `ae409ef`, 2026-12-09) was the first with every Phase 6 job, and all passed: backend, frontend, audit, gitleaks, and the Docker build and smoke test. The image is never run on the development Mac and never published, so the smoke test in CI is its only check.
+6. **Dependency advisories** are checked on each CI run and when `make audit` runs, not between runs; enabling Dependabot alerts needs approval (ADR 0022).

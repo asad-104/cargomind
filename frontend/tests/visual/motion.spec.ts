@@ -115,7 +115,8 @@ test("drawer transition reverses mid-way without jumping", async ({ page }) => {
       await frame();
       el = document.querySelector('[role="dialog"][aria-modal="true"]');
       const x = el?.getBoundingClientRect().left ?? closedX;
-      if (x < closedX - 40 && x > openX + 40)
+      // 12 px short of open: WebKit's first frame can arrive late, with most of the travel done.
+      if (x < closedX - 40 && x > openX + 12)
         mid = { x, t: performance.now(), elapsed: performance.now() - opened };
     }
     if (mid === null || el === null) return { midway: null, samples: [] };

@@ -1,5 +1,11 @@
 import { expect, test } from "@playwright/test";
 import type { Locator, Page } from "@playwright/test";
+import { resetBackends } from "./reset";
+
+// Every test starts from the seeded (or empty) state, whatever ran before it.
+test.beforeEach(async ({ request }) => {
+  await resetBackends(request);
+});
 
 /**
  * The main flow with the keyboard only (docs/accessibility.md): skip link → reviewer name →
@@ -233,7 +239,7 @@ test("the main flow works with the keyboard only", async ({ page, request }) => 
   });
 
   await test.step("close every exception by keyboard, then approve (dev-14)", async () => {
-    // dev-14 is only read by the other specs; dev-01's approval is taken by triage.spec.
+    // dev-14: every exception is closed here, then the shipment is approved.
     await go(page, "Shipments");
     await openRow(page, page.getByRole("grid", { name: /Shipments/ }), "dev-14");
     await expect(page.getByRole("heading", { name: "dev-14", level: 1 })).toBeVisible();
@@ -261,6 +267,8 @@ test("the main flow works with the keyboard only", async ({ page, request }) => 
       await expect(rows).toHaveCount(before - 1);
     }
     await expect(rows).toHaveCount(0);
+    // With no row left, focus goes to the selected status filter, not to <body>.
+    await expect(page.getByRole("radio", { name: /Active/, checked: true })).toBeFocused();
 
     const approve = page.getByTestId("approve-button");
     await tabTo(page, approve, { back: true });

@@ -80,6 +80,10 @@ Then start the frontend. Where to look:
 | Secrets | `make secrets-scan` | gitleaks over the full git history and the working tree, redacted |
 
 - **Integration tests** (`-m integration`) call the real Gemini API. They never run without approval.
+- **Browser tests are self-contained.**
+  - Playwright starts two throwaway backends with no model key: one empty, one seeded with recorded DEV results.
+  - Before every test that uses them, a test-only helper on 127.0.0.1:8797 (`backend/scripts/e2e_reset_server.py`) restores both to the state they had right after seeding.
+  - So no test depends on another test's writes or on the order tests run in, and any single spec or test can be run alone.
 - **Playwright results** are kept per run and never overwritten:
   - **Folder:** `frontend/playwright-results/run-<UTC stamp>/` holds `results.json`, plus a trace and screenshot for every failed test under `artifacts/`. The folder is gitignored.
   - **Viewing:** open a trace with `npx playwright show-trace <path>/trace.zip`.
@@ -186,9 +190,9 @@ When this happens:
 
 Limitation: only changes that Google exposes in `models.list` are detectable. The per-call `modelVersion` echoes the model ID.
 
-## 9. Recorded demo: re-export and build
+## 9. Recorded demo: build and deploy
 
-The recorded demo is a static, read-only snapshot of real recorded runs (ADR 0042; AC-48 to AC-50). It is never deployed without approval.
+The recorded demo is a static, read-only snapshot of real recorded runs (ADR 0042; AC-48 to AC-50). It is live at https://asad-104.github.io/cargomind/. Deploying needs approval.
 
 | Step | Command | Notes |
 |---|---|---|
@@ -200,9 +204,23 @@ The recorded demo is a static, read-only snapshot of real recorded runs (ADR 004
 - **Bundles shown:** dev-02 and dev-08 (DEV), and ho-04, ho-09, ho-11 and ho-20 (held-out, from the single run).
 - **Other bundles:** adding any needs a decision first. Held-out data is never re-run to produce them.
 
+### Deploying the demo
+
+**The way to redeploy** is the `pages` workflow (`.github/workflows/pages.yml`). It builds the demo from the committed source, so what is served always matches a commit.
+- **Trigger:** manual only (Actions → pages → Run workflow). It never runs on push or on pull requests.
+- **Build job** (read-only token): `npm ci`, `npm run build:recorded` with `DEMO_BASE=/cargomind/`, a check that no source map (`*.map`) is in the output, then the Pages artifact upload.
+- **Deploy job:** the only job with `pages: write` and `id-token: write`. It runs no project code: it checks nothing out and only calls `actions/deploy-pages`.
+- **Pinning:** every action is pinned by commit SHA; `backend/tests/test_ci_supply_chain.py` enforces the trigger, the permissions and the deploy job's shape.
+
+**One-time settings change** (repository owner, before the first run):
+1. Settings → Pages → Build and deployment → Source: **GitHub Actions** (it is "Deploy from a branch", `gh-pages`, until then).
+2. Settings → Environments → `github-pages` → Deployment branches and tags: add `main`. The current rule allows only `gh-pages`, so a run from `main` would be refused.
+
+**Before switching**, the site is the `gh-pages` branch: one commit, "Recorded no-key demo, built from ae409ef" (see [pre-publish-audit.md](pre-publish-audit.md)). After the switch that branch is no longer served; delete it only after the first workflow deploy is checked.
+
 ## 10. CI and the Docker image
 
-- **Workflow:** `.github/workflows/ci.yml`. It has run only once pushed, and pushing needs approval.
+- **Workflow:** `.github/workflows/ci.yml`, on every push and pull request. Pushing needs approval.
 - **Jobs:**
   - backend: lint, types, tests, licence policy;
   - frontend: lint, types, unit tests, build, motion checks, with the Playwright results uploaded on failure;

@@ -48,8 +48,8 @@ The evaluation's limits are set out in [evaluation/heldout-report.md](evaluation
 - **Development machine.** Development used an 8 GB Apple-silicon Mac, and the defaults are kept light for it. Performance on other machines was not measured ([performance.md](performance.md) §4).
 - **In-memory breaker state.** The circuit breaker lives in memory, so a restart clears it. Request and token counts come from the persistent usage ledger.
 - **Power loss.** It may lose the last committed transactions; this is not tested ([failure-modes.md](failure-modes.md)).
-- **CI has never run.** No push has been approved. The Docker image has never been built, the audit and gitleaks jobs have run only locally, and the CI workflow has been checked as text only ([threat-model.md](threat-model.md) §10).
-- **Dependency audits are run on demand,** not continuously (no Dependabot).
+- **The Docker image is checked only in CI.** It is built and smoke-tested there (first in run #27), never on the development Mac ([threat-model.md](threat-model.md) §10).
+- **Dependency audits run with CI and on demand,** not between runs (no Dependabot).
 - **The Docker image is never published.** Tesseract (GPL) would be redistributed (ADR 0026), so the image is built in CI only.
 
 ## Frontend and accessibility

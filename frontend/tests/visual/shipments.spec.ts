@@ -1,6 +1,12 @@
 import { expect, test } from "@playwright/test";
 import type { Browser, Page } from "@playwright/test";
 import { readCls, startCls } from "./helpers";
+import { resetBackends } from "./reset";
+
+// Every test starts from the seeded (or empty) state, whatever ran before it.
+test.beforeEach(async ({ request }) => {
+  await resetBackends(request);
+});
 
 /**
  * Shipments screens against the seeded backend (playwright.config.ts): a scratch database
@@ -11,7 +17,6 @@ import { readCls, startCls } from "./helpers";
  * shown with labelled demo rows in the /design gallery instead.
  */
 test.use({ baseURL: "http://127.0.0.1:5198" });
-test.describe.configure({ mode: "serial" });
 
 type Theme = "light" | "dark";
 const THEMES = ["light", "dark"] as const;
@@ -36,7 +41,7 @@ const requireSeed = () => {
 };
 
 // Relative times are masked by their whole (fixed-width) table cell, so a time whose text
-// length changed (another spec's review made "Just now") does not change the mask.
+// length changes ("Just now" after a review) does not change the mask.
 const masks = (page: Page) => [
   page.locator("td:has(time)"),
   page.locator("time"),

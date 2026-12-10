@@ -21,11 +21,23 @@ const E2E_API_PORT = "8799";
 const SEEDED_API_PORT = "8798";
 const SEEDED_WEB_PORT = "5198";
 const withBackend = process.env.CARGOMIND_E2E_BACKEND !== "0";
+/** Test-only reset helper (backend/scripts/e2e_reset_server.py), loopback only. */
+const RESET_PORT = "8797";
+
+/**
+ * Self-contained tests. Both backends live in fixed folders of this run
+ * ($TMPDIR/cargomind-pw-<run>/empty and /seeded). Right after each is migrated or seeded, and
+ * before it serves anything, the folder is copied to `<folder>.pristine`. Every test that uses
+ * a backend first asks the reset helper to restore both from those copies (tests/visual/
+ * reset.ts), so no test depends on another test's writes or on the order tests run in.
+ */
+const BASE = '"${TMPDIR:-/tmp}/cargomind-pw-$CARGOMIND_PW_RUN"';
 
 const backend = {
   command: [
     "BACKEND=$(cd ../backend && pwd)",
-    "D=$(mktemp -d -t cargomind-e2e)",
+    `D=${BASE}/empty`,
+    'mkdir -p "$D/data"',
     'cd "$D"',
     [
       "exec env -u GEMINI_API_KEY -u MISTRAL_API_KEY",
@@ -35,7 +47,7 @@ const backend = {
       // (images are not retried on 429). Raised for this test backend only.
       `API_PORT=${E2E_API_PORT} API_RATE_LIMIT_PER_MIN=100000 LOG_LEVEL=WARNING PYTHONPATH="$BACKEND/src"`,
       'uv run --project "$BACKEND" --frozen sh -c',
-      '"alembic -c $BACKEND/alembic.ini upgrade head && exec python -m cargomind"',
+      '"alembic -c $BACKEND/alembic.ini upgrade head && cp -R $D $D.pristine && exec python -m cargomind"',
     ].join(" "),
   ].join(" && "),
   url: `http://127.0.0.1:${E2E_API_PORT}/api/v1/health`,
@@ -47,7 +59,8 @@ const seeded = {
   command: [
     "BACKEND=$(cd ../backend && pwd)",
     "REPO=$(cd .. && pwd)",
-    "D=$(mktemp -d -t cargomind-seeded)",
+    `D=${BASE}`,
+    'mkdir -p "$D"',
     'cd "$D"',
     [
       "exec env -u GEMINI_API_KEY -u MISTRAL_API_KEY",
@@ -58,7 +71,7 @@ const seeded = {
       'uv run --project "$BACKEND" --frozen sh -c',
       '"(python $REPO/backend/scripts/seed_synthetic_examples.py --review-fixtures --out $D/s',
       "|| (mkdir -p $D/s/data && alembic -c $BACKEND/alembic.ini upgrade head))",
-      '&& exec python -m cargomind"',
+      '&& cp -R $D/s $D/s.pristine && exec python -m cargomind"',
     ].join(" "),
   ].join(" && "),
   url: `http://127.0.0.1:${SEEDED_API_PORT}/api/v1/health`,
@@ -105,8 +118,8 @@ export default defineConfig({
     screenshot: "only-on-failure",
   },
   projects: [
-    // The keyboard flow writes to the seeded database (confirms, corrects, resolves, approves),
-    // so it runs after every other test: its own project, depending on the main one.
+    // The keyboard flow is its own project only so it can be run alone; like every backend
+    // test it starts from the reset state (tests/visual/reset.ts).
     {
       name: "chromium",
       use: { browserName: "chromium" },
@@ -123,9 +136,6 @@ export default defineConfig({
       use: { ...devices["Desktop Safari"], baseURL: "http://127.0.0.1:5199" },
       testMatch: ["**/motion.spec.ts", ...(withBackend ? ["**/webkit.spec.ts"] : [])],
       snapshotPathTemplate: "visual-baseline/webkit/{arg}{ext}",
-      // After Chromium (whose specs write to the seeded database), so its screenshots always
-      // see the same data.
-      ...(withBackend ? { dependencies: ["chromium"] } : {}),
     },
     ...(withBackend
       ? [
@@ -133,7 +143,6 @@ export default defineConfig({
             name: "keyboard-flow",
             use: { browserName: "chromium" as const },
             testMatch: "**/keyboard-flow.spec.ts",
-            dependencies: ["chromium", "webkit"],
           },
         ]
       : []),
@@ -150,6 +159,19 @@ export default defineConfig({
       ? [
           backend,
           seeded,
+          {
+            command: [
+              "BACKEND=$(cd ../backend && pwd)",
+              [
+                'uv run --project "$BACKEND" --frozen python',
+                `"$BACKEND/scripts/e2e_reset_server.py" --port ${RESET_PORT}`,
+                `--target ${BASE}/s --target ${BASE}/empty`,
+              ].join(" "),
+            ].join(" && "),
+            url: `http://127.0.0.1:${RESET_PORT}/health`,
+            reuseExistingServer: false,
+            timeout: 60_000,
+          },
           {
             command: `npx vite --port ${SEEDED_WEB_PORT} --strictPort`,
             url: `http://127.0.0.1:${SEEDED_WEB_PORT}/shipments`,

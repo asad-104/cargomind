@@ -65,3 +65,16 @@ def test_cited_tests_exist(doc: str) -> None:
             missing.append(f"{current.name}::{test_name}")
     assert cited > 0, f"{doc} cites no tests"
     assert not missing, f"{doc} cites tests that do not exist: {missing}"
+
+
+def test_threat_model_states_the_corpus_size() -> None:
+    """The hostile-upload corpus size quoted in the threat model is the real one.
+
+    Commit 896176b's message said 50; the corpus has always had 49 cases.
+    """
+    from tests.helpers.hostile import corpus
+
+    size = len(corpus())
+    text = (ROOT / "docs" / "threat-model.md").read_text()
+    stated = {int(n) for n in re.findall(r"\b(\d+) cases\b", text)}
+    assert stated == {size}, f"threat model states {stated}, corpus has {size}"

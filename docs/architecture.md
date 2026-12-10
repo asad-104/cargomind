@@ -232,5 +232,5 @@ flowchart LR
 - **Storage:** UUID filenames under a storage root outside any served directory.
 - **Data retention:** local only; a documented command deletes a shipment and its files, and audit events remain.
 - **Resource errors:** a locked database or a full disk pauses the worker (`database_busy`, `storage_full`) and makes the API answer 503 or 507; nothing is half-stored.
-- **CI:** GitHub Actions pinned by SHA, `contents: read` only. Jobs: backend, frontend, audit (pip-audit, npm audit), secrets (gitleaks), docker (build and smoke test, never pushed) (ADR 0022). CI has not run yet: no push has been approved.
+- **CI:** GitHub Actions pinned by SHA, `contents: read` only. Jobs: backend, frontend, audit (pip-audit, npm audit), secrets (gitleaks), docker (build and smoke test, never pushed) (ADR 0022). CI runs on every push and pull request; run #27 (`ae409ef`) was the first with all of these jobs, and all passed.
 - **Container:** the `Dockerfile` builds a non-root backend image with Tesseract, base images pinned by digest. It is built only in CI and never published (Tesseract GPL redistribution, ADR 0026).

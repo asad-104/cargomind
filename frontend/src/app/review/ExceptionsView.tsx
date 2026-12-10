@@ -167,7 +167,16 @@ export function ExceptionsView({ shipmentId }: { shipmentId?: string }) {
     acted.current = false;
     const next = items[Math.min(lastIndex.current, items.length - 1)];
     setSelected(next ? next.id : null);
-    if (!next) setOpen(false);
+    if (next) return;
+    setOpen(false);
+    // The last row in view was closed, so there is no row to keep focus on. Rather than letting
+    // focus fall to <body>, put it on the selected status filter, where the user can choose
+    // Closed or All next. Only when focus was in the list or lost, as in focusRow.
+    requestAnimationFrame(() => {
+      const at = document.activeElement;
+      if (at && at !== document.body && !wrap.current?.contains(at)) return;
+      wrap.current?.querySelector<HTMLElement>('[role="radio"][aria-checked="true"]')?.focus();
+    });
   }, [items, rows.data, rows.isPlaceholderData, selected, setSelected]);
 
   const focusRow = () => {

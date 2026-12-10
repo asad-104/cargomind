@@ -1,6 +1,12 @@
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
 import { readCls, startCls } from "./helpers";
+import { resetBackends } from "./reset";
+
+// Every test starts from the seeded (or empty) state, whatever ran before it.
+test.beforeEach(async ({ request }) => {
+  await resetBackends(request);
+});
 
 /**
  * Home and app shell against the real backend (playwright.config.ts starts it on an empty
@@ -8,7 +14,6 @@ import { readCls, startCls } from "./helpers";
  * first, then shipments are seeded through the real API. Loading and error states hold or
  * refuse the real requests in the browser; no response is ever fabricated.
  */
-test.describe.configure({ mode: "serial" });
 
 type Theme = "light" | "dark";
 const VIEWPORTS = [
@@ -138,6 +143,15 @@ async function seed(page: Page) {
   await post({ name: "SYN-0043 Garden hoses, Savannah", reference: "BK-SYN-0043" });
 }
 
+/** Home with the SYN-004x shipments, created by this test through the real API (the
+ * backend was reset before the test, so nothing else is there). */
+async function openSeeded(page: Page, path: string, theme: Theme) {
+  await open(page, path, theme);
+  await seed(page);
+  await page.reload();
+  await page.evaluate(() => document.fonts.ready);
+}
+
 // ---------------------------------------------------------------- empty database
 
 for (const theme of ["light", "dark"] as const) {
@@ -213,11 +227,6 @@ for (const theme of ["light", "dark"] as const) {
 
 // ---------------------------------------------------------------- populated (seeded via the API)
 
-test("seed shipments through the real API", async ({ page }) => {
-  await open(page, "/", "light");
-  await seed(page);
-});
-
 for (const theme of ["light", "dark"] as const) {
   for (const vp of VIEWPORTS) {
     test(`home populated — ${theme} ${vp.name}`, async ({ browser }) => {
@@ -226,7 +235,7 @@ for (const theme of ["light", "dark"] as const) {
         deviceScaleFactor: vp.scale,
       });
       const page = await context.newPage();
-      await open(page, "/", theme);
+      await openSeeded(page, "/", theme);
       await expect(page.getByText("SYN-0042 Ceramic tiles, Rotterdam")).toBeVisible();
       await expect(page.getByText("Model not configured (2)")).toBeVisible();
       await shootPage(page, `home-${theme}-${vp.name}`);
@@ -252,7 +261,7 @@ for (const theme of ["light", "dark"] as const) {
       await context.close();
     }
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-    await open(page, "/", theme);
+    await openSeeded(page, "/", theme);
     await page.getByRole("button", { name: /SYN-0042 Ceramic tiles/ }).click();
     const inspector = page.getByRole("complementary", { name: "Shipment" });
     await expect(inspector.getByText("syn-0042-invoice.pdf")).toBeVisible();
@@ -266,7 +275,7 @@ for (const theme of ["light", "dark"] as const) {
 
 test("toolbar material and compact title appear only after content scrolls", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await open(page, "/", "light");
+  await openSeeded(page, "/", "light");
   const toolbar = page.locator("header").first();
   const material = () => toolbar.evaluate((el) => Number(getComputedStyle(el, "::before").opacity));
   const title = page.getByText("Home", { exact: true }).first();
@@ -298,7 +307,7 @@ test("inspector springs in with a View Transition, resizes, remembers width, clo
       return original(cb);
     }) as typeof document.startViewTransition;
   });
-  await open(page, "/", "light");
+  await openSeeded(page, "/", "light");
   const inspector = page.locator('aside[aria-label="Shipment"]');
   await expect(page.locator("aside").nth(1)).toBeHidden();
   await page.getByRole("button", { name: /SYN-0041 Copper wire/ }).click();
@@ -334,7 +343,7 @@ test("scroll reveals run once, move only transform/opacity, and cause no layout 
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await open(page, "/", "light");
+  await openSeeded(page, "/", "light");
   await startCls(page);
   const hidden = page.locator('[data-reveal="hidden"]');
   const initiallyHidden = await hidden.count();
@@ -363,7 +372,7 @@ test("reduced motion: reveals, inspector and route changes are instant", async (
       return original(cb);
     }) as typeof document.startViewTransition;
   });
-  await open(page, "/", "light");
+  await openSeeded(page, "/", "light");
   await expect(page.locator("[data-reveal]")).toHaveCount(0);
   await page.getByRole("button", { name: /SYN-0041 Copper wire/ }).click();
   await expect(page.locator('aside[aria-label="Shipment"]')).toBeVisible();
@@ -382,7 +391,7 @@ test("reduced motion: reveals, inspector and route changes are instant", async (
 
 test("scrolling Home stays smooth (frame timing)", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await open(page, "/", "light");
+  await openSeeded(page, "/", "light");
   const deltas = await scroller(page).evaluate(async (el) => {
     const times: number[] = [];
     const max = el.scrollHeight - el.clientHeight;
@@ -410,7 +419,7 @@ test("scrolling Home stays smooth (frame timing)", async ({ page }) => {
 
 test("imagery: labelled synthetic product shot, real page thumbnails, logo", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await open(page, "/", "light");
+  await openSeeded(page, "/", "light");
   await startCls(page); // buffered: includes shifts since load
   // Product shot: real components with the labelled synthetic example; inert illustration.
   const shot = page.locator("figure").first();

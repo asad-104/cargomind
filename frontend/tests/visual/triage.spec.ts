@@ -1,6 +1,12 @@
 import { expect, test } from "@playwright/test";
 import type { APIRequestContext, Browser, Page } from "@playwright/test";
 import { readCls, startCls } from "./helpers";
+import { resetBackends } from "./reset";
+
+// Every test starts from the seeded (or empty) state, whatever ran before it.
+test.beforeEach(async ({ request }) => {
+  await resetBackends(request);
+});
 
 /**
  * Reconciliation, Exceptions and Approve (spec AC-94 to AC-96) against the seeded backend:
@@ -10,7 +16,6 @@ import { readCls, startCls } from "./helpers";
  * (alphabetical order, one worker) because it changes exception states and approves dev-01.
  */
 test.use({ baseURL: "http://127.0.0.1:5198" });
-test.describe.configure({ mode: "serial" });
 
 type Theme = "light" | "dark";
 const THEMES = ["light", "dark"] as const;
@@ -29,7 +34,6 @@ type Row = {
 };
 const ids: Record<string, string> = {};
 const exc: Record<string, string> = {};
-let scratch = "";
 
 async function rows(request: APIRequestContext, sid: string): Promise<Row[]> {
   const r = await request.get(`/api/v1/exception-rows?shipment_id=${sid}`);
@@ -46,10 +50,6 @@ test.beforeAll(async ({ request }) => {
     exc.changed = all.find((r) => r.source_changed)?.id ?? "";
     exc.proposal = all.find((r) => r.kind === "proposal")?.id ?? "";
   }
-});
-
-test.afterAll(async ({ request }) => {
-  if (scratch) await request.delete(`/api/v1/shipments/${scratch}`);
 });
 
 const requireSeed = () => {
@@ -343,6 +343,25 @@ test("approve blocked: a reason links to the exception it names", async ({ page 
   ).toBeVisible();
 });
 
+/** A new shipment holding one DEV document uploaded through the app; with no model
+ * configured, the document waits (paused), so it is never processed. */
+async function notProcessedShipment(
+  page: Page,
+  request: APIRequestContext,
+  theme: Theme,
+): Promise<string> {
+  const created = await request.post("/api/v1/shipments", {
+    data: { name: "Triage check (not processed)" },
+  });
+  const id = ((await created.json()) as { id: string }).id;
+  await open(page, `/shipments/${id}`, theme);
+  await page.locator('input[type="file"]').setInputFiles("../eval/datasets/dev/dev-03/doc1.pdf");
+  await expect(page.getByTestId("doc-status").first()).toContainText(/Paused|Queued/, {
+    timeout: 20_000,
+  });
+  return id;
+}
+
 for (const theme of THEMES) {
   test(`approve blocked by a document that is not processed — ${theme}`, async ({
     page,
@@ -350,20 +369,7 @@ for (const theme of THEMES) {
   }) => {
     requireSeed();
     await page.setViewportSize({ width: 1440, height: 900 });
-    if (!scratch) {
-      const created = await request.post("/api/v1/shipments", {
-        data: { name: "Triage check (not processed)" },
-      });
-      scratch = ((await created.json()) as { id: string }).id;
-      // A DEV document uploaded through the app; with no model it waits (paused).
-      await open(page, `/shipments/${scratch}`, theme);
-      await page
-        .locator('input[type="file"]')
-        .setInputFiles("../eval/datasets/dev/dev-03/doc1.pdf");
-      await expect(page.getByTestId("doc-status").first()).toContainText(/Paused|Queued/, {
-        timeout: 20_000,
-      });
-    }
+    const scratch = await notProcessedShipment(page, request, theme);
     await open(page, `/shipments/${scratch}`, theme);
     await expect(page.getByTestId("approval-line")).toContainText("1 document not ready");
     await page.getByTestId("approve-button").click();
@@ -379,10 +385,11 @@ for (const theme of THEMES) {
 
 test("reconciliation: honest empty state for a shipment with nothing compared", async ({
   page,
+  request,
 }) => {
   requireSeed();
-  test.skip(!scratch, "needs the not-processed scratch shipment");
   await page.setViewportSize({ width: 1440, height: 900 });
+  const scratch = await notProcessedShipment(page, request, "light");
   await open(page, `/shipments/${scratch}?tab=reconciliation`, "light");
   await expect(page.getByText("Nothing compared yet")).toBeVisible();
   await expect(page.getByText(/at least two processed documents; 0 are processed/)).toBeVisible();
@@ -480,8 +487,19 @@ test("keyboard triage: S starts review, R resolves, D needs a reason, the list m
 test("reopen needs a note; the lifecycle history records every step", async ({ page, request }) => {
   requireSeed();
   const sid = ids["dev-16"] ?? "";
+  // This test dismisses an open exception itself (through the API), then reopens it in the UI.
+  const open1 = (await rows(request, sid)).find((r) => r.status === "open");
+  expect(open1, "dev-16 has an open exception in the seed").toBeTruthy();
+  for (const step of [
+    { status: "in_review" },
+    { status: "dismissed", reason: "Set up by the reopen test" },
+  ]) {
+    const r = await request.post(`/api/v1/exceptions/${open1?.id ?? ""}/review`, {
+      data: { reviewer: REVIEWER, ...step },
+    });
+    expect(r.ok(), await r.text()).toBe(true);
+  }
   const closed = (await rows(request, sid)).find((r) => r.status === "dismissed");
-  test.skip(!closed, "needs the exception dismissed by the triage test");
   await page.setViewportSize({ width: 1440, height: 900 });
   await open(page, `/shipments/${sid}?tab=exceptions&exception=${closed?.id ?? ""}`, "light");
   await page.getByRole("radio", { name: /All/ }).click();

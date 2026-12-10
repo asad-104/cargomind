@@ -1,6 +1,12 @@
 import { expect, test } from "@playwright/test";
 import type { APIRequestContext, Browser, Page } from "@playwright/test";
 import { readCls, startCls } from "./helpers";
+import { resetBackends } from "./reset";
+
+// Every test starts from the seeded (or empty) state, whatever ran before it.
+test.beforeEach(async ({ request }) => {
+  await resetBackends(request);
+});
 
 /**
  * Document Inspection against the seeded backend (real recorded dev-pass results for DEV
@@ -10,7 +16,6 @@ import { readCls, startCls } from "./helpers";
  * real Tesseract word boxes). Loading and error states hold or refuse real requests.
  */
 test.use({ baseURL: "http://127.0.0.1:5198" });
-test.describe.configure({ mode: "serial" });
 
 type Theme = "light" | "dark";
 const THEMES = ["light", "dark"] as const;
@@ -45,18 +50,6 @@ test.beforeAll(async ({ request }) => {
   if (ocr) {
     fieldIds.ocr = await fieldId(request, ocr.doc.id, "po_number");
     fieldIds.unverified = await fieldId(request, ocr.doc.id, "bl_number");
-  }
-});
-
-// Shipments this file creates are deleted again, so other specs see the seeded data only.
-test.afterAll(async ({ request }) => {
-  const page = (await (
-    await request.get("/api/v1/shipment-summaries?q=Inspection%20check")
-  ).json()) as {
-    items: { id: string; name: string }[];
-  };
-  for (const s of page.items.filter((x) => x.name.startsWith("Inspection check"))) {
-    expect((await request.delete(`/api/v1/shipments/${s.id}`)).ok()).toBe(true);
   }
 });
 

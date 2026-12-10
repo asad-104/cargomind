@@ -35,8 +35,12 @@ help:
 	@echo "demo-export / demo-build / demo-preview / demo-test  recorded no-key demo (static, not deployed)"
 	@echo "clean-clone-check  fresh git clone of HEAD in /tmp/cargomind-clean-clone-check: setup + check, then delete it"
 
+# PYTHON: the interpreter uv builds the environment from (Homebrew 3.12 on the development Mac;
+# on Linux, e.g. make setup PYTHON=python3.12). uv never downloads one (UV_PYTHON_DOWNLOADS=never).
+PYTHON ?= /opt/homebrew/bin/python3.12
+
 setup: frontend-setup
-	$(UV) sync --project $(BACKEND) --locked --python /opt/homebrew/bin/python3.12
+	$(UV) sync --project $(BACKEND) --locked --python $(PYTHON)
 
 # --- Frontend (React + TypeScript + Vite; Phase 5a) ---
 frontend-setup:
